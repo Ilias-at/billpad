@@ -1280,7 +1280,7 @@ function metrics(a,b){
   return{
     q:D.filter(d=>d.type==='quote'&&inR(d.date,a,b)).length,
     inv:D.filter(d=>d.type==='invoice'&&(d.status||'draft')!=='draft'&&inR(d.date,a,b)).length,
-    rev:D.filter(d=>d.type==='invoice'&&d.status==='paid'&&sameCur(d)&&inR(paidDate(d),a,b)).reduce((s,d)=>s+calcTotal(d),0),
+    rev:D.filter(d=>d.type==='invoice'&&d.status==='paid'&&sameCur(d)&&inR(paidDate(d),a,b)).reduce((s,d)=>s+calcTotal(d),0)+D.filter(d=>d.type==='invoice'&&d.status==='partial'&&sameCur(d)&&inR(d.date,a,b)).reduce((s,d)=>s+partOf(d),0),
     cl:new Set(D.filter(d=>(d.clientName||'').trim()&&inR(d.date,a,b)).map(d=>d.clientName.trim().toLowerCase())).size
   };
 }
@@ -1401,7 +1401,7 @@ function setDocStatus(id,s){
   const d=S.docs.find(x=>x.id===id);if(!d)return;d.status=s;if(s==='paid'&&!d.paidAt)d.paidAt=today();
   save();updateSidebar();toast(t('status_updated'));renderPage(S.page);
 }
-function setStatus(v){if(!S.currentDoc)return;S.currentDoc.status=v;if(v==='paid'&&!S.currentDoc.paidAt)S.currentDoc.paidAt=today();if(v!=='paid')delete S.currentDoc.paidAt;refreshPreview();}
+function setStatus(v){if(!S.currentDoc)return;S.currentDoc.status=v;if(v==='paid'&&!S.currentDoc.paidAt)S.currentDoc.paidAt=today();if(v!=='paid')delete S.currentDoc.paidAt;const pb=document.getElementById('ed-part');if(pb)pb.style.display=v==='partial'?'flex':'none';refreshPreview();}
 function setType(v){edf('type',v);updNum();const s=document.getElementById('ed-status');if(s)s.innerHTML=statusOpts(v,S.currentDoc.status);}
 
 // ── Print / PDF (from editor or from any list) ──
@@ -1562,7 +1562,7 @@ function clientList(){
     const n=(d.clientName||'').trim();if(!n)return;const k=n.toLowerCase();
     const c=cm[k]||(cm[k]={name:n,email:'',phone:'',address:'',docs:0,inv:0,owed:0,last:''});
     c.docs++;c.name=n;if(d.clientEmail)c.email=d.clientEmail;if(d.clientPhone)c.phone=d.clientPhone;if(d.clientAddress)c.address=d.clientAddress;if(d.clientIce)c.ice=d.clientIce;if(d.date)c.last=d.date;c.lastId=d.id;
-    if(d.type==='invoice'&&sameCur(d)&&(d.status||'draft')!=='draft'){c.inv+=calcTotal(d);if(['sent','pending','partial','overdue'].includes(effStatus(d)))c.owed+=calcTotal(d);}
+    if(d.type==='invoice'&&sameCur(d)&&(d.status||'draft')!=='draft'){c.inv+=calcTotal(d);if(['sent','pending','partial','overdue'].includes(effStatus(d)))c.owed+=owedOf(d);}
   });
   return Object.values(cm).sort((a,b)=>b.inv-a.inv||a.name.localeCompare(b.name));
 }
@@ -1583,7 +1583,7 @@ function repData(y){
   const top={};inv.forEach(d=>{const n=(d.clientName||'').trim()||'';top[n]=(top[n]||0)+calcTotal(d);});
   const st={};inv.forEach(d=>{const s=effStatus(d);st[s]=(st[s]||0)+1;});
   const q=S.docs.filter(d=>d.type==='quote'&&(d.date||'').startsWith(y)),qIssued=q.filter(d=>(d.status||'draft')!=='draft'),qAcc=q.filter(d=>d.status==='accepted');
-  return{inv,invoiced:sum(inv),collected:sum(paid),tax:inv.reduce((s,d)=>s+taxOf(d),0),months,top:Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5),st,q:q.length,qAcc:qAcc.length,qRef:q.filter(d=>d.status==='refused').length,conv:qIssued.length?Math.round(qAcc.length/qIssued.length*100):null};
+  return{inv,invoiced:sum(inv),collected:sum(paid)+inv.filter(d=>d.status==='partial').reduce((s,d)=>s+partOf(d),0),tax:inv.reduce((s,d)=>s+taxOf(d),0),months,top:Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5),st,q:q.length,qAcc:qAcc.length,qRef:q.filter(d=>d.status==='refused').length,conv:qIssued.length?Math.round(qAcc.length/qIssued.length*100):null};
 }
 function csvCell(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function exportRegister(){
@@ -1758,7 +1758,7 @@ function buildXlsx(d){
   files.unshift(
     {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${imgs.length?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':''}</Types>`},
     {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
-    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView${rtl?' rightToLeft="1"':''}/></bookViews><sheets><sheet name="${sheetName}" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${sheetName}" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
     {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
     {name:'xl/styles.xml',data:st.xml()},
     {name:'xl/worksheets/sheet1.xml',data:sheet});
@@ -2043,7 +2043,7 @@ function arWords(n){if(n===0)return 'صفر';const parts=[];
   if(n)parts.push(ar999(n));return parts.join(' و');}
 function amountWords(amount,cur,lang){
   lang=lang==='ar'?'ar':lang==='fr'?'fr':'en';
-  const cents=Math.round(Math.abs(+amount||0)*100),i=Math.floor(cents/100),c=cents%100;
+  const K=decOf(cur),P=Math.pow(10,K),cents=Math.round(Math.abs(+amount||0)*P),i=Math.floor(cents/P),c=K?cents%P:0;
   const W=CUR_W[cur]||null;
   if(lang==='ar'){const nm=W?W.ar:[cur||'',''];let s=arWords(i)+' '+nm[0];if(c)s+=' و'+arWords(c)+' '+(nm[1]||'');return s.trim();}
   const nm=W?W[lang]:[cur,cur,lang==='fr'?'centime':'cent',lang==='fr'?'centimes':'cents'];
@@ -2137,6 +2137,8 @@ function snoozeBackup(){S.profile.backupSnooze=Date.now()+3*864e5;save();renderP
 Object.assign(T.en,{save_fail:'Could not save: the browser storage is full. Download a backup and delete old documents.',num_dup:'This number already exists for another document of the same type. Change it.',unsaved_q:'You have unsaved changes. Save before leaving? (OK = save, Cancel = leave without saving)'});
 Object.assign(T.fr,{save_fail:'Enregistrement impossible : la mémoire du navigateur est pleine. Téléchargez une sauvegarde et supprimez d’anciens documents.',num_dup:'Ce numéro existe déjà pour un autre document du même type. Changez-le.',unsaved_q:'Vous avez des modifications non enregistrées. Enregistrer avant de quitter ? (OK = enregistrer, Annuler = quitter sans enregistrer)'});
 Object.assign(T.ar,{save_fail:'تعذر الحفظ: ذاكرة المتصفح ممتلئة. حمّل نسخة احتياطية واحذف الوثائق القديمة.',num_dup:'هذا الرقم مستعمل في وثيقة أخرى من نفس النوع. غيّره.',unsaved_q:'عندك تعديلات غير محفوظة. تحفظ قبل ما تخرج؟ (موافق = حفظ، إلغاء = خروج بلا حفظ)'});
+
+Object.assign(T.en,{paid_amt:'Amount received'});Object.assign(T.fr,{paid_amt:'Montant reçu'});Object.assign(T.ar,{paid_amt:'المبلغ المستلم'});
 
 // ══ PHASE 1: WhatsApp · payment details · overdue ══
 const WA_GLYPH='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';const WA_ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="'+WA_GLYPH+'"/></svg>';
@@ -2304,11 +2306,11 @@ function closeProfileEdit(){
 }
 function renderOwed(owed){
   const sym=S.profile.symbol||'';
-  const total=owed.filter(sameCur).reduce((s,d)=>s+calcTotal(d),0);
+  const total=owed.filter(sameCur).reduce((s,d)=>s+owedOf(d),0);
   const rows=owed.slice(0,5).map(d=>{
     const st=effStatus(d);const late=daysLate(d);
     const meta=st==='overdue'?`<div class="owed-meta late">${late} ${t('days_late')} · ${esc(d.number)}</div>`:`<div class="owed-meta">${esc(d.number)} · ${t('due_on')} ${fmtDate(d.due)}</div>`;
-    return `<div class="owed-row"><div class="owed-main"><div class="owed-top" onclick="editDoc('${d.id}')"><span class="owed-name">${esc(d.clientName||'')}</span><span class="owed-amt${st==='overdue'?' red':''}">${esc(d.symbol||'')} ${fmt(calcTotal(d))}</span></div><div class="owed-bot">${meta}<button class="wa-mini" onclick="remindWA('${d.id}')" title="${esc(t('wa_remind'))}">${WA_ICON} ${t('remind_short')}</button></div></div></div>`;
+    return `<div class="owed-row"><div class="owed-main"><div class="owed-top" onclick="editDoc('${d.id}')"><span class="owed-name">${esc(d.clientName||'')}</span><span class="owed-amt${st==='overdue'?' red':''}">${esc(d.symbol||'')} ${fmt(owedOf(d))}</span></div><div class="owed-bot">${meta}<button class="wa-mini" onclick="remindWA('${d.id}')" title="${esc(t('wa_remind'))}">${WA_ICON} ${t('remind_short')}</button></div></div></div>`;
   }).join('');
   return `<div class="card owed-card"><div class="owed-hd"><div class="card-title" style="margin:0">${t('owed_title')}</div>${owed.length?`<span class="owed-tot">${sym} ${fmt(total)}</span>`:''}</div>${rows||`<div class="tbm-empty" style="padding:14px 0;justify-content:flex-start">${ic('check',16)}<span>${t('nothing_owed')}</span></div>`}</div>`;
 }
@@ -2774,6 +2776,7 @@ function renderEditor(){
     <select id="ed-status" onchange="setStatus(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900)">
       ${statusOpts(d.type,d.status)}
     </select>
+    <div id="ed-part" style="display:${d.status==='partial'?'flex':'none'};align-items:center;gap:6px;font-size:13px"><span>${t('paid_amt')}</span><input type="number" min="0" step="any" class="ltr-in" style="width:120px;border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px" value="${d.paidAmt||''}" oninput="edf('paidAmt',Math.max(0,+this.value||0))"></div>
   </div>
   ${d.type==='quote'?`<button class="convert-cta" onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
 
@@ -3049,9 +3052,12 @@ function convertDoc(id,toType){
   if(!S.docs.find(x=>x.id===d.id))S.docs.push(JSON.parse(JSON.stringify(d)));
   S.docs.push(c);save();updateSidebar();toast(t('converted'));S.currentDoc=c;navigate('editor');
 }
+function partOf(d){return d.status==='partial'?Math.max(0,Math.min(calcTotal(d),+d.paidAmt||0)):0;}
+function owedOf(d){return Math.max(0,calcTotal(d)-partOf(d));}
 function edf(f,v){
   if(!S.currentDoc)return;
   S.currentDoc[f]=v;
+  if(f==='status'){const b=document.getElementById('ed-part');if(b)b.style.display=v==='partial'?'flex':'none';}
   if(f==='type'&&v==='receipt'){S.currentDoc.status='paid';S.currentDoc.due='';S.currentDoc.paidAt=today();if(S.page==='editor')renderPage('editor');return;}
   refreshPreview();
 }
@@ -3130,7 +3136,7 @@ async function resetApp(){
 }
 
 // ══ HELPERS ══
-function fmt(n){return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmt(n){const k=decOf(fmtCurCtx());return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:k,maximumFractionDigits:k})}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function todayPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function genNum(type){
@@ -3141,6 +3147,9 @@ function genNum(type){
   return `${p}-${y}-${String(Math.max(mx,hi)+1).padStart(3,'0')}`;
 }
 function localYear(){return new Date().getFullYear();}
+const DEC3=['TND','KWD','BHD','OMR','JOD','IQD','LYD'],DEC0=['JPY','KRW','VND','XOF','XAF'];
+function decOf(c){return DEC3.includes(c)?3:DEC0.includes(c)?0:2;}
+function fmtCurCtx(){return (S.page==='editor'&&S.currentDoc&&S.currentDoc.currency)||S.profile.currency||'';}
 function bumpHigh(){
   const h=S.profile.numHigh=S.profile.numHigh||{};
   S.docs.forEach(d=>{const m=/^([A-Z]+-\d{4})-(\d+)$/.exec(d.number||'');if(m)h[m[1]]=Math.max(h[m[1]]||0,+m[2]);});
