@@ -3097,7 +3097,12 @@ async function resetApp(){
 function fmt(n){return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
 function today(){return new Date().toISOString().split('T')[0]}
 function todayPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
-function genNum(type){const p={quote:'DEV',invoice:'FAC',po:'BC',receipt:'REC'}[type]||'DOC';const y=new Date().getFullYear();const n=(S.docs.filter(d=>d.type===type).length+1).toString().padStart(3,'0');return`${p}-${y}-${n}`}
+function genNum(type){
+  const p={quote:'DEV',invoice:'FAC',po:'BC',receipt:'REC'}[type]||'DOC',y=new Date().getFullYear();
+  const re=new RegExp('^'+p+'-'+y+'-(\\d+)$');
+  const mx=S.docs.filter(d=>d.type===type).reduce((m,d)=>{const r=re.exec(d.number||'');return r?Math.max(m,+r[1]):m;},0);
+  return `${p}-${y}-${String(mx+1).padStart(3,'0')}`;
+}
 function toast(msg,ms=2500){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),ms);}
 
 // ══ INIT ══
