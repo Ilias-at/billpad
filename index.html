@@ -773,6 +773,11 @@ input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:1
 input[type="date"]::-webkit-date-and-time-value{text-align:start;min-height:1.2em;margin:0;padding:0}
 input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
 
+
+.cl-name{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a4 div:not(:has(div)),.a4 td:not(:has(div)){unicode-bidi:plaintext}
+@media(max-width:600px){.lang-dd-menu{position:fixed;top:58px;inset-inline-end:12px;inset-inline-start:auto;width:min(250px,calc(100vw - 24px))}}
+
 </style>
 </head>
 <body>
@@ -909,20 +914,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
         </div>
       </div>
 
-      <div class="sub-section">
-        <div class="sub-label">
-          <div class="sub-lbl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-          <span data-t="doc_lang">Document Language Default</span>
-        </div>
-        <div class="doc-lang-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <select id="doc-lang-sel">
-            <option value="ar">Arabic (العربية)</option>
-            <option value="en">English (English)</option>
-            <option value="fr">Français (Français)</option>
-          </select>
-        </div>
-      </div>
 
       <button class="create-btn" onclick="finishSetup()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -931,7 +922,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       </button>
       <div class="secure-note">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span data-t="secure_note">Your information is secure and encrypted.</span>
+        <span data-t="secure_note">Your data stays on this device. Download a backup regularly.</span>
       </div>
     </div>
   </div>
@@ -1063,7 +1054,7 @@ const T={
     country_lbl:'الدولة',city_lbl:'المدينة',
     biz_info_title:'معلومات نشاطك التجاري',company_name:'اسم الشركة',biz_type:'نوع النشاط',phone:'الهاتف',email:'البريد الإلكتروني',address:'العنوان',
     lang_prefs_title:'تفضيلات اللغة',lang_prefs_sub:'اختر اللغة المفضلة للمنصة ومستنداتك.',
-    platform_lang:'لغة المنصة',doc_lang:'لغة المستند (الافتراضية)',create_ws:'إنشاء مساحة العمل',secure_note:'بياناتك آمنة وخاصة.',
+    platform_lang:'لغة المنصة',doc_lang:'لغة المستند (الافتراضية)',create_ws:'إنشاء مساحة العمل',secure_note:'بياناتك تبقى على هذا الجهاز. حمّل نسخة احتياطية بانتظام.',
     search_placeholder:'البحث عن دولة...',
     nav_main:'الرئيسية',nav_dashboard:'لوحة التحكم',nav_docs:'المستندات',nav_all_docs:'كل المستندات',nav_new_doc:'مستند جديد',nav_biz:'الأعمال',nav_clients:'العملاء',nav_settings:'الإعدادات',
     kpi_revenue:'إجمالي الإيرادات',kpi_docs:'المستندات',kpi_pending:'في الانتظار',kpi_clients:'العملاء',
@@ -1091,7 +1082,7 @@ const T={
     country_lbl:'Country',city_lbl:'City',
     biz_info_title:'Your Business Information',company_name:'Company Name',biz_type:'Business Type',phone:'Phone',email:'Email',address:'Address',
     lang_prefs_title:'Language preferences',lang_prefs_sub:'Choose your preferred language for the platform and your documents.',
-    platform_lang:'Platform Language',doc_lang:'Document Language Default',create_ws:'Create Workspace',secure_note:'Your information is secure and encrypted.',
+    platform_lang:'Platform Language',doc_lang:'Document Language Default',create_ws:'Create Workspace',secure_note:'Your data stays on this device. Download a backup regularly.',
     search_placeholder:'Search for a country...',
     nav_main:'Main',nav_dashboard:'Dashboard',nav_docs:'Documents',nav_all_docs:'All Documents',nav_new_doc:'New Document',nav_biz:'Business',nav_clients:'Clients',nav_settings:'Settings',
     kpi_revenue:'Total Revenue',kpi_docs:'Documents',kpi_pending:'Pending',kpi_clients:'Clients',
@@ -1119,7 +1110,7 @@ const T={
     country_lbl:'Pays',city_lbl:'Ville',
     biz_info_title:"Informations sur votre entreprise",company_name:"Nom de l'entreprise",biz_type:"Type d'activité",phone:'Téléphone',email:'Email',address:'Adresse',
     lang_prefs_title:'Préférences de langue',lang_prefs_sub:'Choisissez votre langue préférée pour la plateforme et vos documents.',
-    platform_lang:'Langue de la plateforme',doc_lang:'Langue du document (par défaut)',create_ws:'Créer l\'espace de travail',secure_note:'Vos données sont sécurisées et privées.',
+    platform_lang:'Langue de la plateforme',doc_lang:'Langue du document (par défaut)',create_ws:'Créer l\'espace de travail',secure_note:'Vos données restent sur cet appareil. Téléchargez une sauvegarde régulièrement.',
     search_placeholder:'Rechercher un pays...',
     nav_main:'Principal',nav_dashboard:'Tableau de bord',nav_docs:'Documents',nav_all_docs:'Tous les documents',nav_new_doc:'Nouveau document',nav_biz:'Business',nav_clients:'Clients',nav_settings:'Paramètres',
     kpi_revenue:"Chiffre d'affaires",kpi_docs:'Documents',kpi_pending:'En attente',kpi_clients:'Clients',
@@ -2721,7 +2712,7 @@ function docRow(d,ext=false){
   return `<tr data-id="${d.id}">
     <td><span class="tcell"><span class="lrow-ic sm t-${d.type}">${ic(d.type,14)}</span>${t(d.type)}</span></td>
     <td><a class="doc-link" onclick="editDoc('${d.id}')">${esc(d.number||'')}</a></td>
-    <td>${esc(d.clientName||'')}</td>
+    <td class="cl-name" dir="auto" title="${esc(d.clientName||'')}">${esc(d.clientName||'')}</td>
     <td class="muted">${fmtDate(d.date)}</td>
     ${ext?`<td class="muted">${d.due?fmtDate(d.due):''}</td>`:''}
     <td>${pill(d)}</td>
@@ -3171,7 +3162,7 @@ if(S.profile.company){
   initCC();S._ccInit=true;
 }
 </script>
-<script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const f=()=>document.querySelectorAll("#page-content input:not([type]),#page-content input[type=text],#page-content textarea").forEach(e=>{if(!e.hasAttribute("dir"))e.setAttribute("dir","auto")});new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f();});</script><script>
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
