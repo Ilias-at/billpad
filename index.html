@@ -1254,8 +1254,8 @@ function arLocale(){const c=(S.profile&&S.profile.country)||(S.country&&S.countr
 function locale(){return S.lang==='ar'?arLocale():S.lang==='fr'?'fr-FR':'en-GB'}
 // Arabic day count: يوم واحد / يومين / 3 أيام / 11 يوماً / 100 يوم
 function arDays(n){const m=n%100;return n===1?'يوم واحد':n===2?'يومين':m>=3&&m<=10?n+' أيام':m>=11?n+' يوماً':n+' يوم'}
-function daysTxt(n){return S.lang==='ar'?arDays(n):n+' '+t('days')}
-function lateTxt(n){return S.lang==='ar'?'تأخير '+arDays(n):n+' '+t('days_late')}
+function daysTxt(n){return S.lang==='ar'?arDays(n):S.lang==='fr'?n+(n>1?' jours':' jour'):n+(n===1?' day':' days')}
+function lateTxt(n){return S.lang==='ar'?'تأخير '+arDays(n):daysTxt(n)+(S.lang==='fr'?' de retard':' late')}
 function fmtDate(s){if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(locale(),{day:'2-digit',month:'short',year:'numeric'})}
 function cname(c){return S.lang==='ar'?(c.nameAr||c.name):S.lang==='fr'?(c.nameFr||c.name):c.name}
 function initials(s){return((s||'').trim().split(/\s+/).map(w=>w[0]||'').join('').substring(0,2)||'F').toUpperCase()}
@@ -2115,7 +2115,7 @@ function totalsHTML(d){
 }
 function discBoxHTML(d){
   const sym=d.symbol||'$',at=d.discType==='amt';
-  return `<div class="disc-box"><div class="disc-ttl">${t('disc_doc_title')}</div><div class="disc-row"><input id="ed-disc" type="text" inputmode="decimal" value="${+d.disc||0}" oninput="setDisc(parseFloat(this.value.replace(',','.'))||0)"><select id="ed-disc-type" onchange="setDiscType(this.value)"><option value="pct"${at?'':' selected'}>%</option><option value="amt"${at?' selected':''}>${esc(sym)} (${t('disc_amt_opt')})</option></select></div><div class="set-hint">${t('disc_hint')}</div></div>`;
+  return `<div class="disc-box"><div class="disc-ttl">${t('disc_doc_title')}</div><div class="disc-row"><input id="ed-disc" type="text" inputmode="decimal" value="${+d.disc||0}" oninput="setDisc(numIn(this.value))"><select id="ed-disc-type" onchange="setDiscType(this.value)"><option value="pct"${at?'':' selected'}>%</option><option value="amt"${at?' selected':''}>${esc(sym)} (${t('disc_amt_opt')})</option></select></div><div class="set-hint">${t('disc_hint')}</div></div>`;
 }
 function setDisc(v){const d=S.currentDoc;if(!d)return;d.disc=Math.max(0,v);updateTotalsBox();clearTimeout(_pvTimer);_pvTimer=setTimeout(()=>{save();refreshPreview();},350);}
 function setDiscType(v){const d=S.currentDoc;if(!d)return;d.discType=v==='amt'?'amt':'pct';updateTotalsBox();save();refreshPreview();}
@@ -2136,19 +2136,31 @@ Object.assign(T.en,{save_fail:'Could not save: the browser storage is full. Down
 Object.assign(T.fr,{save_fail:'Enregistrement impossible : la mémoire du navigateur est pleine. Téléchargez une sauvegarde et supprimez d’anciens documents.',num_dup:'Ce numéro existe déjà pour un autre document du même type. Changez-le.',unsaved_q:'Vous avez des modifications non enregistrées. Enregistrer avant de quitter ? (OK = enregistrer, Annuler = quitter sans enregistrer)'});
 Object.assign(T.ar,{save_fail:'تعذر الحفظ: ذاكرة المتصفح ممتلئة. حمّل نسخة احتياطية واحذف الوثائق القديمة.',num_dup:'هذا الرقم مستعمل في وثيقة أخرى من نفس النوع. غيّره.',unsaved_q:'عندك تعديلات غير محفوظة. تحفظ قبل ما تخرج؟ (موافق = حفظ، إلغاء = خروج بلا حفظ)'});
 
+Object.assign(T.en,{num_new:'This number was just used in another window. New number:',data_fixed:'Part of your saved data was damaged. We recovered everything readable. Check your documents, then save a backup.'});
+Object.assign(T.fr,{num_new:'Ce numéro vient d’être utilisé dans une autre fenêtre. Nouveau numéro :',data_fixed:'Une partie de vos données était endommagée. Tout ce qui est lisible a été récupéré. Vérifiez vos documents, puis enregistrez une sauvegarde.'});
+Object.assign(T.ar,{num_new:'هذا الرقم استُعمل للتو في نافذة أخرى. الرقم الجديد:',data_fixed:'جزء من بياناتك المحفوظة تضرر. استرجعنا كل ما يمكن قراءته. راجع مستنداتك ثم احفظ نسخة احتياطية.'});
 Object.assign(T.en,{paid_amt:'Amount received'});Object.assign(T.fr,{paid_amt:'Montant reçu'});Object.assign(T.ar,{paid_amt:'المبلغ المستلم'});
 
 // ══ PHASE 1: WhatsApp · payment details · overdue ══
 const WA_GLYPH='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';const WA_ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="'+WA_GLYPH+'"/></svg>';
 const DIAL={MA:'212',DZ:'213',TN:'216',EG:'20',LY:'218',SA:'966',AE:'971',QA:'974',KW:'965',BH:'973',OM:'968',JO:'962',LB:'961',IQ:'964',PS:'970',IL:'972',SD:'249',MR:'222',SN:'221',CI:'225',NG:'234',GH:'233',KE:'254',ZA:'27',ET:'251',FR:'33',DE:'49',ES:'34',IT:'39',BE:'32',NL:'31',CH:'41',GB:'44',US:'1',CA:'1',AU:'61',BR:'55',MX:'52',AR:'54',TR:'90',IN:'91',CN:'86',JP:'81',PK:'92',RU:'7'};
+// Arabic-Indic and Persian digits to 0-9
+function latin(v){return String(v==null?'':v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776)}
+function numIn(v){return parseFloat(latin(v).replace(/٬/g,'').replace(/[,٫]/,'.'))||0}
+const KEEP0=['CI','IT'],NAT_LEN={TN:8,QA:8,KW:8,BH:8,OM:8,LB:8,MR:8,BR:11,CN:11};
 function normPhone(raw){
-  let s=String(raw||'').replace(/[^\d+]/g,'');
+  let s=latin(raw).replace(/\(\s*0\s*\)/g,'').replace(/[^\d+]/g,'');
   if(!s)return'';
-  if(s.startsWith('+'))return s.slice(1).replace(/\D/g,'');
-  if(s.startsWith('00'))return s.slice(2);
-  const dial=DIAL[S.profile.country]||'';
-  if(dial&&s.startsWith('0'))return dial+s.replace(/^0+/,'');
-  if(dial&&s.length<=10&&!s.startsWith(dial))return dial+s;
+  if(s.startsWith('+')||s.startsWith('00')){
+    s=s.replace(/^(\+|00)/,'').replace(/\D/g,'');
+    const c=Object.keys(DIAL).filter(k=>s.startsWith(DIAL[k])).sort((x,y)=>DIAL[y].length-DIAL[x].length)[0];
+    return c&&!KEEP0.includes(c)?DIAL[c]+s.slice(DIAL[c].length).replace(/^0+/,''):s;
+  }
+  s=s.replace(/\D/g,'');
+  const cc=S.profile.country,dial=DIAL[cc]||'';
+  if(!dial)return s;
+  if(s.startsWith('0'))return dial+(KEEP0.includes(cc)?s:s.replace(/^0+/,''));
+  if(s.length<=(NAT_LEN[cc]||10))return dial+s;
   return s;
 }
 function daysLate(d){return d.due?Math.floor((new Date(today())-new Date(d.due))/864e5):0}
@@ -2164,7 +2176,7 @@ function owedDocs(){
 function markSent(d){if(d&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';const s=document.getElementById('ed-status');if(s)s.value='sent';}}
 function bankFields(inSettings){
   const p=S.profile;
-  const f=(k,lbl,ph)=>`<div class="fg"><label>${lbl}</label><input value="${esc(p[k]||'')}" placeholder="${ph}" oninput="updBank('${k}',this.value)" class="ltr-in"></div>`;
+  const f=(k,lbl,ph)=>`<div class="fg"><label>${lbl}</label><input value="${esc(p[k]||'')}" placeholder="${esc(ph)}" oninput="updBank('${k}',this.value)" class="ltr-in"></div>`;
   return `<div style="font-size:11px;color:var(--gray-400);margin-bottom:8px">${t('bank_hint')}</div>
   <div class="fg2">${f('bankName',t('bank_name'),'CIH Bank')}${f('bankHolder',t('bank_holder'),p.company||'')}</div>
   ${f('bankRib',t('bank_rib'),'000 000 0000000000000000 00')}
@@ -2195,8 +2207,8 @@ function waMsg(d,kind){
   const L=S.lang;
   if(kind==='remind'){
     if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
-    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${late} jours)`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
-    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${late} days ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
+    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
+    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
   if(L==='ar')return `السلام عليكم ${client}،\nتجدون ${t(d.type)} رقم ${d.number} بتاريخ ${d.date}.\nالمبلغ الإجمالي: ${amt}${d.due&&d.type==='invoice'?`\nتاريخ الاستحقاق: ${d.due}`:''}\n${bank?`\nمعلومات الدفع:\n${bank}\n`:''}\nشكراً لكم،\n${seller}`;
   if(L==='fr')return `Bonjour ${client},\nVeuillez trouver ${type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
@@ -2327,33 +2339,167 @@ function pickLang(l){closeLangDD();S.profile.lang=l;save();setLang(l);}
 document.addEventListener('click',e=>{const d=document.getElementById('lang-dd');if(d&&!d.contains(e.target))closeLangDD();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLangDD();});
 function t(k){return(T[S.lang]||T.en)[k]||k}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 
 // ══ PERSISTENCE ══
+const IMGK=['sigSellerImg','stampImg','sigClient'];
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+// Data can come from a backup file, so only expected values reach the page
+const RX_IMG=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/,RX_DAY=/^\d{4}-\d{2}-\d{2}$/;
+const cleanSym=v=>String(v).replace(/[<>&"'`\\]/g,'').slice(0,12);
+const cleanCur=v=>/^[A-Za-z]{3}$/.test(v)?v:'';
+const cleanNum=v=>{const n=+v;return isFinite(n)?n:0};
+function cleanText(o,skip){Object.keys(o).forEach(k=>{if(!skip.includes(k)&&o[k]!=null&&typeof o[k]==='object')delete o[k];});}
+function cleanDocs(list){
+  const seen=new Set();
+  return (Array.isArray(list)?list:[]).filter(isObj).map((d,i)=>{
+    cleanText(d,['items']);
+    let id=String(d.id==null?'':d.id);if(!/^[\w-]{1,64}$/.test(id)||seen.has(id))id=String(Date.now()+i)+'-'+i;
+    seen.add(id);d.id=id;
+    if(!['quote','invoice','po','receipt'].includes(d.type))d.type='invoice';
+    if(d.status!=null&&!STATUSES[d.type].includes(d.status)&&!['draft','sent','pending','accepted','refused','partial','paid','overdue'].includes(d.status))d.status='draft';
+    ['date','due','paidAt'].forEach(k=>{if(d[k]!=null&&!RX_DAY.test(d[k]))d[k]='';});
+    ['disc','paidAmt'].forEach(k=>{if(d[k]!=null&&d[k]!=='')d[k]=cleanNum(d[k]);});
+    IMGK.forEach(k=>{if(d[k]&&!RX_IMG.test(d[k]))d[k]='';});
+    if(d.symbol!=null)d.symbol=cleanSym(d.symbol);if(d.currency!=null)d.currency=cleanCur(d.currency);
+    d.items=(Array.isArray(d.items)?d.items:[]).filter(isObj).map(it=>{cleanText(it,[]);['qty','price','tax','disc'].forEach(k=>{if(it[k]!=null)it[k]=cleanNum(it[k]);});return it;});
+    return d;
+  });
+}
+function cleanProfile(p){
+  if(!isObj(p))return {};
+  cleanText(p,['numHigh']);
+  ['logo','signature','stamp'].forEach(k=>{if(p[k]&&!RX_IMG.test(p[k]))delete p[k];});
+  if(p.symbol!=null)p.symbol=cleanSym(p.symbol);if(p.currency!=null)p.currency=cleanCur(p.currency);
+  if(p.color&&!/^#[0-9a-f]{3,8}$/i.test(p.color))p.color='#2563eb';
+  if(p.lang&&!['ar','fr','en'].includes(p.lang))p.lang='en';
+  if(p.tax!=null)p.tax=cleanNum(p.tax);
+  const h={};if(isObj(p.numHigh))Object.keys(p.numHigh).forEach(k=>{h[k]=cleanNum(p.numHigh[k]);});p.numHigh=h;
+  return p;
+}
+// Reads every complete document out of a damaged list
+function salvage(raw){
+  const out=[];let depth=0,from=-1,str=false;
+  for(let i=0;i<raw.length;i++){const c=raw[i];
+    if(str){if(c==='\\')i++;else if(c==='"')str=false;continue;}
+    if(c==='"')str=true;
+    else if(c==='{'){if(!depth++)from=i;}
+    else if(c==='}'&&depth&&!--depth){try{out.push(JSON.parse(raw.slice(from,i+1)));}catch(e){}}
+  }
+  return out;
+}
+const BAK='_bak',BAD='_bad';
+function readPart(key,ok,rescue){
+  const raw=localStorage.getItem(key);if(raw==null)return null;
+  try{const v=JSON.parse(raw);if(ok(v)){try{localStorage.setItem(key+BAK,raw);}catch(e){}return v;}}catch(e){}
+  // damaged: keep the original text aside, then use what can be read plus the last good copy
+  let bak=null;try{bak=JSON.parse(localStorage.getItem(key+BAK));}catch(e){}
+  if(!ok(bak))bak=null;
+  try{localStorage.setItem(key+BAD,raw);}catch(e){}
+  S._damaged=true;
+  return rescue(raw,bak);
+}
+function putImgs(docs,rawImg){
+  let imgs={};try{imgs=JSON.parse(rawImg||'{}')||{};}catch(e){}
+  docs.forEach(x=>{if(isObj(x))IMGK.forEach(k=>{if(typeof x[k]==='string'&&x[k].indexOf('@img:')===0)x[k]=imgs[x[k].slice(5)]||'';});});
+  return docs;
+}
+// What this window last read or wrote. Compared with storage to notice another window's changes
+let SEEN={};
+// Deletions are written down. A document that is only missing from storage is never treated as deleted
+const DELK='fp_v7_del';let DEL=new Set(),KNOWN=new Set();
+function readDel(){try{const v=JSON.parse(localStorage.getItem(DELK));if(Array.isArray(v))v.forEach(x=>DEL.add(String(x)));}catch(e){}}
+function noteDeleted(){const now=new Set(S.docs.map(d=>d.id));KNOWN.forEach(id=>{if(!now.has(id))DEL.add(id);});}
+function setKnown(){KNOWN=new Set(S.docs.map(d=>d.id));}
+function markSeen(){SEEN={profile:localStorage.getItem(LSK.profile),docs:localStorage.getItem(LSK.docs),clients:localStorage.getItem(LSK.clients),img:localStorage.getItem('fp_v7_img')};}
 function load(){
   try{
-    const p=localStorage.getItem(LSK.profile);if(p)S.profile=JSON.parse(p);
-    const d=localStorage.getItem(LSK.docs);if(d)S.docs=JSON.parse(d);
-    const c=localStorage.getItem(LSK.clients);if(c)S.clients=JSON.parse(c);
-    let imgs={};try{imgs=JSON.parse(localStorage.getItem('fp_v7_img')||'{}');}catch(e){}
-    S.docs.forEach(x=>IMGK.forEach(k=>{if(typeof x[k]==='string'&&x[k].indexOf('@img:')===0)x[k]=imgs[x[k].slice(5)]||'';}));
+    const p=readPart(LSK.profile,isObj,(raw,bak)=>bak||{});if(p)S.profile=cleanProfile(p);
+    const d=readPart(LSK.docs,Array.isArray,(raw,bak)=>{const got=salvage(raw).filter(x=>x.id&&x.type),ids=new Set(got.map(x=>x.id));return got.concat((bak||[]).filter(x=>isObj(x)&&!ids.has(x.id)));});
+    readDel();
+    if(d)S.docs=cleanDocs(putImgs(d,localStorage.getItem('fp_v7_img'))).filter(x=>!DEL.has(x.id));
+    const c=readPart(LSK.clients,Array.isArray,(raw,bak)=>bak||[]);if(c)S.clients=c;
     if(S.profile.lang)S.lang=S.profile.lang;
     if(S.profile.country)S.country=COUNTRIES.find(x=>x.code===S.profile.country)||null;
+    markSeen();setKnown();
   }catch(e){}
 }
-const IMGK=['sigSellerImg','stampImg','sigClient'];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Field by field: what this window did not touch takes the other window's value
+function mergeObj(base,mine,theirs){
+  new Set([...Object.keys(base),...Object.keys(theirs)]).forEach(k=>{
+    if(same(base[k],theirs[k])||!same(mine[k],base[k]))return;
+    if(k in theirs)mine[k]=theirs[k];else delete mine[k];
+  });
+  return mine;
+}
+function mergeDocs(base,mine,theirs){
+  const B=new Map(base.map(d=>[d.id,d])),M=new Map(mine.map(d=>[d.id,d])),ids=new Set(theirs.map(d=>d.id));
+  return theirs.map(d=>M.has(d.id)?mergeObj(B.get(d.id)||{},M.get(d.id),d):d).concat(mine.filter(d=>!ids.has(d.id))).filter(d=>!DEL.has(d.id));
+}
+// Brings in what another open window saved. Returns true if something changed
+function syncStore(){
+  noteDeleted();readDel();
+  const now={profile:localStorage.getItem(LSK.profile),docs:localStorage.getItem(LSK.docs),clients:localStorage.getItem(LSK.clients),img:localStorage.getItem('fp_v7_img')};
+  const parse=(v,ok)=>{try{const x=JSON.parse(v);return ok(x)?x:null;}catch(e){return null;}};
+  let changed=false;
+  if(now.docs!=null&&now.docs!==SEEN.docs){
+    const th=parse(now.docs,Array.isArray);
+    if(th){
+      const theirs=cleanDocs(putImgs(th,now.img)),base=cleanDocs(putImgs(parse(SEEN.docs,Array.isArray)||[],SEEN.img)),cd=S.currentDoc;
+      if(cd&&!S.docs.includes(cd)){const b=base.find(d=>d.id===cd.id),n=theirs.find(d=>d.id===cd.id);if(b&&n)mergeObj(b,cd,JSON.parse(JSON.stringify(n)));}
+      S.docs=mergeDocs(base,S.docs,theirs);setKnown();
+      // two windows wrote at the same moment and one list lost a document: write it back
+      const inStore=new Set(theirs.map(d=>d.id));S._heal=S.docs.some(d=>!inStore.has(d.id));
+      SEEN.docs=now.docs;SEEN.img=now.img;changed=true;
+    }
+  }
+  if(now.profile!=null&&now.profile!==SEEN.profile){
+    const th=parse(now.profile,isObj);
+    if(th){
+      const theirs=cleanProfile(th),mineHigh=S.profile.numHigh||{};
+      mergeObj(cleanProfile(parse(SEEN.profile,isObj)||{}),S.profile,theirs);
+      const h=Object.assign({},theirs.numHigh);Object.keys(mineHigh).forEach(k=>{h[k]=Math.max(h[k]||0,mineHigh[k]);});S.profile.numHigh=h;
+      SEEN.profile=now.profile;changed=true;
+    }
+  }
+  if(now.clients!=null&&now.clients!==SEEN.clients){
+    const th=parse(now.clients,Array.isArray);
+    if(th){if(same(S.clients,parse(SEEN.clients,Array.isArray)||[]))S.clients=th;SEEN.clients=now.clients;changed=true;}
+  }
+  return changed;
+}
+let _syncT=null;
+window.addEventListener('storage',e=>{
+  if(e.key&&![LSK.docs,LSK.profile,LSK.clients].includes(e.key))return;
+  clearTimeout(_syncT);_syncT=setTimeout(()=>{
+    try{if(!syncStore())return;if(S._heal)save();}catch(err){return;}
+    if(document.getElementById('screen-app').classList.contains('hidden'))return;
+    updateSidebar();
+    // never redraw under someone who is typing
+    const a=document.activeElement,typing=document.hasFocus()&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+    if(!typing)renderPage(S.page);
+  },120);
+});
 function imgHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'i'+(h>>>0).toString(36)+s.length.toString(36);}
 function save(){
   try{
+    syncStore();
     bumpHigh();
     const imgs={};
     const docs=S.docs.map(d=>{let c=d;IMGK.forEach(k=>{const v=d[k];if(typeof v==='string'&&v.length>300&&v.indexOf('data:')===0){const id=imgHash(v);imgs[id]=v;if(c===d)c=Object.assign({},d);c[k]='@img:'+id;}});return c;});
     let old={};try{old=JSON.parse(localStorage.getItem('fp_v7_img')||'{}');}catch(e){}
-    localStorage.setItem('fp_v7_img',JSON.stringify(Object.assign({},old,imgs)));
-    localStorage.setItem(LSK.profile,JSON.stringify(S.profile));
-    localStorage.setItem(LSK.docs,JSON.stringify(docs));
-    localStorage.setItem(LSK.clients,JSON.stringify(S.clients));
-    localStorage.setItem('fp_v7_img',JSON.stringify(imgs));
+    const write=()=>{
+      localStorage.setItem('fp_v7_img',JSON.stringify(Object.assign({},old,imgs)));
+      localStorage.setItem(LSK.profile,JSON.stringify(S.profile));
+      localStorage.setItem(LSK.docs,JSON.stringify(docs));
+      localStorage.setItem(LSK.clients,JSON.stringify(S.clients));
+      localStorage.setItem('fp_v7_img',JSON.stringify(imgs));
+    };
+    // storage full: the safety copies give way to the real data
+    try{write();}catch(e){Object.values(LSK).forEach(k=>localStorage.removeItem(k+BAK));write();}
+    try{localStorage.setItem(DELK,JSON.stringify([...DEL].slice(-1000)));localStorage.setItem(LSK.docs+BAK,JSON.stringify(docs));}catch(e){}
+    markSeen();setKnown();S._heal=false;
     S._saveFail=false;return true;
   }catch(e){
     S._saveFail=true;
@@ -2736,6 +2882,7 @@ function docRow(d,ext=false){
 
 // ══ EDITOR ══
 function newDoc(type,client){
+  try{syncStore();}catch(e){}
   type=['quote','invoice','po','receipt'].includes(type)?type:'invoice';
   const c=client||{};
   S.currentDoc={
@@ -2748,6 +2895,7 @@ function newDoc(type,client){
     sigSellerImg:S.profile.signature||'',stampImg:S.profile.stamp||'',clientIce:c.ice||'',clientSlot:type==='quote'||type==='po',sigClient:'',
     showBank:!!S.profile.bankDefault&&(type==='invoice'||type==='quote')
   };
+  S._autoNum=S.currentDoc.number;
   if(type==='receipt')S.currentDoc.paidAt=today();
   S.page='editor';navigate('editor');
 }
@@ -2856,7 +3004,7 @@ function renderItems(){
   <div class="item-nums-row">
     <div class="item-nf">
       <label>${t('item_qty')}</label>
-      <input type="text" inputmode="decimal" value="${it.qty??1}" oninput="editIt(${i},'qty',parseFloat(this.value.replace(',','.'))||0)">
+      <input type="text" inputmode="decimal" value="${it.qty??1}" oninput="editIt(${i},'qty',numIn(this.value))">
     </div>
     <div class="item-nf">
       <label>${t('item_unit')}</label>
@@ -2864,15 +3012,15 @@ function renderItems(){
     </div>
     <div class="item-nf w2">
       <label>${t('item_price')}</label>
-      <input type="text" inputmode="decimal" value="${it.price??0}" oninput="editIt(${i},'price',parseFloat(this.value.replace(',','.'))||0)">
+      <input type="text" inputmode="decimal" value="${it.price??0}" oninput="editIt(${i},'price',numIn(this.value))">
     </div>
     <div class="item-nf">
       <label>${t('item_tax').replace(/\s*%\s*$/,'')} %</label>
-      <input type="text" inputmode="decimal" value="${it.tax??0}" oninput="editIt(${i},'tax',parseFloat(this.value.replace(',','.'))||0)">
+      <input type="text" inputmode="decimal" value="${it.tax??0}" oninput="editIt(${i},'tax',numIn(this.value))">
     </div>
     <div class="item-nf">
       <label>${t('item_disc')}</label>
-      <input type="text" inputmode="decimal" value="${it.disc??0}" oninput="editIt(${i},'disc',parseFloat(this.value.replace(',','.'))||0)">
+      <input type="text" inputmode="decimal" value="${it.disc??0}" oninput="editIt(${i},'disc',numIn(this.value))">
     </div>
     <div class="item-total-cell">
       <small>${t('item_total')}</small>
@@ -3019,11 +3167,18 @@ function saveDocBtn(){
 }
 function saveDoc(){
   if(!S.currentDoc)return false;
-  const cd=S.currentDoc;
-  if(S.docs.some(d=>d.id!==cd.id&&d.type===cd.type&&(d.number||'').trim()&&(d.number||'').trim().toLowerCase()===(cd.number||'').trim().toLowerCase())){toast(t('num_dup'),5000);return false;}
+  const cd=S.currentDoc;let renum=false;
+  try{syncStore();}catch(e){}
+  if(DEL.has(cd.id))cd.id=Date.now().toString();
+  const dup=()=>S.docs.some(d=>d.id!==cd.id&&d.type===cd.type&&(d.number||'').trim()&&(d.number||'').trim().toLowerCase()===(cd.number||'').trim().toLowerCase());
+  // another window took the suggested number first: take the next one
+  if(dup()&&cd.number===S._autoNum&&!S.docs.some(d=>d.id===cd.id)){cd.number=genNum(cd.type);renum=true;}
+  if(dup()){toast(t('num_dup'),5000);return false;}
   const idx=S.docs.findIndex(d=>d.id===cd.id);
   if(idx>=0)S.docs[idx]=cd;else S.docs.push(cd);
-  const ok=save();updateSidebar();if(ok)toast(t('saved'));
+  const ok=save();updateSidebar();
+  if(renum&&S.page==='editor')renderPage('editor');
+  if(ok)toast(renum?t('num_new')+' '+cd.number:t('saved'),renum?6000:2500);
   return ok;
 }
 function docDirty(){
@@ -3083,7 +3238,7 @@ function updateTotalsBox(){
 function addIt(){if(S.currentDoc){S.currentDoc.items.push({desc:'',qty:1,unit:'',price:0,tax:S.profile.tax||0});refreshItems();}}
 function delIt(i){if(S.currentDoc&&S.currentDoc.items.length>1){S.currentDoc.items.splice(i,1);refreshItems();}}
 function setCurr(code){const c=COUNTRIES.find(x=>x.code===code);if(c&&S.currentDoc){S.currentDoc.currency=c.currency;S.currentDoc.symbol=c.symbol;refreshItems();}}
-function updNum(){if(S.currentDoc){S.currentDoc.number=genNum(S.currentDoc.type);const el=document.getElementById('ed-num');if(el)el.value=S.currentDoc.number;}}
+function updNum(){if(S.currentDoc){S._autoNum=S.currentDoc.number=genNum(S.currentDoc.type);const el=document.getElementById('ed-num');if(el)el.value=S.currentDoc.number;}}
 function refreshPreview(){const w=document.getElementById('a4-wrap');if(w)w.innerHTML=renderA4();}
 function scaleA4(){
   const panel=document.getElementById('ed-preview-panel');
@@ -3118,7 +3273,8 @@ function importBackup(input){
   const f=input.files[0];input.value='';if(!f)return;
   const r=new FileReader();r.onload=e=>{try{const data=JSON.parse(e.target.result);
     if(!data||typeof data!=='object'||(!data.profile&&!data.docs))throw 0;
-    if(data.profile)S.profile=data.profile;if(Array.isArray(data.docs))S.docs=data.docs;if(data.clients)S.clients=data.clients;
+    syncStore();
+    if(isObj(data.profile))S.profile=cleanProfile(data.profile);if(Array.isArray(data.docs)){const n=Date.now();S.docs=cleanDocs(data.docs);S.docs.forEach((d,i)=>{if(DEL.has(d.id))d.id=String(n+i);});}if(Array.isArray(data.clients))S.clients=data.clients;
     if(S.profile.lang){S.lang=S.profile.lang;}if(S.profile.country)S.country=COUNTRIES.find(x=>x.code===S.profile.country)||null;
     if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
     save();updateSidebar();applyLang();toast(t('restored'));navigate(S.page==='editor'?'dashboard':S.page);}catch(err){toast('Invalid file');}};r.readAsText(f);
@@ -3130,11 +3286,11 @@ async function dlBlob(data,name,mime){
 async function resetApp(){
   if(!confirm(t('reset_confirm')))return;
   if(confirm(t('reset_backup_q'))){try{await exportBackup();}catch(e){}}
-  localStorage.removeItem(LSK.profile);setTimeout(()=>location.reload(),700);
+  [LSK.profile,LSK.profile+BAK,LSK.profile+BAD].forEach(k=>localStorage.removeItem(k));setTimeout(()=>location.reload(),700);
 }
 
 // ══ HELPERS ══
-function fmt(n){const k=decOf(fmtCurCtx());return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:k,maximumFractionDigits:k})}
+function fmt(n){const k=decOf(fmtCurCtx());return Number(n||0).toLocaleString(undefined,{numberingSystem:'latn',minimumFractionDigits:k,maximumFractionDigits:k})}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function todayPlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function genNum(type){
@@ -3163,6 +3319,7 @@ if(LOGO_URI!=='data:image/webp;base64,UklGRuxPAwBXRUJQVlA4WAoAAAAwAAAA5QQA5QQASU
 }
 if(S.profile.company){
   launchApp();
+  if(S._damaged){save();toast(t('data_fixed'),12000);}
 }else{
   setLang(S.lang||'en');
   document.getElementById('screen-setup').classList.remove('hidden');
