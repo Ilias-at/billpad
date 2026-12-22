@@ -2115,8 +2115,9 @@ function totalsHTML(d){
 }
 function discBoxHTML(d){
   const sym=d.symbol||'$',at=d.discType==='amt';
-  return `<div class="disc-box"><div class="disc-ttl">${t('disc_doc_title')}</div><div class="disc-row"><input id="ed-disc" type="text" inputmode="decimal" value="${+d.disc||0}" oninput="setDisc(numIn(this.value))"><select id="ed-disc-type" onchange="setDiscType(this.value)"><option value="pct"${at?'':' selected'}>%</option><option value="amt"${at?' selected':''}>${esc(sym)} (${t('disc_amt_opt')})</option></select></div><div class="set-hint">${t('disc_hint')}</div></div>`;
+  return `<div class="disc-box"><div class="disc-ttl">${t('disc_doc_title')}</div><div class="disc-row"><input id="ed-disc" type="text" inputmode="decimal" value="${numShow(d.disc,at?'price':'pct')}" oninput="setDisc(numIn(this.value,discKind()))" onchange="this.value=numShow(Math.max(0,numIn(this.value,discKind())),discKind())"><select id="ed-disc-type" onchange="setDiscType(this.value)"><option value="pct"${at?'':' selected'}>%</option><option value="amt"${at?' selected':''}>${esc(sym)} (${t('disc_amt_opt')})</option></select></div><div class="set-hint">${t('disc_hint')}</div></div>`;
 }
+function discKind(){return S.currentDoc&&S.currentDoc.discType==='amt'?'price':'pct'}
 function setDisc(v){const d=S.currentDoc;if(!d)return;d.disc=Math.max(0,v);updateTotalsBox();clearTimeout(_pvTimer);_pvTimer=setTimeout(()=>{save();refreshPreview();},350);}
 function setDiscType(v){const d=S.currentDoc;if(!d)return;d.discType=v==='amt'?'amt':'pct';updateTotalsBox();save();refreshPreview();}
 function backupDue(){
@@ -2136,6 +2137,9 @@ Object.assign(T.en,{save_fail:'Could not save: the browser storage is full. Down
 Object.assign(T.fr,{save_fail:'Enregistrement impossible : la mémoire du navigateur est pleine. Téléchargez une sauvegarde et supprimez d’anciens documents.',num_dup:'Ce numéro existe déjà pour un autre document du même type. Changez-le.',unsaved_q:'Vous avez des modifications non enregistrées. Enregistrer avant de quitter ? (OK = enregistrer, Annuler = quitter sans enregistrer)'});
 Object.assign(T.ar,{save_fail:'تعذر الحفظ: ذاكرة المتصفح ممتلئة. حمّل نسخة احتياطية واحذف الوثائق القديمة.',num_dup:'هذا الرقم مستعمل في وثيقة أخرى من نفس النوع. غيّره.',unsaved_q:'عندك تعديلات غير محفوظة. تحفظ قبل ما تخرج؟ (موافق = حفظ، إلغاء = خروج بلا حفظ)'});
 
+Object.assign(T.en,{rs_q:'Restoring this backup replaces all the documents you have now.',rs_now:'Documents you have now:',rs_file:'Documents in the backup:',rs_date:'Backup date:',rs_go:'Replace them?'});
+Object.assign(T.fr,{rs_q:'Restaurer cette sauvegarde remplace tous vos documents actuels.',rs_now:'Documents actuels :',rs_file:'Documents dans la sauvegarde :',rs_date:'Date de la sauvegarde :',rs_go:'Les remplacer ?'});
+Object.assign(T.ar,{rs_q:'استعادة هذه النسخة تستبدل كل مستنداتك الحالية.',rs_now:'عدد مستنداتك الحالية:',rs_file:'عدد مستندات النسخة:',rs_date:'تاريخ النسخة:',rs_go:'هل تريد استبدالها؟'});
 Object.assign(T.en,{num_new:'This number was just used in another window. New number:',data_fixed:'Part of your saved data was damaged. We recovered everything readable. Check your documents, then save a backup.'});
 Object.assign(T.fr,{num_new:'Ce numéro vient d’être utilisé dans une autre fenêtre. Nouveau numéro :',data_fixed:'Une partie de vos données était endommagée. Tout ce qui est lisible a été récupéré. Vérifiez vos documents, puis enregistrez une sauvegarde.'});
 Object.assign(T.ar,{num_new:'هذا الرقم استُعمل للتو في نافذة أخرى. الرقم الجديد:',data_fixed:'جزء من بياناتك المحفوظة تضرر. استرجعنا كل ما يمكن قراءته. راجع مستنداتك ثم احفظ نسخة احتياطية.'});
@@ -2146,7 +2150,28 @@ const WA_GLYPH='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.1
 const DIAL={MA:'212',DZ:'213',TN:'216',EG:'20',LY:'218',SA:'966',AE:'971',QA:'974',KW:'965',BH:'973',OM:'968',JO:'962',LB:'961',IQ:'964',PS:'970',IL:'972',SD:'249',MR:'222',SN:'221',CI:'225',NG:'234',GH:'233',KE:'254',ZA:'27',ET:'251',FR:'33',DE:'49',ES:'34',IT:'39',BE:'32',NL:'31',CH:'41',GB:'44',US:'1',CA:'1',AU:'61',BR:'55',MX:'52',AR:'54',TR:'90',IN:'91',CN:'86',JP:'81',PK:'92',RU:'7'};
 // Arabic-Indic and Persian digits to 0-9
 function latin(v){return String(v==null?'':v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776)}
-function numIn(v){return parseFloat(latin(v).replace(/٬/g,'').replace(/[,٫]/,'.'))||0}
+// Reads an amount the way people write it: 1,200 / 1.200,50 / 1 200,50 / 12,5 / ١٬٢٠٠
+// kind: price, qty or pct. One separator followed by three digits is a thousand in a price
+const DEC_COMMA=(1.5).toLocaleString(undefined,{numberingSystem:'latn'}).includes(',');
+function numIn(v,kind){
+  const m=latin(v).replace(/٬/g,"'").replace(/٫/g,DEC_COMMA?',':'.').replace(/[\s'’\u200e\u200f\u061c]/g,'').match(/-?[.,]?\d[\d.,]*/);
+  if(!m)return 0;
+  let x=m[0].replace(/[.,]+$/,'');
+  const c=x.lastIndexOf(','),d=x.lastIndexOf('.'),i=Math.max(c,d);
+  if(i<0)return parseFloat(x)||0;
+  const sep=x[i],int=x.slice(0,i),frac=x.slice(i+1),many=x.split(sep).length>2;
+  let thousand=false;
+  if(c>=0&&d>=0)thousand=many&&frac.length===3;
+  else if(many)thousand=frac.length===3;
+  else if(frac.length===3&&/^-?[1-9]\d{0,2}$/.test(int)){
+    const three=decOf((S.currentDoc&&S.currentDoc.currency)||S.profile.currency||'')===3;
+    if(kind==='price')thousand=three?sep===','&&!DEC_COMMA:sep===','||DEC_COMMA;
+    else if(kind==='qty')thousand=sep===','&&!DEC_COMMA;
+  }
+  return parseFloat(thousand?x.replace(/[.,]/g,''):int.replace(/[.,]/g,'')+'.'+frac)||0;
+}
+// How a number is written back in its field, so it always reads the same again
+function numShow(n,kind){const t=String(+n||0);return kind==='price'&&/^-?[1-9]\d{0,2}\.\d{3}$/.test(t)&&numIn(t,kind)!==+n?t+'0':t}
 const KEEP0=['CI','IT'],NAT_LEN={TN:8,QA:8,KW:8,BH:8,OM:8,LB:8,MR:8,BR:11,CN:11};
 function normPhone(raw){
   let s=latin(raw).replace(/\(\s*0\s*\)/g,'').replace(/[^\d+]/g,'');
@@ -2922,7 +2947,7 @@ function renderEditor(){
     <select id="ed-status" onchange="setStatus(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900)">
       ${statusOpts(d.type,d.status)}
     </select>
-    <div id="ed-part" style="display:${d.status==='partial'?'flex':'none'};align-items:center;gap:6px;font-size:13px"><span>${t('paid_amt')}</span><input type="number" min="0" step="any" class="ltr-in" style="width:120px;border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px" value="${d.paidAmt||''}" oninput="edf('paidAmt',Math.max(0,+this.value||0))"></div>
+    <div id="ed-part" style="display:${d.status==='partial'?'flex':'none'};align-items:center;gap:6px;font-size:13px"><span>${t('paid_amt')}</span><input id="ed-paid" type="text" inputmode="decimal" class="ltr-in" style="width:120px;border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px" value="${d.paidAmt?numShow(d.paidAmt,'price'):''}" oninput="edf('paidAmt',Math.max(0,numIn(this.value,'price')))" onchange="this.value=this.value.trim()?numShow(Math.max(0,numIn(this.value,'price')),'price'):''"></div>
   </div>
   ${d.type==='quote'?`<button class="convert-cta" onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
 
@@ -3004,7 +3029,7 @@ function renderItems(){
   <div class="item-nums-row">
     <div class="item-nf">
       <label>${t('item_qty')}</label>
-      <input type="text" inputmode="decimal" value="${it.qty??1}" oninput="editIt(${i},'qty',numIn(this.value))">
+      <input type="text" inputmode="decimal" value="${numShow(it.qty??1,'qty')}" oninput="editIt(${i},'qty',numIn(this.value,'qty'))" onchange="this.value=numShow(numIn(this.value,'qty'),'qty')">
     </div>
     <div class="item-nf">
       <label>${t('item_unit')}</label>
@@ -3012,15 +3037,15 @@ function renderItems(){
     </div>
     <div class="item-nf w2">
       <label>${t('item_price')}</label>
-      <input type="text" inputmode="decimal" value="${it.price??0}" oninput="editIt(${i},'price',numIn(this.value))">
+      <input type="text" inputmode="decimal" value="${numShow(it.price??0,'price')}" oninput="editIt(${i},'price',numIn(this.value,'price'))" onchange="this.value=numShow(numIn(this.value,'price'),'price')">
     </div>
     <div class="item-nf">
       <label>${t('item_tax').replace(/\s*%\s*$/,'')} %</label>
-      <input type="text" inputmode="decimal" value="${it.tax??0}" oninput="editIt(${i},'tax',numIn(this.value))">
+      <input type="text" inputmode="decimal" value="${numShow(it.tax??0,'pct')}" oninput="editIt(${i},'tax',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
     </div>
     <div class="item-nf">
       <label>${t('item_disc')}</label>
-      <input type="text" inputmode="decimal" value="${it.disc??0}" oninput="editIt(${i},'disc',numIn(this.value))">
+      <input type="text" inputmode="decimal" value="${numShow(it.disc??0,'pct')}" oninput="editIt(${i},'disc',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
     </div>
     <div class="item-total-cell">
       <small>${t('item_total')}</small>
@@ -3269,10 +3294,17 @@ function exportBackup(){
   if(S.page==='dashboard'||S.page==='settings')setTimeout(()=>renderPage(S.page),50);
   return p;
 }
+function confirmRestore(data){
+  if(!S.docs.length||!Array.isArray(data.docs))return true;
+  const at=isObj(data.profile)&&data.profile.lastBackup?new Date(data.profile.lastBackup):null;
+  const day=at&&!isNaN(at)?'\n'+t('rs_date')+' '+fmtDate(ymd(at)):'';
+  return confirm(`${t('rs_q')}\n\n${t('rs_now')} ${S.docs.length}\n${t('rs_file')} ${data.docs.length}${day}\n\n${t('rs_go')}`);
+}
 function importBackup(input){
   const f=input.files[0];input.value='';if(!f)return;
   const r=new FileReader();r.onload=e=>{try{const data=JSON.parse(e.target.result);
     if(!data||typeof data!=='object'||(!data.profile&&!data.docs))throw 0;
+    if(!confirmRestore(data))return;
     syncStore();
     if(isObj(data.profile))S.profile=cleanProfile(data.profile);if(Array.isArray(data.docs)){const n=Date.now();S.docs=cleanDocs(data.docs);S.docs.forEach((d,i)=>{if(DEL.has(d.id))d.id=String(n+i);});}if(Array.isArray(data.clients))S.clients=data.clients;
     if(S.profile.lang){S.lang=S.profile.lang;}if(S.profile.country)S.country=COUNTRIES.find(x=>x.code===S.profile.country)||null;
