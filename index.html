@@ -3368,8 +3368,8 @@ function toast(msg,ms=2500){const el=document.getElementById('toast');el.textCon
 
 // ══ ACCOUNT AND CLOUD (Supabase) ══
 // Empty values = no accounts, the app works on this device only.
-// Only the public "publishable" key goes here. Never a secret or service_role key: this file is public.
-const CLOUD={url:'',key:''};
+// Only the public "publishable" key goes here, never a private one: this file is public.
+const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m'};
 const OWN='fp_v7_owner',BASEK='fp_v7_base',AUTHK='fp_v7_auth',STASH='fp_v7_stash_',GRACE=30*864e5;
 const LOCAL_ONLY=['lastBackup','backupSnooze'];
 let SB=null,_run=null,_again=false,_applying=false,_cloudT=null,_cloudState='',_mail='',_step='',_resendAt=0,_resendT=null;
