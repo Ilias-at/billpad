@@ -1248,7 +1248,14 @@ const STATUSES={quote:['draft','sent','pending','accepted','refused'],invoice:['
 function statusOpts(type,cur){const l=[...(STATUSES[type]||STATUSES.invoice)];if(cur&&!l.includes(cur))l.push(cur);return l.map(s=>`<option value="${s}"${s===cur?' selected':''}>${t('status_'+s)}</option>`).join('')}
 function pill(d){const st=effStatus(d);return `<span class="badge b-${st}">${t('status_'+st)}</span>`}
 function ymd(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}
-function locale(){return S.lang==='ar'?'ar-MA':S.lang==='fr'?'fr-FR':'en-GB'}
+const AR_CC=['MA','DZ','TN','EG','LY','SA','AE','QA','KW','BH','OM','JO','LB','IQ','PS','SD','MR','SY','YE'];
+// Arabic month names follow the user's country; Gregorian calendar and 0-9 digits everywhere
+function arLocale(){const c=(S.profile&&S.profile.country)||(S.country&&S.country.code);return 'ar-'+(AR_CC.includes(c)?c:'AE')+'-u-ca-gregory-nu-latn'}
+function locale(){return S.lang==='ar'?arLocale():S.lang==='fr'?'fr-FR':'en-GB'}
+// Arabic day count: يوم واحد / يومين / 3 أيام / 11 يوماً / 100 يوم
+function arDays(n){const m=n%100;return n===1?'يوم واحد':n===2?'يومين':m>=3&&m<=10?n+' أيام':m>=11?n+' يوماً':n+' يوم'}
+function daysTxt(n){return S.lang==='ar'?arDays(n):n+' '+t('days')}
+function lateTxt(n){return S.lang==='ar'?'تأخير '+arDays(n):n+' '+t('days_late')}
 function fmtDate(s){if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(locale(),{day:'2-digit',month:'short',year:'numeric'})}
 function cname(c){return S.lang==='ar'?(c.nameAr||c.name):S.lang==='fr'?(c.nameFr||c.name):c.name}
 function initials(s){return((s||'').trim().split(/\s+/).map(w=>w[0]||'').join('').substring(0,2)||'F').toUpperCase()}
@@ -1512,7 +1519,7 @@ function buildNotif(){
   const L=notifList(),m=document.getElementById('notif-menu');if(!m)return;
   m.innerHTML=`<div class="tbm-hd">${t('notif_title')}${L.length?`<span class="tbm-count">${L.length}</span>`:''}</div>`+(L.length?L.slice(0,8).map(x=>{const d=x.d;
     const icn=x.k==='overdue'?'alert':x.k==='soon'?'clock':'quote';
-    const txt=x.k==='overdue'?`${x.n} ${t('days_late')}`:x.k==='soon'?(x.n===0?t('due_today'):`${t('due_in')} ${x.n} ${t('days')}`):`${t('quote_waiting')} · ${x.n} ${t('days')}`;
+    const txt=x.k==='overdue'?lateTxt(x.n):x.k==='soon'?(x.n===0?t('due_today'):`${t('due_in')} ${daysTxt(x.n)}`):`${t('quote_waiting')} · ${daysTxt(x.n)}`;
     return `<button class="notif-row" onclick="closeTbMenus();editDoc('${d.id}')"><span class="notif-ic k-${x.k}">${ic(icn,15)}</span><span class="notif-main"><b>${esc(d.clientName||'')} · ${esc(d.number||'')}</b><small>${txt}</small></span><span class="notif-amt">${esc(d.symbol||'')} ${fmt(calcTotal(d))}</span></button>`;}).join('')
     :`<div class="tbm-empty">${ic('check',18)}<span>${t('notif_none')}</span></div>`);
 }
@@ -1810,7 +1817,7 @@ function buildDocx(d){
   const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body.join('')}<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="1000" w:bottom="700" w:left="1000" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const footer=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}>${P(run(M.foot,{sz:7.5,c:'94A3B8'}),{jc:'center',bd:`<w:pBdr>${bd('top','single',4,LN)}</w:pBdr>`,bf:0})}${M.legal?P(run(M.legal,{sz:7.5,c:'64748B'}),{jc:'center',bf:30}):''}</w:ftr>`;
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="${S.lang==='ar'?'ar-MA':S.lang==='fr'?'fr-FR':'en-GB'}" w:bidi="ar-MA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="${S.lang==='ar'?arLocale().slice(0,5):S.lang==='fr'?'fr-FR':'en-GB'}" w:bidi="${arLocale().slice(0,5)}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
   return zipFiles([
     {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
     {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
@@ -2086,7 +2093,7 @@ Object.assign(T.ar,{lg_title:'المعرّفات القانونية',lg_hint:'ت
 // ══ PHASE 3: Remise (discount) + backup reminder
 Object.assign(T.en,{disc_lbl:'Discount',item_disc:'Disc. %',disc_doc_title:'Discount on the total',disc_amt_opt:'Amount',disc_hint:'Optional. Leave 0 for no discount.',bk_title:'Time for a backup',bk_never:'You have not saved a backup yet. If this device is lost or cleared, your documents are lost too.',bk_days:'days since your last backup. Save one now so nothing is lost.',bk_now:'Backup now',bk_later:'Later'});
 Object.assign(T.fr,{disc_lbl:'Remise',item_disc:'Rem. %',disc_doc_title:'Remise sur le total',disc_amt_opt:'Montant',disc_hint:'Optionnel. Laissez 0 pour aucune remise.',bk_title:'Il est temps de sauvegarder',bk_never:'Vous n\u2019avez pas encore de sauvegarde. Si cet appareil est perdu ou vidé, vos documents le sont aussi.',bk_days:'jours depuis votre dernière sauvegarde. Faites-en une maintenant pour ne rien perdre.',bk_now:'Sauvegarder',bk_later:'Plus tard'});
-Object.assign(T.ar,{disc_lbl:'خصم',item_disc:'خصم %',disc_doc_title:'خصم على المجموع',disc_amt_opt:'مبلغ',disc_hint:'اختياري. اتركه 0 إذا لا يوجد خصم.',bk_title:'حان وقت النسخة الاحتياطية',bk_never:'لم تحفظ أي نسخة احتياطية بعد. إذا ضاع هذا الجهاز أو تم مسحه تضيع مستنداتك.',bk_days:'يوما منذ آخر نسخة احتياطية. احفظ نسخة الآن حتى لا يضيع شيء.',bk_now:'احفظ الآن',bk_later:'لاحقا'});
+Object.assign(T.ar,{disc_lbl:'خصم',item_disc:'خصم %',disc_doc_title:'خصم على المجموع',disc_amt_opt:'مبلغ',disc_hint:'اختياري. اتركه 0 إذا لا يوجد خصم.',bk_title:'حان وقت النسخة الاحتياطية',bk_never:'لم تحفظ أي نسخة احتياطية بعد. إذا ضاع هذا الجهاز أو تم مسحه تضيع مستنداتك.',bk_days:'منذ آخر نسخة احتياطية. احفظ نسخة الآن حتى لا يضيع شيء.',bk_now:'احفظ الآن',bk_later:'لاحقا'});
 function lineNet(it){const g=(it.qty||0)*(it.price||0);const dp=Math.min(100,Math.max(0,+it.disc||0));return g*(1-dp/100);}
 function docCalc(d){
   const items=d.items||[];
@@ -2121,7 +2128,7 @@ function backupDue(){
 }
 function backupBanner(){
   const b=backupDue();if(!b)return'';
-  return `<div class="bk-banner"><div class="bk-ic">${ic('check',18)}</div><div class="bk-txt"><b>${t('bk_title')}</b><span>${b.never?t('bk_never'):b.days+' '+t('bk_days')}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="exportBackup()">${t('bk_now')}</button><button class="btn btn-ghost" onclick="snoozeBackup()">${t('bk_later')}</button></div></div>`;
+  return `<div class="bk-banner"><div class="bk-ic">${ic('check',18)}</div><div class="bk-txt"><b>${t('bk_title')}</b><span>${b.never?t('bk_never'):(S.lang==='ar'?arDays(b.days):b.days)+' '+t('bk_days')}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="exportBackup()">${t('bk_now')}</button><button class="btn btn-ghost" onclick="snoozeBackup()">${t('bk_later')}</button></div></div>`;
 }
 function snoozeBackup(){S.profile.backupSnooze=Date.now()+3*864e5;save();renderPage('dashboard');}
 
@@ -2187,7 +2194,7 @@ function waMsg(d,kind){
   const late=daysLate(d);
   const L=S.lang;
   if(kind==='remind'){
-    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${late} يوم)`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
+    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
     if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${late} jours)`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
     return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${late} days ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
@@ -2300,7 +2307,7 @@ function renderOwed(owed){
   const total=owed.filter(sameCur).reduce((s,d)=>s+owedOf(d),0);
   const rows=owed.slice(0,5).map(d=>{
     const st=effStatus(d);const late=daysLate(d);
-    const meta=st==='overdue'?`<div class="owed-meta late">${late} ${t('days_late')} · ${esc(d.number)}</div>`:`<div class="owed-meta">${esc(d.number)} · ${t('due_on')} ${fmtDate(d.due)}</div>`;
+    const meta=st==='overdue'?`<div class="owed-meta late">${lateTxt(late)} · ${esc(d.number)}</div>`:`<div class="owed-meta">${esc(d.number)} · ${t('due_on')} ${fmtDate(d.due)}</div>`;
     return `<div class="owed-row"><div class="owed-main"><div class="owed-top" onclick="editDoc('${d.id}')"><span class="owed-name">${esc(d.clientName||'')}</span><span class="owed-amt${st==='overdue'?' red':''}">${esc(d.symbol||'')} ${fmt(owedOf(d))}</span></div><div class="owed-bot">${meta}<button class="wa-mini" onclick="remindWA('${d.id}')" title="${esc(t('wa_remind'))}">${WA_ICON} ${t('remind_short')}</button></div></div></div>`;
   }).join('');
   return `<div class="card owed-card"><div class="owed-hd"><div class="card-title" style="margin:0">${t('owed_title')}</div>${owed.length?`<span class="owed-tot">${sym} ${fmt(total)}</span>`:''}</div>${rows||`<div class="tbm-empty" style="padding:14px 0;justify-content:flex-start">${ic('check',16)}<span>${t('nothing_owed')}</span></div>`}</div>`;
