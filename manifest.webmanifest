@@ -1,7 +1,7 @@
 {
   "name": "Billpad",
   "short_name": "Billpad",
-  "description": "Professional invoices and quotes in 30 seconds. One-time payment, no subscription.",
+  "description": "Professional invoices and quotes in 30 seconds.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
