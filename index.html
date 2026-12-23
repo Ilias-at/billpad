@@ -136,9 +136,14 @@ body.rtl .phone-icon{left:auto;right:13px}
 .pl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 14px}.pl-card{border:1.5px solid var(--gray-200);border-radius:14px;padding:16px;font-size:14px;color:var(--navy)}.pl-card.on{border-color:var(--blue);background:#eff6ff}.pl-p{font-size:28px;font-weight:800;margin-top:6px}.pl-p small{font-size:13px;font-weight:500;color:var(--gray-500)}.pl-s{display:inline-block;margin-top:6px;color:#15803d;font-weight:700;font-size:13px}.pl-note{margin:0}
 .bk-banner.pl-bar{background:#eff6ff;border-color:#bfdbfe}.bk-banner.pl-bar .bk-ic{background:var(--blue)}.bk-banner.pl-bar .bk-txt b{color:var(--navy)}.bk-banner.pl-bar .bk-txt span{color:var(--gray-500)}.bk-banner.pl-bar .bk-txt b span{color:inherit}
 .pl-card{text-align:start;font-family:inherit;background:#fff}button.pl-card{cursor:pointer}button.pl-card:hover{border-color:var(--blue)}.pl-card.pick{border-color:#15803d;background:#f0fdf4}.pl-ok{color:#15803d!important;font-weight:600}
-.tr-bar{display:flex;align-items:center;gap:12px;padding:9px 24px;background:#eff6ff;border-bottom:1px solid #bfdbfe;color:var(--navy);font-size:14px;flex-shrink:0}.tr-bar b{font-weight:800}.tr-n{min-width:36px;height:36px;padding:0 8px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}.tr-t{flex:1;min-width:0;line-height:1.45}.tr-t span{display:block;color:var(--gray-500);font-size:12.5px}.tr-bar .btn{padding:7px 12px;font-size:13px;white-space:nowrap}
-.tr-bar.last{background:#fff7ed;border-color:#fed7aa}.tr-bar.last .tr-n{background:#c2410c}
-@media(max-width:560px){.tr-bar{padding:8px 12px;gap:10px;flex-wrap:wrap}.tr-act{width:100%;display:flex;gap:8px}.tr-act .btn{flex:1;justify-content:center}.slim .tr-act,.slim .tr-t span{display:none}.slim .tr-t b span{display:inline!important}.slim .tr-n{height:28px;font-size:14px}}.tr-act{display:flex;gap:8px}
+.tt{display:flex;align-items:center;gap:12px;min-width:0}
+.tr-pill{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 12px;font:600 12.5px/1.4 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}.tr-pill b{font-weight:800}.tr-pill:hover{background:#dbeafe}.tr-pill.last{border-color:#fdba74;background:#fff7ed;color:#c2410c}
+.cl-note{font-size:13px!important;margin:14px 0 0!important}.cl-note a{color:var(--blue);font-weight:600}.cl-del{color:#b91c1c!important}
+.ad-top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.ad-top input{flex:1;min-width:200px;border:1px solid var(--gray-200);border-radius:10px;padding:11px 13px;font-size:16px;font-family:inherit}
+.ad-n{font-size:26px;font-weight:800;color:var(--navy)}.ad-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--gray-100)}.ad-who{flex:1;min-width:200px}.ad-who b{display:block;color:var(--navy);font-size:14px;overflow-wrap:anywhere}.ad-who small{color:var(--gray-500);font-size:12.5px;line-height:1.6}
+.ad-st{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;background:#eff6ff;color:#1d4ed8;white-space:nowrap}.ad-st.ended,.ad-st.stopped{background:#fef2f2;color:#b91c1c}.ad-st.paid{background:#f0fdf4;color:#15803d}.ad-st.wait,.ad-st.code{background:#f1f5f9;color:#475569}
+.ad-act{display:flex;gap:6px;flex-wrap:wrap}.ad-act .btn{padding:7px 11px;font-size:12.5px}
+.ed-tabs{display:none}.act .sm{display:none}
 .cl-links{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:18px}.cl-links .link-btn{font-size:14px;padding:8px 0}.cl-links .link-btn:disabled{color:var(--gray-500);cursor:default}
 .cl-langs{display:flex;gap:4px}.cl-langs button{border:0;background:none;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;color:var(--gray-500);cursor:pointer}.cl-langs .on{background:var(--white);color:var(--blue)}
 .cl-spin{width:38px;height:38px;margin:10px auto 18px;border:4px solid #dbeafe;border-top-color:var(--blue);border-radius:50%;animation:clspin 1s linear infinite}.cl-spin+p{text-align:center;margin:0}@keyframes clspin{to{transform:rotate(360deg)}}
@@ -415,7 +420,7 @@ body.rtl .setup-back svg{transform:scaleX(-1)}
 .cs-lbl{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.4px}
 
 /* Settings */
-.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .scard{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
 .scard h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100)}
 .clr-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -805,6 +810,26 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
 .a4 div:not(:has(div)),.a4 td:not(:has(div)){unicode-bidi:plaintext}
 @media(max-width:600px){.lang-dd-menu{position:fixed;top:58px;inset-inline-end:12px;inset-inline-start:auto;width:min(250px,calc(100vw - 24px))}}
 
+@media(max-width:900px){
+  .editor-wrap{display:flex!important;flex-direction:column}
+  .ed-tabs{display:flex;gap:4px;margin:10px 12px 0;padding:4px;background:var(--gray-100,#f1f5f9);border-radius:12px;flex:none}
+  .ed-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:10px;font:700 14px inherit;font-family:inherit;color:var(--gray-500);cursor:pointer}.ed-tabs .on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+  .ed-form{flex:1;min-height:0;padding:14px 12px 20px;border:0;-webkit-overflow-scrolling:touch}.ed-preview{display:none}
+  .editor-wrap.prev .ed-preview{display:flex;flex:1;min-height:0;order:1}
+  .editor-wrap.prev .ed-form{flex:none;order:2;overflow:visible;padding:0 12px}.editor-wrap.prev .ed-form>*:not(.ed-actions){display:none}
+  .ed-actions{flex-direction:row;margin:14px -12px -20px;padding:10px 12px 12px;gap:8px}.editor-wrap.prev .ed-actions{margin:0 -12px;position:static}
+  .ed-actions .ed-row{display:contents}.ed-actions .act{height:48px;padding:0 12px}.ed-actions .act-save{order:-1}.ed-actions .act .lg,.ed-actions .act-remind span,.ed-actions .act-dl span,.ed-actions .dl-dd .act-dl svg:last-child{display:none}.act .sm{display:inline}
+  .ed-actions .act-remind,.ed-actions .act-dl{width:48px;padding:0;flex:none}.ed-actions .dl-dd{flex:none}.ed-actions .dl-menu .act-dl span,.ed-actions .dl-menu span{display:flex}
+  /* below 16px, the iPhone zooms in when a field is touched */
+  .fg input,.fg select,.fg textarea,.ed-form input:not([type=checkbox]),.ed-form select,.item-desc-inp,.item-nf input,.ed-top select,.ed-top input,.inp-search input,.gsearch input{font-size:16px!important}
+  .fg input,.fg select{min-height:44px}.item-nf label{font-size:11px}.item-nf input{padding:9px 8px}
+  .item-nums-row{flex-wrap:wrap;gap:10px 8px}.item-nf{flex:1 1 28%}.item-nf.w2{flex:1 1 36%}.del-row{width:40px;height:40px;font-size:20px}.add-line{font-size:14px;padding:11px 8px}
+  .sidebar{height:100dvh}
+}
+@media(max-width:560px){.tt{flex:1;overflow:hidden;flex-direction:column;align-items:flex-start;gap:1px}.tt .topbar-title{max-width:100%;line-height:1.3}.tr-pill{padding:2px 8px;font-size:11px}.tr-pill .lg{display:none}#lang-dd .chev,#avatar-dd .tb-avatar>svg{display:none}#lang-dd .lang-dd-btn{padding:0 10px}.ad-act{width:100%}}
+@media(max-width:560px){.app-main:has(.pc-editor) .tb-new{display:none}}
+@media(max-width:400px){#lang-dd{display:none}}
+@media(max-width:360px){.ed-form .fg2{grid-template-columns:1fr}.ed-actions .act-wa{flex:0 0 56px;padding:0}.ed-actions .act-wa .sm{display:none}}
 </style>
 </head>
 <body>
@@ -976,6 +1001,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       <div class="nav-item" data-nav="clients" onclick="navigate('clients')"><i data-ic="users"></i><span data-t="nav_clients">Clients</span></div>
       <div class="nav-item" data-nav="reports" onclick="navigate('reports')"><i data-ic="chart"></i><span data-t="nav_reports">Reports</span></div>
       <div class="nav-item" data-nav="settings" onclick="navigate('settings')"><i data-ic="gear"></i><span data-t="nav_settings">Settings</span></div>
+      <div class="nav-item" id="nav-testers" data-nav="testers" style="display:none" onclick="navigate('testers')"><i data-ic="users"></i><span data-t="ad_nav">Testers</span></div>
     </div>
     <div class="sidebar-user" onclick="openProfileEdit()" title="Business profile">
       <div class="user-avi" id="user-avi">IL</div>
@@ -988,10 +1014,9 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
   </aside>
 
   <div class="app-main">
-    <div id="trial-bar"></div>
     <div class="topbar">
       <button class="tb-ic menu-btn" onclick="event.stopPropagation();toggleSidebar()" aria-label="Menu"><i data-ic="menu"></i></button>
-      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="tt"><div class="topbar-title" id="page-title">Dashboard</div><div id="trial-bar"></div></div>
       <div class="gsearch" id="gsearch"><i data-ic="search"></i>
         <input id="gsearch-in" type="search" autocomplete="off" data-tp="search_ph" placeholder="Search a document, a client…" oninput="doSearch(this.value)" onfocus="doSearch(this.value)" onkeydown="searchKey(event)">
         <div class="gsearch-res" id="gsearch-res"></div>
@@ -2810,6 +2835,7 @@ function updateSidebar(){
 
 // ══ NAVIGATION ══
 function navigate(page){
+  if(page!=='editor')S._prev=false;
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
     if(confirm(t('unsaved_q'))){if(!saveDoc())return;}
   }
@@ -2820,7 +2846,7 @@ function navigate(page){
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.nav===key));
   const ptEl=document.getElementById('page-title');
   const f=S.filter||'all';
-  const titles={dashboard:t('nav_dashboard'),docs:f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]),clients:t('clients_title'),reports:t('reports_title'),settings:t('settings_title'),
+  const titles={dashboard:t('nav_dashboard'),docs:f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]),clients:t('clients_title'),reports:t('reports_title'),settings:t('settings_title'),testers:t('ad_nav'),
     editor:S.currentDoc?`${t(S.currentDoc.type)} ${S.currentDoc.number||''}`:''};
   if(ptEl)ptEl.textContent=titles[page]||'';
   renderPage(page);
@@ -2836,6 +2862,7 @@ function renderPage(page){
   else if(page==='clients'){el.innerHTML=renderClients();if(S.cliQ)filterClients(S.cliQ);}
   else if(page==='reports')el.innerHTML=renderReports();
   else if(page==='settings'){el.innerHTML=renderSettings();refreshProfileSig();}
+  else if(page==='testers')el.innerHTML=renderTesters();
   lockPage();trialBar();updateNotif();
 }
 
@@ -2960,7 +2987,8 @@ function renderEditor(){
   const sub=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0),0);
   const tax=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0)*(it.tax||0)/100,0);
   const grand=sub+tax;
-  return`<div class="editor-wrap">
+  return`<div class="editor-wrap${S._prev?' prev':''}">
+<div class="ed-tabs" role="tablist"><button type="button" role="tab" class="${S._prev?'':'on'}" onclick="edTab(false)">${t('ed_fill')}</button><button type="button" role="tab" class="${S._prev?'on':''}" onclick="edTab(true)">${t('ed_prev')}</button></div>
 <div class="ed-form">
   <div class="ed-top">
     <button class="btn btn-ghost btn-sm" onclick="openDocs(S.currentDoc.type)">${ic('back',14).replace('<svg ','<svg class="flip-rtl" ')}<span>${t(TYPE_NAV[d.type])}</span></button>
@@ -3030,7 +3058,7 @@ function renderEditor(){
 
   <div class="ed-actions">
     <div class="ed-row">
-      <button class="act act-wa" onclick="sendWA()">${WA_ICON}<span>${t('wa_send')}</span></button>
+      <button class="act act-wa" onclick="sendWA()" aria-label="${esc(t('wa_send'))}">${WA_ICON}<span class="lg">${t('wa_send')}</span><span class="sm">WhatsApp</span></button>
       ${d.type==='invoice'&&d.status!=='paid'?`<button class="act act-remind" onclick="remindWA()" title="${t('wa_remind')}">${IC.bell}<span>${t('remind_short')}</span></button>`:''}
     </div>
     <div class="ed-row">
@@ -3196,7 +3224,7 @@ function renderSettings(){
       <button class="btn btn-ghost" onclick="exportBackup()">${ic('dl',15)}<span>${t('menu_backup')} (.billpad)</span></button>
       <button class="btn btn-ghost" onclick="document.getElementById('imp').click()">${ic('up',15)}<span>${t('menu_restore')}</span></button>
       <input type="file" id="imp" accept=".billpad,.faturapro,application/json" style="display:none" onchange="importBackup(this)">
-      ${cloudOn()?`<button class="btn btn-ghost danger-t" onclick="cloudOut()">${ic('back',15)}<span>${t('cl_out')}</span></button>`:`<button class="btn btn-ghost danger-t" onclick="resetApp()">${ic('refresh',15)}<span>${t('menu_reset')}</span></button>`}
+      ${cloudOn()?`<button class="btn btn-ghost danger-t" onclick="cloudOut()">${ic('back',15)}<span>${t('cl_out')}</span></button><button class="btn btn-ghost" onclick="window.open('privacy.html?l=${S.lang}','_blank','noopener')">${ic('shield',15)}<span>${t('cl_priv_a')}</span></button>${(owner()||{}).admin?'':`<button class="btn btn-ghost danger-t" onclick="deleteMe()">${ic('trash',15)}<span>${t('del_me')}</span></button>`}`:`<button class="btn btn-ghost danger-t" onclick="resetApp()">${ic('refresh',15)}<span>${t('menu_reset')}</span></button>`}
     </div>
     <div class="set-lbl" style="margin-top:16px">${t('demo_load')}</div>
     <div class="set-hint" style="margin-top:0">${t('demo_hint')}</div>
@@ -3300,6 +3328,7 @@ function scaleA4(){
   scaler.style.width='794px';
 }
 window.addEventListener('resize',scaleA4);
+function edTab(v){S._prev=v;const w=document.querySelector('.editor-wrap');if(!w)return;w.classList.toggle('prev',v);w.querySelectorAll('.ed-tabs button').forEach((b,i)=>b.classList.toggle('on',v===!!i));if(v){refreshPreview();scaleA4();}}
 function refreshItems(){const w=document.getElementById('items-wrap');if(w)w.innerHTML=renderItems();refreshPreview();}
 function toggleCard(hdr){const b=hdr.nextElementSibling;if(b)b.style.display=b.style.display==='none'?'':('none');}
 function updP(f,v){S.profile[f]=v;save();updateSidebar();}
@@ -3382,9 +3411,15 @@ Object.assign(T.fr,{ov_h:'Votre accès a pris fin le',ov_h2:'Votre accès a pris
 Object.assign(T.fr,{cl_p:'Entrez votre e-mail et votre mot de passe.',cl_pass:'Mot de passe',cl_pass_new:'Mot de passe (8 caractères ou plus)',cl_show:'Afficher',cl_hide:'Masquer',cl_up:'Créer un compte gratuit',cl_up_h:'Créez votre compte gratuit',cl_up_p:'Gratuit jusqu’à 3 clients. Sans carte bancaire.',cl_have:'J’ai déjà un compte',cl_forgot:'Mot de passe oublié ?',cl_forgot_p:'Entrez votre e-mail. Nous vous envoyons un code pour choisir un nouveau mot de passe.',cl_pw_h:'Choisissez votre mot de passe',cl_pw_p:'Pour le compte',cl_pw_go:'Enregistrer et ouvrir',cl_bad_pass:'E-mail ou mot de passe incorrect. Si vous n’avez jamais choisi de mot de passe, utilisez « Mot de passe oublié ? ».',cl_weak:'Choisissez un mot de passe de 8 caractères ou plus.',cl_exists:'Cet e-mail a déjà un compte. Connectez-vous.',cl_no_acc:'Aucun compte avec cet e-mail. Créez un compte gratuit.',cl_no_h:'Ce compte est suspendu',cl_no_p:'Vous êtes connecté, mais cet e-mail ne peut pas être utilisé pour le moment :',ov_p:'Vous pouvez toujours ouvrir, envoyer et télécharger tous vos documents. Pour en créer ou les modifier, renouvelez.',ov_soon_p:'Après cette date, vous pourrez toujours ouvrir et télécharger tous vos documents.',pl_free:'Formule gratuite',pl_cli:'clients',pl_free_p:'Passez à une formule payante quand vous avez besoin de plus de clients.',pl_see:'Voir les formules',pl_h:'La formule gratuite inclut 3 clients',pl_p:'Pour ajouter un nouveau client, choisissez une formule. Clients illimités, et vos documents restent tels quels.',pl_over_h:'Vous avez plus de 3 clients',pl_over_p:'La formule gratuite inclut 3 clients. Vous pouvez ouvrir, envoyer, télécharger et supprimer vos documents. Pour en créer ou les modifier, choisissez une formule.',pl_year:'Annuel',pl_month:'Mensuel',pl_py:'par an',pl_pm:'par mois',pl_save:'Vous économisez',pl_soon:'Le paiement ouvre bientôt.'});
 Object.assign(T.ar,{ov_h:'انتهت مدة حسابك في',ov_h2:'انتهت مدة حسابك',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد حسابك.',ov_soon:'تنتهي مدة حسابك في',ov_soon_p:'لا يتجدد تلقائياً. بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',ov_until:'حسابك صالح حتى',ov_chip:'للقراءة فقط',ov_t:'انتهت مدة حسابك. جدّده لإنشاء المستندات أو تعديلها.',ov_none:'لا توجد مستندات في هذا الحساب. جدّد حسابك للبدء.'});
 Object.assign(T.ar,{cl_p:'اكتب بريدك الإلكتروني وكلمة السر.',cl_pass:'كلمة السر',cl_pass_new:'كلمة السر (8 أحرف أو أكثر)',cl_show:'إظهار',cl_hide:'إخفاء',cl_up:'إنشاء حساب مجاني',cl_up_h:'أنشئ حسابك المجاني',cl_up_p:'مجاني حتى 3 عملاء. بدون بطاقة بنكية.',cl_have:'عندي حساب',cl_forgot:'نسيت كلمة السر؟',cl_forgot_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً لاختيار كلمة سر جديدة.',cl_pw_h:'اختر كلمة السر',cl_pw_p:'للحساب',cl_pw_go:'احفظ وافتح',cl_bad_pass:'البريد أو كلمة السر غير صحيحة. إذا لم تختر كلمة سر من قبل، استعمل «نسيت كلمة السر؟».',cl_weak:'اختر كلمة سر من 8 أحرف أو أكثر.',cl_exists:'هذا البريد له حساب. ادخل بكلمة السر.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حساباً مجانياً.',cl_no_h:'هذا الحساب متوقف',cl_no_p:'دخلت إلى حسابك، لكن لا يمكن استعمال هذا البريد حالياً:',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد اشتراكك.',ov_soon_p:'بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',pl_free:'الخطة المجانية',pl_cli:'عملاء',pl_free_p:'اختر خطة مدفوعة عندما تحتاج إلى عملاء أكثر.',pl_see:'شاهد الخطط',pl_h:'الخطة المجانية تشمل 3 عملاء',pl_p:'لإضافة عميل جديد، اختر خطة. عملاء بلا حد، ومستنداتك تبقى كما هي.',pl_over_h:'لديك أكثر من 3 عملاء',pl_over_p:'الخطة المجانية تشمل 3 عملاء. يمكنك فتح مستنداتك وإرسالها وتنزيلها وحذفها. لإنشائها أو تعديلها، اختر خطة.',pl_year:'سنوي',pl_month:'شهري',pl_py:'في السنة',pl_pm:'في الشهر',pl_save:'توفّر',pl_soon:'الدفع يفتح قريباً.'});
-Object.assign(T.en,{tr_left:'Free trial:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'You are on the waiting list',tr_wait_p:'All the places are taken for now. We will write to you when your place opens:'});
-Object.assign(T.fr,{tr_left:'Essai gratuit :',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Vous êtes sur la liste d’attente',tr_wait_p:'Toutes les places sont prises pour le moment. Nous vous écrirons quand la vôtre s’ouvrira :'});
-Object.assign(T.ar,{tr_left:'تجربة مجانية: باقي لك',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'أنت في لائحة الانتظار',tr_wait_p:'كل الأماكن ممتلئة حالياً. سنكتب إليك عندما يفتح مكانك:'});
+Object.assign(T.en,{tr_name:'Trial',tr_left:'left:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'You are on the waiting list',tr_wait_p:'All the places are taken for now. We will write to you when your place opens:'});
+Object.assign(T.fr,{tr_name:'Essai',tr_left:'il vous reste',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Vous êtes sur la liste d’attente',tr_wait_p:'Toutes les places sont prises pour le moment. Nous vous écrirons quand la vôtre s’ouvrira :'});
+Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'أنت في لائحة الانتظار',tr_wait_p:'كل الأماكن ممتلئة حالياً. سنكتب إليك عندما يفتح مكانك:'});
+Object.assign(T.en,{ed_fill:'Fill in',ed_prev:'Preview',tr_free:'100% free for 14 days. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place until payment opens.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
+ad_nav:'Testers',ad_left:'Days left:',ad_p:'Each person has 14 free days, counted from the first opening. You can go above 5.',ad_invite:'Invite',ad_none:'Nobody yet. Write an email and select Invite.',ad_wait:'Waiting list',ad_code:'Code not entered',ad_invited:'Invited, not opened yet',ad_ended:'Trial ended',ad_paid:'Subscribed',ad_stopped:'Stopped',ad_trial:'Trial',ad_docs:'Documents:',ad_last:'Last use:',ad_wants:'Wants:',ad_more:'Add 7 days',ad_year:'Subscribed: year',ad_month:'Subscribed: month',ad_stop:'Stop',ad_start:'Open again',ad_del:'Delete',ad_copy:'Copy the invitation',ad_copied:'Invitation copied',ad_ok:'Done',ad_twice:'This email is already in the list.',ad_full:'The 5 places are taken. Add one more person?',ad_del_q:'Delete this person, the account and all the documents in it? This cannot be undone.',ad_pay_q:'Open a paid subscription for this person? Do it only after you received the payment.',ad_see:'See what a tester sees',ad_see1:'First day',ad_see2:'Last days',ad_see3:'End of the trial',ad_look:'This is only a view. Nothing is saved.',ad_back:'Back to my account',ad_msg:'Hello, you are one of the people chosen to try Billpad, free for 14 days.\n\n1. Open: {link}\n2. Create your account with this email: {mail}\n3. We send you a code. If you do not see it, look in Spam.\n\nYour 14 days start when you open your account.'});
+Object.assign(T.fr,{ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'100 % gratuit pendant 14 jours. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place jusqu’à l’ouverture du paiement.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
+ad_nav:'Testeurs',ad_left:'Il reste',ad_p:'Chaque personne a 14 jours gratuits, comptés à partir de la première ouverture. Vous pouvez dépasser 5.',ad_invite:'Inviter',ad_none:'Personne pour le moment. Écrivez un e-mail et choisissez Inviter.',ad_wait:'Liste d’attente',ad_code:'Code non saisi',ad_invited:'Invité, pas encore ouvert',ad_ended:'Essai terminé',ad_paid:'Abonné',ad_stopped:'Suspendu',ad_trial:'Essai',ad_docs:'Documents :',ad_last:'Dernière utilisation :',ad_wants:'Souhaite :',ad_more:'Ajouter 7 jours',ad_year:'Abonné : an',ad_month:'Abonné : mois',ad_stop:'Suspendre',ad_start:'Rouvrir',ad_del:'Supprimer',ad_copy:'Copier l’invitation',ad_copied:'Invitation copiée',ad_ok:'C’est fait',ad_twice:'Cet e-mail est déjà dans la liste.',ad_full:'Les 5 places sont prises. Ajouter une personne de plus ?',ad_del_q:'Supprimer cette personne, son compte et tous ses documents ? Cette action est définitive.',ad_pay_q:'Ouvrir un abonnement pour cette personne ? Faites-le seulement après avoir reçu le paiement.',ad_see:'Voir ce que voit un testeur',ad_see1:'Premier jour',ad_see2:'Derniers jours',ad_see3:'Fin de l’essai',ad_look:'Ceci est un aperçu. Rien n’est enregistré.',ad_back:'Revenir à mon compte',ad_msg:'Bonjour, vous faites partie des personnes choisies pour essayer Billpad, gratuitement pendant 14 jours.\n\n1. Ouvrez : {link}\n2. Créez votre compte avec cet e-mail : {mail}\n3. Nous vous envoyons un code. Si vous ne le voyez pas, regardez dans les spams.\n\nVos 14 jours commencent quand vous ouvrez votre compte.'});
+Object.assign(T.ar,{ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'مجاني 100% لمدة 14 يوماً. بدون بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها حتى يفتح الدفع.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
+ad_nav:'المجرّبون',ad_left:'باقي له',ad_p:'لكل شخص 14 يوماً مجاناً، تبدأ من أول دخول. يمكنك إضافة أكثر من 5.',ad_invite:'دعوة',ad_none:'لا يوجد أحد بعد. اكتب بريداً واضغط على دعوة.',ad_wait:'لائحة الانتظار',ad_code:'لم يكتب الرمز',ad_invited:'مدعو، لم يدخل بعد',ad_ended:'انتهت التجربة',ad_paid:'مشترك',ad_stopped:'متوقف',ad_trial:'تجربة',ad_docs:'المستندات:',ad_last:'آخر استعمال:',ad_wants:'يريد:',ad_more:'زيادة 7 أيام',ad_year:'اشترك: سنة',ad_month:'اشترك: شهر',ad_stop:'إيقاف',ad_start:'فتح من جديد',ad_del:'حذف',ad_copy:'نسخ رسالة الدعوة',ad_copied:'تم نسخ الدعوة',ad_ok:'تم',ad_twice:'هذا البريد موجود في اللائحة.',ad_full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',ad_del_q:'حذف هذا الشخص وحسابه وكل مستنداته؟ لا يمكن التراجع عن هذا.',ad_pay_q:'فتح اشتراك لهذا الشخص؟ افعل ذلك فقط بعد أن يصلك الدفع.',ad_see:'شاهد ما يراه المجرّب',ad_see1:'أول يوم',ad_see2:'آخر الأيام',ad_see3:'نهاية التجربة',ad_look:'هذه معاينة فقط. لا يُحفظ أي شيء.',ad_back:'الرجوع إلى حسابي',ad_msg:'مرحباً، أنت من الأشخاص الذين اخترناهم لتجربة Billpad مجاناً لمدة 14 يوماً.\n\n1. افتح: {link}\n2. أنشئ حسابك بهذا البريد: {mail}\n3. نرسل لك رمزاً. إذا لم تجده، ابحث في Spam.\n\nتبدأ 14 يوماً عندما تفتح حسابك.'});
 // Same switch as private.invite_only() on the server. false = the free plan is open to everyone. Here it changes words only.
 const INVITE=true;
 if(INVITE){
@@ -3418,13 +3453,13 @@ function loginView(step,err){
     load:()=>`<div class="cl-spin"></div><p role="status">${esc(t('cl_load'))}</p>`,
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
     in:()=>head('cl_h',esc(t('cl_p')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'cl_up')}${link("loginView('forgot')",'cl_forgot')}</div>`,
-    up:()=>head('cl_up_h',esc(t('cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
+    up:()=>head('cl_up_h',esc(t('cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head('cl_pw_h',`${esc(t('cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="email" autocomplete="username" value="${E}" hidden>${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
     code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("loginView(_way||'in')",'cl_other')}</div>`,
     none:()=>head('cl_no_h',`${esc(t('cl_no_p'))} <b dir="ltr">${E}</b>`)+`<p>${esc(t('cl_no_h2'))}</p>${er}`+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     wait:()=>head('tr_wait_h',`${esc(t('tr_wait_p'))} <b dir="ltr">${E}</b>`)+er+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
-    ended:()=>head('tr_end_h',esc(t('tr_end_p')))+`<div class="pl-zone">${planCards()}</div>`+(S.docs.some(d=>!d.demo)?main('type="button" onclick="saveAll(this)"','tr_save_all'):'')+`<div class="cl-links">${link('cloudBoot()','tr_paid')}${link('otherMail()','cl_out')}</div>`,
+    ended:()=>head('tr_end_h',esc(t('tr_end_p')))+`<div class="pl-zone">${planCards()}</div>`+(S.docs.some(d=>!d.demo)?main('type="button" onclick="saveAll(this)"','tr_save_all'):'')+`<p class="cl-note" id="cl-keep">${keepTxt()}</p><div class="cl-links">${S._look?link('location.reload()','ad_back'):link('cloudBoot()','tr_paid')+link('otherMail()','cl_out')+`<button type="button" class="link-btn cl-del" onclick="deleteMe()">${esc(t('del_me'))}</button>`}</div>`,
     local:()=>head('cl_loc_h',`${esc(t('cl_loc_p'))} <b>${S.docs.filter(d=>!d.demo).length}</b><br>${esc(t('cl_loc_q'))}`)+main('type="button" onclick="keepLocal(true)"','cl_loc_yes')+`<div class="cl-links">${link('keepLocal(false)','cl_loc_no')}</div>`
   }[step]();
   el.innerHTML=`<nav class="setup-topbar">${logo}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} onclick="loginLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div></nav><main class="cl-card">${body}</main>`;
@@ -3531,7 +3566,7 @@ async function cloudBoot(){
     loginHome();
   }catch(e){if(_step)loginView(isEnded()?'ended':'net');else cloudState('off');}
 }
-async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,max:a.client_limit,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||''}:null;return !!(a&&a.state==='open');}
+async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,max:a.client_limit,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',admin:!!a.admin,keep:a.keep_days||30}:null;return !!(a&&a.state==='open');}
 // ── Trial: chosen people use everything for some days, then the app closes until they subscribe ──
 function isEnded(){
   const o=owner();if(!cloudOn()||!o||!o.trial)return false;
@@ -3548,11 +3583,23 @@ function dayTxt(n){
   if(S.lang==='ar')return n===1?'يوم واحد':n===2?'يومان':n<=10?'أيام':'يوماً';
   return S.lang==='fr'?(n>1?'jours':'jour'):(n>1?'days':'day');
 }
+// what to show: a tester sees his own days, the owner can look at it from the testers page
+function trialInfo(){
+  const o=cloudOn()&&owner();if(!o)return null;
+  if(S._look)return{n:S._look,places:5,days:14};
+  if(!o.trial||!o.until||isEnded())return null;
+  return{n:Math.max(1,Math.ceil((o.until-Date.now())/864e5)),places:o.places||5,days:o.days||14};
+}
+const leftTxt=n=>(S.lang==='ar'&&n<3?'':`<bdi>${n}</bdi> `)+dayTxt(n);
 function trialBar(){
-  const el=document.getElementById('trial-bar'),o=cloudOn()&&owner();if(!el)return;
-  if(!o||!o.trial||!o.until||isEnded()){el.innerHTML='';return;}
-  const n=Math.max(1,Math.ceil((o.until-Date.now())/864e5)),last=n<=3,word=S.lang==='ar'&&n<3;
-  el.innerHTML=`<div class="tr-bar${last?' last':S.page!=='dashboard'?' slim':''}" role="status"><div class="tr-n">${n}</div><div class="tr-t"><b>${esc(t('tr_left'))} ${word?'':`<span dir="ltr" style="display:inline;color:inherit;font-size:inherit">${n}</span> `}${dayTxt(n)}</b><span>${esc(t(last?'tr_last':'tr_one').replace('5',o.places||5))}</span></div><div class="tr-act"><button class="btn btn-ghost" onclick="saveAll(this)">${esc(t('tr_save'))}</button><button class="btn ${last?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div></div>`;
+  const el=document.getElementById('trial-bar'),i=trialInfo(),nav=document.getElementById('nav-testers');
+  const adm=cloudOn()&&(owner()||{}).admin;if(nav)nav.style.display=adm?'':'none';
+  // the owner sees how many of the 5 places are used
+  if(el&&adm&&!i){
+    if(!_testers&&!_tAsk){_tAsk=true;loadTesters(true).then(trialBar);}
+    el.innerHTML=_testers?`<button type="button" class="tr-pill" onclick="navigate('testers')"><span>${esc(t('ad_nav'))}</span> <b><bdi>${_testers.filter(x=>x.trial).length} / 5</bdi></b></button>`:'';return;
+  }
+  if(el)el.innerHTML=i?`<button type="button" class="tr-pill${i.n<=3?' last':''}" onclick="upSheet()"><span>${esc(t('tr_name'))}</span> · <span class="lg">${esc(t('tr_left'))} </span><b>${leftTxt(i.n)}</b></button>`:'';
 }
 // Everything in one file: each document in Excel, and the Billpad backup
 async function saveAll(b){
@@ -3568,12 +3615,26 @@ async function saveAll(b){
   if(b)b.disabled=false;
 }
 async function wantPlan(p){
+  if(!(owner()||{}).trial){toast(t('ad_look'));return;}
   document.querySelectorAll('.pl-row button').forEach(b=>{b.disabled=true;});let ok=false;
   try{await cloudLib();const{error}=await SB.rpc('want_plan',{plan:p});if(error)throw error;ok=true;const o=owner();o.wants=p;localStorage.setItem(OWN,JSON.stringify(o));}catch(e){console.warn('plan',e&&e.message);}
   document.querySelectorAll('.pl-zone').forEach(z=>{z.innerHTML=planCards(ok?'':'cl_err');});
+  const k=document.getElementById('cl-keep');if(k)k.innerHTML=keepTxt();
+}
+function keepTxt(){
+  const o=owner()||{},at=(o.until||Date.now())+(o.keep||30)*864e5;
+  return esc(t(o.wants?'tr_keep_w':'tr_keep'))+(o.wants?'':` <b>${fmtDate(ymd(new Date(at)))}</b>.`);
+}
+// Deletes the account, its documents and its settings, here and on the server
+async function deleteMe(){
+  if(!confirm(t('del_q'))||!confirm(t('del_q2')))return;
+  try{await cloudLib();const{error}=await SB.rpc('delete_me');if(error)throw error;}
+  catch(e){console.warn('delete',e&&e.message);alert(t(netErr(e)?'cl_net':'cl_err'));return;}
+  S._leaving=true;const id=(owner()||{}).id;try{await SB.auth.signOut({scope:'local'});}catch(e){}
+  clearLocal();localStorage.removeItem(AUTHK);localStorage.removeItem(STASH+id);alert(t('del_ok'));location.reload();
 }
 function planCards(err){
-  const y=PRICE.year,m=PRICE.month,o=owner()||{},pick=!!o.trial,
+  const y=PRICE.year,m=PRICE.month,o=owner()||{},pick=!!o.trial||!!S._look,
     card=(k,on,n,p,u,x)=>`<${pick?`button type="button" onclick="wantPlan('${k}')"`:'div'} class="pl-card${on?' on':''}${pick&&o.wants===k?' pick':''}"><b>${esc(t(n))}</b><div class="pl-p"><span dir="ltr">$${p}</span> <small>${esc(t(u))}</small></div>${x?`<small class="pl-s">${x}</small>`:''}</${pick?'button':'div'}>`;
   return `<div class="pl-row">${card('year',1,'pl_year',y,'pl_py',`${esc(t('pl_save'))} <span dir="ltr">${Math.round(100-y/m/12*100)}%</span>`)}${card('month',0,'pl_month',m,'pl_pm')}</div>
 <p class="pl-note${pick&&o.wants&&!err?' pl-ok':''}" role="status">${esc(t(err||(!pick?'pl_soon':o.wants?'tr_thanks':'tr_pick')))}</p>`;
@@ -3596,10 +3657,57 @@ function limitHit(d){
   return cliCount(S.docs.filter(x=>x.id!==d.id).concat(d))>freeMax();
 }
 function upSheet(){
-  closeWASheet();const o=document.createElement('div'),k=(owner()||{}).trial&&paid()?'tr_pl':isOver()?'pl_over':'pl';o.id='wa-sheet';o.className='wa-ov';
+  closeWASheet();const o=document.createElement('div'),k=trialInfo()?'tr_pl':isOver()?'pl_over':'pl';o.id='wa-sheet';o.className='wa-ov';
   o.innerHTML=`<div class="wa-box pl-box" role="dialog" aria-modal="true"><button class="wa-x" onclick="closeWASheet()" aria-label="close">×</button>
 <h3>${esc(t(k+'_h'))}</h3><p>${esc(t(k+'_p'))}</p><div class="pl-zone">${planCards()}</div></div>`;
   o.addEventListener('click',e=>{if(e.target===o)closeWASheet();});document.body.appendChild(o);
+}
+// ── Testers: the owner's page. The server checks the owner on every call, this page only shows the answer ──
+let _testers=null,_tAsk=false;
+function renderTesters(){
+  if(!(owner()||{}).admin)return'';
+  loadTesters();return`<div class="scard" id="ad-card" style="max-width:920px">${testersHTML()}</div>`;
+}
+async function loadTesters(quiet){
+  try{await cloudLib();const{data,error}=await SB.rpc('admin_list');if(error)throw error;_testers=data;}catch(e){if(quiet)return;_testers=_testers||[];toast(t(netErr(e)?'cl_net':'cl_err'));}
+  if(!quiet)trialBar();
+  const c=document.getElementById('ad-card');if(c){const i=document.getElementById('ad-mail'),v=i?i.value:'';c.innerHTML=testersHTML();if(v)document.getElementById('ad-mail').value=v;}
+}
+function testersHTML(){
+  const L=_testers||[],used=L.filter(x=>x.trial).length;
+  const row=(x,i)=>{
+    const left=x.until?Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)):0,
+      st=x.state==='trial'?`${esc(t('ad_left'))} ${leftTxt(left)}`:esc(t('ad_'+x.state)),
+      info=[x.docs?`${t('ad_docs')} ${x.docs}`:'',x.last_at?`${t('ad_last')} ${fmtDate(ymd(new Date(x.last_at)))}`:'',x.wants?`${t('ad_wants')} ${t(x.wants==='year'?'pl_year':'pl_month')}`:'',x.state==='paid'&&x.until?`${t('ov_until')} ${fmtDate(ymd(new Date(x.until)))}`:''].filter(Boolean).map(esc).join(' · ');
+    const b=(a,k,c)=>`<button class="btn ${c||'btn-ghost'}" onclick="testerDo(${i},'${a}',this)">${esc(t(k))}</button>`;
+    const acts=x.state==='wait'||x.state==='code'?b('invite','ad_invite','btn-primary'):(x.state==='invited'?b('copy','ad_copy','btn-primary'):'')+(x.trial&&x.until?b('more','ad_more'):'')+(x.state==='trial'||x.state==='ended'||x.state==='paid'?b('year','ad_year')+b('month','ad_month'):'')+(x.state==='stopped'?b('start','ad_start'):x.state==='invited'?'':b('stop','ad_stop'));
+    return`<div class="ad-row"><div class="ad-who"><b><bdi dir="ltr">${esc(x.email)}</bdi></b><small>${info}</small></div><span class="ad-st ${esc(x.state)}">${st}</span><div class="ad-act">${acts}${b('remove','ad_del','btn-danger')}</div></div>`;};
+  return`<h3>${esc(t('ad_nav'))}</h3><div class="ad-n"><bdi>${used} / 5</bdi></div><p class="data-p">${esc(t('ad_p'))}</p>
+<form class="ad-top" onsubmit="event.preventDefault();testerAdd()"><input id="ad-mail" dir="ltr" type="email" inputmode="email" autocomplete="off" placeholder="name@email.com" aria-label="${esc(t('cl_mail'))}"><button class="btn btn-primary" type="submit">${esc(t('ad_invite'))}</button></form>
+${_testers?L.map(row).join('')||`<p class="data-p">${esc(t('ad_none'))}</p>`:`<div class="cl-spin"></div>`}
+<div class="set-lbl" style="margin-top:22px">${esc(t('ad_see'))}</div><div class="ad-act"><button class="btn btn-ghost" onclick="lookAs(14)">${esc(t('ad_see1'))}</button><button class="btn btn-ghost" onclick="lookAs(2)">${esc(t('ad_see2'))}</button><button class="btn btn-ghost" onclick="lookAs(0)">${esc(t('ad_see3'))}</button></div>`;
+}
+function lookAs(n){S._look=n||1;if(n)navigate('dashboard');else{_mail=owner().email;loginView('ended');}}
+function inviteText(m){return t('ad_msg').replace('{link}',location.origin+location.pathname).replace('{mail}',m);}
+async function testerCall(mail,act){const{error}=await SB.rpc('admin_set',{mail,act});if(error)throw error;}
+async function testerInvite(mail){
+  try{await testerCall(mail,'invite');}
+  catch(e){if(e.code!=='BP010')throw e;if(!confirm(t('ad_full')))return false;await testerCall(mail,'invite_extra');}
+  return true;
+}
+async function testerAdd(){
+  const i=document.getElementById('ad-mail'),m=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){toast(t('cl_bad_mail'));return;}
+  try{if(!await testerInvite(m))return;i.value='';toast(t('ad_ok'));}catch(e){toast(t(e.code==='23505'?'ad_twice':netErr(e)?'cl_net':'cl_err'));}
+  await loadTesters();
+}
+async function testerDo(i,act,b){
+  const x=_testers[i];if(!x)return;
+  if(act==='copy'){await copyText(inviteText(x.email));toast(t('ad_copied'));return;}
+  if(act==='remove'&&!confirm(t('ad_del_q')+'\n'+x.email+(x.docs?'\n'+t('ad_docs')+' '+x.docs:'')))return;
+  if((act==='year'||act==='month')&&!confirm(t('ad_pay_q')+'\n'+x.email))return;
+  b.disabled=true;
+  try{if(act==='invite'){if(await testerInvite(x.email))toast(t('ad_ok'));}else{await testerCall(x.email,act);toast(t('ad_ok'));}}catch(e){toast(t(netErr(e)?'cl_net':'cl_err'));}
+  await loadTesters();
 }
 function applyOver(){
   const v=isOver();if(v===!!S._ro)return;
@@ -3608,7 +3716,9 @@ function applyOver(){
 }
 const endDate=()=>{const o=owner();return o&&o.until?fmtDate(ymd(new Date(o.until))):'';};
 function endBanner(){
-  const o=cloudOn()&&owner();if(!o||o.trial)return'';
+  const o=cloudOn()&&owner(),i=trialInfo();if(!o)return'';
+  if(i)return`<div class="bk-banner${i.n<=3?'':' pl-bar'}" id="end-banner"><div class="bk-ic">${ic(i.n<=3?'bell':'check',18)}</div><div class="bk-txt"><b>${esc(t('tr_one').replace('5',i.places))}</b><span>${esc(t(i.n<=3?'tr_last':'tr_free').replace('14',i.days))}</span></div><div class="bk-act"><button class="btn btn-ghost" onclick="saveAll(this)">${esc(t('tr_save'))}</button><button class="btn ${i.n<=3?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div></div>`;
+  if(o.trial)return'';
   const bar=(h,p,b)=>`<div class="bk-banner${b==='free'?' pl-bar':''}" id="end-banner"><div class="bk-ic">${ic(b==='free'?'users':'bell',18)}</div><div class="bk-txt"><b>${h}</b><span>${esc(p)}</span></div>${b?`<div class="bk-act"><button class="btn ${b==='free'?'btn-ghost':'btn-primary'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div>`:''}</div>`;
   if(isOver())return o.until?bar(`${esc(t('ov_h'))} ${endDate()}`,t('ov_p'),'over'):bar(esc(t('pl_over_h')),t('pl_over_p'),'over');
   if(!paid())return bar(planLine(),t('pl_free_p'),'free');
@@ -3658,7 +3768,7 @@ async function openAccount(u){
   hideLogin();if(!appOpen())bootLocal();else trialBar();
   if(!first)cloudSync();else{cloudState(isOver()?'over':'ok');applyOver();}
 }
-function setOwner(u){localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now(),until:_acc?_acc.until:0,paid:!!(_acc&&_acc.paid),max:_acc?_acc.max:3,trial:!!(_acc&&_acc.trial),ended:!!(_acc&&_acc.state==='ended'),places:_acc&&_acc.places,wants:_acc?_acc.wants:''}));localStorage.setItem('billpad_seen','1');}
+function setOwner(u){localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now(),until:_acc?_acc.until:0,paid:!!(_acc&&_acc.paid),max:_acc?_acc.max:3,trial:!!(_acc&&_acc.trial),ended:!!(_acc&&_acc.state==='ended'),places:_acc&&_acc.places,wants:_acc?_acc.wants:'',admin:!!(_acc&&_acc.admin),days:_acc?_acc.days:14,keep:_acc?_acc.keep:30}));localStorage.setItem('billpad_seen','1');}
 async function cloudOut(){
   closeTbMenus();if(S.page==='editor')navigate('dashboard');
   if(!confirm(t('cl_out_q')))return;

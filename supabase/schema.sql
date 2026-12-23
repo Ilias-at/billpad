@@ -17,11 +17,13 @@ create table if not exists public.access (
 alter table public.access add column if not exists expires_at timestamptz;
 alter table public.access alter column expires_at set default (now() + interval '1 year');
 
--- Trial: add a row with trial = true (or: select private.invite('name@example.com');). The days start when the person first opens the app.
+-- Trial: the owner invites from the testers page (or: select private.invite('name@example.com');). The days start when the person first opens the app.
 -- When a tester subscribes: update public.access set trial = false, expires_at = now() + interval '1 year' where email = '...';
 alter table public.access add column if not exists trial boolean not null default false;
 alter table public.access add column if not exists wants text check (wants in ('year','month'));
 alter table public.access add column if not exists wants_at timestamptz;
+-- The owner of Billpad: sees the testers page. Set it by hand, never from the app.
+alter table public.access add column if not exists admin boolean not null default false;
 
 -- 2) Invoices, quotes, orders, receipts. One row per document.
 create table if not exists public.documents (
@@ -61,6 +63,8 @@ create trigger touch before insert or update on public.settings for each row exe
 -- The three numbers of the trial. Change them here only.
 create or replace function private.trial_days() returns int language sql immutable set search_path = '' as $$ select 14 $$;
 create or replace function private.trial_places() returns int language sql immutable set search_path = '' as $$ select 5 $$;
+-- After the end, the documents wait this many days, then the account is deleted.
+create or replace function private.keep_days() returns int language sql immutable set search_path = '' as $$ select 30 $$;
 -- true = only people in the access table can use the app, the others are on the waiting list. false = the free plan is open to everyone.
 create or replace function private.invite_only() returns boolean language sql immutable set search_path = '' as $$ select true $$;
 
@@ -75,17 +79,14 @@ language sql stable security definer set search_path = '' as $$
 $$;
 create or replace function private.has_access() returns boolean
 language sql stable security definer set search_path = '' as $$ select coalesce(private.my_state() = 'open', false) $$;
-revoke all on function private.trial_days(), private.trial_places(), private.invite_only(), private.my_state(), private.has_access() from public, anon, authenticated;
+revoke all on function private.trial_days(), private.trial_places(), private.keep_days(), private.invite_only(), private.my_state(), private.has_access() from public, anon, authenticated;
 grant execute on function private.has_access() to authenticated;
 
--- A new trial: no end date yet, and never more people than there are places.
+-- A new trial: no end date yet.
 create or replace function private.check_trial() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if new.trial and (tg_op = 'INSERT' or not old.trial) then
-    perform pg_advisory_xact_lock(7311);
-    if (select count(*) from public.access a where a.trial and a.email <> new.email) >= private.trial_places() then
-      raise exception 'all % trial places are taken', private.trial_places(); end if;
     new.expires_at := null;
   end if;
   return new;
@@ -93,9 +94,14 @@ end $$;
 drop trigger if exists check_trial on public.access;
 create trigger check_trial before insert or update on public.access for each row execute function private.check_trial();
 
-create or replace function private.invite(mail text) returns text
+-- 5 people is the goal. One more is possible, but only on purpose (extra = true).
+drop function if exists private.invite(text);
+create or replace function private.invite(mail text, extra boolean default false) returns text
 language plpgsql set search_path = '' as $$
 begin
+  perform pg_advisory_xact_lock(7311);
+  if not extra and (select count(*) from public.access where trial) >= private.trial_places() then
+    raise exception 'all % trial places are taken', private.trial_places() using errcode = 'BP010'; end if;
   insert into public.access (email, trial, note) values (lower(trim(mail)), true, 'trial');
   return 'invited: ' || (select count(*) from public.access where trial) || ' of ' || private.trial_places();
 end $$;
@@ -106,7 +112,7 @@ language sql volatile security definer set search_path = '' as $$
   update public.access a set expires_at = now() + make_interval(days => private.trial_days())
   where a.trial and a.active and a.expires_at is null and a.email = lower((select auth.jwt() ->> 'email'))
 $$;
-revoke all on function private.check_trial(), private.invite(text), private.start_trial() from public, anon, authenticated;
+revoke all on function private.check_trial(), private.invite(text, boolean), private.start_trial() from public, anon, authenticated;
 
 -- The free plan: how many clients it includes. Change the number here only.
 create or replace function private.free_clients() returns int language sql immutable set search_path = '' as $$ select 3 $$;
@@ -171,12 +177,13 @@ create policy "own access" on public.access for select to authenticated
 
 -- What the app asks when it opens. One row for every signed-in account.
 drop function if exists public.my_plan();
-create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text)
+create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
   perform private.start_trial();
   return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
-      coalesce(a.trial, false), private.trial_places(), private.trial_days(), a.wants
+      coalesce(a.trial, false), greatest(private.trial_places(), (select count(*)::int from public.access x where x.trial)), private.trial_days(), a.wants,
+      coalesce(a.admin and a.active, false), private.keep_days()
     from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email;
 end $$;
 revoke all on function public.my_plan() from public, anon;
@@ -189,6 +196,102 @@ language sql volatile security definer set search_path = '' as $$
 $$;
 revoke all on function public.want_plan(text) from public, anon;
 grant execute on function public.want_plan(text) to authenticated;
+
+-- Deletes one account with everything in it: documents, settings, images, copies, invitation. The owner cannot be deleted from here.
+create or replace function private.erase(mail text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (select 1 from public.access a where a.email = lower(mail) and a.admin) then raise exception 'the owner cannot be deleted' using errcode = '42501'; end if;
+  delete from public.access a where a.email = lower(mail);
+  delete from auth.users u where lower(u.email) = lower(mail);
+end $$;
+revoke all on function private.erase(text) from public, anon, authenticated;
+
+create or replace function public.delete_me() returns void
+language plpgsql security definer set search_path = '' as $$
+declare mail text;
+begin
+  select u.email into mail from auth.users u where u.id = auth.uid();
+  if mail is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  perform private.erase(mail);
+end $$;
+revoke all on function public.delete_me() from public, anon;
+grant execute on function public.delete_me() to authenticated;
+
+-- The testers page. Only the owner, checked here on every call. It shows counts and dates, never the content of a document.
+create or replace function private.is_admin() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.access a join auth.users u on lower(u.email) = a.email where u.id = auth.uid() and a.admin and a.active)
+$$;
+revoke all on function private.is_admin() from public, anon, authenticated;
+
+create or replace function public.admin_list() returns table (email text, state text, trial boolean, until timestamptz, docs int, last_at timestamptz, wants text)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  return query
+    select coalesce(a.email, lower(u.email)::text),
+      case when a.email is null then case when u.email_confirmed_at is null then 'code' else 'wait' end
+           when not a.active then 'stopped'
+           when a.trial and a.expires_at is null then 'invited'
+           when a.trial and a.expires_at <= now() then 'ended'
+           when a.trial then 'trial' else 'paid' end,
+      coalesce(a.trial, false), a.expires_at,
+      (select count(*)::int from public.documents d where d.user_id = u.id and not d.deleted),
+      (select max(d.updated_at) from public.documents d where d.user_id = u.id), a.wants
+    from public.access a full join auth.users u on lower(u.email) = a.email
+    where not coalesce(a.admin, false)
+    order by coalesce(a.trial, false) desc, coalesce(a.created_at, u.created_at);
+end $$;
+revoke all on function public.admin_list() from public, anon;
+grant execute on function public.admin_list() to authenticated;
+
+create or replace function public.admin_set(mail text, act text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare m text := lower(trim(mail)); n int := 1;
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  if exists (select 1 from public.access a where a.email = m and a.admin) then raise exception 'not on the owner' using errcode = '42501'; end if;
+  if act = 'invite' then perform private.invite(m, false);
+  elsif act = 'invite_extra' then perform private.invite(m, true);
+  elsif act = 'more' then update public.access a set expires_at = greatest(a.expires_at, now()) + interval '7 days' where a.email = m and a.trial and a.expires_at is not null; get diagnostics n = row_count;
+  elsif act in ('stop', 'start') then update public.access a set active = (act = 'start') where a.email = m; get diagnostics n = row_count;
+  elsif act in ('month', 'year') then
+    update public.access a set trial = false, expires_at = case when a.trial then now() else greatest(a.expires_at, now()) end + case when act = 'year' then interval '1 year' else interval '1 month' end where a.email = m; get diagnostics n = row_count;
+  elsif act = 'remove' then perform private.erase(m);
+  else raise exception 'unknown action'; end if;
+  if n = 0 then raise exception 'not found'; end if;
+end $$;
+revoke all on function public.admin_set(text, text) from public, anon;
+grant execute on function public.admin_set(text, text) to authenticated;
+
+-- Every night: a copy of all documents and settings (kept 7 days), and the end of trials nobody continued.
+create table if not exists private.copies (
+  day date not null default current_date, user_id uuid not null references auth.users (id) on delete cascade,
+  kind text not null, id text not null, data jsonb not null, primary key (day, user_id, kind, id)
+);
+revoke all on private.copies from public, anon, authenticated;
+alter table private.copies enable row level security;
+create or replace function private.nightly() returns text
+language plpgsql security definer set search_path = '' as $$
+declare gone int := 0; mail text;
+begin
+  insert into private.copies (user_id, kind, id, data) select d.user_id, 'document', d.id, d.data from public.documents d where not d.deleted on conflict do nothing;
+  insert into private.copies (user_id, kind, id, data) select s.user_id, 'settings', 'settings', s.data from public.settings s on conflict do nothing;
+  delete from private.copies c where c.day < current_date - 7;
+  -- a person who chose a plan is never deleted: payment may not be open yet
+  for mail in select a.email from public.access a where a.trial and not a.admin and a.wants is null and a.expires_at < now() - make_interval(days => private.keep_days()) loop
+    perform private.erase(mail); gone := gone + 1;
+  end loop;
+  return 'deleted accounts: ' || gone;
+end $$;
+revoke all on function private.nightly() from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron;
+    perform cron.schedule('billpad-nightly', '17 3 * * *', 'select private.nightly()');
+  end if;
+end $$;
 
 -- The same question from pages opened before the free plan existed.
 create or replace function public.my_access() returns table (active boolean, until timestamptz, over boolean)
