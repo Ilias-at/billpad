@@ -17,6 +17,12 @@ create table if not exists public.access (
 alter table public.access add column if not exists expires_at timestamptz;
 alter table public.access alter column expires_at set default (now() + interval '1 year');
 
+-- Trial: add a row with trial = true (or: select private.invite('name@example.com');). The days start when the person first opens the app.
+-- When a tester subscribes: update public.access set trial = false, expires_at = now() + interval '1 year' where email = '...';
+alter table public.access add column if not exists trial boolean not null default false;
+alter table public.access add column if not exists wants text check (wants in ('year','month'));
+alter table public.access add column if not exists wants_at timestamptz;
+
 -- 2) Invoices, quotes, orders, receipts. One row per document.
 create table if not exists public.documents (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -52,14 +58,55 @@ create trigger touch before insert or update on public.documents for each row ex
 drop trigger if exists touch on public.settings;
 create trigger touch before insert or update on public.settings for each row execute function private.touch();
 
--- False only for an account that you stopped.
-create or replace function private.has_access() returns boolean
+-- The three numbers of the trial. Change them here only.
+create or replace function private.trial_days() returns int language sql immutable set search_path = '' as $$ select 14 $$;
+create or replace function private.trial_places() returns int language sql immutable set search_path = '' as $$ select 5 $$;
+-- true = only people in the access table can use the app, the others are on the waiting list. false = the free plan is open to everyone.
+create or replace function private.invite_only() returns boolean language sql immutable set search_path = '' as $$ select true $$;
+
+-- open, wait (no invitation), ended (trial over), stopped (closed by you)
+create or replace function private.my_state() returns text
 language sql stable security definer set search_path = '' as $$
-  select not exists (select 1 from public.access a
-                     where not a.active and a.email = lower((select auth.jwt() ->> 'email')))
+  select case when a.email is null then case when private.invite_only() then 'wait' else 'open' end
+              when not a.active then 'stopped'
+              when a.trial and a.expires_at <= now() then 'ended'
+              else 'open' end
+  from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email
 $$;
-revoke all on function private.has_access() from public, anon;
+create or replace function private.has_access() returns boolean
+language sql stable security definer set search_path = '' as $$ select coalesce(private.my_state() = 'open', false) $$;
+revoke all on function private.trial_days(), private.trial_places(), private.invite_only(), private.my_state(), private.has_access() from public, anon, authenticated;
 grant execute on function private.has_access() to authenticated;
+
+-- A new trial: no end date yet, and never more people than there are places.
+create or replace function private.check_trial() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.trial and (tg_op = 'INSERT' or not old.trial) then
+    perform pg_advisory_xact_lock(7311);
+    if (select count(*) from public.access a where a.trial and a.email <> new.email) >= private.trial_places() then
+      raise exception 'all % trial places are taken', private.trial_places(); end if;
+    new.expires_at := null;
+  end if;
+  return new;
+end $$;
+drop trigger if exists check_trial on public.access;
+create trigger check_trial before insert or update on public.access for each row execute function private.check_trial();
+
+create or replace function private.invite(mail text) returns text
+language plpgsql set search_path = '' as $$
+begin
+  insert into public.access (email, trial, note) values (lower(trim(mail)), true, 'trial');
+  return 'invited: ' || (select count(*) from public.access where trial) || ' of ' || private.trial_places();
+end $$;
+
+-- The days start at the first real use, not on the day of the invitation.
+create or replace function private.start_trial() returns void
+language sql volatile security definer set search_path = '' as $$
+  update public.access a set expires_at = now() + make_interval(days => private.trial_days())
+  where a.trial and a.active and a.expires_at is null and a.email = lower((select auth.jwt() ->> 'email'))
+$$;
+revoke all on function private.check_trial(), private.invite(text), private.start_trial() from public, anon, authenticated;
 
 -- The free plan: how many clients it includes. Change the number here only.
 create or replace function private.free_clients() returns int language sql immutable set search_path = '' as $$ select 3 $$;
@@ -77,7 +124,9 @@ create or replace function private.check_documents() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); clients int; total int;
 begin
-  if me is null or not exists (select 1 from new_rows where not deleted) or private.is_paid() then return null; end if;
+  if me is null then return null; end if;
+  perform private.start_trial();
+  if not exists (select 1 from new_rows where not deleted) or private.is_paid() then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0)); -- two devices at the same moment: one after the other
   select count(distinct lower(regexp_replace(d.data ->> 'clientName', '^\s+|\s+$', '', 'g')))
            filter (where not d.deleted and d.data ->> 'clientName' ~ '\S'), count(*)
@@ -120,15 +169,26 @@ drop policy if exists "own access" on public.access;
 create policy "own access" on public.access for select to authenticated
   using (email = lower((select auth.jwt() ->> 'email')));
 
--- What the app asks when it opens. One row for every signed-in account, also without a paid plan.
-create or replace function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int)
-language sql stable security invoker set search_path = '' as $$
-  select coalesce(not a.active, false), coalesce(a.active and (a.expires_at is null or a.expires_at > now()), false),
-         a.expires_at, private.free_clients()
-  from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email
-$$;
+-- What the app asks when it opens. One row for every signed-in account.
+drop function if exists public.my_plan();
+create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text)
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  perform private.start_trial();
+  return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
+      coalesce(a.trial, false), private.trial_places(), private.trial_days(), a.wants
+    from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email;
+end $$;
 revoke all on function public.my_plan() from public, anon;
 grant execute on function public.my_plan() to authenticated;
+
+-- A tester says which plan he wants. It gives no access and takes no payment.
+create or replace function public.want_plan(plan text) returns void
+language sql volatile security definer set search_path = '' as $$
+  update public.access a set wants = plan, wants_at = now() where a.trial and a.email = lower((select auth.jwt() ->> 'email'))
+$$;
+revoke all on function public.want_plan(text) from public, anon;
+grant execute on function public.want_plan(text) to authenticated;
 
 -- The same question from pages opened before the free plan existed.
 create or replace function public.my_access() returns table (active boolean, until timestamptz, over boolean)
@@ -139,7 +199,7 @@ $$;
 revoke all on function public.my_access() from public, anon;
 grant execute on function public.my_access() to authenticated;
 
--- Reading your own data always works. Writing: unless the account is stopped.
+-- Reading your own data always works. Writing: only while the account is open.
 do $$ declare t text; begin
   foreach t in array array['documents','settings','images'] loop
     execute format('drop policy if exists "read own" on public.%I', t);
