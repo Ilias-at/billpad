@@ -768,6 +768,7 @@ img.fp-logo-icon{width:34px;height:34px;border-radius:9px;object-fit:cover;flex-
 .disc-row{display:flex;gap:8px}.disc-row input{flex:1;min-width:0}.disc-row select{flex:1.2;min-width:0}
 .a4-itdisc{font-size:9px;color:#B45309;font-weight:600;margin-top:2px}
 .a4-tot.disc span:last-child{color:#B45309}
+#page-content [inert]{opacity:.62}
 .bk-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;flex-wrap:wrap}
 .bk-ic{width:36px;height:36px;border-radius:10px;background:#F97316;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .bk-txt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.bk-txt b{font-size:14px;color:#7C2D12}.bk-txt span{font-size:12.5px;color:#9A3412}
@@ -1397,6 +1398,7 @@ function openRowMenu(e,id){
   it.push(['f-doc',t('dl_doc'),`docxDoc('${id}')`]);
   it.push(['copy',t('duplicate'),`dupDoc('${id}')`]);
   it.push(['trash',t('delete'),`delDoc('${id}')`,'danger']);
+  if(S._ro){it[0][1]=t('view');for(let i=it.length;i--;)if(/^(setDocStatus|convertDoc|dupDoc|delDoc)/.test(it[i][2]))it.splice(i,1);}
   const m=document.createElement('div');m.className='pop-menu';m.id='row-menu';m.dataset.for=id;m.setAttribute('role','menu');
   m.innerHTML=it.map(([i,l,f,c])=>`<button class="pop-item${c?' '+c:''}" role="menuitem" onclick="closeRowMenu();${f}">${i==='wa'?waLogo(18):i.startsWith('f-')?fileIc(i.slice(2),18):ic(i,15)}<span>${esc(l)}</span></button>`).join('');
   document.body.appendChild(m);
@@ -1408,7 +1410,7 @@ function openRowMenu(e,id){
 function sendWADoc(id,e){
   if(e)e.stopPropagation();closeRowMenu();
   const d=S.docs.find(x=>x.id===id);if(!d)return;
-  if(d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';save();updateSidebar();}
+  if(!S._ro&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';save();updateSidebar();}
   openWASheet(d,'send');
 }
 function waBtn(id,lbl){return `<button class="wa-ic${lbl?' wa-lbl':''}" onclick="sendWADoc('${id}',event)" title="${esc(t('wa_send'))}" aria-label="${esc(t('wa_send'))}">${WA_ICON}${lbl?`<span>${lbl}</span>`:''}</button>`}
@@ -1543,7 +1545,7 @@ function buildNotif(){
 function buildAvatarMenu(){
   const p=S.profile,c=COUNTRIES.find(x=>x.code===p.country),m=document.getElementById('avatar-menu');if(!m)return;
   m.innerHTML=`<div class="av-hd"><span class="user-avi lg">${esc(initials(p.company))}</span><div><b>${esc(p.company||'')}</b><small>${c?esc(cname(c))+' · ':''}${esc(p.currency||'')}</small></div></div>
-<div class="av-local">${ic('shield',13)}<span>${cloudOn()?`${esc((owner()||{}).email||'')}<br>${cloudChip()}`:t('local_note')}</span></div>`+
+<div class="av-local">${ic('shield',13)}<span>${cloudOn()?`${esc((owner()||{}).email||'')}<br>${cloudChip()}${endDate()?`<br>${esc(t(isOver()?'ov_h':'ov_until'))} ${endDate()}`:''}`:t('local_note')}</span></div>`+
   [['user',t('edit_profile'),'openProfileEdit()'],['gear',t('settings_title'),"navigate('settings')"],['dl',t('menu_backup'),'exportBackup()'],['up',t('menu_restore'),"document.getElementById('imp-g').click()"],cloudOn()?['back',t('cl_out'),'cloudOut()','danger']:['refresh',t('menu_reset'),'resetApp()','danger']]
   .map(([i,l,f,cl])=>`<button class="pop-item${cl?' '+cl:''}" onclick="closeTbMenus();${f}">${ic(i,15)}<span>${esc(l)}</span></button>`).join('');
 }
@@ -2216,7 +2218,7 @@ function owedDocs(){
   return S.docs.filter(d=>d.type==='invoice'&&['sent','pending','partial','overdue'].includes(effStatus(d)))
     .sort((a,b)=>(a.due||'').localeCompare(b.due||''));
 }
-function markSent(d){if(d&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';const s=document.getElementById('ed-status');if(s)s.value='sent';}}
+function markSent(d){if(!S._ro&&d&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';const s=document.getElementById('ed-status');if(s)s.value='sent';}}
 function bankFields(inSettings){
   const p=S.profile;
   const f=(k,lbl,ph)=>`<div class="fg"><label>${lbl}</label><input value="${esc(p[k]||'')}" placeholder="${esc(ph)}" oninput="updBank('${k}',this.value)" class="ltr-in"></div>`;
@@ -2814,7 +2816,7 @@ function navigate(page){
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
     if(confirm(t('unsaved_q'))){if(!saveDoc())return;}
   }
-  S.page=page;
+  S.page=page;S._ro=isOver();
   document.body.classList.remove('sb-open');
   closeTbMenus();closeRowMenu();
   const key=page==='docs'?'docs-'+(S.filter||'all'):page==='editor'?'docs-'+((S.currentDoc&&S.currentDoc.type)||''):page;
@@ -2837,7 +2839,7 @@ function renderPage(page){
   else if(page==='clients'){el.innerHTML=renderClients();if(S.cliQ)filterClients(S.cliQ);}
   else if(page==='reports')el.innerHTML=renderReports();
   else if(page==='settings'){el.innerHTML=renderSettings();refreshProfileSig();}
-  updateNotif();
+  lockPage();updateNotif();
 }
 
 // ══ DASHBOARD ══
@@ -2849,7 +2851,7 @@ function renderDashboard(){
   const name=(p.company||'').trim();
   return `<div class="dash">
 <div class="dash-main">
- ${backupBanner()}
+ ${endBanner()}${backupBanner()}
  <section class="hero">
   <div class="hero-txt">
    <div class="hero-hello">${t('hello')}${name?(S.lang==='ar'?'، ':', ')+esc(name):''}</div>
@@ -3215,7 +3217,7 @@ function saveDocBtn(){
   clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');b.innerHTML=IC.save+`<span>${t('save_doc')}</span>`;},1600);
 }
 function saveDoc(){
-  if(!S.currentDoc)return false;
+  if(!S.currentDoc)return false;if(S._ro)return true;
   const cd=S.currentDoc;let renum=false;
   try{syncStore();}catch(e){}
   if(DEL.has(cd.id))cd.id=Date.now().toString();
@@ -3377,6 +3379,9 @@ Object.assign(T.en,{cl_h:'Sign in to Billpad',cl_p:'Enter your email. We send yo
 Object.assign(T.fr,{cl_h:'Connexion à Billpad',cl_p:'Entrez votre e-mail. Nous vous envoyons un code, sans mot de passe.',cl_mail:'E-mail',cl_send:'Recevoir le code',cl_code_h:'Entrez le code',cl_code_p:'Nous avons envoyé un code à',cl_code:'Code',cl_in:'Se connecter',cl_other:'Utiliser un autre e-mail',cl_again:'Renvoyer un code',cl_wait:'Nouveau code dans',cl_bad_mail:'Vérifiez l’adresse e-mail.',cl_bad_code:'Ce code est faux ou expiré. Vérifiez-le ou demandez-en un nouveau.',cl_many:'Trop d’essais. Attendez une minute, puis réessayez.',cl_net:'Pas de connexion. Vérifiez votre internet, puis réessayez.',cl_srv:'Impossible d’envoyer le code pour le moment. Le problème vient de chez nous, pas de votre connexion. Réessayez dans quelques minutes.',cl_err:'Un problème est survenu. Réessayez.',cl_no_h:'Pas encore d’accès pour cet e-mail',cl_no_p:'Vous êtes connecté avec cet e-mail, mais il n’a pas d’accès actif :',cl_no_h2:'Si vous avez payé avec un autre e-mail, utilisez celui-là.',cl_retry:'Réessayer',cl_load:'Ouverture de votre compte...',cl_loc_h:'Documents trouvés sur cet appareil',cl_loc_p:'Documents enregistrés ici avant votre connexion :',cl_loc_q:'Voulez-vous les ajouter à votre compte ?',cl_loc_yes:'Les ajouter à mon compte',cl_loc_no:'Non, les garder dans un fichier de sauvegarde',cl_ok:'Enregistré dans votre compte',cl_busy:'Enregistrement dans votre compte...',cl_off:'Enregistré ici. L’envoi se fera dès que vous serez connecté.',cl_err_s:'Enregistré ici, mais certains documents n’ont pas pu être envoyés.',cl_out:'Se déconnecter',cl_out_q:'Se déconnecter ? Vos documents restent dans votre compte et quittent cet appareil.',cl_out_lose:'Des changements ne sont pas encore dans votre compte. Si vous vous déconnectez maintenant, ils sont perdus. Continuer ?',cl_twice:'Deux documents ont le même numéro. Changez l’un des deux :',cl_data:'Vos documents sont enregistrés dans votre compte. Connectez-vous sur n’importe quel appareil pour les retrouver.'});
 Object.assign(T.ar,{cl_h:'الدخول إلى Billpad',cl_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً، بدون كلمة سر.',cl_mail:'البريد الإلكتروني',cl_send:'أرسل لي الرمز',cl_code_h:'اكتب الرمز',cl_code_p:'أرسلنا رمزاً إلى',cl_code:'الرمز',cl_in:'دخول',cl_other:'استعمال بريد آخر',cl_again:'إرسال رمز جديد',cl_wait:'رمز جديد بعد',cl_bad_mail:'تحقق من البريد الإلكتروني.',cl_bad_code:'هذا الرمز خاطئ أو انتهت صلاحيته. تحقق منه أو اطلب رمزاً جديداً.',cl_many:'محاولات كثيرة. انتظر دقيقة ثم حاول من جديد.',cl_net:'لا يوجد اتصال. تحقق من الإنترنت ثم حاول من جديد.',cl_srv:'لم نتمكن من إرسال الرمز الآن. المشكلة عندنا وليست في اتصالك. حاول بعد بضع دقائق.',cl_err:'حدث مشكل. حاول من جديد.',cl_no_h:'لا يوجد اشتراك مفعّل لهذا البريد',cl_no_p:'دخلت بهذا البريد، لكنه غير مفعّل بعد:',cl_no_h2:'إذا دفعت ببريد آخر، فاستعمل ذلك البريد.',cl_retry:'حاول من جديد',cl_load:'جارٍ فتح حسابك...',cl_loc_h:'وجدنا مستندات على هذا الجهاز',cl_loc_p:'عدد المستندات المحفوظة هنا قبل الدخول:',cl_loc_q:'هل تريد إضافتها إلى حسابك؟',cl_loc_yes:'أضفها إلى حسابي',cl_loc_no:'لا، احفظها في ملف نسخة احتياطية',cl_ok:'محفوظ في حسابك',cl_busy:'جارٍ الحفظ في حسابك...',cl_off:'محفوظ هنا، وسيُرسل إلى حسابك عند عودة الاتصال.',cl_err_s:'محفوظ هنا، لكن تعذر إرسال بعض المستندات.',cl_out:'تسجيل الخروج',cl_out_q:'تسجيل الخروج؟ تبقى مستنداتك في حسابك وتُحذف من هذا الجهاز.',cl_out_lose:'بعض التغييرات لم تصل إلى حسابك بعد. إذا خرجت الآن ستضيع. هل تريد الخروج؟',cl_twice:'مستندان يحملان نفس الرقم. غيّر أحدهما:',cl_data:'مستنداتك محفوظة في حسابك. ادخل من أي جهاز لتجدها.'});
 T.ar.cl_no_h='هذا البريد غير مفعّل بعد';
+Object.assign(T.en,{ov_h:'Your access ended on',ov_h2:'Your access has ended',ov_p:'You can still open, send and download all your documents. To create or change documents, renew your access.',ov_soon:'Your access ends on',ov_soon_p:'It does not renew by itself. After this date, you can still open and download all your documents.',ov_until:'Access until',ov_chip:'Read only',ov_t:'Your access has ended. Renew it to create or change documents.',ov_none:'There are no documents in this account. Renew your access to start.'});
+Object.assign(T.fr,{ov_h:'Votre accès a pris fin le',ov_h2:'Votre accès a pris fin',ov_p:'Vous pouvez toujours ouvrir, envoyer et télécharger tous vos documents. Pour en créer ou les modifier, renouvelez votre accès.',ov_soon:'Votre accès prend fin le',ov_soon_p:'Il ne se renouvelle pas tout seul. Après cette date, vous pourrez toujours ouvrir et télécharger tous vos documents.',ov_until:'Accès jusqu’au',ov_chip:'Lecture seule',ov_t:'Votre accès a pris fin. Renouvelez-le pour créer ou modifier des documents.',ov_none:'Ce compte ne contient aucun document. Renouvelez votre accès pour commencer.'});
+Object.assign(T.ar,{ov_h:'انتهت مدة حسابك في',ov_h2:'انتهت مدة حسابك',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد حسابك.',ov_soon:'تنتهي مدة حسابك في',ov_soon_p:'لا يتجدد تلقائياً. بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',ov_until:'حسابك صالح حتى',ov_chip:'للقراءة فقط',ov_t:'انتهت مدة حسابك. جدّده لإنشاء المستندات أو تعديلها.',ov_none:'لا توجد مستندات في هذا الحساب. جدّد حسابك للبدء.'});
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 if(cloudOn())['ar','fr','en'].forEach(l=>{['data_p','secure_note'].forEach(k=>T[l][k]=T[l].cl_data);T[l].local_note=T[l].cl_ok;});
 function owner(){try{const o=JSON.parse(localStorage.getItem(OWN));return o&&o.id?o:null}catch(e){return null}}
@@ -3402,6 +3407,7 @@ function loginView(step,err){
     mail:()=>head('cl_h',esc(t('cl_p')))+`<form onsubmit="event.preventDefault();sendCode()"><div class="fg"><label for="cl-mail">${esc(t('cl_mail'))}</label><input id="cl-mail" class="ltr-in" type="email" inputmode="email" autocomplete="email" value="${E}"></div>${er}${main('type="submit"','cl_send')}</form>`,
     code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("loginView('mail')",'cl_other')}</div>`,
     none:()=>head('cl_no_h',`${esc(t('cl_no_p'))} <b dir="ltr">${E}</b>`)+`<p>${esc(t('cl_no_h2'))}</p>${er}`+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
+    over:()=>head('ov_h2',esc(t('ov_none')))+`<div class="cl-links">${link('otherMail()','cl_other')}</div>`,
     local:()=>head('cl_loc_h',`${esc(t('cl_loc_p'))} <b>${S.docs.filter(d=>!d.demo).length}</b><br>${esc(t('cl_loc_q'))}`)+main('type="button" onclick="keepLocal(true)"','cl_loc_yes')+`<div class="cl-links">${link('keepLocal(false)','cl_loc_no')}</div>`
   }[step]();
   el.innerHTML=`<nav class="setup-topbar">${logo}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} onclick="loginLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div></nav><main class="cl-card">${body}</main>`;
@@ -3461,7 +3467,33 @@ async function cloudBoot(){
     loginView('mail');
   }catch(e){if(_step)loginView('net');else cloudState('off');}
 }
-async function hasAccess(){const{data,error}=await SB.from('access').select('active').limit(1);if(error)throw error;return !!(data[0]&&data[0].active);}
+async function hasAccess(){const{data,error}=await SB.rpc('my_access');if(error)throw error;const a=(data||[])[0];_acc=a?{until:a.until?Date.parse(a.until):0,over:!!a.over}:null;return !!(a&&a.active);}
+// ── End of the paid period: everything can still be read and downloaded, nothing can be changed ──
+let _acc=null;
+function isOver(){
+  const o=cloudOn()&&owner();if(!o)return !!(_acc&&_acc.over);
+  // the server decides; the date of the device counts only when the server was not reached for an hour
+  return Math.abs(Date.now()-(o.ok||0))<36e5?!!o.over:!!(o.over||o.until&&Date.now()>o.until);
+}
+function applyOver(){
+  const v=isOver();if(v===!!S._ro)return;
+  if(v&&S.page==='editor')return; // never lock a document while it is being written
+  S._ro=v;if(appOpen()&&S.profile.company&&S.page)renderPage(S.page);
+}
+const endDate=()=>{const o=owner();return o&&o.until?fmtDate(ymd(new Date(o.until))):'';};
+function endBanner(){
+  const o=cloudOn()&&owner();if(!o||!o.until)return'';
+  const days=Math.ceil((o.until-Date.now())/864e5),v=isOver();if(!v&&days>30)return'';
+  return `<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${esc(t(v?'ov_h':'ov_soon'))} ${endDate()}</b><span>${esc(t(v?'ov_p':'ov_soon_p'))}</span></div></div>`;
+}
+function lockPage(){
+  if(!S._ro)return;const q=x=>document.querySelectorAll('#page-content '+x);
+  q('.form-card,.ed-top select,.ed-top input,.convert-cta,#act-save,.sig-card,.profile-cta,.clr-row').forEach(e=>{e.inert=true;});
+  if(S.page==='settings')q('.scard').forEach(e=>{if(!e.querySelector('.lang-btn-group,.data-btns,.profile-cta'))e.inert=true;});
+}
+['newDoc','dupDoc','convertDoc','delDoc','setDocStatus','saveDocBtn','importBackup','loadDemo','openProfileEdit'].forEach(n=>{
+  const f=window[n];window[n]=function(){if(isOver()&&(S._ro||S.page!=='editor')){toast(t('ov_t'),5000);return false;}return f.apply(this,arguments);};
+});
 async function entered(ses){
   const u=ses.user;_mail=u.email;
   if(!await hasAccess()){loginView('none');return;}
@@ -3491,9 +3523,9 @@ async function openAccount(u){
   // another account was open in this window: start clean
   if(first&&appOpen()){save();S._gone=true;location.reload();return;}
   hideLogin();if(!appOpen())bootLocal();
-  if(!first)cloudSync();else cloudState('ok');
+  if(!first)cloudSync();else{cloudState(isOver()?'over':'ok');applyOver();}
 }
-function setOwner(u){localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now()}));}
+function setOwner(u){localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now(),until:_acc?_acc.until:0,over:!!(_acc&&_acc.over)}));}
 async function cloudOut(){
   closeTbMenus();if(S.page==='editor')navigate('dashboard');
   if(!confirm(t('cl_out_q')))return;
@@ -3516,11 +3548,11 @@ function unsent(b){
   const o=owner();b=b||readBase(o?o.id:'');const out=[];
   S.docs.forEach(d=>{if(!d.demo&&!(b.docs[d.id]&&same(packDoc(d,{}),b.docs[d.id])))out.push(d.id);});
   Object.keys(b.docs).forEach(id=>{if(DEL.has(id))out.push(id);});
-  if(!hasDemo()&&S.profile.company&&!same(cloudProfile(),b.set))out.push('settings');
+  if(!hasDemo()&&S.profile.company&&!same(Object.assign(cloudProfile(),b.set?{lang:b.set.lang}:{}),b.set))out.push('settings');
   return out;
 }
 function cloudState(s){_cloudState=s;document.querySelectorAll('[data-cl]').forEach(e=>{e.outerHTML=cloudChip();});}
-function cloudChip(){const k={ok:'cl_ok',busy:'cl_busy',off:'cl_off',bad:'cl_err_s'}[_cloudState]||'cl_busy';return `<span data-cl="${_cloudState}" class="cl-chip">${esc(t(k))}</span>`;}
+function cloudChip(){const k={ok:'cl_ok',busy:'cl_busy',off:'cl_off',bad:'cl_err_s',over:'ov_chip'}[_cloudState]||'cl_busy';return `<span data-cl="${_cloudState}" class="cl-chip">${esc(t(k))}</span>`;}
 function cloudSoon(ms){if(!cloudOn()||!SB||!owner()||_applying||S._gone)return;if(_cloudState!=='busy'&&_cloudState!=='off')cloudState('busy');clearTimeout(_cloudT);_cloudT=setTimeout(cloudSync,ms||1500);}
 function cloudSync(){
   if(!cloudOn()||!SB||!owner()||S._gone)return Promise.resolve();
@@ -3528,7 +3560,7 @@ function cloudSync(){
   clearTimeout(_cloudT);cloudState('busy');
   const job=()=>doSync(owner());
   _run=(navigator.locks?navigator.locks.request('billpad-sync',job):job())
-    .then(bad=>cloudState(bad?'bad':'ok'),e=>{console.warn('sync',e&&(e.code||e.name),e&&e.message);cloudState(netErr(e)?'off':'bad');})
+    .then(bad=>{cloudState(bad?'bad':isOver()?'over':'ok');applyOver();},e=>{console.warn('sync',e&&(e.code||e.name),e&&e.message);cloudState(netErr(e)?'off':'bad');})
     .then(()=>{_run=null;if(_again){_again=false;cloudSoon(300);}});
   return _run;
 }
@@ -3591,6 +3623,7 @@ async function doSync(o){
   if(changed&&appOpen()&&!document.getElementById('screen-app').classList.contains('hidden'))refreshView();
   const twice=added.find(d=>S.docs.some(x=>x!==d&&x.type===d.type&&(x.number||'')&&x.number===d.number));
   if(twice)toast(t('cl_twice')+' '+twice.number,9000);
+  if(_acc&&_acc.over){if(owner())setOwner(o);return 0;} // read only: what was not sent stays here until the access is renewed
   // 3. send what is new here
   const imgs={},send=[];let bad=0;
   S.docs.forEach(d=>{if(d.demo)return;const p=packDoc(d,imgs);if(!(b.docs[d.id]&&same(p,b.docs[d.id])))send.push({user_id:o.id,id:d.id,data:p,deleted:false});});
@@ -3612,6 +3645,7 @@ if(cloudOn()){
   setInterval(()=>{if(!document.hidden)cloudSync();},60000);
 }
 function bootLocal(){
+  if(!S.profile.company&&isOver()){loginView('over');return;}
   _booted=true;
   if(S.profile.company){
     launchApp();

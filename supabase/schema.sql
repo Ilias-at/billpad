@@ -12,6 +12,11 @@ create table if not exists public.access (
   created_at timestamptz not null default now()
 );
 
+-- One payment = one year. It never renews by itself. Empty date = no end (the owner).
+-- To renew: update public.access set expires_at = greatest(expires_at, now()) + interval '1 year' where email = '...';
+alter table public.access add column if not exists expires_at timestamptz;
+alter table public.access alter column expires_at set default (now() + interval '1 year');
+
 -- 2) Invoices, quotes, orders, receipts. One row per document.
 create table if not exists public.documents (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -51,7 +56,7 @@ create trigger touch before insert or update on public.settings for each row exe
 create or replace function private.has_access() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.access a
-                 where a.active and a.email = lower((select auth.jwt() ->> 'email')))
+                 where a.active and (a.expires_at is null or a.expires_at > now()) and a.email = lower((select auth.jwt() ->> 'email')))
 $$;
 revoke all on function private.has_access() from public, anon;
 grant execute on function private.has_access() to authenticated;
@@ -70,6 +75,15 @@ grant select, insert on public.images to authenticated;
 drop policy if exists "own access" on public.access;
 create policy "own access" on public.access for select to authenticated
   using (email = lower((select auth.jwt() ->> 'email')));
+
+-- What the app asks when it opens: is this email allowed, until when, and is it over (server clock).
+create or replace function public.my_access() returns table (active boolean, until timestamptz, over boolean)
+language sql stable security invoker set search_path = '' as $$
+  select a.active, a.expires_at, coalesce(a.expires_at <= now(), false) from public.access a
+  where a.email = lower((select auth.jwt() ->> 'email'))
+$$;
+revoke all on function public.my_access() from public, anon;
+grant execute on function public.my_access() to authenticated;
 
 -- Reading your own data always works. Writing needs active access.
 do $$ declare t text; begin
