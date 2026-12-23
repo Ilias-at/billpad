@@ -137,7 +137,8 @@ body.rtl .phone-icon{left:auto;right:13px}
 .bk-banner.pl-bar{background:#eff6ff;border-color:#bfdbfe}.bk-banner.pl-bar .bk-ic{background:var(--blue)}.bk-banner.pl-bar .bk-txt b{color:var(--navy)}.bk-banner.pl-bar .bk-txt span{color:var(--gray-500)}.bk-banner.pl-bar .bk-txt b span{color:inherit}
 .pl-card{text-align:start;font-family:inherit;background:#fff}button.pl-card{cursor:pointer}button.pl-card:hover{border-color:var(--blue)}.pl-card.pick{border-color:#15803d;background:#f0fdf4}.pl-ok{color:#15803d!important;font-weight:600}
 .tt{display:flex;align-items:center;gap:12px;min-width:0}
-.tr-pill{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 12px;font:600 12.5px/1.4 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}.tr-pill b{font-weight:800}.tr-pill:hover{background:#dbeafe}.tr-pill.last{border-color:#fdba74;background:#fff7ed;color:#c2410c}
+.tr-pill{display:inline-flex;align-items:center;gap:9px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;line-height:1.3;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(37,99,235,.28)}.tr-pill b{font-weight:800;font-size:16px}.tr-pill:hover{background:#1d4ed8}.tr-pill.last{background:#ea580c;box-shadow:0 3px 10px rgba(234,88,12,.3)}
+.tr-prog{display:block;width:64px;height:6px;border-radius:9px;background:rgba(255,255,255,.32);overflow:hidden}.tr-prog i{display:block;height:100%;background:#fff;border-radius:9px}
 .cl-note{font-size:13px!important;margin:14px 0 0!important}.cl-note a{color:var(--blue);font-weight:600}.cl-del{color:#b91c1c!important}
 .ad-top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.ad-top input{flex:1;min-width:200px;border:1px solid var(--gray-200);border-radius:10px;padding:11px 13px;font-size:16px;font-family:inherit}
 .ad-n{font-size:26px;font-weight:800;color:var(--navy)}.ad-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--gray-100)}.ad-who{flex:1;min-width:200px}.ad-who b{display:block;color:var(--navy);font-size:14px;overflow-wrap:anywhere}.ad-who small{color:var(--gray-500);font-size:12.5px;line-height:1.6}
@@ -826,7 +827,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
   .item-nums-row{flex-wrap:wrap;gap:10px 8px}.item-nf{flex:1 1 28%}.item-nf.w2{flex:1 1 36%}.del-row{width:40px;height:40px;font-size:20px}.add-line{font-size:14px;padding:11px 8px}
   .sidebar{height:100dvh}
 }
-@media(max-width:560px){.tt{flex:1;overflow:hidden;flex-direction:column;align-items:flex-start;gap:1px}.tt .topbar-title{max-width:100%;line-height:1.3}.tr-pill{padding:2px 8px;font-size:11px}.tr-pill .lg{display:none}#lang-dd .chev,#avatar-dd .tb-avatar>svg{display:none}#lang-dd .lang-dd-btn{padding:0 10px}.ad-act{width:100%}}
+@media(max-width:560px){.tt{flex:1;overflow:hidden;flex-direction:column;align-items:flex-start;gap:1px}.tt .topbar-title{max-width:100%;line-height:1.3}.tr-pill{padding:3px 10px;font-size:12px;gap:5px;box-shadow:none}.tr-pill b{font-size:13px}.tr-pill .lg,.tr-prog{display:none}#lang-dd .chev,#avatar-dd .tb-avatar>svg{display:none}#lang-dd .lang-dd-btn{padding:0 10px}.ad-act{width:100%}}
 @media(max-width:560px){.app-main:has(.pc-editor) .tb-new{display:none}}
 @media(max-width:400px){#lang-dd{display:none}}
 @media(max-width:360px){.ed-form .fg2{grid-template-columns:1fr}.ed-actions .act-wa{flex:0 0 56px;padding:0}.ed-actions .act-wa .sm{display:none}}
@@ -1001,7 +1002,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       <div class="nav-item" data-nav="clients" onclick="navigate('clients')"><i data-ic="users"></i><span data-t="nav_clients">Clients</span></div>
       <div class="nav-item" data-nav="reports" onclick="navigate('reports')"><i data-ic="chart"></i><span data-t="nav_reports">Reports</span></div>
       <div class="nav-item" data-nav="settings" onclick="navigate('settings')"><i data-ic="gear"></i><span data-t="nav_settings">Settings</span></div>
-      <div class="nav-item" id="nav-testers" data-nav="testers" style="display:none" onclick="navigate('testers')"><i data-ic="users"></i><span data-t="ad_nav">Testers</span></div>
+      <div class="nav-item" id="nav-testers" data-nav="testers" style="display:none" onclick="navigate('testers')"><i data-ic="users"></i><span data-t="ad_nav">Testers</span><span class="nav-badge" dir="ltr" id="nb-testers"></span></div>
     </div>
     <div class="sidebar-user" onclick="openProfileEdit()" title="Business profile">
       <div class="user-avi" id="user-avi">IL</div>
@@ -1208,7 +1209,7 @@ sig_title:'Electronic signature',sig_hint:'Draw your signature with the mouse or
 terms_title:'Terms & conditions',terms_ph:'e.g. Payment within 30 days. Quote valid for 30 days.',terms_default:'Default terms',terms_hint:'Added to every new document. You can edit them per document.',
 logo_title:'Company logo',logo_upload:'Upload a logo',logo_change:'Change logo',logo_remove:'Remove',logo_hint:'PNG, JPG or SVG. Shown at the top of all your documents.',logo_saved:'Logo saved',logo_bad:'This file is not an image',
 theme_color:'Theme colour',language:'Language',
-rep_year:'Year',rep_invoiced:'Invoiced (incl. tax)',rep_collected:'Collected',rep_outstanding:'Outstanding',rep_tax:'Tax invoiced',rep_monthly:'Invoiced vs collected per month',rep_top:'Top clients',rep_status:'Invoices by status',rep_quotes:'Quotes',rep_conv:'Conversion rate',rep_export:'Export register (CSV)',rep_note:'Based on issued invoices dated in the selected year, in your main currency. Quotes and purchase orders are not counted as revenue.',rep_empty:'No issued invoices for this year yet.',
+rep_year:'Year',rep_invoiced:'Invoiced (incl. tax)',rep_collected:'Collected',rep_outstanding:'Outstanding',rep_tax:'Tax invoiced',rep_monthly:'Invoiced vs collected per month',rep_top:'Top clients',rep_status:'Invoices by status',rep_quotes:'Quotes',rep_conv:'Conversion rate',rep_export:'Export to Excel',rep_note:'Based on issued invoices dated in the selected year, in your main currency. Quotes and purchase orders are not counted as revenue.',rep_empty:'No issued invoices for this year yet.',
 ht:'Excl. tax',ttc:'Incl. tax',
 cli_search:'Search a client…',cli_owed:'Outstanding',cli_last:'Last document',cli_new_inv:'New invoice',cli_new_quote:'New quote',cli_total:'Invoiced',no_clients:'No clients yet, they appear automatically when you create a document.',
 all_status:'All statuses',docs_count:'documents',new_quote:'New quote',new_invoice:'New invoice',new_po:'New purchase order',new_receipt:'New receipt',
@@ -1229,7 +1230,7 @@ sig_title:'Signature électronique',sig_hint:'Dessinez votre signature à la sou
 terms_title:'Conditions',terms_ph:'Ex. : Paiement à 30 jours. Devis valable 30 jours.',terms_default:'Conditions par défaut',terms_hint:'Ajoutées à chaque nouveau document. Modifiables document par document.',
 logo_title:"Logo de l'entreprise",logo_upload:'Importer un logo',logo_change:'Changer le logo',logo_remove:'Supprimer',logo_hint:'PNG, JPG ou SVG. Affiché en haut de tous vos documents.',logo_saved:'Logo enregistré',logo_bad:"Ce fichier n'est pas une image",
 theme_color:'Couleur du thème',language:'Langue',
-rep_year:'Année',rep_invoiced:'Facturé TTC',rep_collected:'Encaissé',rep_outstanding:'Reste à encaisser',rep_tax:'TVA facturée',rep_monthly:'Facturé vs encaissé par mois',rep_top:'Meilleurs clients',rep_status:'Factures par statut',rep_quotes:'Devis',rep_conv:'Taux de transformation',rep_export:'Exporter le registre (CSV)',rep_note:"Basé sur les factures émises datées de l'année choisie, dans votre devise principale. Les devis et bons de commande ne sont pas comptés dans le chiffre d'affaires.",rep_empty:'Aucune facture émise pour cette année.',
+rep_year:'Année',rep_invoiced:'Facturé TTC',rep_collected:'Encaissé',rep_outstanding:'Reste à encaisser',rep_tax:'TVA facturée',rep_monthly:'Facturé vs encaissé par mois',rep_top:'Meilleurs clients',rep_status:'Factures par statut',rep_quotes:'Devis',rep_conv:'Taux de transformation',rep_export:'Exporter en Excel',rep_note:"Basé sur les factures émises datées de l'année choisie, dans votre devise principale. Les devis et bons de commande ne sont pas comptés dans le chiffre d'affaires.",rep_empty:'Aucune facture émise pour cette année.',
 ht:'HT',ttc:'TTC',
 cli_search:'Rechercher un client…',cli_owed:'Reste dû',cli_last:'Dernier document',cli_new_inv:'Nouvelle facture',cli_new_quote:'Nouveau devis',cli_total:'Facturé',no_clients:'Aucun client pour le moment, ils apparaissent automatiquement quand vous créez un document.',
 all_status:'Tous les statuts',docs_count:'documents',new_quote:'Nouveau devis',new_invoice:'Nouvelle facture',new_po:'Nouveau bon de commande',new_receipt:'Nouveau reçu',
@@ -1250,7 +1251,7 @@ sig_title:'التوقيع الإلكتروني',sig_hint:'ارسم توقيعك 
 terms_title:'الشروط',terms_ph:'مثال: الدفع خلال 30 يوماً. العرض صالح لمدة 30 يوماً.',terms_default:'الشروط الافتراضية',terms_hint:'تُضاف إلى كل مستند جديد ويمكن تعديلها لكل مستند.',
 logo_title:'شعار الشركة',logo_upload:'رفع الشعار',logo_change:'تغيير الشعار',logo_remove:'حذف',logo_hint:'PNG أو JPG أو SVG. يظهر أعلى كل مستنداتك.',logo_saved:'تم حفظ الشعار',logo_bad:'هذا الملف ليس صورة',
 theme_color:'لون الواجهة',language:'اللغة',
-rep_year:'السنة',rep_invoiced:'المفوتر شامل الضريبة',rep_collected:'المحصّل',rep_outstanding:'المتبقي للتحصيل',rep_tax:'الضريبة المفوترة',rep_monthly:'المفوتر مقابل المحصّل شهرياً',rep_top:'أفضل العملاء',rep_status:'الفواتير حسب الحالة',rep_quotes:'عروض الأسعار',rep_conv:'نسبة التحويل',rep_export:'تصدير السجل (CSV)',rep_note:'مبني على الفواتير الصادرة المؤرخة في السنة المختارة وبعملتك الرئيسية. عروض الأسعار وأوامر الشراء لا تُحتسب كإيرادات.',rep_empty:'لا توجد فواتير صادرة لهذه السنة بعد.',
+rep_year:'السنة',rep_invoiced:'المفوتر شامل الضريبة',rep_collected:'المحصّل',rep_outstanding:'المتبقي للتحصيل',rep_tax:'الضريبة المفوترة',rep_monthly:'المفوتر مقابل المحصّل شهرياً',rep_top:'أفضل العملاء',rep_status:'الفواتير حسب الحالة',rep_quotes:'عروض الأسعار',rep_conv:'نسبة التحويل',rep_export:'تصدير إلى Excel',rep_note:'مبني على الفواتير الصادرة المؤرخة في السنة المختارة وبعملتك الرئيسية. عروض الأسعار وأوامر الشراء لا تُحتسب كإيرادات.',rep_empty:'لا توجد فواتير صادرة لهذه السنة بعد.',
 ht:'دون ضريبة',ttc:'شامل الضريبة',
 cli_search:'ابحث عن عميل…',cli_owed:'المستحق',cli_last:'آخر مستند',cli_new_inv:'فاتورة جديدة',cli_new_quote:'عرض سعر جديد',cli_total:'المفوتر',no_clients:'لا يوجد عملاء بعد، يظهرون تلقائياً عند إنشاء مستند.',
 all_status:'كل الحالات',docs_count:'مستند',new_quote:'عرض سعر جديد',new_invoice:'فاتورة جديدة',new_po:'أمر شراء جديد',new_receipt:'إيصال جديد',
@@ -1637,13 +1638,12 @@ function repData(y){
   const q=S.docs.filter(d=>d.type==='quote'&&(d.date||'').startsWith(y)),qIssued=q.filter(d=>(d.status||'draft')!=='draft'),qAcc=q.filter(d=>d.status==='accepted');
   return{inv,invoiced:sum(inv),collected:sum(paid)+inv.filter(d=>d.status==='partial').reduce((s,d)=>s+partOf(d),0),tax:inv.reduce((s,d)=>s+taxOf(d),0),months,top:Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5),st,q:q.length,qAcc:qAcc.length,qRef:q.filter(d=>d.status==='refused').length,conv:qIssued.length?Math.round(qAcc.length/qIssued.length*100):null};
 }
-function csvCell(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function realDocs(l){const x=l.filter(d=>!d.demo);return x.length?x:l;}
 function exportRegister(){
-  const y=S.repYear||String(new Date().getFullYear());
-  const rows=S.docs.filter(d=>(d.date||'').startsWith(y)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  const head=[t('doc_type'),t('doc_num'),t('doc_date'),t('doc_due'),t('client_name_col'),t('col_status'),t('ht'),t('tax_lbl'),t('ttc'),t('currency_lbl')];
-  const lines=[head.map(csvCell).join(',')].concat(rows.map(d=>{const tx=taxOf(d),tot=calcTotal(d);return [t(d.type),d.number,d.date,d.due||'',d.clientName||'',t('status_'+effStatus(d)),(tot-tx).toFixed(2),tx.toFixed(2),tot.toFixed(2),d.currency||''].map(csvCell).join(',');}));
-  dlBlob('\uFEFF'+lines.join('\n'),`billpad_register_${y}.csv`,'text/csv;charset=utf-8');
+  const y=S.repYear||String(new Date().getFullYear()),rows=realDocs(S.docs.filter(d=>(d.date||'').startsWith(y)));
+  if(!rows.length){toast(t('tr_empty'));return;}
+  const at=/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+  dlBlob(buildBook(rows,at?d=>at+'?pdf='+encodeURIComponent(d.id):null,y),`Billpad_${y}.xlsx`,XLSX_T);toast(t('dl_ready'));
 }
 function renderReports(){
   const sym=S.profile.symbol||'$';
@@ -1653,7 +1653,7 @@ function renderReports(){
   const stOrder=['sent','pending','partial','overdue','paid'];
   return `<div class="page-hd"><div><h2>${t('reports_title')}</h2><div class="page-sub">${t('rep_note')}</div></div>
 <div class="hd-acts"><label class="sel-wrap"><span>${t('rep_year')}</span><select class="sel" onchange="setRepYear(this.value)">${years.map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('')}</select></label>
-<button class="btn btn-primary" onclick="exportRegister()">${ic('dl',14)}<span>${t('rep_export')}</span></button></div></div>
+<button class="btn btn-ghost" onclick="saveAll(this)">${ic('dl',14)}<span>${t('bk_all')}</span></button><button class="btn btn-primary" onclick="exportRegister()">${ic('dl',14)}<span>${t('rep_export')}</span></button></div></div>
 <div class="kpi-row rkpi">
  <div class="rk"><div class="rk-l">${t('rep_invoiced')}</div><div class="rk-v">${sym} ${fmt(R.invoiced)}</div><div class="rk-s">${R.inv.length} ${t('nav_invoices').toLowerCase()}</div></div>
  <div class="rk"><div class="rk-l">${t('rep_collected')}</div><div class="rk-v ok">${sym} ${fmt(R.collected)}</div><div class="rk-s">${R.invoiced?Math.round(R.collected/R.invoiced*100):0}%</div></div>
@@ -1816,6 +1816,134 @@ function buildXlsx(d){
     {name:'xl/worksheets/sheet1.xml',data:sheet});
   return zipFiles(files);
 }
+
+// ── One organized workbook: summary, one sheet per type, clients, lines ──
+const XLSX_T='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const xDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?Math.round(Date.UTC(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8))/864e5)+25569:null;
+const ST_COL={paid:['DCFCE7','15803D'],accepted:['DCFCE7','15803D'],overdue:['FEE2E2','B91C1C'],refused:['FEE2E2','B91C1C'],partial:['FEF3C7','B45309'],pending:['FEF3C7','B45309'],sent:['DBEAFE','1D4ED8'],draft:['F1F5F9','475569']};
+function buildBook(docs,link,sub){
+  const rtl=S.lang==='ar',B=(S.profile.color||'#2563eb').replace('#','').toUpperCase(),G='64748B',LN='E2E8F0',st=XStyles(rtl),near=rtl?'right':'left',far=rtl?'left':'right',ltr='\u200E';
+  const col=c=>String.fromCharCode(65+c),cu=d=>d.currency||S.profile.currency||'',fm=c=>'#,##0'+(decOf(c)?'.'+'0'.repeat(decOf(c)):''),rd=(v,c)=>+(+v||0).toFixed(decOf(c)),q=n=>`'${n.replace(/'/g,"''")}'`;
+  const names=new Set(),nm=n=>{n=n.replace(/[\\/?*\[\]:]/g,'-').slice(0,31);while(names.has(n))n=n.slice(0,29)+'_2';names.add(n);return n;};
+  const H=st.get({font:{b:1,sz:10,c:'FFFFFF'},fill:B,al:{h:near,wrap:1}}),HF=st.get({font:{b:1,sz:10,c:'FFFFFF'},fill:B,al:{h:far,wrap:1}});
+  const HC=st.get({font:{b:1,sz:10,c:'FFFFFF'},fill:B,al:{h:'center',wrap:1}});
+  const T1=st.get({font:{b:1,sz:18,c:B},al:{h:near}}),T2=st.get({font:{sz:10,c:G},al:{h:near}}),BK=st.get({font:{b:1,sz:10,c:B},al:{h:near}});
+  const home=nm(t('bk_sum')),sheets=[];
+  // columns: {h: title, w: width, k: text | num | date | link | st, v: row => value}
+  const table=(title,cols,rows,o={})=>{
+    const name=nm(title),cells=[[],[],[]],links=[],hts={1:28,2:18,4:26};
+    cells[0]=[[title,T1]];cells[1]=[['← '+t('bk_sum'),BK],null,[rows.length+' '+(o.unit||t('docs_count')),T2]];links.push({ref:'A2',loc:q(home)+'!A1'});
+    if(rtl)cells[1][0][0]='→ '+t('bk_sum');
+    cells.push(cols.map(c=>[c.h,c.k==='num'?HF:['st','link','mid'].includes(c.k)?HC:H]));
+    rows.forEach((row,i)=>{const R=5+i,fill=i%2?'F8FAFC':null,bd={bottom:['thin',LN]};cells.push(cols.map((c,j)=>{
+      const v=c.v(row);let a={fill,bd,al:{h:c.k==='num'?far:['st','link','mid'].includes(c.k)?'center':near,wrap:c.wrap?1:0}},x=v;
+      if(c.k==='num'){a.fmt=c.fmt?c.fmt(row):fm(cu(row));a.font=c.b?{b:1}:{};}
+      if(c.k==='date'){x=xDate(v);if(x==null)x=v||'';else a.fmt='dd/mm/yyyy';}
+      if(c.k==='st'){const k=ST_COL[v]||ST_COL.draft;a.fill=k[0];a.font={b:1,sz:9,c:k[1]};x=t('status_'+v);}
+      if(c.link){const u=c.link(row);if(u){links.push({ref:col(j)+R,url:u});a.font={b:1,c:'1D4ED8'};if(c.k==='link'){a.fill='DBEAFE';}}else if(c.k==='link')x='';}
+      return[x,st.get(a)];}));});
+    const last=4+rows.length,sh={name,cells,links,hts,cols:cols.map(c=>c.w),freeze:4,filter:rows.length?`A4:${col(cols.length-1)}${last}`:'',tot:{}};
+    if(o.sum){cells.push([]);const ci=cols.findIndex(c=>c.id==='cur'),si=o.live?cols.findIndex(c=>c.k==='st'):-1,dr=t('status_draft').replace(/"/g,'""');
+      [...new Set(rows.map(cu))].sort((a,b)=>(b===S.profile.currency)-(a===S.profile.currency)||a.localeCompare(b)).forEach(k=>{const R=cells.length+1,line=cols.map(()=>['',st.get({fill:'EFF6FF',bd:{top:['medium',B]}})]);
+        line[0]=[t('bk_total')+' '+k,st.get({font:{b:1,sz:11,c:B},fill:'EFF6FF',bd:{top:['medium',B]},al:{h:near}})];
+        cols.forEach((c,j)=>{if(c.k!=='num'||c.nosum)return;const val=rows.filter(d=>cu(d)===k&&(si<0||(d.status||'draft')!=='draft')).reduce((a,d)=>a+c.v(d),0),L=col(j);
+          line[j]=[rd(val,k),st.get({font:{b:1,sz:11,c:B},fill:'EFF6FF',bd:{top:['medium',B]},al:{h:far},fmt:fm(k)}),`SUMIFS(${L}5:${L}${last},${col(ci)}5:${col(ci)}${last},"${k}"${si<0?'':`,${col(si)}5:${col(si)}${last},"<>${dr}"`})`];
+          (sh.tot[k]=sh.tot[k]||{})[c.id]={ref:q(name)+'!'+L+R,v:rd(val,k)};});
+        hts[R]=22;cells.push(line);});}
+    sheets.push(sh);return sh;};
+  const sorted=[...docs].sort(byRecent),done=d=>d.status==='paid'||d.type==='receipt'?calcTotal(d):partOf(d),rest=d=>['sent','pending','partial','overdue'].includes(effStatus(d))?owedOf(d):0,by=[];
+  ['invoice','quote','po','receipt'].forEach(tp=>{
+    const rows=sorted.filter(d=>d.type===tp);if(!rows.length)return;const inv=tp==='invoice';
+    const cols=[...(link?[{h:'PDF',w:14,k:'link',v:()=>t('bk_open'),link}]:[]),{h:t('doc_num'),w:19,v:d=>d.number||'',link},{h:t('doc_date'),w:13,k:'date',v:d=>d.date},...(tp==='receipt'?[]:[{h:t('doc_due'),w:13,k:'date',v:d=>d.due}]),
+      {h:t('client_name_col'),w:30,v:d=>d.clientName||''},{h:t('phone'),w:18,v:d=>d.clientPhone?ltr+d.clientPhone:''},{h:t('col_status'),w:14,k:'st',v:d=>effStatus(d)},
+      {id:'ht',h:t('ht'),w:15,k:'num',v:d=>rd(calcTotal(d)-taxOf(d),cu(d))},{id:'tax',h:t('tax_lbl'),w:13,k:'num',v:d=>rd(taxOf(d),cu(d))},{id:'ttc',h:t('ttc'),w:16,k:'num',b:1,v:d=>rd(calcTotal(d),cu(d))},
+      ...(inv?[{id:'paid',h:t('bk_paid'),w:15,k:'num',v:d=>rd(done(d),cu(d))},{id:'rest',h:t('bk_rest'),w:15,k:'num',v:d=>rd(rest(d),cu(d))}]:[]),{id:'cur',h:t('currency_lbl'),w:11,k:'mid',v:cu}];
+    by.push([tp,rows,table(t(TYPE_NAV[tp]),cols,rows,{sum:1,live:inv})]);});
+  // clients: one line per client and currency, amounts from invoices that are not drafts
+  const cm={};[...docs].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(d=>{const n=(d.clientName||'').trim();if(!n)return;const k=n.toLowerCase()+'|'+cu(d),c=cm[k]||(cm[k]={name:n,currency:cu(d),n:0,inv:0,paid:0,rest:0});
+    c.n++;['Phone','Email','Address','Ice'].forEach(f=>{if(d['client'+f])c[f]=d['client'+f];});c.last=d.date||c.last;
+    if(d.type==='invoice'&&(d.status||'draft')!=='draft'){c.inv+=calcTotal(d);c.paid+=done(d);c.rest+=rest(d);}});
+  const cl=Object.values(cm).sort((a,b)=>b.inv-a.inv||a.name.localeCompare(b.name));let clS=null,liS=null;
+  if(cl.length)clS=table(t('nav_clients'),[{h:t('client_name_col'),w:30,v:c=>c.name},{h:t('phone'),w:18,v:c=>c.Phone?ltr+c.Phone:''},{h:t('email'),w:28,v:c=>c.Email||''},{h:t('address'),w:32,v:c=>c.Address||''},{h:clientIdLbl(),w:20,v:c=>c.Ice?ltr+c.Ice:''},
+    {h:t('kpi_docs'),w:12,k:'num',nosum:1,fmt:()=>'0',v:c=>c.n},{id:'ttc',h:t('rep_invoiced'),w:18,k:'num',b:1,v:c=>rd(c.inv,c.currency)},{id:'paid',h:t('bk_paid'),w:15,k:'num',v:c=>rd(c.paid,c.currency)},{id:'rest',h:t('bk_rest'),w:15,k:'num',v:c=>rd(c.rest,c.currency)},{id:'cur',h:t('currency_lbl'),w:11,k:'mid',v:cu},{h:t('cli_last'),w:14,k:'date',v:c=>c.last}],cl,{sum:1,unit:' '});
+  const li=sorted.flatMap(d=>(d.items||[]).filter(i=>(i.desc||'').trim()||+i.price).map(i=>({d,i,currency:cu(d)})));
+  if(li.length)liS=table(t('bk_lines'),[{h:t('doc_num'),w:19,v:x=>x.d.number||'',link:link?x=>link(x.d):null},{h:t('doc_type'),w:16,v:x=>t(x.d.type)},{h:t('doc_date'),w:13,k:'date',v:x=>x.d.date},{h:t('client_name_col'),w:26,v:x=>x.d.clientName||''},{h:t('item_desc'),w:44,wrap:1,v:x=>x.i.desc||''},
+    {h:t('item_qty'),w:10,k:'num',fmt:()=>'General',v:x=>+x.i.qty||0},{h:t('item_unit'),w:10,v:x=>x.i.unit||''},{h:t('item_price'),w:15,k:'num',v:x=>+x.i.price||0},{h:t('disc_lbl')+' %',w:10,k:'num',fmt:()=>'0.##',v:x=>+x.i.disc||0},{h:t('item_tax'),w:9,k:'num',fmt:()=>'0.##',v:x=>+x.i.tax||0},{h:t('ht'),w:16,k:'num',b:1,v:x=>rd(lineNet(x.i),x.currency)},{h:t('currency_lbl'),w:11,k:'mid',v:cu}],li,{unit:' '});
+  // summary
+  const C=[],L=[],hts={1:32,2:18},P=S.profile,bd={bottom:['thin',LN]};
+  C.push([[P.company||'Billpad',T1]],[[[P.phone&&ltr+P.phone,P.email].filter(Boolean).join('  ·  ')||'Billpad',T2]],[[`${t('bk_made')} ${ltr}${today().split('-').reverse().join('/')}${sub?'  ·  '+t('rep_year')+' '+sub:''}`,T2]],[]);
+  C.push([[t('bk_what'),H],[t('kpi_docs'),HF],[t('ttc'),HF],[t('bk_paid'),HF],[t('bk_rest'),HF],[t('currency_lbl'),HC]]);hts[5]=26;
+  const line=(name,sh,n,tot,k)=>{const R=C.length+1,f=(x)=>x?[x.v,st.get({bd,al:{h:far},fmt:fm(k),font:{b:1}}),x.ref]:['',st.get({bd})];
+    C.push([[name,st.get({bd,font:{b:1,sz:11,c:'1D4ED8'},al:{h:near}})],[n,st.get({bd,al:{h:far},fmt:'0'})],f(tot&&tot.ttc),f(tot&&tot.paid),f(tot&&tot.rest),[k||'',st.get({bd,al:{h:'center'}})]]);hts[R]=24;L.push({ref:'A'+R,loc:q(sh.name)+'!A1'});};
+  by.forEach(([tp,rows,sh])=>Object.keys(sh.tot).forEach(k=>line(t(TYPE_NAV[tp]),sh,rows.filter(d=>cu(d)===k).length,sh.tot[k],k)));
+  if(clS)line(t('nav_clients'),clS,cl.length);if(liS)line(t('bk_lines'),liS,li.length);
+  C.push([]);[t('bk_tip1'),link?t(sub?'bk_tip3':'bk_tip2'):'',t('bk_tip4')].filter(Boolean).forEach(x=>C.push([[x,T2]]));
+  sheets.unshift({name:home,cells:C,links:L,hts,cols:[34,14,20,18,18,12],home:1});
+  // xml
+  const HD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/',files=[];
+  const ce=(ref,x)=>{const[v,si,f]=x;if(f)return`<c r="${ref}" s="${si}"><f>${xe(f)}</f><v>${+v||0}</v></c>`;if(v==null||v==='')return`<c r="${ref}" s="${si}"/>`;return typeof v==='number'?`<c r="${ref}" s="${si}"><v>${v}</v></c>`:`<c r="${ref}" s="${si}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;};
+  sheets.forEach((sh,n)=>{const ext=sh.links.filter(l=>l.url);
+    files.push({name:`xl/worksheets/sheet${n+1}.xml`,data:`${HD}<worksheet xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheetPr><tabColor rgb="FF${sh.home?'0F172A':B}"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"${rtl?' rightToLeft="1"':''}${n?'':' tabSelected="1"'} workbookViewId="0">${sh.freeze?`<pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${sh.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sh.cells.map((c,i)=>`<row r="${i+1}"${sh.hts[i+1]?` ht="${sh.hts[i+1]}" customHeight="1"`:''}>${c.map((x,j)=>x?ce(col(j)+(i+1),x):'').join('')}</row>`).join('')}</sheetData>${sh.filter?`<autoFilter ref="${sh.filter}"/>`:''}${sh.links.length?`<hyperlinks>${sh.links.map(l=>l.url?`<hyperlink ref="${l.ref}" r:id="rId${ext.indexOf(l)+1}"/>`:`<hyperlink ref="${l.ref}" location="${xe(l.loc)}" display=""/>`).join('')}</hyperlinks>`:''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`});
+    if(ext.length)files.push({name:`xl/worksheets/_rels/sheet${n+1}.xml.rels`,data:`${HD}<Relationships xmlns="${NS}package/2006/relationships">${ext.map((l,i)=>`<Relationship Id="rId${i+1}" Type="${NS}officeDocument/2006/relationships/hyperlink" Target="${xe(l.url)}" TargetMode="External"/>`).join('')}</Relationships>`});});
+  files.unshift({name:'[Content_Types].xml',data:`${HD}<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((x,n)=>`<Override PartName="/xl/worksheets/sheet${n+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`},
+    {name:'_rels/.rels',data:`${HD}<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml',data:`${HD}<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((x,n)=>`<sheet name="${xe(x.name)}" sheetId="${n+1}" r:id="rId${n+1}"/>`).join('')}</sheets><definedNames>${sheets.map((x,n)=>x.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${n}" hidden="1">${xe(q(x.name))}!${x.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName>`:'').join('')}${sheets.map((x,n)=>x.freeze?`<definedName name="_xlnm.Print_Titles" localSheetId="${n}">${xe(q(x.name))}!$4:$4</definedName>`:'').join('')}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:`${HD}<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((x,n)=>`<Relationship Id="rId${n+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${n+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:st.xml()});
+  return zipFiles(files);
+}
+
+// ── PDF file made on the device: the same page as the preview, cut between lines ──
+function a4Css(){
+  const out=[];for(const sh of document.styleSheets){let l;try{l=sh.cssRules;}catch(e){continue;}for(const x of l)if(x.selectorText&&(/\.a4/.test(x.selectorText)||x.selectorText==='*'))out.push(x.cssText);}
+  return out.join('\n');
+}
+let _a4css='';
+async function pdfFile(d){
+  _a4css=_a4css||a4Css();const W=794,PH=1123,K=2,prev=S.currentDoc;S.currentDoc=d;let h;try{h=renderA4();}finally{S.currentDoc=prev;}
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0;width:794px;pointer-events:none';box.innerHTML=h;document.body.appendChild(box);
+  try{
+    const a=box.firstElementChild;a.style.boxShadow='none';a.style.borderRadius='0';
+    await Promise.all([...a.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+    // where a page may end: never inside a line, a total, a signature
+    const top=a.getBoundingClientRect().top,rng=e=>{const b=e.getBoundingClientRect();return[b.top-top,b.bottom-top];};
+    const solid=[...a.querySelectorAll('tr,.a4-hdr,.a4-parties,.a4-tots,.a4-words,.a4-bank,.a4-sigs,.a4-foot,.a4-notes')].map(rng),tall=Math.ceil(a.getBoundingClientRect().height),cuts=[0];
+    while(tall-cuts.at(-1)>PH+1){const from=cuts.at(-1),max=from+PH-(cuts.length>1?90:50);let y=max;for(let i=0;i<60;i++){const hit=solid.find(([x,z])=>x<y-0.5&&z>y+0.5&&z-x<PH/2);if(!hit)break;y=hit[0];}cuts.push(y>from+200?y:max);}
+    const css=`<style xmlns="http://www.w3.org/1999/xhtml">${xe(_a4css).replace(/&quot;/g,'"')}\n.a4{--blue:${getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#2563eb'}}</style>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${tall}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${css}${new XMLSerializer().serializeToString(a).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}</div></foreignObject></svg>`;
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const c=document.createElement('canvas');c.width=W*K;c.height=PH*K;const x=c.getContext('2d'),pages=[];
+    // Safari draws the pictures of the page only from the second time
+    if(a.querySelector('img')&&/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){x.drawImage(im,0,0);await new Promise(z=>setTimeout(z,120));}
+    for(let i=0;i<cuts.length;i++){const from=cuts[i],end=i+1<cuts.length?cuts[i+1]:tall,pad=i?40:0;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(0,pad*K,c.width,Math.min(end-from,PH-pad)*K);x.clip();x.drawImage(im,0,(pad-from)*K,W*K,tall*K);x.restore();
+      pages.push(b64bytes(c.toDataURL('image/jpeg',.93)));}
+    return pdfOf(pages,W*K,PH*K,d.number||'');
+  }finally{box.remove();}
+}
+function pdfOf(pages,w,h,title){
+  const enc=new TextEncoder(),parts=[],off=[];let n=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);n+=b.length;},obj=(i,...x)=>{off[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n');};
+  const hex=[...('\uFEFF'+title)].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  put('%PDF-1.4\n');put(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>4+i*3+' 0 R').join(' ')}]>>`);obj(3,`<</Title<${hex}>/Producer(Billpad)>>`);
+  pages.forEach((b,i)=>{const o=4+i*3,q='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(o,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${o+2} 0 R>>>>/Contents ${o+1} 0 R>>`);obj(o+1,`<</Length ${q.length}>>stream\n${q}\nendstream`);
+    obj(o+2,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`,b,'\nendstream');});
+  const at=n,N=3+pages.length*3;put(`xref\n0 ${N+1}\n0000000000 65535 f \n${Array.from({length:N},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${N+1}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${at}\n%%EOF`);
+  const u=new Uint8Array(n);let i=0;parts.forEach(b=>{u.set(b,i);i+=b.length;});return u;
+}
+// A link of the Excel file (?pdf=...) opens Billpad and gives the PDF at once
+let _pdfWant=(()=>{const m=/[?&]pdf=([^&]+)/.exec(location.search);if(!m)return'';try{history.replaceState(null,'',location.pathname);}catch(e){}try{return decodeURIComponent(m[1]);}catch(e){return'';}})();
+async function givePdf(last){
+  if(!_pdfWant)return;const d=S.docs.find(x=>String(x.id)===_pdfWant);
+  if(!d){if(last){_pdfWant='';toast(t('bk_none'),6000);}return;}
+  _pdfWant='';try{await dlBlob(await pdfFile(d),fileBase(d)+'.pdf','application/pdf');toast(t('dl_ready'));}catch(e){console.warn('pdf',e&&e.message);pdfDoc(d.id);}
+}
+Object.assign(T.en,{bk_sum:'Summary',bk_open:'Open PDF',bk_total:'Total',bk_paid:'Paid',bk_rest:'Still owed',bk_lines:'Lines',bk_made:'Made on',bk_what:'Content',bk_all:'All my documents (Excel + PDF)',bk_none:'This document is not in this account.',bk_pdf:'Making the PDF files',
+bk_tip1:'Click a name in this list to go to its sheet.',bk_tip2:'To open the PDF files: first extract the zip file, and keep this Excel file next to the PDF folder.',bk_tip3:'The PDF links open Billpad and download the document. You must be signed in.',bk_tip4:'Draft invoices are listed but not counted in the totals.'});
+Object.assign(T.fr,{bk_sum:'Résumé',bk_open:'Ouvrir PDF',bk_total:'Total',bk_paid:'Payé',bk_rest:'Reste à payer',bk_lines:'Lignes',bk_made:'Créé le',bk_what:'Contenu',bk_all:'Tous mes documents (Excel + PDF)',bk_none:'Ce document n’est pas dans ce compte.',bk_pdf:'Création des fichiers PDF',
+bk_tip1:'Cliquez sur un nom de cette liste pour ouvrir sa feuille.',bk_tip2:'Pour ouvrir les PDF : extrayez d’abord le fichier zip et gardez ce fichier Excel à côté du dossier PDF.',bk_tip3:'Les liens PDF ouvrent Billpad et téléchargent le document. Vous devez être connecté.',bk_tip4:'Les factures en brouillon sont dans la liste, mais pas dans les totaux.'});
+Object.assign(T.ar,{bk_sum:'الملخص',bk_open:'فتح PDF',bk_total:'المجموع',bk_paid:'المدفوع',bk_rest:'الباقي',bk_lines:'البنود',bk_made:'تاريخ الإنشاء',bk_what:'المحتوى',bk_all:'كل مستنداتي (Excel + PDF)',bk_none:'هذا المستند غير موجود في هذا الحساب.',bk_pdf:'تجهيز ملفات PDF',
+bk_tip1:'اضغط على أي اسم في هذه اللائحة للذهاب إلى صفحته.',bk_tip2:'لفتح ملفات PDF: استخرج الملف المضغوط أولاً، واترك ملف Excel هذا بجانب مجلد PDF.',bk_tip3:'روابط PDF تفتح Billpad وتحمّل المستند مباشرة. يجب أن تكون داخل حسابك.',bk_tip4:'الفواتير المسودة موجودة في اللائحة ولا تدخل في المجاميع.'});
 
 // ── DOCX ──
 function buildDocx(d){
@@ -2806,6 +2934,7 @@ function launchApp(){
   applyLang();
   updateSidebar();
   navigate('dashboard');
+  if(_pdfWant){givePdf();setTimeout(()=>givePdf(true),9000);}
 }
 
 function applyLang(){
@@ -3221,6 +3350,7 @@ function renderSettings(){
   <div class="scard"><h3>${t('settings_data')}</h3>
     <p class="data-p">${t('data_p')}</p>${cloudOn()?`<div class="data-last">${cloudChip()}</div>`:''}
     <div class="data-btns">
+      <button class="btn btn-ghost" onclick="saveAll(this)">${ic('dl',15)}<span>${t('bk_all')}</span></button>
       <button class="btn btn-ghost" onclick="exportBackup()">${ic('dl',15)}<span>${t('menu_backup')} (.billpad)</span></button>
       <button class="btn btn-ghost" onclick="document.getElementById('imp').click()">${ic('up',15)}<span>${t('menu_restore')}</span></button>
       <input type="file" id="imp" accept=".billpad,.faturapro,application/json" style="display:none" onchange="importBackup(this)">
@@ -3411,9 +3541,9 @@ Object.assign(T.fr,{ov_h:'Votre accès a pris fin le',ov_h2:'Votre accès a pris
 Object.assign(T.fr,{cl_p:'Entrez votre e-mail et votre mot de passe.',cl_pass:'Mot de passe',cl_pass_new:'Mot de passe (8 caractères ou plus)',cl_show:'Afficher',cl_hide:'Masquer',cl_up:'Créer un compte gratuit',cl_up_h:'Créez votre compte gratuit',cl_up_p:'Gratuit jusqu’à 3 clients. Sans carte bancaire.',cl_have:'J’ai déjà un compte',cl_forgot:'Mot de passe oublié ?',cl_forgot_p:'Entrez votre e-mail. Nous vous envoyons un code pour choisir un nouveau mot de passe.',cl_pw_h:'Choisissez votre mot de passe',cl_pw_p:'Pour le compte',cl_pw_go:'Enregistrer et ouvrir',cl_bad_pass:'E-mail ou mot de passe incorrect. Si vous n’avez jamais choisi de mot de passe, utilisez « Mot de passe oublié ? ».',cl_weak:'Choisissez un mot de passe de 8 caractères ou plus.',cl_exists:'Cet e-mail a déjà un compte. Connectez-vous.',cl_no_acc:'Aucun compte avec cet e-mail. Créez un compte gratuit.',cl_no_h:'Ce compte est suspendu',cl_no_p:'Vous êtes connecté, mais cet e-mail ne peut pas être utilisé pour le moment :',ov_p:'Vous pouvez toujours ouvrir, envoyer et télécharger tous vos documents. Pour en créer ou les modifier, renouvelez.',ov_soon_p:'Après cette date, vous pourrez toujours ouvrir et télécharger tous vos documents.',pl_free:'Formule gratuite',pl_cli:'clients',pl_free_p:'Passez à une formule payante quand vous avez besoin de plus de clients.',pl_see:'Voir les formules',pl_h:'La formule gratuite inclut 3 clients',pl_p:'Pour ajouter un nouveau client, choisissez une formule. Clients illimités, et vos documents restent tels quels.',pl_over_h:'Vous avez plus de 3 clients',pl_over_p:'La formule gratuite inclut 3 clients. Vous pouvez ouvrir, envoyer, télécharger et supprimer vos documents. Pour en créer ou les modifier, choisissez une formule.',pl_year:'Annuel',pl_month:'Mensuel',pl_py:'par an',pl_pm:'par mois',pl_save:'Vous économisez',pl_soon:'Le paiement ouvre bientôt.'});
 Object.assign(T.ar,{ov_h:'انتهت مدة حسابك في',ov_h2:'انتهت مدة حسابك',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد حسابك.',ov_soon:'تنتهي مدة حسابك في',ov_soon_p:'لا يتجدد تلقائياً. بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',ov_until:'حسابك صالح حتى',ov_chip:'للقراءة فقط',ov_t:'انتهت مدة حسابك. جدّده لإنشاء المستندات أو تعديلها.',ov_none:'لا توجد مستندات في هذا الحساب. جدّد حسابك للبدء.'});
 Object.assign(T.ar,{cl_p:'اكتب بريدك الإلكتروني وكلمة السر.',cl_pass:'كلمة السر',cl_pass_new:'كلمة السر (8 أحرف أو أكثر)',cl_show:'إظهار',cl_hide:'إخفاء',cl_up:'إنشاء حساب مجاني',cl_up_h:'أنشئ حسابك المجاني',cl_up_p:'مجاني حتى 3 عملاء. بدون بطاقة بنكية.',cl_have:'عندي حساب',cl_forgot:'نسيت كلمة السر؟',cl_forgot_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً لاختيار كلمة سر جديدة.',cl_pw_h:'اختر كلمة السر',cl_pw_p:'للحساب',cl_pw_go:'احفظ وافتح',cl_bad_pass:'البريد أو كلمة السر غير صحيحة. إذا لم تختر كلمة سر من قبل، استعمل «نسيت كلمة السر؟».',cl_weak:'اختر كلمة سر من 8 أحرف أو أكثر.',cl_exists:'هذا البريد له حساب. ادخل بكلمة السر.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حساباً مجانياً.',cl_no_h:'هذا الحساب متوقف',cl_no_p:'دخلت إلى حسابك، لكن لا يمكن استعمال هذا البريد حالياً:',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد اشتراكك.',ov_soon_p:'بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',pl_free:'الخطة المجانية',pl_cli:'عملاء',pl_free_p:'اختر خطة مدفوعة عندما تحتاج إلى عملاء أكثر.',pl_see:'شاهد الخطط',pl_h:'الخطة المجانية تشمل 3 عملاء',pl_p:'لإضافة عميل جديد، اختر خطة. عملاء بلا حد، ومستنداتك تبقى كما هي.',pl_over_h:'لديك أكثر من 3 عملاء',pl_over_p:'الخطة المجانية تشمل 3 عملاء. يمكنك فتح مستنداتك وإرسالها وتنزيلها وحذفها. لإنشائها أو تعديلها، اختر خطة.',pl_year:'سنوي',pl_month:'شهري',pl_py:'في السنة',pl_pm:'في الشهر',pl_save:'توفّر',pl_soon:'الدفع يفتح قريباً.'});
-Object.assign(T.en,{tr_name:'Trial',tr_left:'left:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'You are on the waiting list',tr_wait_p:'All the places are taken for now. We will write to you when your place opens:'});
-Object.assign(T.fr,{tr_name:'Essai',tr_left:'il vous reste',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Vous êtes sur la liste d’attente',tr_wait_p:'Toutes les places sont prises pour le moment. Nous vous écrirons quand la vôtre s’ouvrira :'});
-Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'أنت في لائحة الانتظار',tr_wait_p:'كل الأماكن ممتلئة حالياً. سنكتب إليك عندما يفتح مكانك:'});
+Object.assign(T.en,{tr_name:'Free trial',tr_left:'Left:',tr_len:'Length:',tr_first:'First person:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'You are on the waiting list',tr_wait_p:'All the places are taken for now. We will write to you when your place opens:'});
+Object.assign(T.fr,{tr_name:'Essai gratuit',tr_left:'Il reste',tr_len:'Durée :',tr_first:'Reste, 1re personne :',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Vous êtes sur la liste d’attente',tr_wait_p:'Toutes les places sont prises pour le moment. Nous vous écrirons quand la vôtre s’ouvrira :'});
+Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_len:'المدة:',tr_first:'باقي لأول شخص',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'أنت في لائحة الانتظار',tr_wait_p:'كل الأماكن ممتلئة حالياً. سنكتب إليك عندما يفتح مكانك:'});
 Object.assign(T.en,{ed_fill:'Fill in',ed_prev:'Preview',tr_free:'100% free for 14 days. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place until payment opens.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
 ad_nav:'Testers',ad_left:'Days left:',ad_p:'Each person has 14 free days, counted from the first opening. You can go above 5.',ad_invite:'Invite',ad_none:'Nobody yet. Write an email and select Invite.',ad_wait:'Waiting list',ad_code:'Code not entered',ad_invited:'Invited, not opened yet',ad_ended:'Trial ended',ad_paid:'Subscribed',ad_stopped:'Stopped',ad_trial:'Trial',ad_docs:'Documents:',ad_last:'Last use:',ad_wants:'Wants:',ad_more:'Add 7 days',ad_year:'Subscribed: year',ad_month:'Subscribed: month',ad_stop:'Stop',ad_start:'Open again',ad_del:'Delete',ad_copy:'Copy the invitation',ad_copied:'Invitation copied',ad_ok:'Done',ad_twice:'This email is already in the list.',ad_full:'The 5 places are taken. Add one more person?',ad_del_q:'Delete this person, the account and all the documents in it? This cannot be undone.',ad_pay_q:'Open a paid subscription for this person? Do it only after you received the payment.',ad_see:'See what a tester sees',ad_see1:'First day',ad_see2:'Last days',ad_see3:'End of the trial',ad_look:'This is only a view. Nothing is saved.',ad_back:'Back to my account',ad_msg:'Hello, you are one of the people chosen to try Billpad, free for 14 days.\n\n1. Open: {link}\n2. Create your account with this email: {mail}\n3. We send you a code. If you do not see it, look in Spam.\n\nYour 14 days start when you open your account.'});
 Object.assign(T.fr,{ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'100 % gratuit pendant 14 jours. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place jusqu’à l’ouverture du paiement.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
@@ -3594,25 +3724,38 @@ const leftTxt=n=>(S.lang==='ar'&&n<3?'':`<bdi>${n}</bdi> `)+dayTxt(n);
 function trialBar(){
   const el=document.getElementById('trial-bar'),i=trialInfo(),nav=document.getElementById('nav-testers');
   const adm=cloudOn()&&(owner()||{}).admin;if(nav)nav.style.display=adm?'':'none';
-  // the owner sees how many of the 5 places are used
-  if(el&&adm&&!i){
+  const nb=document.getElementById('nb-testers');if(nb)nb.textContent=_testers?_testers.filter(x=>x.trial).length+' / 5':'';
+  if(!el)return;
+  const pill=(n,all,word,go)=>`<button type="button" class="tr-pill${n<=3?' last':''}" onclick="${go}"><span class="lg">${esc(t('tr_name'))}</span><i class="tr-prog"><i style="width:${Math.round(Math.min(1,n/all)*100)}%"></i></i><span class="tr-w">${esc(word)}</span> <b>${leftTxt(n)}</b></button>`;
+  // the owner sees the days of the tester who ends first, or the full 14 days while nobody has started
+  if(adm&&!i){
     if(!_testers&&!_tAsk){_tAsk=true;loadTesters(true).then(trialBar);}
-    el.innerHTML=_testers?`<button type="button" class="tr-pill" onclick="navigate('testers')"><span>${esc(t('ad_nav'))}</span> <b><bdi>${_testers.filter(x=>x.trial).length} / 5</bdi></b></button>`:'';return;
+    if(_testers){const l=_testers.filter(x=>x.state==='trial').map(x=>Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)));el.innerHTML=l.length?pill(Math.min(...l),14,t('tr_first'),"navigate('testers')"):pill(14,14,t('tr_len'),"navigate('testers')");}
+    else el.innerHTML='';return;
   }
-  if(el)el.innerHTML=i?`<button type="button" class="tr-pill${i.n<=3?' last':''}" onclick="upSheet()"><span>${esc(t('tr_name'))}</span> · <span class="lg">${esc(t('tr_left'))} </span><b>${leftTxt(i.n)}</b></button>`:'';
+  el.innerHTML=i?pill(i.n,i.days,t('tr_left'),'upSheet()'):'';
 }
-// Everything in one file: each document in Excel, and the Billpad backup
+// Everything in one file: one organized Excel, a folder with the PDF of every document, and the Billpad backup
 async function saveAll(b){
-  const docs=S.docs.filter(d=>!d.demo);if(!docs.length){toast(t('tr_empty'));return;}
-  if(b)b.disabled=true;
+  const docs=realDocs(S.docs);if(!docs.length){toast(t('tr_empty'));return;}
+  const lb=b&&b.innerHTML;if(b)b.disabled=true;
   try{
-    const used={},files=[];
-    for(const d of docs){let n=fileBase(d).replace(/[\\/:*?"<>|]/g,'-');if(used[n]){used[n]++;n+=' ('+used[n]+')';}else used[n]=1;files.push({name:n+'.xlsx',data:new Uint8Array(await buildXlsx(d).arrayBuffer())});}
+    const used=new Set(),files=[],path={},dir={invoice:'Invoices',quote:'Quotes',po:'Purchase-orders',receipt:'Receipts'};
+    if(S.lang==='fr')Object.assign(dir,{invoice:'Factures',quote:'Devis',po:'Bons-de-commande',receipt:'Recus'});
+    const list=[...docs].sort(byRecent);
+    for(let i=0;i<list.length;i++){
+      const d=list[i];if(b&&i%2===0){b.textContent=`${t('bk_pdf')} ${i+1} / ${list.length}`;await new Promise(z=>setTimeout(z));}
+      // plain letters only, so that the links of the Excel file work everywhere
+      const base=`PDF/${dir[d.type]||'Documents'}/${(d.number||'document').normalize('NFD').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^[-.]+|[-.]+$/g,'')||'document'}`;let n=base,k=2;while(used.has(n.toLowerCase()))n=base+'_'+k++;used.add(n.toLowerCase());
+      try{files.push({name:path[d.id]=n+'.pdf',data:await pdfFile(d)});}
+      catch(e){console.warn('pdf',e&&e.message);files.push({name:path[d.id]=n+'.xlsx',data:new Uint8Array(await buildXlsx(d).arrayBuffer())});}
+    }
+    files.unshift({name:`Billpad_${today()}.xlsx`,data:new Uint8Array(await buildBook(docs,d=>path[d.id]).arrayBuffer())});
     S.profile.lastBackup=new Date().toISOString();save();
-    files.push({name:`billpad_backup_${today()}.billpad`,data:JSON.stringify({profile:S.profile,docs,clients:S.clients,v:'9.3'})});
+    files.push({name:`Backup/billpad_backup_${today()}.billpad`,data:JSON.stringify({profile:S.profile,docs,clients:S.clients,v:'9.3'})});
     await dlBlob(zipFiles(files),`Billpad_${today()}.zip`,'application/zip');toast(t('dl_ready'));
   }catch(e){console.warn('save all',e&&e.message);toast(t('cl_err'));}
-  if(b)b.disabled=false;
+  if(b){b.innerHTML=lb;b.disabled=false;}
 }
 async function wantPlan(p){
   if(!(owner()||{}).trial){toast(t('ad_look'));return;}
@@ -3864,6 +4007,7 @@ async function doSync(o){
     if(changed)save();
     writeBase(b);
   }finally{_applying=false;}
+  if(appOpen())givePdf();
   if(changed&&appOpen()&&!document.getElementById('screen-app').classList.contains('hidden'))refreshView();
   const twice=added.find(d=>S.docs.some(x=>x!==d&&x.type===d.type&&(x.number||'')&&x.number===d.number));
   if(twice)toast(t('cl_twice')+' '+twice.number,9000);
