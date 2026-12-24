@@ -685,7 +685,7 @@ body.rtl .ch-tip{direction:rtl}
 .set-hint{font-size:11.5px;color:var(--gray-400);margin-top:10px}
 .set-lbl{font-size:12px;color:var(--gray-500);margin-bottom:8px;font-weight:600}
 .data-btns{display:flex;flex-direction:column;gap:8px}
-.data-btns .btn{justify-content:flex-start;gap:10px;width:100%;padding:10px 12px}
+.data-btns .btn{justify-content:flex-start;gap:10px;width:100%;white-space:normal;text-align:start;padding:10px 12px}
 .btn svg{flex-shrink:0}
 /* responsive */
 @media(max-width:1200px){.dash{grid-template-columns:minmax(0,1fr)}.dash-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}}
@@ -885,7 +885,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       <div class="cc-wrap" id="cc-wrap">
         <div class="cc-trigger" id="cc-trigger" onclick="toggleCC()">
           <span id="cc-flag"></span>
-          <span class="cc-placeholder" id="cc-placeholder" data-tp="search_placeholder">Search for a country...</span>
+          <span class="cc-placeholder" id="cc-placeholder" data-t="search_placeholder">Search for a country...</span>
           <span class="cc-selected-name hidden" id="cc-sel-name"></span>
           <span class="cc-selected-cur hidden" id="cc-sel-cur"></span>
           <svg class="cc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -939,7 +939,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
           <label><span data-t="phone">Phone</span> <span class="req">*</span></label>
           <div class="phone-wrap">
             <svg class="phone-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.47 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l1.62-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <input id="s-phone" type="tel" placeholder="e.g. +212 6 12 34 56 78">
+            <input id="s-phone" type="tel" placeholder="+212 6 12 34 56 78">
           </div>
         </div>
       </div>
@@ -2495,12 +2495,14 @@ function waMsg(d,kind){
   const late=daysLate(d);
   const L=S.lang;
   if(kind==='remind'){
-    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
-    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
-    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
+    // part of the money is already in: ask for the rest, not for the full amount
+    const rest=partOf(d)>0?`${sym} ${fmt(owedOf(d))}`:'';
+    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن ${rest?`المبلغ المتبقي من الفاتورة رقم ${d.number} هو ${rest}، و`:`الفاتورة رقم ${d.number} بمبلغ ${amt} `}كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
+    if(L==='fr')return `Bonjour ${client},\nPetit rappel : ${rest?`il reste ${rest} à régler sur la facture n° ${d.number}, qui était à régler le ${d.due}`:`la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}`}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
+    return `Hello ${client},\nA friendly reminder that ${rest?`${rest} is still to be paid on invoice no. ${d.number}, which was due on ${d.due}`:`invoice no. ${d.number} for ${amt} was due on ${d.due}`}${late>0?` (${daysTxt(late)} ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
   if(L==='ar')return `السلام عليكم ${client}،\nتجدون ${t(d.type)} رقم ${d.number} بتاريخ ${d.date}.\nالمبلغ الإجمالي: ${amt}${d.due&&d.type==='invoice'?`\nتاريخ الاستحقاق: ${d.due}`:''}\n${bank?`\nمعلومات الدفع:\n${bank}\n`:''}\nشكراً لكم،\n${seller}`;
-  if(L==='fr')return `Bonjour ${client},\nVeuillez trouver ${type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
+  if(L==='fr')return `Bonjour ${client},\nVeuillez trouver ${{quote:'le devis',invoice:'la facture',po:'le bon de commande',receipt:'le reçu'}[d.type]||type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
   return `Hello ${client},\nPlease find ${type} no. ${d.number} dated ${d.date}.\nTotal amount: ${amt}${d.due&&d.type==='invoice'?`\nDue date: ${d.due}`:''}\n${bank?`\nPayment details:\n${bank}\n`:''}\nThank you,\n${seller}`;
 }
 function waOpen(phone,msg){
@@ -3647,7 +3649,7 @@ function clearLocal(){
   S._gone=true;
   Object.keys(localStorage).forEach(k=>{if((k.startsWith('fp_v7_')&&!k.startsWith(STASH))||k===DEMO_PREV)localStorage.removeItem(k);});
 }
-function emptyState(){S.profile={lang:S.lang};S.docs=[];S.clients=[];S.currentDoc=null;S.country=null;SEEN={};DEL=new Set();KNOWN=new Set();S._gone=false;}
+function resetAccount(){S.profile={lang:S.lang};S.docs=[];S.clients=[];S.currentDoc=null;S.country=null;SEEN={};DEL=new Set();KNOWN=new Set();S._gone=false;}
 
 // ── Sign-in screen ──
 function loginView(step,err){
@@ -3930,7 +3932,7 @@ async function entered(ses){
   if(o&&o.id!==u.id){
     // another account used this device: keep its unsent work aside for it, never mix
     if(unsent().length){const x={};[LSK.profile,LSK.docs,LSK.clients,'fp_v7_img',DELK,BASEK].forEach(k=>{x[k]=localStorage.getItem(k);});localStorage.setItem(STASH+o.id,JSON.stringify(x));}
-    const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);emptyState();
+    const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);resetAccount();
   }else if(!o&&S.docs.some(d=>!d.demo)){loginView('local');return;}
   await openAccount(u);
 }
@@ -3938,7 +3940,7 @@ async function keepLocal(yes){
   loginBusy(true);
   try{
     const{data}=await SB.auth.getUser();if(!data.user)throw new Error('network');
-    if(!yes){await exportBackup();const s=localStorage.getItem(AUTHK);clearLocal();localStorage.setItem(AUTHK,s);emptyState();}
+    if(!yes){await exportBackup();const s=localStorage.getItem(AUTHK);clearLocal();localStorage.setItem(AUTHK,s);resetAccount();}
     await openAccount(data.user);
   }catch(e){loginView('net');}
 }
