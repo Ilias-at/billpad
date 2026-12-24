@@ -498,7 +498,8 @@ body.rtl .cc-search-wrap input{padding:8px 34px 8px 12px}
 .tb-ic:hover,.tb-dd.open .tb-ic{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .tb-badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .menu-btn{display:none}
-.tb-new{height:40px;border-radius:12px;padding:0 14px}
+.tb-new{height:40px;border-radius:12px;padding:0 14px;flex-shrink:0}
+.nav-adm{margin-top:12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700}
 .tb-avatar{display:flex;align-items:center;gap:8px;height:42px;padding:0 8px 0 4px;padding-inline:4px 8px;border:1.5px solid transparent;border-radius:12px;background:none;cursor:pointer;color:var(--gray-500);font-family:inherit}
 .tb-avatar:hover,.tb-dd.open .tb-avatar{background:var(--gray-50);border-color:var(--gray-200)}
 .tb-avatar .user-avi{width:32px;height:32px;font-size:11px}
@@ -836,7 +837,9 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
 @media(max-width:1250px){.tr-pill .lg,.tr-prog,.tb-name{display:none}.tt{flex:1 1 auto;min-width:150px;overflow:hidden;flex-direction:column;align-items:flex-start;gap:1px}.tt .topbar-title{max-width:100%;line-height:1.3}.tr-pill{flex-shrink:0;padding:3px 11px;font-size:12.5px;gap:5px;box-shadow:none}.tr-pill b{font-size:13.5px}}
 @media(max-width:560px){.tt{flex:1;overflow:hidden;flex-direction:column;align-items:flex-start;gap:1px}.tt .topbar-title{max-width:100%;line-height:1.3}.tr-pill{padding:3px 10px;font-size:12px;gap:5px;box-shadow:none}.tr-pill b{font-size:13px}.tr-pill .lg,.tr-prog{display:none}#lang-dd .chev,#avatar-dd .tb-avatar>svg{display:none}#lang-dd .lang-dd-btn{padding:0 10px}.ad-act{width:100%}}
 @media(max-width:560px){.app-main:has(.pc-editor) .tb-new{display:none}}
-@media(max-width:400px){#lang-dd{display:none}}
+@media(max-width:400px){.topbar{gap:6px;padding-inline:10px}.topbar .tb-ic,.topbar .tb-new{width:38px;height:38px;padding:0}.topbar .tb-new svg{flex-shrink:0}.topbar .tb-avatar{padding:0}}
+@media(max-width:480px){.lang-dd-btn .gl{display:none}.lang-dd-btn::after{content:attr(data-c);font-size:15px;font-weight:800;color:var(--blue)}}
+@media(max-width:350px){#notif-dd{display:none}}
 @media(max-width:360px){.ed-form .fg2{grid-template-columns:1fr}.ed-actions .act-wa{flex:0 0 56px;padding:0}.ed-actions .act-wa .sm{display:none}}
 </style>
 </head>
@@ -998,6 +1001,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       </div>
     </div>
     <div class="sidebar-flex">
+      <div class="nav-item nav-adm" id="nav-testers" style="display:none" onclick="location.href='admin.html'"><i data-ic="users"></i><span dir="ltr">Admin</span><span class="nav-badge" dir="ltr" id="nb-testers"></span></div>
       <div class="nav-section-title" data-t="nav_main">Main</div>
       <div class="nav-item active" data-nav="dashboard" onclick="navigate('dashboard')"><i data-ic="grid"></i><span data-t="nav_dashboard">Dashboard</span></div>
       <div class="nav-section-title" data-t="nav_docs">Documents</div>
@@ -1009,7 +1013,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       <div class="nav-item" data-nav="clients" onclick="navigate('clients')"><i data-ic="users"></i><span data-t="nav_clients">Clients</span></div>
       <div class="nav-item" data-nav="reports" onclick="navigate('reports')"><i data-ic="chart"></i><span data-t="nav_reports">Reports</span></div>
       <div class="nav-item" data-nav="settings" onclick="navigate('settings')"><i data-ic="gear"></i><span data-t="nav_settings">Settings</span></div>
-      <div class="nav-item" id="nav-testers" data-nav="testers" style="display:none" onclick="navigate('testers')"><i data-ic="users"></i><span data-t="ad_nav">Testers</span><span class="nav-badge" dir="ltr" id="nb-testers"></span></div>
     </div>
     <div class="sidebar-user" onclick="openProfileEdit()" title="Business profile">
       <div class="user-avi" id="user-avi">IL</div>
@@ -2610,7 +2613,7 @@ function renderOwed(owed){
 }
 const LANG_NAMES={ar:{ar:'العربية',en:'Arabic',fr:'Arabe'},en:{ar:'الإنجليزية',en:'English',fr:'Anglais'},fr:{ar:'الفرنسية',en:'French',fr:'Français'}};
 function updateLangDD(){
-  const cur=document.getElementById('lang-dd-cur');if(cur)cur.textContent=LANG_NAMES[S.lang][S.lang];
+  const cur=document.getElementById('lang-dd-cur');if(cur){cur.textContent=LANG_NAMES[S.lang][S.lang];cur.parentNode.dataset.c=S.lang==='ar'?'ع':S.lang.toUpperCase();cur.parentNode.setAttribute('aria-label',cur.textContent);}
   const menu=document.getElementById('lang-dd-menu');if(!menu)return;
   menu.innerHTML=['ar','fr','en'].map(l=>{
     const nat=LANG_NAMES[l][l],sub=LANG_NAMES[l][S.lang];
@@ -3052,7 +3055,7 @@ function navigate(page){
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.nav===key));
   const ptEl=document.getElementById('page-title');
   const f=S.filter||'all';
-  const titles={dashboard:t('nav_dashboard'),docs:f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]),clients:t('clients_title'),reports:t('reports_title'),settings:t('settings_title'),testers:t('ad_nav'),
+  const titles={dashboard:t('nav_dashboard'),docs:f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]),clients:t('clients_title'),reports:t('reports_title'),settings:t('settings_title'),
     editor:S.currentDoc?`${t(S.currentDoc.type)} ${S.currentDoc.number||''}`:''};
   if(ptEl)ptEl.textContent=titles[page]||'';
   renderPage(page);
@@ -3068,7 +3071,6 @@ function renderPage(page){
   else if(page==='clients'){el.innerHTML=renderClients();if(S.cliQ)filterClients(S.cliQ);}
   else if(page==='reports')el.innerHTML=renderReports();
   else if(page==='settings'){el.innerHTML=renderSettings();refreshProfileSig();}
-  else if(page==='testers')el.innerHTML=renderTesters();
   lockPage();trialBar();updateNotif();
 }
 
@@ -3609,7 +3611,7 @@ function toast(msg,ms=2500){const el=document.getElementById('toast');el.textCon
 const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m'};
 const OWN='fp_v7_owner',BASEK='fp_v7_base',AUTHK='fp_v7_auth',STASH='fp_v7_stash_',GRACE=30*864e5;
 const LOCAL_ONLY=['lastBackup','backupSnooze'];
-let SB=null,_run=null,_again=false,_applying=false,_cloudT=null,_cloudState='',_mail='',_pw='',_way='',_step='',_resendAt=0,_resendT=null;
+let SB=null,_run=null,_again=false,_applying=false,_cloudT=null,_cloudState='',_mail='',_pw='',_way='',_step='',_resendAt=0,_resendT=null,_okd='';
 Object.assign(T.en,{cl_h:'Sign in to Billpad',cl_p:'Enter your email. We send you a code, no password needed.',cl_mail:'Email',cl_send:'Send me the code',cl_code_h:'Enter the code',cl_code_p:'We sent a code to',cl_code:'Code',cl_in:'Sign in',cl_other:'Use another email',cl_again:'Send a new code',cl_wait:'New code in',cl_bad_mail:'Check the email address.',cl_bad_code:'This code is wrong or expired. Check it or ask for a new one.',cl_many:'Too many tries. Wait a minute, then try again.',cl_net:'No connection. Check your internet, then try again.',cl_srv:'We cannot send the code right now. The problem is on our side, not your connection. Try again in a few minutes.',cl_err:'Something went wrong. Try again.',cl_no_h:'No access for this email yet',cl_no_p:'You are signed in with this email, but it has no active access:',cl_no_h2:'If you paid with another email, use that one.',cl_retry:'Try again',cl_load:'Opening your account...',cl_loc_h:'Documents found on this device',cl_loc_p:'Documents saved here before you signed in:',cl_loc_q:'Do you want to add them to your account?',cl_loc_yes:'Add them to my account',cl_loc_no:'No, save them in a backup file',cl_ok:'Saved in your account',cl_busy:'Saving to your account...',cl_off:'Saved here. Will be sent when you are connected.',cl_err_s:'Saved here, but some documents could not be sent.',cl_out:'Sign out',cl_out_q:'Sign out? Your documents stay in your account and leave this device.',cl_out_lose:'Some changes are not in your account yet. If you sign out now, they are lost. Sign out anyway?',cl_twice:'Two documents have the same number. Change one of them:',cl_data:'Your documents are saved in your account. Sign in on any device to find them.'});
 Object.assign(T.fr,{cl_h:'Connexion à Billpad',cl_p:'Entrez votre e-mail. Nous vous envoyons un code, sans mot de passe.',cl_mail:'E-mail',cl_send:'Recevoir le code',cl_code_h:'Entrez le code',cl_code_p:'Nous avons envoyé un code à',cl_code:'Code',cl_in:'Se connecter',cl_other:'Utiliser un autre e-mail',cl_again:'Renvoyer un code',cl_wait:'Nouveau code dans',cl_bad_mail:'Vérifiez l’adresse e-mail.',cl_bad_code:'Ce code est faux ou expiré. Vérifiez-le ou demandez-en un nouveau.',cl_many:'Trop d’essais. Attendez une minute, puis réessayez.',cl_net:'Pas de connexion. Vérifiez votre internet, puis réessayez.',cl_srv:'Impossible d’envoyer le code pour le moment. Le problème vient de chez nous, pas de votre connexion. Réessayez dans quelques minutes.',cl_err:'Un problème est survenu. Réessayez.',cl_no_h:'Pas encore d’accès pour cet e-mail',cl_no_p:'Vous êtes connecté avec cet e-mail, mais il n’a pas d’accès actif :',cl_no_h2:'Si vous avez payé avec un autre e-mail, utilisez celui-là.',cl_retry:'Réessayer',cl_load:'Ouverture de votre compte...',cl_loc_h:'Documents trouvés sur cet appareil',cl_loc_p:'Documents enregistrés ici avant votre connexion :',cl_loc_q:'Voulez-vous les ajouter à votre compte ?',cl_loc_yes:'Les ajouter à mon compte',cl_loc_no:'Non, les garder dans un fichier de sauvegarde',cl_ok:'Enregistré dans votre compte',cl_busy:'Enregistrement dans votre compte...',cl_off:'Enregistré ici. L’envoi se fera dès que vous serez connecté.',cl_err_s:'Enregistré ici, mais certains documents n’ont pas pu être envoyés.',cl_out:'Se déconnecter',cl_out_q:'Se déconnecter ? Vos documents restent dans votre compte et quittent cet appareil.',cl_out_lose:'Des changements ne sont pas encore dans votre compte. Si vous vous déconnectez maintenant, ils sont perdus. Continuer ?',cl_twice:'Deux documents ont le même numéro. Changez l’un des deux :',cl_data:'Vos documents sont enregistrés dans votre compte. Connectez-vous sur n’importe quel appareil pour les retrouver.'});
 Object.assign(T.ar,{cl_h:'الدخول إلى Billpad',cl_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً، بدون كلمة سر.',cl_mail:'البريد الإلكتروني',cl_send:'أرسل لي الرمز',cl_code_h:'اكتب الرمز',cl_code_p:'أرسلنا رمزاً إلى',cl_code:'الرمز',cl_in:'دخول',cl_other:'استعمال بريد آخر',cl_again:'إرسال رمز جديد',cl_wait:'رمز جديد بعد',cl_bad_mail:'تحقق من البريد الإلكتروني.',cl_bad_code:'هذا الرمز خاطئ أو انتهت صلاحيته. تحقق منه أو اطلب رمزاً جديداً.',cl_many:'محاولات كثيرة. انتظر دقيقة ثم حاول من جديد.',cl_net:'لا يوجد اتصال. تحقق من الإنترنت ثم حاول من جديد.',cl_srv:'لم نتمكن من إرسال الرمز الآن. المشكلة عندنا وليست في اتصالك. حاول بعد بضع دقائق.',cl_err:'حدث مشكل. حاول من جديد.',cl_no_h:'لا يوجد اشتراك مفعّل لهذا البريد',cl_no_p:'دخلت بهذا البريد، لكنه غير مفعّل بعد:',cl_no_h2:'إذا دفعت ببريد آخر، فاستعمل ذلك البريد.',cl_retry:'حاول من جديد',cl_load:'جارٍ فتح حسابك...',cl_loc_h:'وجدنا مستندات على هذا الجهاز',cl_loc_p:'عدد المستندات المحفوظة هنا قبل الدخول:',cl_loc_q:'هل تريد إضافتها إلى حسابك؟',cl_loc_yes:'أضفها إلى حسابي',cl_loc_no:'لا، احفظها في ملف نسخة احتياطية',cl_ok:'محفوظ في حسابك',cl_busy:'جارٍ الحفظ في حسابك...',cl_off:'محفوظ هنا، وسيُرسل إلى حسابك عند عودة الاتصال.',cl_err_s:'محفوظ هنا، لكن تعذر إرسال بعض المستندات.',cl_out:'تسجيل الخروج',cl_out_q:'تسجيل الخروج؟ تبقى مستنداتك في حسابك وتُحذف من هذا الجهاز.',cl_out_lose:'بعض التغييرات لم تصل إلى حسابك بعد. إذا خرجت الآن ستضيع. هل تريد الخروج؟',cl_twice:'مستندان يحملان نفس الرقم. غيّر أحدهما:',cl_data:'مستنداتك محفوظة في حسابك. ادخل من أي جهاز لتجدها.'});
@@ -3619,9 +3621,9 @@ Object.assign(T.fr,{ov_h:'Votre accès a pris fin le',ov_h2:'Votre accès a pris
 Object.assign(T.fr,{cl_p:'Entrez votre e-mail et votre mot de passe.',cl_pass:'Mot de passe',cl_pass_new:'Mot de passe (8 caractères ou plus)',cl_show:'Afficher',cl_hide:'Masquer',cl_up:'Créer un compte gratuit',cl_up_h:'Créez votre compte gratuit',cl_up_p:'Gratuit jusqu’à 3 clients. Sans carte bancaire.',cl_have:'J’ai déjà un compte',cl_forgot:'Mot de passe oublié ?',cl_forgot_p:'Entrez votre e-mail. Nous vous envoyons un code pour choisir un nouveau mot de passe.',cl_pw_h:'Choisissez votre mot de passe',cl_pw_p:'Pour le compte',cl_pw_go:'Enregistrer et ouvrir',cl_bad_pass:'E-mail ou mot de passe incorrect. Si vous n’avez jamais choisi de mot de passe, utilisez « Mot de passe oublié ? ».',cl_weak:'Choisissez un mot de passe de 8 caractères ou plus.',cl_exists:'Cet e-mail a déjà un compte. Connectez-vous.',cl_no_acc:'Aucun compte avec cet e-mail. Créez un compte gratuit.',cl_no_h:'Ce compte est suspendu',cl_no_p:'Vous êtes connecté, mais cet e-mail ne peut pas être utilisé pour le moment :',ov_p:'Vous pouvez toujours ouvrir, envoyer et télécharger tous vos documents. Pour en créer ou les modifier, renouvelez.',ov_soon_p:'Après cette date, vous pourrez toujours ouvrir et télécharger tous vos documents.',pl_free:'Formule gratuite',pl_cli:'clients',pl_free_p:'Passez à une formule payante quand vous avez besoin de plus de clients.',pl_see:'Voir les formules',pl_h:'La formule gratuite inclut 3 clients',pl_p:'Pour ajouter un nouveau client, choisissez une formule. Clients illimités, et vos documents restent tels quels.',pl_over_h:'Vous avez plus de 3 clients',pl_over_p:'La formule gratuite inclut 3 clients. Vous pouvez ouvrir, envoyer, télécharger et supprimer vos documents. Pour en créer ou les modifier, choisissez une formule.',pl_year:'Annuel',pl_month:'Mensuel',pl_py:'par an',pl_pm:'par mois',pl_save:'Vous économisez',pl_soon:'Le paiement ouvre bientôt.'});
 Object.assign(T.ar,{ov_h:'انتهت مدة حسابك في',ov_h2:'انتهت مدة حسابك',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد حسابك.',ov_soon:'تنتهي مدة حسابك في',ov_soon_p:'لا يتجدد تلقائياً. بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',ov_until:'حسابك صالح حتى',ov_chip:'للقراءة فقط',ov_t:'انتهت مدة حسابك. جدّده لإنشاء المستندات أو تعديلها.',ov_none:'لا توجد مستندات في هذا الحساب. جدّد حسابك للبدء.'});
 Object.assign(T.ar,{cl_p:'اكتب بريدك الإلكتروني وكلمة السر.',cl_pass:'كلمة السر',cl_pass_new:'كلمة السر (8 أحرف أو أكثر)',cl_show:'إظهار',cl_hide:'إخفاء',cl_up:'إنشاء حساب مجاني',cl_up_h:'أنشئ حسابك المجاني',cl_up_p:'مجاني حتى 3 عملاء. بدون بطاقة بنكية.',cl_have:'عندي حساب',cl_forgot:'نسيت كلمة السر؟',cl_forgot_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً لاختيار كلمة سر جديدة.',cl_pw_h:'اختر كلمة السر',cl_pw_p:'للحساب',cl_pw_go:'احفظ وافتح',cl_bad_pass:'البريد أو كلمة السر غير صحيحة. إذا لم تختر كلمة سر من قبل، استعمل «نسيت كلمة السر؟».',cl_weak:'اختر كلمة سر من 8 أحرف أو أكثر.',cl_exists:'هذا البريد له حساب. ادخل بكلمة السر.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حساباً مجانياً.',cl_no_h:'هذا الحساب متوقف',cl_no_p:'دخلت إلى حسابك، لكن لا يمكن استعمال هذا البريد حالياً:',ov_p:'ما زال بإمكانك فتح كل مستنداتك وإرسالها وتنزيلها. لإنشاء مستندات أو تعديلها، جدّد اشتراكك.',ov_soon_p:'بعد هذا التاريخ، يبقى بإمكانك فتح كل مستنداتك وتنزيلها.',pl_free:'الخطة المجانية',pl_cli:'عملاء',pl_free_p:'اختر خطة مدفوعة عندما تحتاج إلى عملاء أكثر.',pl_see:'شاهد الخطط',pl_h:'الخطة المجانية تشمل 3 عملاء',pl_p:'لإضافة عميل جديد، اختر خطة. عملاء بلا حد، ومستنداتك تبقى كما هي.',pl_over_h:'لديك أكثر من 3 عملاء',pl_over_p:'الخطة المجانية تشمل 3 عملاء. يمكنك فتح مستنداتك وإرسالها وتنزيلها وحذفها. لإنشائها أو تعديلها، اختر خطة.',pl_year:'سنوي',pl_month:'شهري',pl_py:'في السنة',pl_pm:'في الشهر',pl_save:'توفّر',pl_soon:'الدفع يفتح قريباً.'});
-Object.assign(T.en,{tr_name:'Free trial',tr_left:'Left:',tr_len:'Length:',tr_first:'First person:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'You are on the waiting list',tr_wait_p:'All the places are taken for now. We will write to you when your place opens:'});
-Object.assign(T.fr,{tr_name:'Essai gratuit',tr_left:'Il reste',tr_len:'Durée :',tr_first:'Reste, 1re personne :',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Vous êtes sur la liste d’attente',tr_wait_p:'Toutes les places sont prises pour le moment. Nous vous écrirons quand la vôtre s’ouvrira :'});
-Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_len:'المدة:',tr_first:'باقي لأول شخص',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'أنت في لائحة الانتظار',tr_wait_p:'كل الأماكن ممتلئة حالياً. سنكتب إليك عندما يفتح مكانك:'});
+Object.assign(T.en,{tr_name:'Free trial',tr_left:'Left:',tr_len:'Length:',tr_first:'First person:',tr_one:'You are one of the 5 people chosen to try Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account, the same email and the same password. All your documents stay in place.',tr_pick:'Choose the plan you want. You pay nothing now: we write to you when payment opens.',tr_thanks:'Thank you, your choice is saved. We will write to you by email when payment opens.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'Not allowed yet',tr_wait_p:'This email has not been accepted yet. Your request has reached us, and we will write to you if it is accepted:'});
+Object.assign(T.fr,{tr_name:'Essai gratuit',tr_left:'Il reste',tr_len:'Durée :',tr_first:'Reste, 1re personne :',tr_one:'Vous faites partie des 5 personnes choisies pour essayer Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte, le même e-mail et le même mot de passe. Tous vos documents restent en place.',tr_pick:'Choisissez la formule qui vous convient. Vous ne payez rien maintenant : nous vous écrirons à l’ouverture du paiement.',tr_thanks:'Merci, votre choix est enregistré. Nous vous écrirons par e-mail à l’ouverture du paiement.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Accès non autorisé pour le moment',tr_wait_p:'Cet e-mail n’a pas encore été accepté. Votre demande nous est parvenue, nous vous écrirons si elle est acceptée :'});
+Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_len:'المدة:',tr_first:'باقي لأول شخص',tr_one:'أنت من 5 أشخاص اخترناهم لتجربة Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس البريد ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_pick:'اختر الخطة التي تناسبك. لن تدفع شيئاً الآن: سنكتب إليك عندما يفتح الدفع.',tr_thanks:'شكراً، سجلنا اختيارك. سنكتب إليك في بريدك عندما يفتح الدفع.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'الدخول ممنوع حالياً',tr_wait_p:'لم تتم الموافقة على هذا البريد بعد. وصلنا طلبك، وسنكتب إليك إذا تم قبوله:'});
 Object.assign(T.en,{ed_fill:'Fill in',ed_prev:'Preview',tr_free:'100% free for 14 days. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place until payment opens.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
 ad_nav:'Testers',ad_left:'Days left:',ad_p:'Each person has 14 free days, counted from the first opening. You can go above 5.',ad_invite:'Invite',ad_none:'Nobody yet. Write an email and select Invite.',ad_wait:'Waiting list',ad_code:'Code not entered',ad_invited:'Invited, not opened yet',ad_ended:'Trial ended',ad_paid:'Subscribed',ad_stopped:'Stopped',ad_trial:'Trial',ad_docs:'Documents:',ad_last:'Last use:',ad_wants:'Wants:',ad_more:'Add 7 days',ad_year:'Subscribed: year',ad_month:'Subscribed: month',ad_stop:'Stop',ad_start:'Open again',ad_del:'Delete',ad_copy:'Copy the invitation',ad_copied:'Invitation copied',ad_ok:'Done',ad_twice:'This email is already in the list.',ad_full:'The 5 places are taken. Add one more person?',ad_del_q:'Delete this person, the account and all the documents in it? This cannot be undone.',ad_pay_q:'Open a paid subscription for this person? Do it only after you received the payment.',ad_see:'See what a tester sees',ad_see1:'First day',ad_see2:'Last days',ad_see3:'End of the trial',ad_look:'This is only a view. Nothing is saved.',ad_back:'Back to my account',ad_msg:'Hello, you are one of the people chosen to try Billpad, free for 14 days.\n\n1. Open: {link}\n2. Create your account with this email: {mail}\n3. We send you a code. If you do not see it, look in Spam.\n\nYour 14 days start when you open your account.'});
 Object.assign(T.fr,{ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'100 % gratuit pendant 14 jours. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place jusqu’à l’ouverture du paiement.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
@@ -3631,9 +3633,9 @@ ad_nav:'المجرّبون',ad_left:'باقي له',ad_p:'لكل شخص 14 يو�
 // Same switch as private.invite_only() on the server. false = the free plan is open to everyone. Here it changes words only.
 const INVITE=true;
 if(INVITE){
-  Object.assign(T.en,{cl_up:'Create my account',cl_up_h:'Create your account',cl_up_p:'Billpad is open to a few chosen people for now. Use the email you sent us. Without an invitation, you join the waiting list.',cl_no_acc:'No account with this email. Create your account first.'});
-  Object.assign(T.fr,{cl_up:'Créer mon compte',cl_up_h:'Créez votre compte',cl_up_p:'Billpad est ouvert à quelques personnes choisies pour le moment. Utilisez l’e-mail que vous nous avez envoyé. Sans invitation, vous rejoignez la liste d’attente.',cl_no_acc:'Aucun compte avec cet e-mail. Créez d’abord votre compte.'});
-  Object.assign(T.ar,{cl_up:'إنشاء حسابي',cl_up_h:'أنشئ حسابك',cl_up_p:'Billpad مفتوح حالياً لعدد قليل من الأشخاص. استعمل البريد الذي أرسلته لنا. بدون دعوة، تدخل إلى لائحة الانتظار.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حسابك أولاً.'});
+  Object.assign(T.en,{cl_up:'Create my account',cl_up_h:'Create your account',cl_up_p:'Billpad is open to a few chosen people for now. Use the email you sent us. Without our OK, you cannot enter.',cl_up_ok:'Your email is accepted. Choose a password, then write the code we send you by email.',cl_no_acc:'No account with this email. Create your account first.'});
+  Object.assign(T.fr,{cl_up:'Créer mon compte',cl_up_h:'Créez votre compte',cl_up_p:'Billpad est ouvert à quelques personnes choisies pour le moment. Utilisez l’e-mail que vous nous avez envoyé. Sans notre accord, l’accès est refusé.',cl_up_ok:'Votre e-mail est accepté. Choisissez un mot de passe, puis saisissez le code envoyé par e-mail.',cl_no_acc:'Aucun compte avec cet e-mail. Créez d’abord votre compte.'});
+  Object.assign(T.ar,{cl_up:'إنشاء حسابي',cl_up_h:'أنشئ حسابك',cl_up_p:'Billpad مفتوح حالياً لعدد قليل من الأشخاص. استعمل البريد الذي أرسلته لنا. بدون موافقتنا، لا يمكنك الدخول.',cl_up_ok:'تم قبول بريدك. اختر كلمة سر، ثم اكتب الرمز الذي نرسله إلى بريدك.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حسابك أولاً.'});
 }
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 if(cloudOn())['ar','fr','en'].forEach(l=>{['data_p','secure_note'].forEach(k=>T[l][k]=T[l].cl_data);T[l].local_note=T[l].cl_ok;});
@@ -3661,7 +3663,7 @@ function loginView(step,err){
     load:()=>`<div class="cl-spin"></div><p role="status">${esc(t('cl_load'))}</p>`,
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
     in:()=>head('cl_h',esc(t('cl_p')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'cl_up')}${link("loginView('forgot')",'cl_forgot')}</div>`,
-    up:()=>head('cl_up_h',esc(t('cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
+    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head('cl_pw_h',`${esc(t('cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="email" autocomplete="username" value="${E}" hidden>${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
     code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("loginView(_way||'in')",'cl_other')}</div>`,
@@ -3679,7 +3681,11 @@ function loginView(step,err){
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at "create an account"
-function loginHome(err){loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
+addEventListener('hashchange',()=>{if(/^#(i=|look)/.test(location.hash))location.reload();});
+function loginHome(err){
+  const i=/^#i=(.+)$/.exec(location.hash);
+  if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;return loginView('up',err);}}
+  loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
 function loginBusy(on){const e=document.querySelector('.cl-err');if(on&&e)e.textContent='';const b=document.getElementById('cl-go');if(b){b.disabled=on;b.classList.toggle('busy',on);}}
 function loginErr(e){const x=(e&&e.code)||'';return x==='invalid_credentials'?'cl_bad_pass':x==='weak_password'?'cl_weak':x==='otp_disabled'?'cl_no_acc':e&&e.status>=500?'cl_srv':netErr(e)?'cl_net':/rate_limit/.test(x)||(e&&e.status===429)?'cl_many':/otp|token/.test(x)||(e&&e.status===403)?'cl_bad_code':/email_address|validation/.test(x)?'cl_bad_mail':'cl_err';}
@@ -3802,13 +3808,14 @@ const leftTxt=n=>(S.lang==='ar'&&n<3?'':`<bdi>${n}</bdi> `)+dayTxt(n);
 function trialBar(){
   const el=document.getElementById('trial-bar'),i=trialInfo(),nav=document.getElementById('nav-testers');
   const adm=cloudOn()&&(owner()||{}).admin;if(nav)nav.style.display=adm?'':'none';
+  const lk=/^#look(\d+)$/.exec(location.hash);if(adm&&lk&&!S._look){history.replaceState(null,'',location.pathname);setTimeout(()=>lookAs(+lk[1]),0);return;}
   const nb=document.getElementById('nb-testers');if(nb)nb.textContent=_testers?_testers.filter(x=>x.trial).length+' / 5':'';
   if(!el)return;
   const pill=(n,all,word,go)=>`<button type="button" class="tr-pill${n<=3?' last':''}" onclick="${go}"><span class="lg">${esc(t('tr_name'))}</span><i class="tr-prog"><i style="width:${Math.round(Math.min(1,n/all)*100)}%"></i></i><span class="tr-w">${esc(word)}</span> <b>${leftTxt(n)}</b></button>`;
   // the owner sees the days of the tester who ends first, or the full 14 days while nobody has started
   if(adm&&!i){
-    if(!_testers&&!_tAsk){_tAsk=true;loadTesters(true).then(trialBar);}
-    if(_testers){const l=_testers.filter(x=>x.state==='trial').map(x=>Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)));el.innerHTML=l.length?pill(Math.min(...l),14,t('tr_first'),"navigate('testers')"):pill(14,14,t('tr_len'),"navigate('testers')");}
+    if(!_testers&&!_tAsk){_tAsk=true;loadTesters().then(trialBar);}
+    if(_testers){const l=_testers.filter(x=>x.state==='trial').map(x=>Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)));el.innerHTML=l.length?pill(Math.min(...l),14,t('tr_first'),"location.href='admin.html'"):pill(14,14,t('tr_len'),"location.href='admin.html'");}
     else el.innerHTML='';return;
   }
   el.innerHTML=i?pill(i.n,i.days,t('tr_left'),'upSheet()'):'';
@@ -3883,53 +3890,10 @@ function upSheet(){
 <h3>${esc(t(k+'_h'))}</h3><p>${esc(t(k+'_p'))}</p><div class="pl-zone">${planCards()}</div></div>`;
   o.addEventListener('click',e=>{if(e.target===o)closeWASheet();});document.body.appendChild(o);
 }
-// ── Testers: the owner's page. The server checks the owner on every call, this page only shows the answer ──
+// ── Accepted people: the owner manages them in admin.html. Here only the days left are shown ──
 let _testers=null,_tAsk=false;
-function renderTesters(){
-  if(!(owner()||{}).admin)return'';
-  loadTesters();return`<div class="scard" id="ad-card" style="max-width:920px">${testersHTML()}</div>`;
-}
-async function loadTesters(quiet){
-  try{await cloudLib();const{data,error}=await SB.rpc('admin_list');if(error)throw error;_testers=data;}catch(e){if(quiet)return;_testers=_testers||[];toast(t(netErr(e)?'cl_net':'cl_err'));}
-  if(!quiet)trialBar();
-  const c=document.getElementById('ad-card');if(c){const i=document.getElementById('ad-mail'),v=i?i.value:'';c.innerHTML=testersHTML();if(v)document.getElementById('ad-mail').value=v;}
-}
-function testersHTML(){
-  const L=_testers||[],used=L.filter(x=>x.trial).length;
-  const row=(x,i)=>{
-    const left=x.until?Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)):0,
-      st=x.state==='trial'?`${esc(t('ad_left'))} ${leftTxt(left)}`:esc(t('ad_'+x.state)),
-      info=[x.docs?`${t('ad_docs')} ${x.docs}`:'',x.last_at?`${t('ad_last')} ${fmtDate(ymd(new Date(x.last_at)))}`:'',x.wants?`${t('ad_wants')} ${t(x.wants==='year'?'pl_year':'pl_month')}`:'',x.state==='paid'&&x.until?`${t('ov_until')} ${fmtDate(ymd(new Date(x.until)))}`:''].filter(Boolean).map(esc).join(' · ');
-    const b=(a,k,c)=>`<button class="btn ${c||'btn-ghost'}" onclick="testerDo(${i},'${a}',this)">${esc(t(k))}</button>`;
-    const acts=x.state==='wait'||x.state==='code'?b('invite','ad_invite','btn-primary'):(x.state==='invited'?b('copy','ad_copy','btn-primary'):'')+(x.trial&&x.until?b('more','ad_more'):'')+(x.state==='trial'||x.state==='ended'||x.state==='paid'?b('year','ad_year')+b('month','ad_month'):'')+(x.state==='stopped'?b('start','ad_start'):x.state==='invited'?'':b('stop','ad_stop'));
-    return`<div class="ad-row"><div class="ad-who"><b><bdi dir="ltr">${esc(x.email)}</bdi></b><small>${info}</small></div><span class="ad-st ${esc(x.state)}">${st}</span><div class="ad-act">${acts}${b('remove','ad_del','btn-danger')}</div></div>`;};
-  return`<h3>${esc(t('ad_nav'))}</h3><div class="ad-n"><bdi>${used} / 5</bdi></div><p class="data-p">${esc(t('ad_p'))}</p>
-<form class="ad-top" onsubmit="event.preventDefault();testerAdd()"><input id="ad-mail" dir="ltr" type="email" inputmode="email" autocomplete="off" placeholder="name@email.com" aria-label="${esc(t('cl_mail'))}"><button class="btn btn-primary" type="submit">${esc(t('ad_invite'))}</button></form>
-${_testers?L.map(row).join('')||`<p class="data-p">${esc(t('ad_none'))}</p>`:`<div class="cl-spin"></div>`}
-<div class="set-lbl" style="margin-top:22px">${esc(t('ad_see'))}</div><div class="ad-act"><button class="btn btn-ghost" onclick="lookAs(14)">${esc(t('ad_see1'))}</button><button class="btn btn-ghost" onclick="lookAs(2)">${esc(t('ad_see2'))}</button><button class="btn btn-ghost" onclick="lookAs(0)">${esc(t('ad_see3'))}</button></div>`;
-}
+async function loadTesters(){try{await cloudLib();const{data,error}=await SB.rpc('admin_list');if(error)throw error;_testers=data;}catch(e){}}
 function lookAs(n){S._look=n||1;if(n)navigate('dashboard');else{_mail=owner().email;loginView('ended');}}
-function inviteText(m){return t('ad_msg').replace('{link}',location.origin+location.pathname).replace('{mail}',m);}
-async function testerCall(mail,act){const{error}=await SB.rpc('admin_set',{mail,act});if(error)throw error;}
-async function testerInvite(mail){
-  try{await testerCall(mail,'invite');}
-  catch(e){if(e.code!=='BP010')throw e;if(!confirm(t('ad_full')))return false;await testerCall(mail,'invite_extra');}
-  return true;
-}
-async function testerAdd(){
-  const i=document.getElementById('ad-mail'),m=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){toast(t('cl_bad_mail'));return;}
-  try{if(!await testerInvite(m))return;i.value='';toast(t('ad_ok'));}catch(e){toast(t(e.code==='23505'?'ad_twice':netErr(e)?'cl_net':'cl_err'));}
-  await loadTesters();
-}
-async function testerDo(i,act,b){
-  const x=_testers[i];if(!x)return;
-  if(act==='copy'){await copyText(inviteText(x.email));toast(t('ad_copied'));return;}
-  if(act==='remove'&&!confirm(t('ad_del_q')+'\n'+x.email+(x.docs?'\n'+t('ad_docs')+' '+x.docs:'')))return;
-  if((act==='year'||act==='month')&&!confirm(t('ad_pay_q')+'\n'+x.email))return;
-  b.disabled=true;
-  try{if(act==='invite'){if(await testerInvite(x.email))toast(t('ad_ok'));}else{await testerCall(x.email,act);toast(t('ad_ok'));}}catch(e){toast(t(netErr(e)?'cl_net':'cl_err'));}
-  await loadTesters();
-}
 function applyOver(){
   const v=isOver();if(v===!!S._ro)return;
   if(v&&S.page==='editor')return; // never lock a document while it is being written

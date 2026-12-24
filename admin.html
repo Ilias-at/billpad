@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Billpad Admin</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#eaf0ff}
+button,input,a,summary{font-family:inherit}button{cursor:pointer}[hidden]{display:none!important}
+header{background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo img{width:36px;height:36px;border-radius:9px}.logo em{font-style:normal;background:#2563eb;border-radius:8px;padding:2px 10px;font-size:14px}
+nav{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}nav button{border:0;background:none;color:#fff;font-size:15px;font-weight:700;min-height:40px;padding:0 12px;border-radius:9px}nav .on{background:#fff;color:#1d4ed8}
+main{max-width:680px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(15,23,42,.07)}
+h1{font-size:22px;line-height:1.35;margin:0 0 6px}h2{font-size:18px;margin:0}p{margin:0 0 12px;color:#475569}
+label{display:block;font-weight:700;margin:10px 0 6px}input{width:100%;min-height:52px;font-size:17px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a}input:focus{outline:0;border-color:#2563eb}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;font-size:15px;font-weight:700;text-decoration:none}
+.b.go{background:#2563eb;border-color:#2563eb;color:#fff}.b.wa{background:#128c4a;border-color:#128c4a;color:#fff}.b.no{color:#b91c1c;border-color:#fecaca;background:#fff5f5}.b.big{width:100%;min-height:54px;font-size:17px;margin-top:14px}.b:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.cnt{font-weight:800;color:#1d4ed8;font-size:18px}
+.done{background:#ecfdf3;border:2px solid #22a45d}.done h1{color:#0f6b3a}
+.row{border-top:1px solid #e2e8f0;padding:14px 0 4px}.who{font-weight:800;overflow-wrap:anywhere}.inf{color:#64748b;font-size:14px}.st{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;background:#e7efff;color:#1d4ed8;margin:4px 0}.st.trial,.st.paid{background:#dcfce7;color:#166534}.st.ended,.st.stopped{background:#fee2e2;color:#991b1b}.st.wait,.st.code{background:#fef3c7;color:#92400e}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}details{margin:0 0 8px}summary{cursor:pointer;color:#475569;font-weight:700;font-size:14px;padding:8px 0}
+.err{color:#b91c1c;font-weight:700;min-height:26px;margin-top:8px}.empty{color:#64748b;padding:12px 0 0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:12px;padding:12px 20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.on{opacity:1}
+</style></head><body>
+<header><div class="logo" dir="ltr"><img src="icons/icon-192.png" alt=""><span>Billpad</span><em>Admin</em></div><nav aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button></nav></header>
+<main id="m"></main><div id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script>
+<script>
+// The owner's place. This page only shows answers: the server checks the owner on every call (admin_list, admin_set).
+const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m'};
+const T={
+ar:{in_h:'دخول المسؤول',in_p:'هذا المكان لصاحب Billpad فقط.',mail:'البريد الإلكتروني',pass:'كلمة السر',in:'دخول',bad:'البريد أو كلمة السر غير صحيحة.',net:'لا يوجد اتصال. حاول من جديد.',err:'لم ينجح الأمر. حاول من جديد.',no_h:'ممنوع الدخول',no_p:'هذا المكان خاص بالمسؤول.',app:'افتح التطبيق',retry:'حاول من جديد',
+add_h:'اقبل شخصاً جديداً',add_p:'اكتب بريده، ثم اضغط على قبول.',ok:'قبول',refuse:'رفض',badmail:'اكتب بريداً صحيحاً.',twice:'هذا البريد مقبول من قبل.',full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',
+done_h:'تم قبول',done_p:'الآن أرسل له رابطه. لن ينفع هذا الرابط أي شخص آخر.',wa:'أرسل الرابط في WhatsApp',copy:'نسخ الرسالة',copied:'تم النسخ',close:'إغلاق',
+rq_h:'طلبات تنتظر جوابك',rq_0:'لا توجد طلبات.',pp_h:'الأشخاص المقبولون',pp_0:'لم تقبل أحداً بعد.',
+wait:'ينتظر موافقتك',code:'لم يكتب الرمز بعد',invited:'مقبول، لم يدخل بعد',trial:'مفتوح، باقي له',ended:'انتهت التجربة',paid:'مشترك',stopped:'موقوف',docs:'المستندات:',last:'آخر استعمال:',until:'إلى غاية',wants:'يريد:',w_year:'سنة',w_month:'شهر',
+stop:'إيقاف',start:'فتح من جديد',more:'زيادة 7 أيام',other:'المزيد',month:'دفع شهراً',year:'دفع سنة',remove:'حذف',rm_q:'حذف هذا الشخص وكل مستنداته؟ لا يمكن التراجع.',rf_q:'رفض هذا الشخص؟',pay_q:'هل وصلك الدفع؟',yes:'تم',look:'شاهد ما يراه الشخص',l14:'أول يوم',l2:'آخر الأيام',l0:'نهاية التجربة',
+day:n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً',
+msg:'مرحباً، تم قبولك لتجربة Billpad مجاناً لمدة 14 يوماً.\n\nهذا رابطك:\n{link}\n\nسجّل بهذا البريد فقط: {mail}\nسيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.'},
+fr:{in_h:'Accès responsable',in_p:'Cet espace est réservé au propriétaire de Billpad.',mail:'E-mail',pass:'Mot de passe',in:'Entrer',bad:'E-mail ou mot de passe incorrect.',net:'Pas de connexion. Réessayez.',err:'Cela n’a pas fonctionné. Réessayez.',no_h:'Accès refusé',no_p:'Cet espace est réservé au responsable.',app:'Ouvrir l’application',retry:'Réessayer',
+add_h:'Accepter une personne',add_p:'Écrivez son e-mail, puis choisissez Accepter.',ok:'Accepter',refuse:'Refuser',badmail:'Écrivez un e-mail correct.',twice:'Cet e-mail est déjà accepté.',full:'Les 5 places sont prises. Ajouter une personne de plus ?',
+done_h:'Accepté :',done_p:'Envoyez-lui maintenant son lien. Il ne marche pour personne d’autre.',wa:'Envoyer le lien sur WhatsApp',copy:'Copier le message',copied:'Copié',close:'Fermer',
+rq_h:'Demandes en attente',rq_0:'Aucune demande.',pp_h:'Personnes acceptées',pp_0:'Vous n’avez encore accepté personne.',
+wait:'Attend votre accord',code:'Code pas encore saisi',invited:'Accepté, pas encore entré',trial:'Ouvert, il reste',ended:'Essai terminé',paid:'Abonné',stopped:'Suspendu',docs:'Documents :',last:'Dernière utilisation :',until:'jusqu’au',wants:'Souhaite :',w_year:'un an',w_month:'un mois',
+stop:'Suspendre',start:'Rouvrir',more:'Ajouter 7 jours',other:'Plus',month:'A payé un mois',year:'A payé un an',remove:'Supprimer',rm_q:'Supprimer cette personne et tous ses documents ? C’est définitif.',rf_q:'Refuser cette personne ?',pay_q:'Avez-vous bien reçu le paiement ?',yes:'C’est fait',look:'Voir ce que voit la personne',l14:'Premier jour',l2:'Derniers jours',l0:'Fin de l’essai',
+day:n=>n+(n>1?' jours':' jour'),
+msg:'Bonjour, vous êtes accepté pour essayer Billpad gratuitement pendant 14 jours.\n\nVotre lien :\n{link}\n\nInscrivez-vous avec cet e-mail uniquement : {mail}\nVous recevrez un code par e-mail. Si vous ne le voyez pas, regardez dans les spams.'},
+en:{in_h:'Owner sign in',in_p:'This place is only for the owner of Billpad.',mail:'Email',pass:'Password',in:'Enter',bad:'Wrong email or password.',net:'No connection. Try again.',err:'That did not work. Try again.',no_h:'Not allowed',no_p:'This place is only for the owner.',app:'Open the app',retry:'Try again',
+add_h:'Accept a person',add_p:'Write the email, then select Accept.',ok:'Accept',refuse:'Refuse',badmail:'Write a correct email.',twice:'This email is already accepted.',full:'The 5 places are taken. Add one more person?',
+done_h:'Accepted:',done_p:'Now send the link. It works for nobody else.',wa:'Send the link on WhatsApp',copy:'Copy the message',copied:'Copied',close:'Close',
+rq_h:'Requests waiting for you',rq_0:'No requests.',pp_h:'Accepted people',pp_0:'You have not accepted anyone yet.',
+wait:'Waits for your OK',code:'Code not entered yet',invited:'Accepted, not entered yet',trial:'Open, days left:',ended:'Trial ended',paid:'Subscribed',stopped:'Stopped',docs:'Documents:',last:'Last use:',until:'until',wants:'Wants:',w_year:'a year',w_month:'a month',
+stop:'Stop',start:'Open again',more:'Add 7 days',other:'More',month:'Paid a month',year:'Paid a year',remove:'Delete',rm_q:'Delete this person and all the documents? This cannot be undone.',rf_q:'Refuse this person?',pay_q:'Did you receive the payment?',yes:'Done',look:'See what the person sees',l14:'First day',l2:'Last days',l0:'End of the trial',
+day:n=>n+(n>1?' days':' day'),
+msg:'Hello, you are accepted to try Billpad free for 14 days.\n\nYour link:\n{link}\n\nSign up with this email only: {mail}\nYou will receive a code by email. If you do not see it, look in Spam.'}};
+let L=(()=>{try{const x=localStorage.getItem('billpad_admin_lang')||JSON.parse(localStorage.getItem('fp_v7_profile')||'{}').lang;return T[x]?x:'ar'}catch(e){return'ar'}})();
+let view='load',list=[],sent='',err='',typed='';
+const m=document.getElementById('m'),t=k=>T[L][k],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
+const SB=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{storageKey:'fp_v7_auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const isNet=e=>!navigator.onLine||/fetch|network|load failed/i.test(e&&e.message||'');
+const date=s=>{const d=new Date(s);return[d.getDate(),d.getMonth()+1,d.getFullYear()].map(x=>String(x).padStart(2,'0')).join('/')};
+const msgFor=mail=>t('msg').replace('{link}',new URL('./',location.href).href+'#i='+encodeURIComponent(mail)).replace('{mail}',mail);
+function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
+const send=mail=>`<a class="b wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgFor(mail))}">${esc(t('wa'))}</a><button type="button" class="b" data-a="copy" data-m="${esc(mail)}">${esc(t('copy'))}</button>`;
+function row(x){
+  const b=(a,k,c)=>`<button type="button" class="b ${c||''}" data-a="${a}" data-m="${esc(x.email)}">${esc(t(k))}</button>`,s=x.state;
+  const st=s==='trial'?`${t('trial')} ${t('day')(Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)))}`:s==='paid'&&x.until?`${t('paid')} ${t('until')} ${date(x.until)}`:t(s);
+  const inf=[x.docs?`${t('docs')} ${x.docs}`:'',x.last_at?`${t('last')} ${date(x.last_at)}`:'',x.wants?`${t('wants')} ${t('w_'+x.wants)}`:''].filter(Boolean).join(' · ');
+  const ask=s==='wait'||s==='code';
+  return`<div class="row"><div class="who"><bdi dir="ltr">${esc(x.email)}</bdi></div><span class="st ${esc(s)}">${esc(st)}</span>${inf?`<div class="inf">${esc(inf)}</div>`:''}<div class="acts">${ask?b('invite','ok','go')+b('refuse','refuse','no'):s==='invited'?send(x.email):s==='stopped'?b('start','start','go'):b('stop','stop','no')+(x.trial&&x.until?b('more','more'):'')}</div>${ask?'':`<details><summary>${esc(t('other'))}</summary><div class="acts">${s==='invited'?'':b('month','month')+b('year','year')}${b('remove','remove','no')}</div></details>`}</div>`}
+function draw(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L)});
+  const E=`<div class="err" role="alert">${err?esc(t(err)):''}</div>`;
+  if(view==='load'){m.innerHTML='<div class="card" aria-busy="true"><p>...</p></div>';return}
+  if(view==='in'){m.innerHTML=`<form class="card" id="f-in" novalidate><h1>${esc(t('in_h'))}</h1><p>${esc(t('in_p'))}</p><label for="mail">${esc(t('mail'))}</label><input id="mail" type="email" dir="ltr" autocomplete="username"><label for="pw">${esc(t('pass'))}</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">${E}<button class="b go big">${esc(t('in'))}</button></form>`;return}
+  if(view==='no'||view==='net'){m.innerHTML=`<div class="card"><h1>${esc(t(view==='no'?'no_h':'net'))}</h1>${view==='no'?`<p>${esc(t('no_p'))}</p><a class="b go" href="./">${esc(t('app'))}</a>`:`<button type="button" class="b go" data-a="boot">${esc(t('retry'))}</button>`}</div>`;return}
+  const ask=list.filter(x=>x.state==='wait'||x.state==='code'),yes=list.filter(x=>!ask.includes(x));
+  m.innerHTML=(sent?`<div class="card done" id="done"><h1>${esc(t('done_h'))} <bdi dir="ltr">${esc(sent)}</bdi></h1><p>${esc(t('done_p'))}</p><div class="acts">${send(sent)}<button type="button" class="b" data-a="close">${esc(t('close'))}</button></div></div>`:'')
+  +`<form class="card" id="f-add" novalidate><h1>${esc(t('add_h'))}</h1><p>${esc(t('add_p'))}</p><input id="who" type="email" inputmode="email" dir="ltr" autocomplete="off" placeholder="name@gmail.com" aria-label="${esc(t('mail'))}">${E}<button class="b go big" id="add">${esc(t('ok'))}</button></form>
+<div class="card"><div class="hd"><h2>${esc(t('rq_h'))}</h2><span class="cnt">${ask.length}</span></div>${ask.map(row).join('')||`<div class="empty">${esc(t('rq_0'))}</div>`}</div>
+<div class="card"><div class="hd"><h2>${esc(t('pp_h'))}</h2><span class="cnt" dir="ltr">${list.filter(x=>x.trial).length} / 5</span></div>${yes.map(row).join('')||`<div class="empty">${esc(t('pp_0'))}</div>`}</div>
+<div class="card"><h2>${esc(t('look'))}</h2><div class="acts"><a class="b" href="./#look14">${esc(t('l14'))}</a><a class="b" href="./#look2">${esc(t('l2'))}</a><a class="b" href="./#look0">${esc(t('l0'))}</a><a class="b go" href="./">${esc(t('app'))}</a></div></div>`;
+  $('who').value=typed;
+}
+async function reload(){const{data,error}=await SB.rpc('admin_list');if(error)throw error;list=data}
+async function boot(){
+  view='load';err='';draw();
+  try{const{data,error}=await SB.auth.getSession();if(error&&isNet(error))throw error;
+    if(!data.session){view='in';return draw()}
+    await reload();view='home';
+  }catch(e){view=e.code==='42501'?'no':isNet(e)?'net':e.status===401||/JWT/.test(e.message||'')?'in':'net'}
+  draw();
+}
+const set=async(mail,act)=>{const{error}=await SB.rpc('admin_set',{mail,act});if(error)throw error};
+async function accept(mail){
+  try{await set(mail,'invite')}
+  catch(e){if(e.code!=='BP010')throw e;if(!confirm(t('full')))return false;await set(mail,'invite_extra')}
+  sent=mail;return true;
+}
+let busy=false;
+async function run(f){
+  if(busy)return;busy=true;err='';m.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{await f()}catch(e){err=e.code==='23505'?'twice':e.code==='42501'?'':isNet(e)?'net':'err';if(e.code==='42501')view='no'}
+  busy=false;if(view==='home')await reload().catch(()=>{err=err||'net'});draw();
+}
+document.addEventListener('input',e=>{if(e.target.id==='who')typed=e.target.value});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='f-in'){const email=$('mail').value.trim().toLowerCase(),password=$('pw').value;run(async()=>{const{error}=await SB.auth.signInWithPassword({email,password});if(error){err=isNet(error)?'net':'bad';return}await boot()});return}
+  const mail=typed.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err='badmail';return draw()}
+  run(async()=>{if(await accept(mail)){typed='';scrollTo(0,0)}});
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('billpad_admin_lang',L)}catch(x){}return draw()}
+  const a=b.dataset.a,mail=b.dataset.m;if(!a)return;
+  if(a==='boot')return boot();if(a==='close'){sent='';return draw()}
+  if(a==='copy'){try{await navigator.clipboard.writeText(msgFor(mail));toast(t('copied'))}catch(x){prompt('',msgFor(mail))}return}
+  if(a==='invite')return run(async()=>{if(await accept(mail))scrollTo(0,0)});
+  const q={remove:'rm_q',refuse:'rf_q',month:'pay_q',year:'pay_q'}[a];if(q&&!confirm(t(q)+'\n'+mail))return;
+  run(async()=>{await set(mail,a==='refuse'?'remove':a);if(sent===mail)sent='';toast(t('yes'))});
+});
+boot();
+</script></body></html>
