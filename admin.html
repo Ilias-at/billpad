@@ -29,36 +29,36 @@ label{display:block;font-weight:700;margin:10px 0 6px}input{width:100%;min-heigh
 const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m'};
 const T={
 ar:{in_h:'دخول المسؤول',in_p:'هذا المكان لصاحب Billpad فقط.',mail:'البريد الإلكتروني',pass:'كلمة السر',in:'دخول',bad:'البريد أو كلمة السر غير صحيحة.',net:'لا يوجد اتصال. حاول من جديد.',err:'لم ينجح الأمر. حاول من جديد.',no_h:'ممنوع الدخول',no_p:'هذا المكان خاص بالمسؤول.',app:'افتح التطبيق',retry:'حاول من جديد',
-add_h:'اقبل شخصاً جديداً',add_p:'اكتب بريده، ثم اضغط على قبول.',ok:'قبول',refuse:'رفض',badmail:'اكتب بريداً صحيحاً.',twice:'هذا البريد مقبول من قبل.',full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',
+add_h:'اقبل شخصاً جديداً',add_p:'اكتب بريده، ثم اضغط على قبول.',ok:'قبول',refuse:'رفض',badmail:'اكتب بريداً صحيحاً.',twice:'هذا البريد مقبول من قبل.',full:'الأماكن الثلاثون ممتلئة. هل تريد إضافة شخص آخر؟',
 done_h:'تم قبول',done_p:'الآن أرسل له رابطه. لن ينفع هذا الرابط أي شخص آخر.',wa:'أرسل الرابط في WhatsApp',copy:'نسخ الرسالة',copied:'تم النسخ',close:'إغلاق',
 rq_h:'طلبات تنتظر جوابك',rq_0:'لا توجد طلبات.',pp_h:'الأشخاص المقبولون',pp_0:'لم تقبل أحداً بعد.',
 wait:'ينتظر موافقتك',code:'لم يكتب الرمز بعد',invited:'مقبول، لم يدخل بعد',trial:'مفتوح، باقي له',ended:'انتهت التجربة',paid:'مشترك',stopped:'موقوف',docs:'المستندات:',last:'آخر استعمال:',until:'إلى غاية',wants:'يريد:',w_year:'سنة',w_month:'شهر',
 stop:'إيقاف',start:'فتح من جديد',more:'زيادة 7 أيام',other:'المزيد',month:'دفع شهراً',year:'دفع سنة',remove:'حذف',rm_q:'حذف هذا الشخص وكل مستنداته؟ لا يمكن التراجع.',rf_q:'رفض هذا الشخص؟',pay_q:'هل وصلك الدفع؟',yes:'تم',look:'شاهد ما يراه الشخص',l14:'أول يوم',l2:'آخر الأيام',l0:'نهاية التجربة',
 day:n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً',
-msg:'مرحباً، تم قبولك لتجربة Billpad مجاناً لمدة 14 يوماً.\n\nهذا رابطك:\n{link}\n\nسجّل بهذا البريد فقط: {mail}\nسيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.'},
+msg:'مرحباً، تم قبولك في تجربة Billpad، 14 يوماً مجاناً.\n\nافتح رابطك:\n{link}\n\n1. شاهد الدرس القصير (7 دقائق).\n2. أنشئ حسابك بهذا البريد: {mail}\n3. تبدأ 14 يوماً من يوم إنشاء الحساب.'},
 fr:{in_h:'Accès responsable',in_p:'Cet espace est réservé au propriétaire de Billpad.',mail:'E-mail',pass:'Mot de passe',in:'Entrer',bad:'E-mail ou mot de passe incorrect.',net:'Pas de connexion. Réessayez.',err:'Cela n’a pas fonctionné. Réessayez.',no_h:'Accès refusé',no_p:'Cet espace est réservé au responsable.',app:'Ouvrir l’application',retry:'Réessayer',
-add_h:'Accepter une personne',add_p:'Écrivez son e-mail, puis choisissez Accepter.',ok:'Accepter',refuse:'Refuser',badmail:'Écrivez un e-mail correct.',twice:'Cet e-mail est déjà accepté.',full:'Les 5 places sont prises. Ajouter une personne de plus ?',
+add_h:'Accepter une personne',add_p:'Écrivez son e-mail, puis choisissez Accepter.',ok:'Accepter',refuse:'Refuser',badmail:'Écrivez un e-mail correct.',twice:'Cet e-mail est déjà accepté.',full:'Les 30 places sont prises. Ajouter une personne de plus ?',
 done_h:'Accepté :',done_p:'Envoyez-lui maintenant son lien. Il ne marche pour personne d’autre.',wa:'Envoyer le lien sur WhatsApp',copy:'Copier le message',copied:'Copié',close:'Fermer',
 rq_h:'Demandes en attente',rq_0:'Aucune demande.',pp_h:'Personnes acceptées',pp_0:'Vous n’avez encore accepté personne.',
 wait:'Attend votre accord',code:'Code pas encore saisi',invited:'Accepté, pas encore entré',trial:'Ouvert, il reste',ended:'Essai terminé',paid:'Abonné',stopped:'Suspendu',docs:'Documents :',last:'Dernière utilisation :',until:'jusqu’au',wants:'Souhaite :',w_year:'un an',w_month:'un mois',
 stop:'Suspendre',start:'Rouvrir',more:'Ajouter 7 jours',other:'Plus',month:'A payé un mois',year:'A payé un an',remove:'Supprimer',rm_q:'Supprimer cette personne et tous ses documents ? C’est définitif.',rf_q:'Refuser cette personne ?',pay_q:'Avez-vous bien reçu le paiement ?',yes:'C’est fait',look:'Voir ce que voit la personne',l14:'Premier jour',l2:'Derniers jours',l0:'Fin de l’essai',
 day:n=>n+(n>1?' jours':' jour'),
-msg:'Bonjour, vous êtes accepté pour essayer Billpad gratuitement pendant 14 jours.\n\nVotre lien :\n{link}\n\nInscrivez-vous avec cet e-mail uniquement : {mail}\nVous recevrez un code par e-mail. Si vous ne le voyez pas, regardez dans les spams.'},
+msg:'Bonjour, vous êtes accepté pour essayer Billpad, 14 jours gratuits.\n\nOuvrez votre lien :\n{link}\n\n1. Regardez la courte leçon (7 minutes, en arabe).\n2. Créez votre compte avec cet e-mail : {mail}\n3. Vos 14 jours commencent le jour où vous créez le compte.'},
 en:{in_h:'Owner sign in',in_p:'This place is only for the owner of Billpad.',mail:'Email',pass:'Password',in:'Enter',bad:'Wrong email or password.',net:'No connection. Try again.',err:'That did not work. Try again.',no_h:'Not allowed',no_p:'This place is only for the owner.',app:'Open the app',retry:'Try again',
-add_h:'Accept a person',add_p:'Write the email, then select Accept.',ok:'Accept',refuse:'Refuse',badmail:'Write a correct email.',twice:'This email is already accepted.',full:'The 5 places are taken. Add one more person?',
+add_h:'Accept a person',add_p:'Write the email, then select Accept.',ok:'Accept',refuse:'Refuse',badmail:'Write a correct email.',twice:'This email is already accepted.',full:'The 30 places are taken. Add one more person?',
 done_h:'Accepted:',done_p:'Now send the link. It works for nobody else.',wa:'Send the link on WhatsApp',copy:'Copy the message',copied:'Copied',close:'Close',
 rq_h:'Requests waiting for you',rq_0:'No requests.',pp_h:'Accepted people',pp_0:'You have not accepted anyone yet.',
 wait:'Waits for your OK',code:'Code not entered yet',invited:'Accepted, not entered yet',trial:'Open, days left:',ended:'Trial ended',paid:'Subscribed',stopped:'Stopped',docs:'Documents:',last:'Last use:',until:'until',wants:'Wants:',w_year:'a year',w_month:'a month',
 stop:'Stop',start:'Open again',more:'Add 7 days',other:'More',month:'Paid a month',year:'Paid a year',remove:'Delete',rm_q:'Delete this person and all the documents? This cannot be undone.',rf_q:'Refuse this person?',pay_q:'Did you receive the payment?',yes:'Done',look:'See what the person sees',l14:'First day',l2:'Last days',l0:'End of the trial',
 day:n=>n+(n>1?' days':' day'),
-msg:'Hello, you are accepted to try Billpad free for 14 days.\n\nYour link:\n{link}\n\nSign up with this email only: {mail}\nYou will receive a code by email. If you do not see it, look in Spam.'}};
+msg:'Hello, you are accepted to try Billpad, 14 days free.\n\nOpen your link:\n{link}\n\n1. Watch the short lesson (7 minutes, English subtitles).\n2. Create your account with this email: {mail}\n3. Your 14 days start the day you create the account.'}};
 let L=(()=>{try{const x=localStorage.getItem('billpad_admin_lang')||JSON.parse(localStorage.getItem('fp_v7_profile')||'{}').lang;return T[x]?x:'ar'}catch(e){return'ar'}})();
 let view='load',list=[],sent='',err='',typed='';
 const m=document.getElementById('m'),t=k=>T[L][k],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
 const SB=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{storageKey:'fp_v7_auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const isNet=e=>!navigator.onLine||/fetch|network|load failed/i.test(e&&e.message||'');
 const date=s=>{const d=new Date(s);return[d.getDate(),d.getMonth()+1,d.getFullYear()].map(x=>String(x).padStart(2,'0')).join('/')};
-const msgFor=mail=>t('msg').replace('{link}',new URL('./',location.href).href+'#i='+encodeURIComponent(mail)).replace('{mail}',mail);
+const msgFor=mail=>t('msg').replace('{link}',new URL('./cours/',location.href).href+'#i='+encodeURIComponent(mail)).replace('{mail}',mail);
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
 const send=mail=>`<a class="b wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgFor(mail))}">${esc(t('wa'))}</a><button type="button" class="b" data-a="copy" data-m="${esc(mail)}">${esc(t('copy'))}</button>`;
 function row(x){
@@ -77,7 +77,7 @@ function draw(){
   m.innerHTML=(sent?`<div class="card done" id="done"><h1>${esc(t('done_h'))} <bdi dir="ltr">${esc(sent)}</bdi></h1><p>${esc(t('done_p'))}</p><div class="acts">${send(sent)}<button type="button" class="b" data-a="close">${esc(t('close'))}</button></div></div>`:'')
   +`<form class="card" id="f-add" novalidate><h1>${esc(t('add_h'))}</h1><p>${esc(t('add_p'))}</p><input id="who" type="email" inputmode="email" dir="ltr" autocomplete="off" placeholder="name@gmail.com" aria-label="${esc(t('mail'))}">${E}<button class="b go big" id="add">${esc(t('ok'))}</button></form>
 <div class="card"><div class="hd"><h2>${esc(t('rq_h'))}</h2><span class="cnt">${ask.length}</span></div>${ask.map(row).join('')||`<div class="empty">${esc(t('rq_0'))}</div>`}</div>
-<div class="card"><div class="hd"><h2>${esc(t('pp_h'))}</h2><span class="cnt" dir="ltr">${list.filter(x=>x.trial).length} / 5</span></div>${yes.map(row).join('')||`<div class="empty">${esc(t('pp_0'))}</div>`}</div>
+<div class="card"><div class="hd"><h2>${esc(t('pp_h'))}</h2><span class="cnt" dir="ltr">${list.filter(x=>x.trial).length} / 30</span></div>${yes.map(row).join('')||`<div class="empty">${esc(t('pp_0'))}</div>`}</div>
 <div class="card"><h2>${esc(t('look'))}</h2><div class="acts"><a class="b" href="./#look14">${esc(t('l14'))}</a><a class="b" href="./#look2">${esc(t('l2'))}</a><a class="b" href="./#look0">${esc(t('l0'))}</a><a class="b go" href="./">${esc(t('app'))}</a></div></div>`;
   $('who').value=typed;
 }

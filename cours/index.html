@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1d4ed8"><title>Billpad: ابدأ من هنا</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:Cairo;src:url(cairo.woff2);font-weight:600 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 Cairo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;background:#eff6ff;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{background:linear-gradient(160deg,#1e40af,#2563eb);color:#fff;padding:18px 18px 92px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo img{width:36px;height:36px;border-radius:10px;border:2px solid #ffffff55}
+h1{font-size:27px;line-height:1.4;margin:14px auto 4px;max-width:560px}header p{margin:0 auto;max-width:520px;color:#dbeafe;font-size:16px}
+main{max-width:760px;margin:-72px auto 48px;padding:0 14px}.card{background:#fff;border-radius:20px;box-shadow:0 10px 34px #1e3a8a1f;padding:16px;margin-bottom:16px}
+.steps{display:flex;gap:8px;list-style:none;margin:0 0 14px;padding:0}.steps li{flex:1;text-align:center;font-size:14px;line-height:1.4;color:#64748b;font-weight:700;padding-top:10px;border-top:5px solid #dbeafe}.steps .on{color:#1d4ed8;border-color:#2563eb}.steps .ok{color:#15803d;border-color:#22c55e}
+.vid{position:relative;background:#0b1433;border-radius:14px;overflow:hidden;aspect-ratio:16/9}.vid video{width:100%;height:100%;display:block}
+.big{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b143366;color:#fff;font-weight:800;font-size:18px}.big[hidden]{display:none}
+.big i{width:78px;height:78px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px #0008}.big svg{width:34px;height:34px;fill:#fff}
+.ctl{display:flex;gap:8px;margin-top:10px}.ctl button{flex:1;min-height:48px;border-radius:12px;background:#eff6ff;color:#1e40af;font-weight:800;font-size:15px;padding:4px 6px}
+.now{font-weight:800;font-size:18px;margin:12px 2px 2px}.bar{height:12px;border-radius:9px;background:#dbeafe;overflow:hidden;margin:8px 0 6px}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:9px;transition:width .3s}
+.left{color:#475569;font-size:15px;font-weight:700}.err{color:#b91c1c;font-weight:800;margin-top:8px}.err:empty{display:none}
+h2{font-size:19px;margin:2px 4px 8px}.ch{width:100%;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 6px;border-top:1px solid #e2e8f0;text-align:start;font-weight:700}.ch:first-of-type{border:0}.ch span{flex:1}.ch small{color:#64748b;font-size:14px}.ch i{flex:0 0 32px;height:32px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-style:normal;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}.ch.ok i{background:#22c55e;color:#fff}.ch.on{color:#1d4ed8}.ch:disabled{color:#94a3b8;cursor:default}.ch:disabled i{background:#f1f5f9;color:#94a3b8}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border-radius:16px;font-weight:800;font-size:20px;text-decoration:none;background:#2563eb;color:#fff;box-shadow:0 10px 26px #2563eb55}.go.off{background:#e2e8f0;color:#64748b;box-shadow:none}
+.thx{text-align:center;padding:26px 18px}.thx .c{width:84px;height:84px;border-radius:50%;background:#22c55e;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}.thx .c svg{width:44px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.thx h2{font-size:27px;margin:0}.thx p{margin:6px 0 14px;color:#334155}
+.mail{background:#eff6ff;border-radius:14px;padding:10px 14px;margin:0 0 16px;font-weight:700}.mail bdi{display:block;color:#1d4ed8;font-size:18px;overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(min-width:700px){h1{font-size:34px}.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="logo" dir="ltr"><img src="../icons/icon-192.png" alt=""><span>Billpad</span></div><h1 id="h">شاهد الدرس أولاً، ثم أنشئ حسابك</h1><p id="p"></p></header>
+<main>
+<section class="card thx" id="thx" hidden><div class="c"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h2 tabindex="-1" id="th">شكراً لك! أنت الآن جاهز</h2><p>لديك 14 يوماً مجاناً. تبدأ من يوم إنشاء حسابك، وليس قبل ذلك.</p><div class="mail" id="mail" hidden>أنشئ حسابك بهذا البريد فقط:<bdi dir="ltr" id="em"></bdi></div><a class="go" id="go" href="../">أنشئ حسابي الآن</a><p style="margin:14px 0 0;font-size:15px">سيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.</p></section>
+<section class="card"><ol class="steps"><li id="s1">1. شاهد الدرس</li><li id="s2">2. أنشئ حسابك</li><li id="s3">3. جرّب 14 يوماً</li></ol>
+<div class="vid"><video id="v" playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload" disablepictureinpicture></video><button class="big" id="big" type="button"><i><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg></i><span id="bt">ابدأ الدرس</span></button></div>
+<div class="ctl"><button type="button" id="pp">تشغيل</button><button type="button" id="bk">رجوع 10</button><button type="button" id="sp">السرعة 1x</button><button type="button" id="fs">تكبير</button></div>
+<div class="now" id="now"></div><div class="bar" id="barw" role="progressbar" aria-label="تقدم الدرس" aria-valuemin="0" aria-valuemax="100"><b id="bar"></b></div><div class="left" id="left"></div><div class="err" id="err" role="alert"></div></section>
+<button type="button" class="go off" id="lock" disabled>أكمل الدرس لفتح الحساب</button>
+<section class="card" style="margin-top:16px"><h2>الدرس المهم</h2><div id="l1"></div></section>
+<section class="card"><h2>دروس إضافية، متى أردت</h2><div id="l2"></div></section>
+</main>
+<script>
+// MUST = chapters to watch before the account button opens. Put every number (0 to 13) here to require the whole lesson.
+const MUST=[0,1,2,5,6,7,8];
+const C=[['البداية',46],['إنشاء الحساب والدخول',73],['معلومات شركتك',50],['التعرف على التطبيق',62],['الشعار والختم والتوقيع',101],['أول عرض سعر',86],['تحميل الملف وإرساله',63],['من عرض السعر إلى الفاتورة',41],['متابعة أموالك',55],['الإيصال وأمر الشراء',41],['العملاء والتقارير',48],['Billpad على الهاتف',50],['حماية بياناتك',53],['الخاتمة',25]];
+const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=C.map((_,i)=>i).filter(i=>!MUST.includes(i)),tot=MUST.reduce((a,i)=>a+C[i][1],0);
+let S={max:{},ok:{},cur:MUST[0]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let mail='';try{const m=/^#i=(.+)$/.exec(location.hash);if(m)mail=decodeURIComponent(m[1]).trim().toLowerCase()}catch(e){}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))mail='';
+const all=()=>MUST.every(i=>S.ok[i]),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const next=()=>MUST.find(i=>!S.ok[i]);
+let cur=-1,want=0;
+function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`c${i}.mp4`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
+function draw(){
+  const done=all(),n=next();
+  for(const[id,L]of[['l1',MUST],['l2',MORE]])$(id).innerHTML=L.map((i,k)=>`<button type="button" class="ch${S.ok[i]?' ok':''}${i===cur?' on':''}" data-i="${i}"${MUST.includes(i)&&!S.ok[i]&&i!==n?' disabled':''}><i>${S.ok[i]?'✓':k+1}</i><span>${C[i][0]}</span><small dir="ltr">${mm(C[i][1])}</small></button>`).join('');
+  $('thx').hidden=!done;$('lock').hidden=done;$('s1').className=done?'ok':'on';$('s2').className=done?'on':'';
+  $('h').textContent=done?'أكملت الدرس. حسابك ينتظرك':'شاهد الدرس أولاً، ثم أنشئ حسابك';
+  $('p').textContent=done?'يمكنك أن تعيد أي جزء متى أردت.':`${Math.round(tot/60)} دقائق فقط. توقف متى شئت، سنكمل من حيث توقفت.`;
+  $('now').textContent=C[cur][0];prog();
+}
+function prog(){
+  const w=MUST.reduce((a,i)=>a+(S.ok[i]?C[i][1]:Math.min(C[i][1],S.max[i]||0)),0),pc=all()?100:Math.min(99,Math.floor(w/tot*100)),l=tot-w;
+  $('bar').style.width=pc+'%';$('barw').setAttribute('aria-valuenow',pc);
+  $('left').innerHTML=all()?'أكملت الدرس المهم.':`شاهدت <bdi dir="ltr">${pc}%</bdi>. ${l<60?'بقي أقل من دقيقة.':'بقي حوالي '+(Math.ceil(l/60)===2?'دقيقتين.':Math.ceil(l/60)+' دقائق.')}`;
+}
+let rate=1,lastS=0;
+v.onloadedmetadata=()=>{if(want>1&&want<v.duration-1)v.currentTime=want;v.playbackRate=rate};
+v.ontimeupdate=()=>{const m=S.max[cur]||0,x=v.currentTime;
+  if(!S.ok[cur]&&x>m+2.5+rate){v.currentTime=m;return}   // no jumping ahead
+  if(x>m&&!v.seeking){S.max[cur]=x;if(x-lastS>2||x<lastS){lastS=x;save()}}prog()};
+v.onseeking=()=>{const m=S.max[cur]||0;if(!S.ok[cur]&&v.currentTime>Math.max(m,want)+2.5)v.currentTime=m};
+v.onended=()=>{if(!S.ok[cur]&&(S.max[cur]||0)<v.duration-4){v.currentTime=S.max[cur]||0;return}
+  const was=all();S.ok[cur]=1;save();const n=next();
+  if(!was&&all()){draw();const f=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement&&f)f.call(document);if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();scrollTo({top:0,behavior:'smooth'});$('th').focus({preventScroll:true});return}
+  if(n!==undefined)open_(n,true);else draw()};
+const st=()=>{const p=v.paused;$('big').hidden=!p;$('pp').textContent=p?'تشغيل':'توقف';$('bt').textContent=(S.max[cur]||0)>1&&!S.ok[cur]?'أكمل من هنا':cur===MUST[0]&&!S.ok[cur]?'ابدأ الدرس':'شاهد هذا الجزء'};
+v.onplay=v.onpause=st;v.onerror=()=>{if(v.getAttribute('src'))$('err').textContent='لم يفتح الفيديو. تأكد من الاتصال، ثم اضغط على تشغيل.'};
+const tog=()=>{if(v.error){want=S.max[cur]||0;$('err').textContent='';v.load();v.play().catch(()=>{});return}v.paused?v.play().catch(()=>{}):v.pause()};
+$('big').onclick=$('pp').onclick=v.onclick=tog;$('bk').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10)};
+$('sp').onclick=e=>{rate=rate===1?1.25:rate===1.25?1.5:1;v.playbackRate=v.defaultPlaybackRate=rate;e.target.textContent=`السرعة ${rate}x`};
+$('fs').onclick=()=>{const w=v.parentNode;if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+document.addEventListener('click',e=>{const b=e.target.closest('.ch');if(b&&!b.disabled){open_(+b.dataset.i,true);v.scrollIntoView({behavior:'smooth',block:'center'})}});
+addEventListener('pagehide',save);
+if(mail){$('em').textContent=mail;$('mail').hidden=false;$('go').href='../#i='+encodeURIComponent(mail)}
+const n0=next();open_(n0!==undefined&&(S.ok[S.cur]||!C[S.cur]||MORE.includes(S.cur))?n0:S.cur in C?S.cur:0,false);st();
+</script></body></html>
