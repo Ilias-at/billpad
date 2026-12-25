@@ -3769,8 +3769,8 @@ async function cloudLib(){
 }
 let _booted=false;const appOpen=()=>_booted;
 async function cloudBoot(){
-  const o=owner(),nl=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/')?'ar':(navigator.language||'').slice(0,2);
-  if(!o&&!_step&&!S.profile.lang&&['ar','fr'].includes(nl))loginLang(nl);
+  const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(localStorage.getItem('billpad_cours_lang')==='en'?'en':'ar'):(navigator.language||'').slice(0,2);
+  if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr'].includes(nl)))loginLang(nl);
   if(o&&!_step&&Date.now()-(o.ok||0)<GRACE&&!isEnded()){if(!appOpen())bootLocal();}
   else loginView('load');
   if(o)_mail=o.email;
