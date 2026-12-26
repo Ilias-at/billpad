@@ -28,7 +28,7 @@ label{display:block;font-weight:700;margin:10px 0 6px}input{width:100%;min-heigh
 // The owner's place. This page only shows answers: the server checks the owner on every call (admin_list, admin_set).
 const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m'};
 const T={
-ar:{in_h:'دخول المسؤول',in_p:'هذا المكان لصاحب Billpad فقط.',mail:'البريد الإلكتروني',pass:'كلمة السر',in:'دخول',bad:'البريد أو كلمة السر غير صحيحة.',net:'لا يوجد اتصال. حاول من جديد.',err:'لم ينجح الأمر. حاول من جديد.',no_h:'ممنوع الدخول',no_p:'هذا المكان خاص بالمسؤول.',app:'افتح التطبيق',retry:'حاول من جديد',
+ar:{fg:'نسيت كلمة السر؟',fg_p:'اكتب بريدك. نرسل لك رمزاً لاختيار كلمة سر جديدة.',send:'أرسل لي الرمز',cd_h:'اكتب الرمز وكلمة سر جديدة',cd_p:'أرسلنا رمزاً إلى',spam:'إذا لم تجده، ابحث في Spam.',cd:'الرمز',np:'كلمة سر جديدة (8 أحرف أو أكثر)',np2:'اختر كلمة سر جديدة',save:'احفظ وادخل',again:'إرسال رمز جديد',back:'رجوع',show:'إظهار كلمة السر',badcode:'هذا الرمز خاطئ أو انتهت صلاحيته. تحقق منه أو اطلب رمزاً جديداً.',weak:'اختر كلمة سر من 8 أحرف أو أكثر.',many:'محاولات كثيرة. انتظر دقيقة ثم حاول من جديد.',noacc:'لا يوجد حساب بهذا البريد.',pwok:'تم تغيير كلمة السر',in_h:'دخول المسؤول',in_p:'هذا المكان لصاحب Billpad فقط.',mail:'البريد الإلكتروني',pass:'كلمة السر',in:'دخول',bad:'البريد أو كلمة السر غير صحيحة.',net:'لا يوجد اتصال. حاول من جديد.',err:'لم ينجح الأمر. حاول من جديد.',no_h:'ممنوع الدخول',no_p:'هذا المكان خاص بالمسؤول.',app:'افتح التطبيق',retry:'حاول من جديد',
 add_h:'اقبل شخصاً جديداً',add_p:'اكتب بريده، ثم اضغط على قبول.',ok:'قبول',refuse:'رفض',badmail:'اكتب بريداً صحيحاً.',twice:'هذا البريد مقبول من قبل.',full:'الأماكن الثلاثون ممتلئة. هل تريد إضافة شخص آخر؟',
 done_h:'تم قبول',done_p:'الآن أرسل له رابطه. لن ينفع هذا الرابط أي شخص آخر.',wa:'أرسل الرابط في WhatsApp',copy:'نسخ الرسالة',copied:'تم النسخ',close:'إغلاق',
 rq_h:'طلبات تنتظر جوابك',rq_0:'لا توجد طلبات.',pp_h:'الأشخاص المقبولون',pp_0:'لم تقبل أحداً بعد.',
@@ -36,7 +36,7 @@ wait:'ينتظر موافقتك',code:'لم يكتب الرمز بعد',invited:
 stop:'إيقاف',start:'فتح من جديد',more:'زيادة 7 أيام',other:'المزيد',month:'دفع شهراً',year:'دفع سنة',remove:'حذف',rm_q:'حذف هذا الشخص وكل مستنداته؟ لا يمكن التراجع.',rf_q:'رفض هذا الشخص؟',pay_q:'هل وصلك الدفع؟',yes:'تم',look:'شاهد ما يراه الشخص',l14:'أول يوم',l2:'آخر الأيام',l0:'نهاية التجربة',
 day:n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً',
 msg:'مرحباً، تم قبولك في تجربة Billpad، 14 يوماً مجاناً.\n\nافتح رابطك:\n{link}\n\n1. شاهد الدرس القصير (7 دقائق).\n2. أنشئ حسابك بهذا البريد: {mail}\n3. تبدأ 14 يوماً من يوم إنشاء الحساب.'},
-fr:{in_h:'Accès responsable',in_p:'Cet espace est réservé au propriétaire de Billpad.',mail:'E-mail',pass:'Mot de passe',in:'Entrer',bad:'E-mail ou mot de passe incorrect.',net:'Pas de connexion. Réessayez.',err:'Cela n’a pas fonctionné. Réessayez.',no_h:'Accès refusé',no_p:'Cet espace est réservé au responsable.',app:'Ouvrir l’application',retry:'Réessayer',
+fr:{fg:'Mot de passe oublié ?',fg_p:'Entrez votre e-mail. Nous vous envoyons un code pour choisir un nouveau mot de passe.',send:'Recevoir le code',cd_h:'Entrez le code et un nouveau mot de passe',cd_p:'Nous avons envoyé un code à',spam:'Si vous ne le voyez pas, regardez dans les spams.',cd:'Code',np:'Nouveau mot de passe (8 caractères ou plus)',np2:'Choisissez un nouveau mot de passe',save:'Enregistrer et entrer',again:'Renvoyer un code',back:'Retour',show:'Afficher le mot de passe',badcode:'Ce code est faux ou expiré. Vérifiez-le ou demandez-en un nouveau.',weak:'Choisissez un mot de passe de 8 caractères ou plus.',many:'Trop d’essais. Attendez une minute, puis réessayez.',noacc:'Aucun compte avec cet e-mail.',pwok:'Mot de passe changé',in_h:'Accès responsable',in_p:'Cet espace est réservé au propriétaire de Billpad.',mail:'E-mail',pass:'Mot de passe',in:'Entrer',bad:'E-mail ou mot de passe incorrect.',net:'Pas de connexion. Réessayez.',err:'Cela n’a pas fonctionné. Réessayez.',no_h:'Accès refusé',no_p:'Cet espace est réservé au responsable.',app:'Ouvrir l’application',retry:'Réessayer',
 add_h:'Accepter une personne',add_p:'Écrivez son e-mail, puis choisissez Accepter.',ok:'Accepter',refuse:'Refuser',badmail:'Écrivez un e-mail correct.',twice:'Cet e-mail est déjà accepté.',full:'Les 30 places sont prises. Ajouter une personne de plus ?',
 done_h:'Accepté :',done_p:'Envoyez-lui maintenant son lien. Il ne marche pour personne d’autre.',wa:'Envoyer le lien sur WhatsApp',copy:'Copier le message',copied:'Copié',close:'Fermer',
 rq_h:'Demandes en attente',rq_0:'Aucune demande.',pp_h:'Personnes acceptées',pp_0:'Vous n’avez encore accepté personne.',
@@ -44,7 +44,7 @@ wait:'Attend votre accord',code:'Code pas encore saisi',invited:'Accepté, pas e
 stop:'Suspendre',start:'Rouvrir',more:'Ajouter 7 jours',other:'Plus',month:'A payé un mois',year:'A payé un an',remove:'Supprimer',rm_q:'Supprimer cette personne et tous ses documents ? C’est définitif.',rf_q:'Refuser cette personne ?',pay_q:'Avez-vous bien reçu le paiement ?',yes:'C’est fait',look:'Voir ce que voit la personne',l14:'Premier jour',l2:'Derniers jours',l0:'Fin de l’essai',
 day:n=>n+(n>1?' jours':' jour'),
 msg:'Bonjour, vous êtes accepté pour essayer Billpad, 14 jours gratuits.\n\nOuvrez votre lien :\n{link}\n\n1. Regardez la courte leçon (7 minutes, en arabe).\n2. Créez votre compte avec cet e-mail : {mail}\n3. Vos 14 jours commencent le jour où vous créez le compte.'},
-en:{in_h:'Owner sign in',in_p:'This place is only for the owner of Billpad.',mail:'Email',pass:'Password',in:'Enter',bad:'Wrong email or password.',net:'No connection. Try again.',err:'That did not work. Try again.',no_h:'Not allowed',no_p:'This place is only for the owner.',app:'Open the app',retry:'Try again',
+en:{fg:'Forgot your password?',fg_p:'Enter your email. We send you a code to choose a new password.',send:'Send me the code',cd_h:'Enter the code and a new password',cd_p:'We sent a code to',spam:'If you do not see it, look in Spam.',cd:'Code',np:'New password (8 characters or more)',np2:'Choose a new password',save:'Save and enter',again:'Send a new code',back:'Back',show:'Show the password',badcode:'This code is wrong or expired. Check it or ask for a new one.',weak:'Choose a password of 8 characters or more.',many:'Too many tries. Wait a minute, then try again.',noacc:'No account with this email.',pwok:'Password changed',in_h:'Owner sign in',in_p:'This place is only for the owner of Billpad.',mail:'Email',pass:'Password',in:'Enter',bad:'Wrong email or password.',net:'No connection. Try again.',err:'That did not work. Try again.',no_h:'Not allowed',no_p:'This place is only for the owner.',app:'Open the app',retry:'Try again',
 add_h:'Accept a person',add_p:'Write the email, then select Accept.',ok:'Accept',refuse:'Refuse',badmail:'Write a correct email.',twice:'This email is already accepted.',full:'The 30 places are taken. Add one more person?',
 done_h:'Accepted:',done_p:'Now send the link. It works for nobody else.',wa:'Send the link on WhatsApp',copy:'Copy the message',copied:'Copied',close:'Close',
 rq_h:'Requests waiting for you',rq_0:'No requests.',pp_h:'Accepted people',pp_0:'You have not accepted anyone yet.',
@@ -53,7 +53,7 @@ stop:'Stop',start:'Open again',more:'Add 7 days',other:'More',month:'Paid a mont
 day:n=>n+(n>1?' days':' day'),
 msg:'Hello, you are accepted to try Billpad, 14 days free.\n\nOpen your link:\n{link}\n\n1. Watch the short lesson (7 minutes, English subtitles).\n2. Create your account with this email: {mail}\n3. Your 14 days start the day you create the account.'}};
 let L=(()=>{try{const x=localStorage.getItem('billpad_admin_lang')||JSON.parse(localStorage.getItem('fp_v7_profile')||'{}').lang;return T[x]?x:'ar'}catch(e){return'ar'}})();
-let view='load',list=[],sent='',err='',typed='';
+let view='load',list=[],sent='',err='',typed='',fm='',proved=false;
 const m=document.getElementById('m'),t=k=>T[L][k],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
 const SB=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{storageKey:'fp_v7_auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const isNet=e=>!navigator.onLine||/fetch|network|load failed/i.test(e&&e.message||'');
@@ -71,7 +71,10 @@ function draw(){
   document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L)});
   const E=`<div class="err" role="alert">${err?esc(t(err)):''}</div>`;
   if(view==='load'){m.innerHTML='<div class="card" aria-busy="true"><p>...</p></div>';return}
-  if(view==='in'){m.innerHTML=`<form class="card" id="f-in" novalidate><h1>${esc(t('in_h'))}</h1><p>${esc(t('in_p'))}</p><label for="mail">${esc(t('mail'))}</label><input id="mail" type="email" dir="ltr" autocomplete="username"><label for="pw">${esc(t('pass'))}</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">${E}<button class="b go big">${esc(t('in'))}</button></form>`;return}
+  if(view==='in'){m.innerHTML=`<form class="card" id="f-in" novalidate><h1>${esc(t('in_h'))}</h1><p>${esc(t('in_p'))}</p><label for="mail">${esc(t('mail'))}</label><input id="mail" type="email" dir="ltr" autocomplete="username" value="${esc(fm)}"><label for="pw">${esc(t('pass'))}</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">${E}<button class="b go big">${esc(t('in'))}</button><button type="button" class="b big" data-a="fg">${esc(t('fg'))}</button></form>`;return}
+  if(view==='fg'){m.innerHTML=`<form class="card" id="f-fg" novalidate><h1>${esc(t('fg'))}</h1><p>${esc(t('fg_p'))}</p><label for="mail">${esc(t('mail'))}</label><input id="mail" type="email" inputmode="email" dir="ltr" autocomplete="username" value="${esc(fm)}">${E}<button class="b go big">${esc(t('send'))}</button><button type="button" class="b big" data-a="back">${esc(t('back'))}</button></form>`;return}
+  // proved = the code was accepted: only the new password is still missing
+  if(view==='cd'){m.innerHTML=`<form class="card" id="f-cd" novalidate><h1>${esc(t(proved?'np2':'cd_h'))}</h1>${proved?'':`<p>${esc(t('cd_p'))} <bdi dir="ltr"><b>${esc(fm)}</b></bdi>. ${esc(t('spam'))}</p><label for="code">${esc(t('cd'))}</label><input id="code" type="text" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="14">`}<label for="np">${esc(t('np'))}</label><input id="np" type="password" dir="ltr" autocomplete="new-password" maxlength="72"><label style="display:flex;gap:10px;align-items:center;font-size:15px"><input id="shw" type="checkbox" style="width:22px;min-height:22px;height:22px;padding:0">${esc(t('show'))}</label>${E}<button class="b go big">${esc(t('save'))}</button>${proved?'':`<button type="button" class="b big" data-a="again">${esc(t('again'))}</button><button type="button" class="b big" data-a="back">${esc(t('back'))}</button>`}</form>`;return}
   if(view==='no'||view==='net'){m.innerHTML=`<div class="card"><h1>${esc(t(view==='no'?'no_h':'net'))}</h1>${view==='no'?`<p>${esc(t('no_p'))}</p><a class="b go" href="./">${esc(t('app'))}</a>`:`<button type="button" class="b go" data-a="boot">${esc(t('retry'))}</button>`}</div>`;return}
   const ask=list.filter(x=>x.state==='wait'||x.state==='code'),yes=list.filter(x=>!ask.includes(x));
   m.innerHTML=(sent?`<div class="card done" id="done"><h1>${esc(t('done_h'))} <bdi dir="ltr">${esc(sent)}</bdi></h1><p>${esc(t('done_p'))}</p><div class="acts">${send(sent)}<button type="button" class="b" data-a="close">${esc(t('close'))}</button></div></div>`:'')
@@ -102,10 +105,20 @@ async function run(f){
   try{await f()}catch(e){err=e.code==='23505'?'twice':e.code==='42501'?'':isNet(e)?'net':'err';if(e.code==='42501')view='no'}
   busy=false;if(view==='home')await reload().catch(()=>{err=err||'net'});draw();
 }
-document.addEventListener('input',e=>{if(e.target.id==='who')typed=e.target.value});
+const why=e=>{const x=e&&e.code||'';return isNet(e)?'net':x==='otp_disabled'?'noacc':x==='weak_password'?'weak':/rate_limit/.test(x)||e&&e.status===429?'many':/otp|token/.test(x)||e&&e.status===403?'badcode':/email_address|validation/.test(x)?'badmail':'err'};
+async function sendCode(){const{error}=await SB.auth.signInWithOtp({email:fm,options:{shouldCreateUser:false}});if(error){err=why(error);return}proved=false;view='cd'}
+async function newPass(code,pw){
+  if(!proved&&code.length<6){err='badcode';return}if(pw.length<8){err='weak';return}
+  if(!proved){const{error}=await SB.auth.verifyOtp({email:fm,token:code,type:'email'});if(error){err=why(error);return}proved=true}
+  const{error}=await SB.auth.updateUser({password:pw});if(error&&error.code!=='same_password'){err=why(error);return}
+  proved=false;await boot();toast(t('pwok'));
+}
+document.addEventListener('input',e=>{if(e.target.id==='who')typed=e.target.value;if(e.target.id==='mail')fm=e.target.value;if(e.target.id==='shw')$('np').type=e.target.checked?'text':'password'});
 document.addEventListener('submit',e=>{
   e.preventDefault();
-  if(e.target.id==='f-in'){const email=$('mail').value.trim().toLowerCase(),password=$('pw').value;run(async()=>{const{error}=await SB.auth.signInWithPassword({email,password});if(error){err=isNet(error)?'net':'bad';return}await boot()});return}
+  if(e.target.id==='f-in'){const email=fm=$('mail').value.trim().toLowerCase(),password=$('pw').value;run(async()=>{const{error}=await SB.auth.signInWithPassword({email,password});if(error){err=isNet(error)?'net':'bad';return}await boot()});return}
+  if(e.target.id==='f-fg'){fm=$('mail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fm)){err='badmail';return draw()}return run(sendCode)}
+  if(e.target.id==='f-cd'){const code=($('code')||{value:''}).value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/\D/g,''),pw=$('np').value;return run(async()=>{await newPass(code,pw)}).then(()=>{if(view==='cd'){if($('code'))$('code').value=code;$('np').value=pw}})}
   const mail=typed.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err='badmail';return draw()}
   run(async()=>{if(await accept(mail)){typed='';scrollTo(0,0)}});
 });
@@ -113,7 +126,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('billpad_admin_lang',L)}catch(x){}return draw()}
   const a=b.dataset.a,mail=b.dataset.m;if(!a)return;
-  if(a==='boot')return boot();if(a==='close'){sent='';return draw()}
+  if(a==='boot')return boot();if(a==='fg'||a==='back'){view=a==='fg'?'fg':'in';err='';return draw()}if(a==='again')return run(sendCode);if(a==='close'){sent='';return draw()}
   if(a==='copy'){try{await navigator.clipboard.writeText(msgFor(mail));toast(t('copied'))}catch(x){prompt('',msgFor(mail))}return}
   if(a==='invite')return run(async()=>{if(await accept(mail))scrollTo(0,0)});
   const q={remove:'rm_q',refuse:'rf_q',month:'pay_q',year:'pay_q'}[a];if(q&&!confirm(t(q)+'\n'+mail))return;
