@@ -175,12 +175,51 @@ drop policy if exists "own access" on public.access;
 create policy "own access" on public.access for select to authenticated
   using (email = lower((select auth.jwt() ->> 'email')));
 
+-- Where each accepted person is: link opened, lesson watched, first and last entry. Only the owner reads it, through admin_list.
+-- old = accepted before this table existed: nobody knows if the link was opened. name = what the owner writes to recognise the person.
+do $$ begin
+  if to_regclass('private.steps') is null then
+    create table private.steps (
+      email text primary key references public.access (email) on update cascade on delete cascade,
+      name text check (length(name) <= 60), old boolean not null default false,
+      opened_at timestamptz, lesson int not null default 0 check (lesson between 0 and 100), lesson_at timestamptz,
+      first_at timestamptz, seen_at timestamptz
+    );
+    insert into private.steps (email, old) select a.email, true from public.access a;
+  end if;
+end $$;
+alter table private.steps enable row level security;
+revoke all on private.steps from public, anon, authenticated;
+create or replace function private.new_steps() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin insert into private.steps (email) values (new.email) on conflict do nothing; return null; end $$;
+revoke all on function private.new_steps() from public, anon, authenticated;
+drop trigger if exists new_steps on public.access;
+create trigger new_steps after insert on public.access for each row execute function private.new_steps();
+
+-- The lesson page says: this link was opened, this much was watched. The person has no account yet, so anyone may call it:
+-- it only moves a number forward for somebody already accepted, and always answers nothing (it never tells who is accepted).
+create or replace function public.lesson_seen(who text, pct int) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare m text := lower(trim(who)); p int := least(greatest(coalesce(pct, 0), 0), 100);
+begin
+  if m is null or length(m) > 254 then return; end if;
+  if m ~ '^[1-9][0-9]{7,14}$' then m := m || '@phone.billpad.invalid'; end if;
+  update private.steps s set opened_at = coalesce(s.opened_at, now()), lesson = greatest(s.lesson, p),
+    lesson_at = case when p = 100 then coalesce(s.lesson_at, now()) else s.lesson_at end
+  where s.email = m and (s.opened_at is null or s.lesson < p);
+end $$;
+revoke all on function public.lesson_seen(text, int) from public;
+grant execute on function public.lesson_seen(text, int) to anon, authenticated;
+
 -- What the app asks when it opens. One row for every signed-in account.
 drop function if exists public.my_plan();
 create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
   perform private.start_trial();
+  update private.steps s set first_at = coalesce(s.first_at, now()), seen_at = now()
+    where s.email = lower((select auth.jwt() ->> 'email')) and (s.seen_at is null or s.seen_at < now() - interval '5 minutes');
   return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
       coalesce(a.trial, false), greatest(private.trial_places(), (select count(*)::int from public.access x where x.trial)), private.trial_days(), a.wants,
       coalesce(a.admin and a.active, false), private.keep_days()
@@ -225,7 +264,9 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function private.is_admin() from public, anon, authenticated;
 
-create or replace function public.admin_list() returns table (email text, state text, trial boolean, until timestamptz, docs int, last_at timestamptz, wants text)
+drop function if exists public.admin_list();
+create function public.admin_list() returns table (email text, state text, trial boolean, until timestamptz, docs int, last_at timestamptz, wants text,
+  name text, old boolean, accepted_at timestamptz, opened_at timestamptz, lesson int, lesson_at timestamptz, entered boolean, seen_at timestamptz)
 language plpgsql stable security definer set search_path = '' as $$
 begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
@@ -238,8 +279,10 @@ begin
            when a.trial then 'trial' else 'paid' end,
       coalesce(a.trial, false), a.expires_at,
       (select count(*)::int from public.documents d where d.user_id = u.id and not d.deleted),
-      (select max(d.updated_at) from public.documents d where d.user_id = u.id), a.wants
-    from public.access a full join auth.users u on lower(u.email) = a.email
+      (select max(d.updated_at) from public.documents d where d.user_id = u.id), a.wants,
+      s.name, coalesce(s.old, false), a.created_at, s.opened_at, coalesce(s.lesson, 0), s.lesson_at,
+      s.first_at is not null or (a.email is not null and u.id is not null and (not a.trial or a.expires_at is not null)), s.seen_at
+    from public.access a full join auth.users u on lower(u.email) = a.email left join private.steps s on s.email = a.email
     where not coalesce(a.admin, false)
     order by coalesce(a.trial, false) desc, coalesce(a.created_at, u.created_at);
 end $$;
@@ -264,6 +307,17 @@ begin
 end $$;
 revoke all on function public.admin_set(text, text) from public, anon;
 grant execute on function public.admin_set(text, text) to authenticated;
+
+-- The owner writes a name next to an email or a number. The person never sees it. Empty = no name.
+create or replace function public.admin_name(mail text, label text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  update private.steps s set name = nullif(left(trim(regexp_replace(label, '[[:cntrl:]]', ' ', 'g')), 60), '') where s.email = lower(trim(mail));
+  if not found then raise exception 'not found'; end if;
+end $$;
+revoke all on function public.admin_name(text, text) from public, anon;
+grant execute on function public.admin_name(text, text) to authenticated;
 
 -- Every night: a copy of all documents and settings (kept 7 days), and the end of trials nobody continued.
 create table if not exists private.copies (

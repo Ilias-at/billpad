@@ -64,6 +64,13 @@ if(RV)S={max:{},ok:Object.fromEntries(MUST.map(i=>[i,1])),cur:0};
 const save=()=>{if(RV)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 let mail='';try{const m=/^#i=(.+)$/.exec(location.hash);if(m)mail=decodeURIComponent(m[1]).trim().toLowerCase()}catch(e){}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))mail='';
+// Tells the owner's page that this link was opened and how much of the lesson was watched. Only the email or number of the link is sent, never the code.
+// Not sent from the owner's own browser, nor for lessons opened inside the app.
+const WHO=RV?'':PH?PH[1]:mail;let told=-1,own=false;try{own=!!localStorage.getItem('billpad_owner')}catch(e){}
+function tell(pc){
+  pc=pc===100?100:Math.floor(pc/10)*10;if(!WHO||own||pc<=told)return;const was=told;told=pc;
+  fetch('https://ggrywkcmieidvjaatfvr.supabase.co/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m','Content-Type':'application/json'},body:JSON.stringify({who:WHO,pct:pc})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(told===pc)setTimeout(()=>{if(told===pc){told=was;tell(pc)}},20000)});
+}
 const all=()=>MUST.every(i=>S.ok[i]),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const next=()=>MUST.find(i=>!S.ok[i]);
 let cur=-1,want=0;
@@ -78,7 +85,7 @@ function draw(){
 }
 function prog(){
   const w=MUST.reduce((a,i)=>a+(S.ok[i]?D[i]:Math.min(D[i],S.max[i]||0)),0),pc=all()?100:Math.min(99,Math.floor(w/tot*100)),l=tot-w;
-  $('bar').style.width=pc+'%';$('barw').setAttribute('aria-valuenow',pc);
+  $('bar').style.width=pc+'%';$('barw').setAttribute('aria-valuenow',pc);tell(pc);
   $('left').innerHTML=all()?t('all'):`${t('seen')} <bdi dir="ltr">${pc}%</bdi>. ${t('left')(l)}`;
 }
 let rate=1,lastS=0;
