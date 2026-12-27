@@ -75,4 +75,4 @@ async function handle(req: Request): Promise<Response> {
   return say(200, { email, code });
 }
 
-export default { fetch: handle };
+Deno.serve(handle);
