@@ -341,6 +341,9 @@ body.rtl .a4-scaler{transform-origin:top right}
 .wa-lbl{font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .wa-msg{width:100%;min-height:210px;border:1.5px solid var(--gray-200);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--gray-900);background:#f0fdf4;resize:vertical;font-family:inherit}
 .wa-msg:focus{outline:none;border-color:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.15)}
+.wa-pdf{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-900);font-family:inherit;font-weight:800;font-size:15px;line-height:1.3;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px}.wa-pdf:disabled{opacity:.6;cursor:default}
+.wa-pdf-p{font-size:12.5px;line-height:1.6;color:var(--gray-500);margin:6px 0 16px;text-align:center}
+.wa-share .wa-pdf{border-color:transparent;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 6px 18px rgba(18,140,126,.3)}.wa-share .wa-go{background:#fff;color:#047857;border:1.5px solid #25d366;box-shadow:none}.wa-share .wa-msg{min-height:130px}
 .wa-tip{font-size:11.5px;color:var(--gray-500);margin:8px 0 14px;display:flex;gap:6px;align-items:flex-start}
 .wa-actions{display:flex;gap:8px;flex-wrap:wrap}
 .wa-go{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.35);transition:transform .12s}
@@ -372,6 +375,10 @@ body.rtl .a4-scaler{transform-origin:top right}
 .setup-back{display:none;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85);border-radius:10px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--gray-700);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-inline-start:auto;margin-inline-end:10px}
 .setup-back:hover{color:var(--blue)}
 body.setup-edit .setup-back{display:inline-flex}
+.setup-more{display:none;grid-column:1/-1;align-items:center;gap:8px;min-height:44px;border:none;background:none;color:var(--blue);font-family:inherit;font-weight:700;font-size:14px;line-height:1.4;cursor:pointer;padding:4px 0;text-align:start}
+body.setup-new .setup-more{display:inline-flex}body.setup-new .setup-main-card .form-field:not(:has(#s-company)){display:none}body.setup-new .setup-main-card .form-grid.cols1{display:none}
+body.setup-new .setup-body{grid-template-columns:minmax(0,560px);justify-content:center;gap:0}body.setup-new .setup-panel>:not(.create-btn):not(.secure-note),body.setup-new .setup-section-hdr,body.setup-new .setup-hero-icon{display:none}body.setup-new .setup-main-card{padding:28px 28px 8px;border-bottom:none;border-radius:20px 20px 0 0;box-shadow:none}body.setup-new .setup-panel{position:static;padding:8px 28px 24px;border-top:none;border-radius:0 0 20px 20px}body.setup-new .setup-hero{margin-bottom:18px;padding-bottom:0;border:none}body.setup-new .setup-main-card .form-grid{margin-top:16px;grid-template-columns:1fr}
+@media(max-width:768px){body.setup-new .setup-main-card{padding:22px 18px 6px}body.setup-new .setup-panel{padding:6px 18px 20px}}
 body.rtl .setup-back svg{transform:scaleX(-1)}
 .sidebar-user{cursor:pointer;transition:background .15s}
 .sidebar-user:hover{background:rgba(255,255,255,.05)}
@@ -923,11 +930,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       </div>
       <div class="form-grid">
         <div class="form-field">
-          <label><span data-t="company_name">Company Name</span> <span class="req">*</span></label>
+          <label><span data-t="biz_name">Business name, or your name</span> <span class="req">*</span></label>
           <input id="s-company" type="text" data-tp="ph_company" placeholder="e.g. Acme Trading Ltd.">
         </div>
+        <button type="button" class="setup-more" id="setup-more" onclick="setupMore()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="setup_more">Add address and phone (optional)</span></button>
         <div class="form-field">
-          <label><span data-t="biz_type">Business Type</span> <span class="req">*</span></label>
+          <label><span data-t="biz_type">Business Type</span></label>
           <select id="s-type">
             <option value="" data-t="ph_biztype">Select business type</option>
             <option value="Freelance">Freelance</option>
@@ -942,17 +950,17 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
           </select>
         </div>
         <div class="form-field">
-          <label><span data-t="address">Address</span> <span class="req">*</span></label>
+          <label><span data-t="address">Address</span></label>
           <input id="s-address" type="text" data-tp="ph_address" placeholder="e.g. 123 Business Street">
         </div>
         <div class="form-field">
-          <label><span data-t="city_lbl">City</span> <span class="req">*</span></label>
+          <label><span data-t="city_lbl">City</span></label>
           <input id="s-city" type="text" data-tp="ph_city" placeholder="e.g. Casablanca">
         </div>
       </div>
       <div class="form-grid cols1" style="margin-top:14px">
         <div class="form-field">
-          <label><span data-t="phone">Phone</span> <span class="req">*</span></label>
+          <label><span data-t="phone">Phone</span></label>
           <div class="phone-wrap">
             <svg class="phone-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.47 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l1.62-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <input id="s-phone" type="tel" placeholder="e.g. +212 6 12 34 56 78">
@@ -999,7 +1007,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       <button class="create-btn" onclick="finishSetup()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         <span data-t="create_ws">Create Workspace</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
       <div class="secure-note">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -2568,11 +2576,13 @@ function openWASheet(d,kind){
   const msg=waMsg(d,kind);const num=normPhone(d.clientPhone);
   const L=waLinks(d.clientPhone,msg);
   const ov=document.createElement('div');ov.id='wa-sheet';ov.className='wa-ov';
-  ov.innerHTML=`<div class="wa-box" role="dialog" aria-modal="true">
+  const pdf=`<button type="button" class="wa-pdf" id="wa-pdf" onclick="sendPdf()" disabled>${fileIc('pdf',22)}<span>${t('wa_pdf_w')}</span></button><p class="wa-pdf-p" id="wa-pdf-p">${t(waTouch()?'wa_pdf_p':'wa_pdf_dp')}</p>`;
+  ov.innerHTML=`<div class="wa-box${waTouch()?' wa-share':''}" role="dialog" aria-modal="true">
     <div class="wa-head"><div class="wa-head-ic">${waLogo(28)}</div>
       <div><h3>${kind==='remind'?t('wa_remind'):t('wa_send')}</h3><p>${t('wa_to')}: ${esc(d.clientName||'')}${num?` · <span dir="ltr">+${num}</span>`:''}</p></div>
       <button class="wa-x" onclick="closeWASheet()" aria-label="close">×</button></div>
     <div class="wa-body">
+      ${pdf}
       ${num?'':`<div class="wa-tip" style="color:#b45309">⚠ ${t('wa_nonum')}</div>`}
       <div class="wa-lbl">${t('wa_edit')}</div>
       <textarea class="wa-msg" id="wa-msg" oninput="syncWALinks()">${esc(msg)}</textarea>
@@ -2585,14 +2595,36 @@ function openWASheet(d,kind){
     </div></div>`;
   ov.addEventListener('click',e=>{if(e.target===ov)closeWASheet();});
   ov.dataset.phone=d.clientPhone||'';
-  document.body.appendChild(ov);
+  document.body.appendChild(ov);waPdf(d);
+}
+Object.assign(T.en,{biz_name:'Business name, or your name',ph_company:'e.g. Nizar Painting',setup_h1:'Your business',setup_p:'This name appears at the top of your quotes and invoices.',create_ws:'Start now',setup_more:'Add address and phone (optional)',first_quote:'Your first quote: the name, then the work and the price.',wa_pdf:'Send the PDF',wa_pdf_w:'Preparing the PDF',wa_pdf_dl:'Download the PDF',wa_pdf_p:'Choose WhatsApp, then the person.',wa_pdf_dp:'Download it, then attach it in the WhatsApp chat.'});
+Object.assign(T.fr,{biz_name:'Nom de votre activité, ou votre nom',ph_company:'ex. Nizar Peinture',setup_h1:'Votre activité',setup_p:'Ce nom apparaît en haut de vos devis et factures.',create_ws:'Commencer',setup_more:'Ajouter adresse et téléphone (facultatif)',first_quote:'Votre premier devis : le nom, puis le travail et le prix.',wa_pdf:'Envoyer le PDF',wa_pdf_w:'Préparation du PDF',wa_pdf_dl:'Télécharger le PDF',wa_pdf_p:'Choisissez WhatsApp, puis la personne.',wa_pdf_dp:'Téléchargez-le, puis joignez-le dans la discussion WhatsApp.'});
+Object.assign(T.ar,{biz_name:'اسم عملك، أو اسمك',ph_company:'مثال: نزار للصباغة',setup_h1:'معلومات عملك',setup_p:'يظهر هذا الاسم في أعلى عروض الأسعار والفواتير.',create_ws:'ابدأ الآن',setup_more:'أضف العنوان والهاتف (اختياري)',first_quote:'أول عرض سعر لك: اكتب الاسم، ثم الخدمة والثمن.',wa_pdf:'أرسل ملف PDF',wa_pdf_w:'تجهيز ملف PDF',wa_pdf_dl:'تحميل ملف PDF',wa_pdf_p:'اختر WhatsApp، ثم الشخص.',wa_pdf_dp:'حمّل الملف، ثم أرفقه في محادثة WhatsApp.'});
+// The PDF is made when the window opens, so that one tap is enough: a browser refuses to share a file prepared after the tap.
+const waTouch=()=>matchMedia('(pointer:coarse)').matches&&!!navigator.canShare;
+let _waPdf=null;
+async function waPdf(d){
+  const me=_waPdf={d};
+  try{
+    const u=await pdfFile(d),f=new File([u],fileBase(d)+'.pdf',{type:'application/pdf'});if(_waPdf!==me)return;
+    me.u=u;me.f=f;me.share=waTouch()&&navigator.canShare({files:[f]});
+  }catch(e){console.warn('pdf',e&&e.message);if(_waPdf!==me)return;me.bad=true;}
+  const b=document.getElementById('wa-pdf');if(!b)return;
+  b.disabled=false;b.querySelector('span').textContent=t(me.share?'wa_pdf':'wa_pdf_dl');
+  document.getElementById('wa-pdf-p').textContent=t(me.share?'wa_pdf_p':'wa_pdf_dp');
+  if(!me.share)document.querySelector('.wa-box').classList.remove('wa-share');
+}
+async function sendPdf(){
+  const x=_waPdf;if(!x)return;if(x.bad)return pdfDoc(x.d.id);
+  if(x.share)try{await navigator.share({files:[x.f]});return;}catch(e){if(e&&e.name==='AbortError')return;console.warn('share',e&&e.name);}
+  await dlBlob(x.u,x.f.name,'application/pdf');toast(t('dl_ready'));
 }
 function syncWALinks(){
   const ov=document.getElementById('wa-sheet');if(!ov)return;
   const L=waLinks(ov.dataset.phone,document.getElementById('wa-msg').value);
   document.getElementById('wa-go').href=L.web;document.getElementById('wa-app').href=L.app;
 }
-function closeWASheet(){const o=document.getElementById('wa-sheet');if(o)o.remove();}
+function closeWASheet(){_waPdf=null;const o=document.getElementById('wa-sheet');if(o)o.remove();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWASheet();});
 async function copyText(s){
   const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
@@ -3015,6 +3047,17 @@ function setLang(lang){
   if(S.page)navigate(S.page);
 }
 
+function setupMore(){document.body.classList.remove('setup-new');const e=document.getElementById('s-type');if(e)e.focus();}
+// first entry: the number is already known, and gives the country. For an email, only the clock of the device can tell.
+function setupStart(){
+  document.body.classList.add('setup-new');
+  const o=cloudOn()&&owner(),n=o&&isPhone(o.email)?whoIs(o.email).slice(1):'',p=document.getElementById('s-phone');
+  if(n&&p&&!p.value)p.value='+'+n;
+  let c=n?Object.keys(DIAL).filter(k=>n.startsWith(DIAL[k])).sort((x,y)=>DIAL[y].length-DIAL[x].length)[0]:'';
+  if(!n)try{if(/^Africa\/(Casablanca|El_Aaiun)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))c='MA';}catch(e){}
+  c=c&&COUNTRIES.find(x=>x.code===c);if(c&&!S.country){S.country=c;updateCCTrigger();}
+  const f=document.getElementById('s-company');if(f&&S.country)f.focus({preventScroll:true});
+}
 function finishSetup(){
   if(!S.country){toast('⚠ '+t('search_placeholder'));return;}
   const company=document.getElementById('s-company')?.value.trim()||'';
@@ -3033,7 +3076,10 @@ function finishSetup(){
   };
   save();
   if(editing){closeProfileEdit();updateSidebar();toast('✓ '+t('profile_saved'));return;}
+  document.body.classList.remove('setup-new');
   launchApp();
+  // nothing here yet: the first quote opens at once
+  if(cloudOn()&&!S.docs.length&&!isOver()){newDoc('quote');[...document.querySelectorAll('.ed-form .form-card-hdr')].slice(0,2).forEach(toggleCard);toast(t('first_quote'),4000);}
 }
 
 function launchApp(){
@@ -3745,12 +3791,14 @@ function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='pass
 // a device that already opened an account starts at "sign in", a new visitor at "create an account"
 addEventListener('hashchange',()=>{if(/^#([in]=|look|go=)/.test(location.hash))location.reload();});
 // the link sent on WhatsApp to a phone account: #n=<number>.<code>. The code is taken out of the address at once.
-let _link=null;
-function readLink(){const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};history.replaceState(null,'',location.pathname);}}
+let _link=null,_linkGo=false;
+// the owner's page shows that the link was opened. Only the email or the number is sent, never the code. Not sent from the owner's own browser.
+function linkSeen(who){try{if(localStorage.getItem('billpad_owner'))return;}catch(e){}fetch(CLOUD.url+'/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({who,pct:0})}).catch(()=>{});}
+function readLink(){const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};_linkGo=true;linkSeen(n[1]);history.replaceState(null,'',location.pathname);}}
 function loginHome(err){
-  if(_link){_mail=_link.mail;return loginView('in',err);}
+  if(_link){_mail=_link.mail;loginView('in',err);if(_linkGo&&!err){_linkGo=false;return signIn();}return;}
   const i=/^#i=(.+)$/.exec(location.hash);
-  if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;return loginView('up',err);}}
+  if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;linkSeen(m);return loginView('up',err);}}
   loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
 function loginBusy(on){const e=document.querySelector('.cl-err');if(on&&e)e.textContent='';const b=document.getElementById('cl-go');if(b){b.disabled=on;b.classList.toggle('busy',on);}}
@@ -4162,7 +4210,7 @@ function bootLocal(){
   }else{
     setLang(S.lang||'en');
     document.getElementById('screen-setup').classList.remove('hidden');
-    initCC();S._ccInit=true;
+    initCC();S._ccInit=true;setupStart();
   }
 }
 
