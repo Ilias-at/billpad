@@ -37,7 +37,9 @@ h2{font-size:19px;margin:2px 4px 8px}.ch{width:100%;display:flex;align-items:cen
 </main>
 <script>
 // MUST = chapters to watch before the account button opens. Put every number (0 to 13) here to require the whole lesson.
-const MUST=[0,1,2,5,6,7,8];
+// A link for a phone account (#n=<number>.<code>) skips chapter 1: it explains the account by email.
+const PH=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);
+const MUST=PH?[0,2,5,6,7,8]:[0,1,2,5,6,7,8];
 const D=[46,73,50,62,101,86,63,41,55,41,48,50,53,25];
 const X={ar:{title:'Billpad: ابدأ من هنا',c:['البداية','إنشاء الحساب والدخول','معلومات شركتك','التعرف على التطبيق','الشعار والختم والتوقيع','أول عرض سعر','تحميل الملف وإرساله','من عرض السعر إلى الفاتورة','متابعة أموالك','الإيصال وأمر الشراء','العملاء والتقارير','Billpad على الهاتف','حماية بياناتك','الخاتمة'],
 h:'شاهد الدرس أولاً، ثم أنشئ حسابك',h2:'أكملت الدرس. حسابك ينتظرك',p:n=>`${n} دقائق فقط. توقف متى شئت، سنكمل من حيث توقفت.`,p2:'يمكنك أن تعيد أي جزء متى أردت.',th:'شكراً لك! أنت الآن جاهز',d14:'لديك 14 يوماً مجاناً. تبدأ من يوم إنشاء حسابك، وليس قبل ذلك.',m:'أنشئ حسابك بهذا البريد فقط:',go:'أنشئ حسابي الآن',spam:'سيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.',
@@ -45,6 +47,8 @@ s1:'1. شاهد الدرس',s2:'2. أنشئ حسابك',s3:'3. جرّب 14 يو�
 en:{title:'Billpad: start here',c:['Introduction','Create your account','Your business details','Get to know the app','Logo, stamp and signature','Your first quote','Download and send','From quote to invoice','Follow your money','Receipts and purchase orders','Clients and reports','Billpad on your phone','Keep your data safe','The end'],
 h:'Watch the lesson, then create your account',h2:'Lesson done. Your account is ready',p:n=>`Only ${n} minutes, with English subtitles. Stop any time, we continue from the same place.`,p2:'You can watch any part again.',th:'Thank you! You are ready',d14:'You have 14 free days. They start the day you create your account, not before.',m:'Create your account with this email only:',go:'Create my account now',spam:'You will receive a code by email. If you do not see it, look in Spam.',
 s1:'1. Watch the lesson',s2:'2. Create your account',s3:'3. Try it for 14 days',play:'Play',pause:'Pause',bk:'Back 10',sp:'Speed',fs:'Full screen',lock:'Finish the lesson first',l1h:'The main lesson',l2h:'More lessons, when you want',b0:'Start the lesson',b1:'Continue from here',b2:'Watch this part',bar:'Lesson progress',err:'The video did not open. Check your connection, then select Play.',all:'You finished the main lesson.',seen:'Watched',left:l=>l<60?'Less than a minute left.':`About ${Math.ceil(l/60)} minutes left.`}};
+if(PH){Object.assign(X.ar,{h:'شاهد الدرس أولاً، ثم ادخل إلى حسابك',d14:'لديك 14 يوماً مجاناً. تبدأ من أول دخول، وليس قبل ذلك.',m:'حسابك بهذا الرقم:',go:'ادخل إلى حسابي الآن',spam:'رقمك ورمزك مكتوبان. اضغط على دخول، ثم اختر رمزاً سرياً لك وحدك.',s2:'2. ادخل إلى حسابك'});
+Object.assign(X.en,{h:'Watch the lesson, then open your account',d14:'You have 14 free days. They start the first time you enter, not before.',m:'Your account uses this number:',go:'Open my account now',spam:'Your number and your code are already written. Select Sign in, then choose your own secret code.',s2:'2. Open your account'})}
 let L='ar';try{if(localStorage.getItem('billpad_cours_lang')==='en')L='en'}catch(e){}
 const t=k=>X[L][k];
 const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=D.map((_,i)=>i).filter(i=>!MUST.includes(i)),tot=MUST.reduce((a,i)=>a+D[i],0);
@@ -93,6 +97,7 @@ function lang(l){L=l;try{localStorage.setItem('billpad_cours_lang',l)}catch(e){}
   document.querySelectorAll('.lg button').forEach(b=>{b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
   $('barw').setAttribute('aria-label',t('bar'));spd();if($('err').textContent)$('err').textContent=t('err');if(cur>=0){draw();st()}}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang(L);
+if(PH){$('em').textContent='+'+PH[1];$('mail').hidden=false;$('go').href='../'+PH[0]}
 if(mail){$('em').textContent=mail;$('mail').hidden=false;$('go').href='../#i='+encodeURIComponent(mail)}
 const n0=next();open_(n0!==undefined&&(S.ok[S.cur]||!D[S.cur]||MORE.includes(S.cur))?n0:S.cur in D?S.cur:0,false);st();
 </script></body></html>

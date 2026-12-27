@@ -1593,7 +1593,7 @@ function buildNotif(){
 function buildAvatarMenu(){
   const p=S.profile,c=COUNTRIES.find(x=>x.code===p.country),m=document.getElementById('avatar-menu');if(!m)return;
   m.innerHTML=`<div class="av-hd"><span class="user-avi lg">${esc(initials(p.company))}</span><div><b>${esc(p.company||'')}</b><small>${c?esc(cname(c))+' · ':''}${esc(p.currency||'')}</small></div></div>
-<div class="av-local">${ic('shield',13)}<span>${cloudOn()?`${esc((owner()||{}).email||'')}<br>${cloudChip()}${!paid()?`<br>${planLine()}`:endDate()?`<br>${esc(t('ov_until'))} ${endDate()}`:''}`:t('local_note')}</span></div>`+
+<div class="av-local">${ic('shield',13)}<span>${cloudOn()?`<bdi dir="ltr">${esc(whoIs((owner()||{}).email))}</bdi><br>${cloudChip()}${!paid()?`<br>${planLine()}`:endDate()?`<br>${esc(t('ov_until'))} ${endDate()}`:''}`:t('local_note')}</span></div>`+
   [['user',t('edit_profile'),'openProfileEdit()'],['gear',t('settings_title'),"navigate('settings')"],['dl',t('menu_backup'),'exportBackup()'],['up',t('menu_restore'),"document.getElementById('imp-g').click()"],cloudOn()?['back',t('cl_out'),'cloudOut()','danger']:['refresh',t('menu_reset'),'resetApp()','danger']]
   .map(([i,l,f,cl])=>`<button class="pop-item${cl?' '+cl:''}" onclick="closeTbMenus();${f}">${ic(i,15)}<span>${esc(l)}</span></button>`).join('');
 }
@@ -3639,6 +3639,22 @@ if(INVITE){
   Object.assign(T.fr,{cl_up:'Créer mon compte',cl_up_h:'Créez votre compte',cl_up_p:'Utilisez l’e-mail que vous nous avez envoyé.',cl_up_ok:'Votre e-mail est accepté. Choisissez un mot de passe, puis saisissez le code envoyé par e-mail.',cl_no_acc:'Aucun compte avec cet e-mail. Créez d’abord votre compte.'});
   Object.assign(T.ar,{cl_up:'إنشاء حسابي',cl_up_h:'أنشئ حسابك',cl_up_p:'استعمل البريد الذي أرسلته لنا.',cl_up_ok:'تم قبول بريدك. اختر كلمة سر، ثم اكتب الرمز الذي نرسله إلى بريدك.',cl_no_acc:'لا يوجد حساب بهذا البريد. أنشئ حسابك أولاً.'});
 }
+Object.assign(T.ar,{cl_who:'البريد الإلكتروني أو رقم الهاتف',cl_p_in:'اكتب بريدك أو رقم هاتفك، ثم كلمة السر أو الرمز.',cl_pass_in:'كلمة السر أو الرمز',cl_bad_who:'تحقق من البريد أو من رقم الهاتف.',cl_ph_link:'رقمك ورمزك مكتوبان. اضغط على دخول.',cl_ph_up:'للدخول برقم الهاتف، اكتب الرمز الذي أرسلناه لك في WhatsApp.',cl_ph_forgot:'لهذا الرقم، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_bad:'الرقم أو الرمز غير صحيح. إذا اخترت رمزك الخاص، اكتبه هنا. إذا نسيته، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_h:'اختر رمزك السري',cl_ph_p:'8 أرقام أو أكثر، تتذكرها بسهولة. لا تعطه لأحد، حتى لنا. هذا الرمز لرقمك',cl_ph_new:'رمزك السري (8 أرقام أو أكثر)',cl_ph_weak:'هذا الرمز سهل على الآخرين. اختر رمزاً آخر من 8 أرقام أو أكثر.',cl_ph_same:'هذا هو الرمز الذي أرسلناه لك. اختر رمزاً آخر تعرفه أنت وحدك.'});
+Object.assign(T.fr,{cl_who:'E-mail ou numéro de téléphone',cl_p_in:'Entrez votre e-mail ou votre numéro, puis le mot de passe ou le code.',cl_pass_in:'Mot de passe ou code',cl_bad_who:'Vérifiez l’e-mail ou le numéro de téléphone.',cl_ph_link:'Votre numéro et votre code sont déjà écrits. Choisissez Se connecter.',cl_ph_up:'Pour entrer avec un numéro, écrivez le code reçu sur WhatsApp.',cl_ph_forgot:'Pour ce numéro, demandez-nous un nouveau code sur WhatsApp.',cl_ph_bad:'Numéro ou code incorrect. Si vous avez choisi votre propre code, écrivez-le ici. Si vous l’avez oublié, demandez-nous un nouveau code sur WhatsApp.',cl_ph_h:'Choisissez votre code secret',cl_ph_p:'8 chiffres ou plus, faciles à retenir pour vous. Ne le donnez à personne, même pas à nous. Ce code est pour le numéro',cl_ph_new:'Votre code secret (8 chiffres ou plus)',cl_ph_weak:'Ce code est trop facile à deviner. Choisissez-en un autre, de 8 chiffres ou plus.',cl_ph_same:'C’est le code que nous vous avons envoyé. Choisissez-en un autre, connu de vous seul.'});
+Object.assign(T.en,{cl_who:'Email or phone number',cl_p_in:'Enter your email or your number, then the password or the code.',cl_pass_in:'Password or code',cl_bad_who:'Check the email or the phone number.',cl_ph_link:'Your number and your code are already written. Select Sign in.',cl_ph_up:'To sign in with a number, write the code we sent you on WhatsApp.',cl_ph_forgot:'For this number, ask us for a new code on WhatsApp.',cl_ph_bad:'Wrong number or code. If you chose your own code, write it here. If you forgot it, ask us for a new code on WhatsApp.',cl_ph_h:'Choose your secret code',cl_ph_p:'8 digits or more, easy for you to remember. Do not give it to anyone, not even us. This code is for the number',cl_ph_new:'Your secret code (8 digits or more)',cl_ph_weak:'This code is too easy to guess. Choose another one, 8 digits or more.',cl_ph_same:'This is the code we sent you. Choose another one that only you know.'});
+// ── Phone accounts: a person without email. Inside, the number is stored as <digits>@phone.billpad.invalid (never a real mailbox) ──
+const PHONE_AT='@phone.billpad.invalid',isPhone=m=>String(m||'').endsWith(PHONE_AT);
+// what people read: +212612345678 instead of the inside form
+const whoIs=m=>isPhone(m)?'+'+m.slice(0,-PHONE_AT.length):m||'';
+// what people type: 06 12 34 56 78, +212 6..., 00212 6... or an email. A number that starts with 0 is read as +212.
+function toLogin(v){
+  v=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().toLowerCase();
+  if(v.includes('@'))return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)&&!isPhone(v)?v:'';
+  let d=v.replace(/[\s().\/-]/g,'');
+  if(/^(\+|00)/.test(d))d=d.replace(/^(\+|00)/,'');else if(/^0[1-9]\d{8}$/.test(d))d='212'+d.slice(1);else if(/^[67]\d{8}$/.test(d))d='212'+d;
+  d=d.replace(/^2120(\d{9})$/,'212$1');
+  return /^[1-9]\d{7,14}$/.test(d)?d+PHONE_AT:'';
+}
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 if(cloudOn())['ar','fr','en'].forEach(l=>{['data_p','secure_note'].forEach(k=>T[l][k]=T[l].cl_data);T[l].local_note=T[l].cl_ok;});
 function owner(){try{const o=JSON.parse(localStorage.getItem(OWN));return o&&o.id?o:null}catch(e){return null}}
@@ -3653,21 +3669,21 @@ function emptyState(){S.profile={lang:S.lang};S.docs=[];S.clients=[];S.currentDo
 function loginView(step,err){
   _step=step;let el=document.getElementById('screen-login');
   if(!el){el=document.createElement('div');el.id='screen-login';document.body.appendChild(el);}
-  const logo=document.querySelector('#screen-setup .fp-logo').outerHTML,E=esc(_mail),
+  const logo=document.querySelector('#screen-setup .fp-logo').outerHTML,ph=isPhone(_mail),E=esc(whoIs(_mail)),
     er=`<div class="cl-err" role="alert">${err?esc(t(err)):''}</div>`,
     main=(f,k)=>`<button class="create-btn cl-go" id="cl-go" ${f}>${esc(t(k))}</button>`,
     link=(f,k,id)=>`<button type="button" class="link-btn"${id?` id="${id}"`:''} onclick="${f}">${esc(t(k))}</button>`,
     head=(h,p)=>`<h1>${esc(t(h))}</h1><p>${p}</p>`,
-    mailF=`<div class="fg"><label for="cl-mail">${esc(t('cl_mail'))}</label><input id="cl-mail" class="ltr-in" type="email" inputmode="email" autocomplete="username" value="${E}"></div>`,
+    mailF=`<div class="fg"><label for="cl-mail">${esc(t(step==='in'?'cl_who':'cl_mail'))}</label><input id="cl-mail" class="ltr-in" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" value="${E}"></div>`,
     passF=(a,k)=>`<div class="fg"><label for="cl-pass">${esc(t(k))}</label><div class="cl-pw"><input id="cl-pass" dir="ltr" type="password" autocomplete="${a}" maxlength="72"><button type="button" class="link-btn" id="cl-eye" onclick="showPass()">${esc(t('cl_show'))}</button></div></div>`,
     typed=(document.getElementById('cl-pass')||{}).value||'';
   const body={
     load:()=>`<div class="cl-spin"></div><p role="status">${esc(t('cl_load'))}</p>`,
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
-    in:()=>head('cl_h',esc(t('cl_p')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'cl_up')}${link("loginView('forgot')",'cl_forgot')}</div>`,
+    in:()=>head('cl_h',esc(t(_link?'cl_ph_link':'cl_p_in')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass_in')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'cl_up')}${link("loginView('forgot')",'cl_forgot')}</div>`,
     up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
-    pass:()=>head('cl_pw_h',`${esc(t('cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="email" autocomplete="username" value="${E}" hidden>${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
+    pass:()=>head(ph?'cl_ph_h':'cl_pw_h',`${esc(t(ph?'cl_ph_p':'cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="text" autocomplete="username" value="${E}" hidden>${passF('new-password',ph?'cl_ph_new':'cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
     code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("loginView(_way||'in')",'cl_other')}</div>`,
     none:()=>head('cl_no_h',`${esc(t('cl_no_p'))} <b dir="ltr">${E}</b>`)+`<p>${esc(t('cl_no_h2'))}</p>${er}`+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     wait:()=>head('tr_wait_h',`${esc(t('tr_wait_p'))} <b dir="ltr">${E}</b>`)+er+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
@@ -3676,15 +3692,19 @@ function loginView(step,err){
   }[step]();
   el.innerHTML=`<nav class="setup-topbar">${logo}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} onclick="loginLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div></nav><main class="cl-card">${body}</main>`;
   el.classList.remove('hidden');
-  const pw=document.getElementById('cl-pass');if(pw)pw.value=typed;
+  const pw=document.getElementById('cl-pass');if(pw){pw.value=_link&&step==='in'?_link.code:typed;if(_link||ph&&step==='pass')showPass();if(ph&&step==='pass')pw.inputMode='numeric';}
   const f=[...el.querySelectorAll('input:not([hidden])')].find((x,i,l)=>!x.value||i===l.length-1);if(f)f.focus();
   if(step==='code')tickResend();
 }
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at "create an account"
-addEventListener('hashchange',()=>{if(/^#(i=|look)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([in]=|look)/.test(location.hash))location.reload();});
+// the link sent on WhatsApp to a phone account: #n=<number>.<code>. The code is taken out of the address at once.
+let _link=null;
+function readLink(){const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};history.replaceState(null,'',location.pathname);}}
 function loginHome(err){
+  if(_link){_mail=_link.mail;return loginView('in',err);}
   const i=/^#i=(.+)$/.exec(location.hash);
   if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;return loginView('up',err);}}
   loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
@@ -3697,10 +3717,16 @@ function tickResend(){
   f();_resendT=setInterval(f,500);
 }
 function readMail(step){
-  const i=document.getElementById('cl-mail');_mail=i.value.trim().toLowerCase();
-  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(_mail))return true;loginView(step,'cl_bad_mail');return false;
+  const i=document.getElementById('cl-mail'),m=toLogin(i.value);_mail=m||i.value.trim();
+  if(!m){loginView(step,step==='in'?'cl_bad_who':'cl_bad_mail');return false;}
+  // a phone account is opened by the owner and has no mailbox: nothing to create here, no code by email
+  if(step!=='in'&&isPhone(m)){loginView('in',step==='up'?'cl_ph_up':'cl_ph_forgot');return false;}
+  return true;
 }
 const typedPass=()=>document.getElementById('cl-pass').value;
+const typedClear=()=>{const i=document.getElementById('cl-pass');if(i)i.value='';};
+// secret code of a phone account: not one digit repeated, not 12345678, not a part of the number
+const easyCode=pw=>/^(.)\1*$/.test(pw)||'01234567890123456789'.includes(pw)||'98765432109876543210'.includes(pw)||('0'+whoIs(_mail).slice(-9)).includes(pw)||pw.includes(whoIs(_mail).slice(-8));
 function codeSent(way){_way=way;_resendAt=Date.now()+60000;loginView('code');}
 async function signIn(){
   if(!readMail('in'))return;const pw=typedPass();if(!pw)return loginView('in','cl_bad_pass');
@@ -3708,8 +3734,8 @@ async function signIn(){
   try{
     await cloudLib();const{data,error}=await SB.auth.signInWithPassword({email:_mail,password:pw});
     if(error&&error.code==='email_not_confirmed'){_pw=pw;_way='up';return await sendCode(true);}
-    if(error)throw error;await openSession(data.session);
-  }catch(e){loginView('in',loginErr(e));}
+    if(error)throw error;_link=null;await openSession(data.session);
+  }catch(e){const x=loginErr(e);if(_link&&x==='cl_bad_pass'){_link=null;typedClear();}loginView('in',x==='cl_bad_pass'&&isPhone(_mail)?'cl_ph_bad':x);}
 }
 async function signUp(){
   if(!readMail('up'))return;const pw=typedPass();if(pw.length<8)return loginView('up','cl_weak');
@@ -3744,13 +3770,15 @@ async function checkCode(){
   await setPass(_pw,ses);
 }
 async function savePass(){
-  const pw=typedPass();if(pw.length<8)return loginView('pass','cl_weak');
+  let pw=typedPass();if(isPhone(_mail)){pw=latin(pw);if(pw.length<8||easyCode(pw))return loginView('pass','cl_ph_weak');}else if(pw.length<8)return loginView('pass','cl_weak');
   loginBusy(true);
   try{const{data,error}=await SB.auth.getSession();if(error)throw error;await setPass(pw,data.session);}catch(e){loginView('pass',loginErr(e));}
 }
 async function setPass(pw,ses){
-  _pw='';const{error}=await SB.auth.updateUser({password:pw});
+  _pw='';const ph=isPhone(_mail),{error}=await SB.auth.updateUser(ph?{password:pw,data:{new_code:false}}:{password:pw});
+  if(ph&&error&&error.code==='same_password'){typedClear();return loginView('pass','cl_ph_same');}
   if(error&&error.code!=='same_password')return loginView('pass',loginErr(error));
+  if(ph)ses=(await SB.auth.getSession()).data.session||ses;
   await openSession(ses);
 }
 async function otherMail(){try{await SB.auth.signOut({scope:'local'});}catch(e){}localStorage.removeItem(AUTHK);_mail='';_pw='';loginView('in');}
@@ -3769,6 +3797,7 @@ async function cloudLib(){
 }
 let _booted=false;const appOpen=()=>_booted;
 async function cloudBoot(){
+  readLink();
   const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(localStorage.getItem('billpad_cours_lang')==='en'?'en':'ar'):(navigator.language||'').slice(0,2);
   if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr'].includes(nl)))loginLang(nl);
   if(o&&!_step&&Date.now()-(o.ok||0)<GRACE&&!isEnded()){if(!appOpen())bootLocal();}
@@ -3925,6 +3954,8 @@ function lockPage(){
 });
 async function entered(ses){
   const u=ses.user;_mail=u.email;
+  // first entry with the code from WhatsApp: the person chooses a secret code before anything opens
+  if(isPhone(u.email)&&(u.user_metadata||{}).new_code){typedClear();return loginView('pass');}
   if(!await hasAccess()&&closedView()!=='ended'){loginView(closedView());return;}
   const o=owner();
   if(o&&o.id!==u.id){
