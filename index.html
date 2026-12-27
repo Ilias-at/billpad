@@ -1009,7 +1009,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
       </div>
     </div>
     <div class="sidebar-flex">
-      <div class="nav-item nav-adm" id="nav-testers" style="display:none" onclick="location.href='admin.html'"><i data-ic="users"></i><span dir="ltr">Admin</span><span class="nav-badge" dir="ltr" id="nb-testers"></span></div>
+      <div class="nav-item nav-adm" id="nav-testers" style="display:none" onclick="location.href='admin.html?l='+S.lang"><i data-ic="users"></i><span dir="ltr">Admin</span><span class="nav-badge" dir="ltr" id="nb-testers"></span></div>
       <div class="nav-section-title" data-t="nav_main">Main</div>
       <div class="nav-item active" data-nav="dashboard" onclick="navigate('dashboard')"><i data-ic="grid"></i><span data-t="nav_dashboard">Dashboard</span></div>
       <div class="nav-section-title" data-t="nav_docs">Documents</div>
@@ -3722,7 +3722,7 @@ function loginView(step,err){
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at "create an account"
-addEventListener('hashchange',()=>{if(/^#([in]=|look)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([in]=|look|go=)/.test(location.hash))location.reload();});
 // the link sent on WhatsApp to a phone account: #n=<number>.<code>. The code is taken out of the address at once.
 let _link=null;
 function readLink(){const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};history.replaceState(null,'',location.pathname);}}
@@ -3862,6 +3862,8 @@ const leftTxt=n=>(S.lang==='ar'&&n<3?'':`<bdi>${n}</bdi> `)+dayTxt(n);
 function trialBar(){
   const el=document.getElementById('trial-bar'),i=trialInfo(),nav=document.getElementById('nav-testers');
   const adm=cloudOn()&&(owner()||{}).admin;if(nav)nav.style.display=adm?'':'none';
+  const gp=adm&&/^#go=([a-z]+)(?:-([a-z]+))?\.(ar|fr|en)$/.exec(location.hash);
+  if(gp){history.replaceState(null,'',location.pathname);setTimeout(()=>{if(gp[3]!==S.lang)pickLang(gp[3]);if(gp[1]==='docs'){if(TYPE_NAV[gp[2]])openDocs(gp[2]);}else if(['clients','reports','settings'].includes(gp[1]))navigate(gp[1]);},0);}
   const lk=/^#look(\d+)$/.exec(location.hash);if(adm&&lk&&!S._look){history.replaceState(null,'',location.pathname);setTimeout(()=>lookAs(+lk[1]),0);return;}
   const nb=document.getElementById('nb-testers');if(nb)nb.textContent=_testers?_testers.filter(x=>x.trial).length+' / 30':'';
   if(!el)return;
@@ -3869,7 +3871,7 @@ function trialBar(){
   // the owner sees the days of the tester who ends first, or the full 14 days while nobody has started
   if(adm&&!i){
     if(!_testers&&!_tAsk){_tAsk=true;loadTesters().then(trialBar);}
-    if(_testers){const l=_testers.filter(x=>x.state==='trial').map(x=>Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)));el.innerHTML=l.length?pill(Math.min(...l),14,t('tr_first'),"location.href='admin.html'"):pill(14,14,t('tr_len'),"location.href='admin.html'");}
+    if(_testers){const l=_testers.filter(x=>x.state==='trial').map(x=>Math.max(1,Math.ceil((Date.parse(x.until)-Date.now())/864e5)));el.innerHTML=l.length?pill(Math.min(...l),14,t('tr_first'),"location.href='admin.html?l='+S.lang"):pill(14,14,t('tr_len'),"location.href='admin.html?l='+S.lang");}
     else el.innerHTML='';return;
   }
   el.innerHTML=i?pill(i.n,i.days,t('tr_left'),'upSheet()'):'';
