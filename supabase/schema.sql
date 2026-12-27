@@ -20,7 +20,9 @@ alter table public.access alter column expires_at set default (now() + interval 
 -- Trial: the owner invites from the testers page (or: select private.invite('name@example.com');). The days start when the person first opens the app.
 -- When a tester subscribes: update public.access set trial = false, expires_at = now() + interval '1 year' where email = '...';
 alter table public.access add column if not exists trial boolean not null default false;
-alter table public.access add column if not exists wants text check (wants in ('year','month'));
+alter table public.access add column if not exists wants text;
+alter table public.access drop constraint if exists access_wants_check;
+alter table public.access add constraint access_wants_check check (wants in ('year','half','month'));
 alter table public.access add column if not exists wants_at timestamptz;
 -- The owner of Billpad: sees the testers page. Set it by hand, never from the app.
 alter table public.access add column if not exists admin boolean not null default false;
@@ -299,8 +301,8 @@ begin
   elsif act = 'invite_extra' then perform private.invite(m, true);
   elsif act = 'more' then update public.access a set expires_at = greatest(a.expires_at, now()) + interval '7 days' where a.email = m and a.trial and a.expires_at is not null; get diagnostics n = row_count;
   elsif act in ('stop', 'start') then update public.access a set active = (act = 'start') where a.email = m; get diagnostics n = row_count;
-  elsif act in ('month', 'year') then
-    update public.access a set trial = false, expires_at = case when a.trial then now() else greatest(a.expires_at, now()) end + case when act = 'year' then interval '1 year' else interval '1 month' end where a.email = m; get diagnostics n = row_count;
+  elsif act in ('half', 'month', 'year') then
+    update public.access a set trial = false, expires_at = case when a.trial then now() else greatest(a.expires_at, now()) end + case act when 'year' then interval '1 year' when 'half' then interval '6 months' else interval '1 month' end where a.email = m; get diagnostics n = row_count;
   elsif act = 'remove' then perform private.erase(m);
   else raise exception 'unknown action'; end if;
   if n = 0 then raise exception 'not found'; end if;
