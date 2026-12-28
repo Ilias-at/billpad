@@ -519,6 +519,7 @@ body.rtl .cc-search-wrap input{padding:8px 34px 8px 12px}
 .tbm-empty{display:flex;align-items:center;gap:8px;justify-content:center;padding:24px 12px;color:var(--green);font-size:13px;font-weight:600}
 .notif-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:none;background:none;border-radius:10px;cursor:pointer;text-align:start;font-family:inherit}
 .notif-row:hover{background:#f8fafc}
+.notif-line{display:flex;align-items:center;gap:4px}.notif-line .notif-row{flex:1;min-width:0;width:auto}.notif-line .wa-mini{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.notif-line .wa-mini svg{width:20px;height:20px}
 .notif-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .k-overdue{background:#fef2f2;color:#dc2626}.k-soon{background:#fffbeb;color:#d97706}.k-quote{background:#f5f3ff;color:#7c3aed}
 .notif-main{flex:1;min-width:0}.notif-main b{display:block;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notif-main small{font-size:11.5px;color:var(--gray-500)}
@@ -864,6 +865,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
 .cl-pw{direction:ltr}
 @media(max-width:480px){.lang-dd-btn .gl{display:none}.lang-dd-btn::after{content:attr(data-c);font-size:15px;font-weight:800;color:var(--blue)}}
 @media(max-width:350px){#notif-dd{display:none}}
+@media(max-width:560px){#notif-dd{position:static}#notif-dd .notif-menu{inset-inline:12px;width:auto;top:calc(100% + 6px)}}
 @media(max-width:360px){.ed-form .fg2{grid-template-columns:1fr}.ed-actions .act-wa{flex:0 0 56px;padding:0}.ed-actions .act-wa .sm{display:none}}
 </style>
 </head>
@@ -1470,6 +1472,7 @@ function openRowMenu(e,id){
   const it=[['pen',t('edit'),`editDoc('${id}')`],['wa',t('wa_send'),`sendWADoc('${id}')`,'wa']];
   if(d.type==='quote'||d.type==='po'){if(d.status!=='accepted')it.push(['check',t('mark_accepted'),`setDocStatus('${id}','accepted')`]);if(d.status!=='refused')it.push(['x',t('mark_refused'),`setDocStatus('${id}','refused')`]);}
   if(d.type==='quote')it.push(['zap',t('convert_to_invoice'),`convertDoc('${id}','invoice')`]);
+  if(quoteOpen(d))it.push(['bell',t('wa_follow'),`followWA('${id}')`]);
   if(d.type==='invoice'&&d.status!=='paid'){it.push(['check',t('mark_paid'),`setDocStatus('${id}','paid')`]);it.push(['bell',t('wa_remind'),`remindWA('${id}')`]);}
   it.push(['f-pdf',t('download_pdf'),`pdfDoc('${id}')`]);
   it.push(['f-xls',t('dl_xls'),`xlsDoc('${id}')`]);
@@ -1488,7 +1491,7 @@ function openRowMenu(e,id){
 function sendWADoc(id,e){
   if(e)e.stopPropagation();closeRowMenu();
   const d=S.docs.find(x=>x.id===id);if(!d)return;
-  if(!S._ro&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';save();updateSidebar();}
+  if(markSent(d)){save();updateSidebar();updateNotif();}
   openWASheet(d,'send');
 }
 function waBtn(id,lbl){return `<button class="wa-ic${lbl?' wa-lbl':''}" onclick="sendWADoc('${id}',event)" title="${esc(t('wa_send'))}" aria-label="${esc(t('wa_send'))}">${WA_ICON}${lbl?`<span>${lbl}</span>`:''}</button>`}
@@ -1622,7 +1625,8 @@ function buildNotif(){
   m.innerHTML=`<div class="tbm-hd">${t('notif_title')}${L.length?`<span class="tbm-count">${L.length}</span>`:''}</div>`+(L.length?L.slice(0,8).map(x=>{const d=x.d;
     const icn=x.k==='overdue'?'alert':x.k==='soon'?'clock':'quote';
     const txt=x.k==='overdue'?lateTxt(x.n):x.k==='soon'?(x.n===0?t('due_today'):`${t('due_in')} ${daysTxt(x.n)}`):`${t('quote_waiting')} · ${daysTxt(x.n)}`;
-    return `<button class="notif-row" onclick="closeTbMenus();editDoc('${d.id}')"><span class="notif-ic k-${x.k}">${ic(icn,15)}</span><span class="notif-main"><b>${esc(d.clientName||'')} · ${esc(d.number||'')}</b><small>${txt}</small></span><span class="notif-amt">${esc(d.symbol||'')} ${fmt(calcTotal(d))}</span></button>`;}).join('')
+    const row=`<button class="notif-row" onclick="closeTbMenus();editDoc('${d.id}')"><span class="notif-ic k-${x.k}">${ic(icn,15)}</span><span class="notif-main"><b>${esc(d.clientName||'')} · ${esc(d.number||'')}</b><small>${txt}</small></span><span class="notif-amt">${esc(d.symbol||'')} ${fmt(calcTotal(d))}</span></button>`;
+    return x.k==='quote'?`<div class="notif-line">${row}<button class="wa-mini" onclick="closeTbMenus();followWA('${d.id}')" title="${t('wa_follow')}" aria-label="${t('wa_follow')}">${WA_ICON}</button></div>`:row;}).join('')
     :`<div class="tbm-empty">${ic('check',18)}<span>${t('notif_none')}</span></div>`);
 }
 function buildAvatarMenu(){
@@ -2497,7 +2501,9 @@ function owedDocs(){
   return S.docs.filter(d=>d.type==='invoice'&&['sent','pending','partial','overdue'].includes(effStatus(d)))
     .sort((a,b)=>(a.due||'').localeCompare(b.due||''));
 }
-function markSent(d){if(!S._ro&&d&&d.type==='invoice'&&(d.status||'draft')==='draft'){d.status='sent';const s=document.getElementById('ed-status');if(s)s.value='sent';}}
+function markSent(d){if(S._ro||!d||!['invoice','quote'].includes(d.type)||(d.status||'draft')!=='draft')return false;d.status='sent';const s=S.page==='editor'&&document.getElementById('ed-status');if(s)s.value='sent';return true;}
+// a quote that was sent and still has no answer
+const quoteOpen=d=>d.type==='quote'&&['sent','pending'].includes(effStatus(d));
 function bankFields(inSettings){
   const p=S.profile;
   const f=(k,lbl,ph)=>`<div class="fg"><label>${lbl}</label><input value="${esc(p[k]||'')}" placeholder="${esc(ph)}" oninput="updBank('${k}',this.value)" class="ltr-in"></div>`;
@@ -2534,6 +2540,11 @@ function waMsg(d,kind){
     if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
     return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
+  if(kind==='follow'){
+    if(L==='ar')return `السلام عليكم ${client}،\nأرسلت لكم عرض السعر رقم ${d.number} بتاريخ ${d.date}، بمبلغ ${amt}.\n\nهل اطلعتم عليه؟ إذا كان لديكم أي سؤال أو تعديل، فأنا رهن إشارتكم.\n\nشكراً لكم،\n${seller}`;
+    if(L==='fr')return `Bonjour ${client},\nJe vous ai envoyé le devis n° ${d.number} du ${d.date}, d'un montant de ${amt}.\n\nAvez-vous pu le consulter ? Si vous avez une question ou une modification à demander, je reste disponible.\n\nCordialement,\n${seller}`;
+    return `Hello ${client},\nI sent you quote no. ${d.number} dated ${d.date}, for ${amt}.\n\nHave you had a chance to look at it? If you have a question or want a change, just let me know.\n\nThank you,\n${seller}`;
+  }
   if(L==='ar')return `السلام عليكم ${client}،\nتجدون ${t(d.type)} رقم ${d.number} بتاريخ ${d.date}.\nالمبلغ الإجمالي: ${amt}${d.due&&d.type==='invoice'?`\nتاريخ الاستحقاق: ${d.due}`:''}\n${bank?`\nمعلومات الدفع:\n${bank}\n`:''}\nشكراً لكم،\n${seller}`;
   if(L==='fr')return `Bonjour ${client},\nVeuillez trouver ${type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
   return `Hello ${client},\nPlease find ${type} no. ${d.number} dated ${d.date}.\nTotal amount: ${amt}${d.due&&d.type==='invoice'?`\nDue date: ${d.due}`:''}\n${bank?`\nPayment details:\n${bank}\n`:''}\nThank you,\n${seller}`;
@@ -2550,6 +2561,10 @@ function sendWA(){
   const d=S.currentDoc;if(!d)return;
   markSent(d);saveDoc();
   openWASheet(d,'send');
+}
+function followWA(id){
+  const d=id?S.docs.find(x=>x.id===id):S.currentDoc;if(!d)return;
+  openWASheet(d,'follow');
 }
 function remindWA(id){
   const d=id?S.docs.find(x=>x.id===id):S.currentDoc;if(!d)return;
@@ -2579,7 +2594,7 @@ function openWASheet(d,kind){
   const pdf=`<button type="button" class="wa-pdf" id="wa-pdf" onclick="sendPdf()" disabled>${fileIc('pdf',22)}<span>${t('wa_pdf_w')}</span></button><p class="wa-pdf-p" id="wa-pdf-p">${t(waTouch()?'wa_pdf_p':'wa_pdf_dp')}</p>`;
   ov.innerHTML=`<div class="wa-box${waTouch()?' wa-share':''}" role="dialog" aria-modal="true">
     <div class="wa-head"><div class="wa-head-ic">${waLogo(28)}</div>
-      <div><h3>${kind==='remind'?t('wa_remind'):t('wa_send')}</h3><p>${t('wa_to')}: ${esc(d.clientName||'')}${num?` · <span dir="ltr">+${num}</span>`:''}</p></div>
+      <div><h3>${t(kind==='remind'?'wa_remind':kind==='follow'?'wa_follow':'wa_send')}</h3><p>${t('wa_to')}: ${esc(d.clientName||'')}${num?` · <span dir="ltr">+${num}</span>`:''}</p></div>
       <button class="wa-x" onclick="closeWASheet()" aria-label="close">×</button></div>
     <div class="wa-body">
       ${pdf}
@@ -2597,9 +2612,9 @@ function openWASheet(d,kind){
   ov.dataset.phone=d.clientPhone||'';
   document.body.appendChild(ov);waPdf(d);
 }
-Object.assign(T.en,{biz_name:'Business name, or your name',ph_company:'e.g. Nizar Painting',setup_h1:'Your business',setup_p:'This name appears at the top of your quotes and invoices.',create_ws:'Start now',setup_more:'Add address and phone (optional)',first_quote:'Your first quote: the name, then the work and the price.',wa_pdf:'Send the PDF',wa_pdf_w:'Preparing the PDF',wa_pdf_dl:'Download the PDF',wa_pdf_p:'Choose WhatsApp, then the person.',wa_pdf_dp:'Download it, then attach it in the WhatsApp chat.'});
-Object.assign(T.fr,{biz_name:'Nom de votre activité, ou votre nom',ph_company:'ex. Nizar Peinture',setup_h1:'Votre activité',setup_p:'Ce nom apparaît en haut de vos devis et factures.',create_ws:'Commencer',setup_more:'Ajouter adresse et téléphone (facultatif)',first_quote:'Votre premier devis : le nom, puis le travail et le prix.',wa_pdf:'Envoyer le PDF',wa_pdf_w:'Préparation du PDF',wa_pdf_dl:'Télécharger le PDF',wa_pdf_p:'Choisissez WhatsApp, puis la personne.',wa_pdf_dp:'Téléchargez-le, puis joignez-le dans la discussion WhatsApp.'});
-Object.assign(T.ar,{biz_name:'اسم عملك، أو اسمك',ph_company:'مثال: نزار للصباغة',setup_h1:'معلومات عملك',setup_p:'يظهر هذا الاسم في أعلى عروض الأسعار والفواتير.',create_ws:'ابدأ الآن',setup_more:'أضف العنوان والهاتف (اختياري)',first_quote:'أول عرض سعر لك: اكتب الاسم، ثم الخدمة والثمن.',wa_pdf:'أرسل ملف PDF',wa_pdf_w:'تجهيز ملف PDF',wa_pdf_dl:'تحميل ملف PDF',wa_pdf_p:'اختر WhatsApp، ثم الشخص.',wa_pdf_dp:'حمّل الملف، ثم أرفقه في محادثة WhatsApp.'});
+Object.assign(T.en,{wa_follow:'Follow up on the quote',biz_name:'Business name, or your name',ph_company:'e.g. Nizar Painting',setup_h1:'Your business',setup_p:'This name appears at the top of your quotes and invoices.',create_ws:'Start now',setup_more:'Add address and phone (optional)',first_quote:'Your first quote: the name, then the work and the price.',wa_pdf:'Send the PDF',wa_pdf_w:'Preparing the PDF',wa_pdf_dl:'Download the PDF',wa_pdf_p:'Choose WhatsApp, then the person.',wa_pdf_dp:'Download it, then attach it in the WhatsApp chat.'});
+Object.assign(T.fr,{wa_follow:'Relancer le devis',biz_name:'Nom de votre activité, ou votre nom',ph_company:'ex. Nizar Peinture',setup_h1:'Votre activité',setup_p:'Ce nom apparaît en haut de vos devis et factures.',create_ws:'Commencer',setup_more:'Ajouter adresse et téléphone (facultatif)',first_quote:'Votre premier devis : le nom, puis le travail et le prix.',wa_pdf:'Envoyer le PDF',wa_pdf_w:'Préparation du PDF',wa_pdf_dl:'Télécharger le PDF',wa_pdf_p:'Choisissez WhatsApp, puis la personne.',wa_pdf_dp:'Téléchargez-le, puis joignez-le dans la discussion WhatsApp.'});
+Object.assign(T.ar,{wa_follow:'متابعة عرض السعر',biz_name:'اسم عملك، أو اسمك',ph_company:'مثال: نزار للصباغة',setup_h1:'معلومات عملك',setup_p:'يظهر هذا الاسم في أعلى عروض الأسعار والفواتير.',create_ws:'ابدأ الآن',setup_more:'أضف العنوان والهاتف (اختياري)',first_quote:'أول عرض سعر لك: اكتب الاسم، ثم الخدمة والثمن.',wa_pdf:'أرسل ملف PDF',wa_pdf_w:'تجهيز ملف PDF',wa_pdf_dl:'تحميل ملف PDF',wa_pdf_p:'اختر WhatsApp، ثم الشخص.',wa_pdf_dp:'حمّل الملف، ثم أرفقه في محادثة WhatsApp.'});
 // The PDF is made when the window opens, so that one tap is enough: a browser refuses to share a file prepared after the tap.
 const waTouch=()=>matchMedia('(pointer:coarse)').matches&&!!navigator.canShare;
 let _waPdf=null;
@@ -3344,7 +3359,7 @@ function renderEditor(){
   <div class="ed-actions">
     <div class="ed-row">
       <button class="act act-wa" onclick="sendWA()" aria-label="${esc(t('wa_send'))}">${WA_ICON}<span class="lg">${t('wa_send')}</span><span class="sm">WhatsApp</span></button>
-      ${d.type==='invoice'&&d.status!=='paid'?`<button class="act act-remind" onclick="remindWA()" title="${t('wa_remind')}">${IC.bell}<span>${t('remind_short')}</span></button>`:''}
+      ${d.type==='invoice'&&d.status!=='paid'?`<button class="act act-remind" onclick="remindWA()" title="${t('wa_remind')}">${IC.bell}<span>${t('remind_short')}</span></button>`:quoteOpen(d)?`<button class="act act-remind" onclick="followWA()" title="${t('wa_follow')}">${IC.bell}<span>${t('remind_short')}</span></button>`:''}
     </div>
     <div class="ed-row">
       <button class="act act-save" id="act-save" onclick="saveDocBtn()">${IC.save}<span>${t('save_doc')}</span></button>
