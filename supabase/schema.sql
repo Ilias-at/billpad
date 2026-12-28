@@ -349,6 +349,65 @@ end $$;
 revoke all on function public.admin_name(text, text) from public, anon;
 grant execute on function public.admin_name(text, text) to authenticated;
 
+-- ── Who opened the link ──
+-- One row for each browser that opened Billpad without an account, or for each link the owner made with a name.
+-- The id is random. No email, number or IP address is kept before the person signs up.
+create table if not exists private.visits (
+  id text primary key check (id ~ '^[a-z0-9]{8,24}$'),
+  name text check (length(name) <= 60),
+  created_at timestamptz not null default now(),
+  opened_at timestamptz, entered_at timestamptz,
+  tz text check (length(tz) <= 40), phone boolean, -- time zone of the device and phone or computer: tells the country, never the address
+  email text references public.access (email) on update cascade on delete cascade
+);
+create index if not exists visits_email on private.visits (email);
+create index if not exists visits_created on private.visits (created_at);
+alter table private.visits enable row level security;
+revoke all on private.visits from public, anon, authenticated;
+
+-- called when the sign-up page opens, and once more after the person entered (the email comes from the session, never from the page)
+create or replace function public.visit(v text, tz text default null, phone boolean default null) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare me text := lower((select auth.jwt() ->> 'email')); label text; z text := case when tz ~ '^[A-Za-z_/+-]{2,40}$' then tz end; ph boolean := phone;
+begin
+  if v is null or v !~ '^[a-z0-9]{8,24}$' then return; end if;
+  if not exists (select 1 from private.visits x where x.id = v) then
+    -- nobody can fill the table: at most 2000 new rows a day
+    if (select count(*) from private.visits x where x.created_at > now() - interval '1 day') >= 2000 then return; end if;
+    insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
+  end if;
+  update private.visits x set opened_at = coalesce(x.opened_at, now()), tz = coalesce(x.tz, z), phone = coalesce(x.phone, ph) where x.id = v and (x.opened_at is null or x.tz is null);
+  if me is not null and exists (select 1 from public.access a where a.email = me and not a.admin) then
+    update private.visits x set email = me, entered_at = now() where x.id = v and x.email is null returning x.name into label;
+    if label is not null then update private.steps s set name = label where s.email = me and s.name is null; end if;
+  end if;
+end $$;
+revoke all on function public.visit(text, text, boolean) from public;
+grant execute on function public.visit(text, text, boolean) to anon, authenticated;
+
+-- the owner writes a name on a link, or removes it
+create or replace function public.admin_link(v text, label text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare n text := nullif(left(trim(regexp_replace(label, '[[:cntrl:]]', ' ', 'g')), 60), '');
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  if label is null then delete from private.visits x where x.id = v; return; end if;
+  if n is null then return; end if;
+  insert into private.visits (id, name) values (v, n) on conflict (id) do update set name = excluded.name;
+  update private.steps s set name = n from private.visits x where x.id = v and s.email = x.email and s.name is null;
+end $$;
+revoke all on function public.admin_link(text, text) from public, anon;
+grant execute on function public.admin_link(text, text) to authenticated;
+
+create or replace function public.admin_visits() returns table (id text, name text, created_at timestamptz, opened_at timestamptz, email text, tz text, phone boolean)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  return query select x.id, x.name, x.created_at, x.opened_at, x.email, x.tz, x.phone from private.visits x order by x.created_at desc limit 5000;
+end $$;
+revoke all on function public.admin_visits() from public, anon;
+grant execute on function public.admin_visits() to authenticated;
+
 -- Every night: a copy of all documents and settings (kept 7 days), and the end of trials nobody continued.
 create table if not exists private.copies (
   day date not null default current_date, user_id uuid not null references auth.users (id) on delete cascade,
@@ -363,6 +422,7 @@ begin
   insert into private.copies (user_id, kind, id, data) select d.user_id, 'document', d.id, d.data from public.documents d where not d.deleted on conflict do nothing;
   insert into private.copies (user_id, kind, id, data) select s.user_id, 'settings', 'settings', s.data from public.settings s on conflict do nothing;
   delete from private.copies c where c.day < current_date - 7;
+  delete from private.visits x where x.email is null and x.created_at < now() - interval '90 days';
   -- a person who chose a plan is never deleted: payment may not be open yet
   for mail in select a.email from public.access a where a.trial and not a.admin and a.wants is null and a.expires_at < now() - make_interval(days => private.keep_days()) loop
     perform private.erase(mail); gone := gone + 1;

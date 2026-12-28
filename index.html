@@ -3806,17 +3806,28 @@ function loginView(step,err){
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at "create an account"
-addEventListener('hashchange',()=>{if(/^#([in]=|look|go=)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([inv]=|look|go=)/.test(location.hash))location.reload();});
 // the link sent on WhatsApp to a phone account: #n=<number>.<code>. The code is taken out of the address at once.
 let _link=null,_linkGo=false;
 // the owner's page shows that the link was opened. Only the email or the number is sent, never the code. Not sent from the owner's own browser.
 function linkSeen(who){try{if(localStorage.getItem('billpad_owner'))return;}catch(e){}fetch(CLOUD.url+'/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({who,pct:0})}).catch(()=>{});}
-function readLink(){const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};_linkGo=true;linkSeen(n[1]);history.replaceState(null,'',location.pathname);}}
+// counts who opened the sign-up page and who entered: a random number kept on this device, no email and no name. #v= is a link the owner made for one person.
+function visited(entered){try{
+  if(localStorage.getItem('billpad_owner'))return;
+  let v=localStorage.getItem('billpad_v');if(v==='done'||entered&&!v)return;
+  if(!v){v=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b&31]).join('');localStorage.setItem('billpad_v',v);}
+  // the country comes from the clock setting of the device, not from its address
+  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const d={v,tz,phone:matchMedia('(pointer:coarse)').matches};
+  if(entered)SB.rpc('visit',d).then(({error})=>{if(!error)localStorage.setItem('billpad_v','done');},()=>{});
+  else fetch(CLOUD.url+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{});
+}catch(e){}}
+function readLink(){const k=/^#v=([a-z0-9]{8,24})$/.exec(location.hash);if(k){try{if(localStorage.getItem('billpad_v')!=='done')localStorage.setItem('billpad_v',k[1]);}catch(e){}history.replaceState(null,'',location.pathname);}
+  const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};_linkGo=true;linkSeen(n[1]);history.replaceState(null,'',location.pathname);}}
 function loginHome(err){
   if(_link){_mail=_link.mail;loginView('in',err);if(_linkGo&&!err){_linkGo=false;return signIn();}return;}
   const i=/^#i=(.+)$/.exec(location.hash);
   if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;linkSeen(m);return loginView('up',err);}}
-  loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
+  visited();loginView(_mail||localStorage.getItem('billpad_seen')?'in':'up',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
 function loginBusy(on){const e=document.querySelector('.cl-err');if(on&&e)e.textContent='';const b=document.getElementById('cl-go');if(b){b.disabled=on;b.classList.toggle('busy',on);}}
 function loginErr(e){const x=(e&&e.code)||'';return x==='invalid_credentials'?'cl_bad_pass':x==='weak_password'?'cl_weak':x==='otp_disabled'?'cl_no_acc':e&&e.status>=500?'cl_srv':netErr(e)?'cl_net':/rate_limit/.test(x)||(e&&e.status===429)?'cl_many':/otp|token/.test(x)||(e&&e.status===403)?'cl_bad_code':/email_address|validation/.test(x)?'cl_bad_mail':'cl_err';}
@@ -3927,7 +3938,7 @@ async function cloudBoot(){
     loginHome();
   }catch(e){if(_step)loginView(isEnded()?'ended':'net');else cloudState('off');}
 }
-async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,max:a.client_limit,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',admin:!!a.admin,keep:a.keep_days||30}:null;return !!(a&&a.state==='open');}
+async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,max:a.client_limit,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',admin:!!a.admin,keep:a.keep_days||30}:null;if(a&&!a.admin)visited(true);return !!(a&&a.state==='open');}
 // ── Trial: chosen people use everything for some days, then the app closes until they subscribe ──
 function isEnded(){
   const o=owner();if(!cloudOn()||!o||!o.trial)return false;
