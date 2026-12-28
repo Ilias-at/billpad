@@ -1,6 +1,6 @@
-// Billpad: a person without email signs in with a phone number.
-// The owner calls this from admin.html. It accepts the number, gives the account a new 8-digit code,
-// and returns the code once, so the owner can send it on WhatsApp. No SMS, no email.
+// Billpad: the owner opens an account for a person who paid, with a phone number or an email.
+// The owner calls this from admin.html. It adds the person with the paid period, gives the account a new 8-digit code,
+// and returns the code once, so the owner can send it on WhatsApp. No SMS, no email. At the first entry the person must choose a secret code.
 // The secret key stays in the server environment. It is never in the repository or in the page.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
@@ -38,13 +38,13 @@ async function handle(req: Request): Promise<Response> {
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!token) return say(401, { code: 'signin' });
 
-  let body: { phone?: unknown; act?: unknown; extra?: unknown };
+  let body: { phone?: unknown; mail?: unknown; act?: unknown; plan?: unknown };
   try { body = await req.json(); } catch { return say(400, { code: 'body' }); }
-  const phone = typeof body?.phone === 'string' ? body.phone : '';
-  if (!/^[1-9]\d{7,14}$/.test(phone)) return say(400, { code: 'phone' });
-  const act = body.act;
-  if (act !== 'invite' && act !== 'code') return say(400, { code: 'act' });
-  const email = phone + PHONE_AT;
+  const phone = typeof body?.phone === 'string' ? body.phone : '', mail = typeof body?.mail === 'string' ? body.mail.trim().toLowerCase() : '';
+  if (phone ? !/^[1-9]\d{7,14}$/.test(phone) : mail.length > 254 || mail.endsWith('.invalid') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return say(400, { code: 'who' });
+  const { act, plan } = body;
+  if (act !== 'code' && !(act === 'add' && (plan === 'year' || plan === 'half'))) return say(400, { code: 'act' });
+  const email = phone ? phone + PHONE_AT : mail;
 
   // As the caller: the database itself refuses anybody who is not the owner.
   const me = createClient(URL_, PUBLIC, { ...quiet, global: { headers: { Authorization: `Bearer ${token}` } } });
@@ -53,10 +53,12 @@ async function handle(req: Request): Promise<Response> {
   const known = (list as { email: string; state: string }[]).find((x) => x.email === email);
   const accepted = !!known && known.state !== 'wait' && known.state !== 'code';
 
-  if (act === 'invite') {
+  if (act === 'add') {
     if (accepted) return say(409, { code: '23505' });
-    const { error } = await me.rpc('admin_set', { mail: email, act: body.extra === true ? 'invite_extra' : 'invite' });
+    const { error } = await me.rpc('admin_set', { mail: email, act: 'add_' + plan });
     if (error) return say(409, { code: error.code ?? 'db' });
+    // this person already has an account with a proved email and a password: it only had to be opened
+    if (known?.state === 'wait') return say(200, { email, code: '' });
   } else if (!accepted) return say(404, { code: 'unknown' });
 
   // From here the caller is proved to be the owner.
