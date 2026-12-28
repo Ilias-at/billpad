@@ -474,3 +474,25 @@ do $$ declare t text; begin
     end if;
   end loop;
 end $$;
+
+-- ── Codes by SMS or WhatsApp: every message costs money, so the server counts before it sends ──
+create table if not exists private.sms_log (id bigint generated always as identity primary key, phone text not null, ip text not null, at timestamptz not null default now());
+create index if not exists sms_log_at on private.sms_log (at);
+revoke all on private.sms_log from public, anon, authenticated;
+alter table private.sms_log enable row level security;
+-- true = this message may be sent, and it is counted. 3 an hour and 6 a day for one number, 10 an hour for one address, 60 a day for everybody.
+create or replace function public.sms_take(p text, ip text) returns boolean
+language plpgsql volatile security definer set search_path = '' as $$
+declare h text := encode(sha256(convert_to(ip || '|billpad', 'UTF8')), 'hex');
+begin
+  perform pg_advisory_xact_lock(7302101); -- one after the other: two requests at the same moment cannot both take the last place
+  delete from private.sms_log x where x.at < now() - interval '2 days';
+  if (select count(*) from private.sms_log x where x.at > now() - interval '1 day') >= 60
+    or (select count(*) from private.sms_log x where x.phone = p and x.at > now() - interval '1 hour') >= 3
+    or (select count(*) from private.sms_log x where x.phone = p and x.at > now() - interval '1 day') >= 6
+    or (select count(*) from private.sms_log x where x.ip = h and x.at > now() - interval '1 hour') >= 10 then return false; end if;
+  insert into private.sms_log (phone, ip) values (p, h);
+  return true;
+end $$;
+revoke all on function public.sms_take(text, text) from public, anon, authenticated;
+grant execute on function public.sms_take(text, text) to service_role;

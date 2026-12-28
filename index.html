@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Billpad · Professional Invoice Platform</title>
+<script>
+// A new visitor sees the website first (ar/, fr/, en/). A device that knows Billpad, a link with something after #, or the installed app opens the app.
+(function(){try{if(location.hash||!/^https?:/.test(location.protocol)||matchMedia('(display-mode:standalone)').matches||navigator.standalone||document.referrer.indexOf(location.origin)===0||Object.keys(localStorage).some(function(k){return k.indexOf('fp_v7_')===0||k==='billpad_seen'||k==='billpad_owner'}))return;
+var l=localStorage.getItem('billpad_site_l')||(navigator.language||'').slice(0,2);location.replace((/^(ar|fr)$/.test(l)?l:'en')+'/');}catch(e){}})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2563EB">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Billpad is a professional invoice and quote generator supporting Arabic, French and English. Create invoices, quotes, purchase orders and receipts with live A4 preview. Supports 60+ currencies worldwide. White enterprise SaaS design. Works offline.">
+<meta name="claude:search" content="Billpad writes quotes, invoices, purchase orders and receipts in Arabic, French and English, for 45 countries, with a live A4 preview, expenses and profit of each job.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -149,7 +154,7 @@ body.rtl .phone-icon{left:auto;right:13px}
 .ad-st{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;background:#eff6ff;color:#1d4ed8;white-space:nowrap}.ad-st.ended,.ad-st.stopped{background:#fef2f2;color:#b91c1c}.ad-st.paid{background:#f0fdf4;color:#15803d}.ad-st.wait,.ad-st.code{background:#f1f5f9;color:#475569}
 .ad-act{display:flex;gap:6px;flex-wrap:wrap}.ad-act .btn{padding:7px 11px;font-size:12.5px}
 .ed-tabs{display:none}.act .sm{display:none}
-.cl-links{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:18px}.cl-links .link-btn{font-size:14px;padding:8px 0}.cl-links .link-btn:disabled{color:var(--gray-500);cursor:default}
+.cl-home{text-decoration:none;color:inherit}.fg[hidden]{display:none}.cl-links{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:18px}.cl-links .link-btn{font-size:14px;padding:8px 0}.cl-links .link-btn:disabled{color:var(--gray-500);cursor:default}
 .cl-langs{display:flex;gap:4px}.cl-langs button{border:0;background:none;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;color:var(--gray-500);cursor:pointer}.cl-langs .on{background:var(--white);color:var(--blue)}
 .cl-spin{width:38px;height:38px;margin:10px auto 18px;border:4px solid #dbeafe;border-top-color:var(--blue);border-radius:50%;animation:clspin 1s linear infinite}.cl-spin+p{text-align:center;margin:0}@keyframes clspin{to{transform:rotate(360deg)}}
 .cl-chip{color:#15803d}.cl-chip[data-cl=off]{color:#b45309}.cl-chip[data-cl=bad]{color:#b91c1c}.cl-chip[data-cl=busy],.cl-chip[data-cl=""]{color:var(--gray-500)}
@@ -2845,13 +2850,14 @@ ${rg?`<p class="cc-p">${t(a?'cc_2':'cc_1')}${a?` · <b>${esc(cxLabel(a))}</b>`:'
 }
 function cxGo(p){S.cxP=p;S.coAll=0;S.cxBad=0;renderPage('costs');window.scrollTo(0,0);document.querySelectorAll('.main,.page-content,.content').forEach(e=>{e.scrollTop=0;});}
 const cxWho=d=>`<span class="cr-n"><b><bdi>${esc((d.clientName||'').trim()||d.number||'')}</bdi></b><small><bdi>${esc(d.number||'')}</bdi> · ${fmtDate(d.date)}</small></span>`;
+// #cx-new is the button the helper points to
 function renderCosts(){
   const p=cxPeriod(),D=cxData(p),yr=p.length===4,rg=p.includes('..'),end=cxEnd(p),now=today().slice(0,end.length),W=S._wk=cxWorkers(D),Y=D.jobs.filter(x=>x.c>0),N=D.jobs.filter(x=>!x.c),bad=Y.filter(x=>x.n<x.c),ro=S._ro;
   const later=end<now||cxInv().some(d=>(d.date||'').slice(0,end.length)>end)||cxAll().some(o=>o.d.slice(0,end.length)>end),ar=S.lang==='ar';
   const made=new Set(S.docs.map(d=>d.type==='invoice'&&d.fromQuote).filter(Boolean));
   const wait=S.docs.filter(d=>sameCur(d)&&coOk(d)&&(d.type==='quote'?d.status!=='refused'&&!made.has(d.number):(d.status||'draft')==='draft')&&coSum(d)>0).sort(byRecent);
   const kinds={};Y.forEach(x=>coLines(x.d).forEach(o=>{kinds[o.k]=(kinds[o.k]||0)+o.a;}));D.gen.forEach(o=>{kinds[o.k]=(kinds[o.k]||0)+o.a;});
-  const add=(k,l,c='primary',a='')=>ro?'':`<button class="btn btn-${c}" onclick="cxSheet(''${a})">${ic('plus',15)}<span>${t(l)}</span></button>`;
+  const add=(k,l,c='primary',a='')=>ro?'':`<button id="cx-new" class="btn btn-${c}" onclick="cxSheet(''${a})">${ic('plus',15)}<span>${t(l)}</span></button>`;
   const hd=`<div class="page-hd cx-hd"><div><h2>${t('co_h')}</h2><div class="page-sub">${t('cx_sub')}</div></div><div class="hd-acts">
 <div class="seg">${[['m','cx_m'],['y','cx_y']].map(([k,l])=>`<button class="seg-b${!rg&&(k==='y')===yr?' active':''}" id="cx-${k}" onclick="cxGo('${k==='y'?p.slice(0,4):yr?(p===today().slice(0,4)?today().slice(0,7):p+'-12'):end}')">${t(l)}</button>`).join('')}</div>
 <div class="cx-nav"><button aria-label="${esc(t('cx_prev'))}" onclick="cxGo('${cxShift(p,-1)}')">${ar?'›':'‹'}</button><button type="button" class="cx-pb" id="cx-p" aria-label="${esc(t('cc_h'))}: ${esc(cxLabel(p))}" onclick="cxCal()">${ic('cal',15)}<b>${esc(cxLabel(p))}</b>${ic('chev',13)}</button><button aria-label="${esc(t('cx_next'))}"${later?'':' disabled'} onclick="cxGo('${cxShift(p,1)}')">${ar?'‹':'›'}</button></div>${add('','cx_add')}</div></div>`;
@@ -4343,6 +4349,8 @@ Object.assign(T.ar,{upd:'نسخة جديدة. اضغط للتحديث',ls:'ال�
 Object.assign(T.fr,{upd:'Nouvelle version. Mettre à jour',ls:'Leçons',ls_bar:'Un oubli ? Revoir les leçons',cl_who:'E-mail ou numéro de téléphone',cl_p_in:'Entrez votre e-mail ou votre numéro, puis le mot de passe ou le code.',cl_pass_in:'Mot de passe ou code',cl_bad_who:'Vérifiez l’e-mail ou le numéro de téléphone.',cl_ph_link:'Votre numéro et votre code sont déjà écrits. Choisissez Se connecter.',cl_ph_up:'L’inscription se fait par e-mail. Pas d’e-mail ? Écrivez-nous sur WhatsApp, nous ouvrons le compte avec votre numéro.',cl_ph_forgot:'Pour ce numéro, demandez-nous un nouveau code sur WhatsApp.',cl_ph_bad:'Numéro ou code incorrect. Si vous avez choisi votre propre code, écrivez-le ici. Si vous l’avez oublié, demandez-nous un nouveau code sur WhatsApp.',cl_ph_h:'Choisissez votre code secret',cl_ph_p:'8 chiffres ou plus, faciles à retenir pour vous. Ne le donnez à personne, même pas à nous. Ce code est pour le numéro',cl_ph_new:'Votre code secret (8 chiffres ou plus)',cl_ph_weak:'Ce code est trop facile à deviner. Choisissez-en un autre, de 8 chiffres ou plus.',cl_ph_same:'C’est le code que nous vous avons envoyé. Choisissez-en un autre, connu de vous seul.'});
 Object.assign(T.en,{upd:'New version. Select to update',ls:'Lessons',ls_bar:'Forgot something? Watch the lessons again',cl_who:'Email or phone number',cl_p_in:'Enter your email or your number, then the password or the code.',cl_pass_in:'Password or code',cl_bad_who:'Check the email or the phone number.',cl_ph_link:'Your number and your code are already written. Select Sign in.',cl_ph_up:'Sign up with an email. No email? Write to us on WhatsApp, and we open the account with your number.',cl_ph_forgot:'For this number, ask us for a new code on WhatsApp.',cl_ph_bad:'Wrong number or code. If you chose your own code, write it here. If you forgot it, ask us for a new code on WhatsApp.',cl_ph_h:'Choose your secret code',cl_ph_p:'8 digits or more, easy for you to remember. Do not give it to anyone, not even us. This code is for the number',cl_ph_new:'Your secret code (8 digits or more)',cl_ph_weak:'This code is too easy to guess. Choose another one, 8 digits or more.',cl_ph_same:'This is the code we sent you. Choose another one that only you know.'});
 // ── Phone accounts: a person without email. Inside, the number is stored as <digits>@phone.billpad.invalid (never a real mailbox) ──
+// true only when the SMS service is connected on the server (supabase/functions/phone-access: TWILIO_* secrets). Off: a phone account is opened by the owner, as before.
+const PHONE_CODE=false;
 const PHONE_AT='@phone.billpad.invalid',isPhone=m=>String(m||'').endsWith(PHONE_AT);
 // what people read: +212612345678 instead of the inside form
 const whoIs=m=>isPhone(m)?'+'+m.slice(0,-PHONE_AT.length):m||'';
@@ -4370,7 +4378,7 @@ function closeLessons(){
 }
 addEventListener('popstate',closeLessons);
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='billpad-lessons-close'&&document.getElementById('lessons'))history.back();});
-if(cloudOn())['ar','fr','en'].forEach(l=>{['data_p','secure_note'].forEach(k=>T[l][k]=T[l].cl_data);T[l].local_note=T[l].cl_ok;});
+if(cloudOn()||TRY)['ar','fr','en'].forEach(l=>{['data_p','secure_note'].forEach(k=>T[l][k]=T[l].cl_data);T[l].local_note=T[l].cl_ok;});
 function owner(){try{const o=JSON.parse(localStorage.getItem(OWN));return o&&o.id?o:null}catch(e){return null}}
 function netErr(e){return !!e&&(e.name==='AuthRetryableFetchError'||/fetch|network|load failed/i.test(e.message||'')||e.status===0)}
 function clearLocal(){
@@ -4388,34 +4396,35 @@ function loginView(step,err){
     main=(f,k)=>`<button class="create-btn cl-go" id="cl-go" ${f}>${esc(t(k))}</button>`,
     link=(f,k,id)=>`<button type="button" class="link-btn"${id?` id="${id}"`:''} onclick="${f}">${esc(t(k))}</button>`,
     head=(h,p)=>`<h1>${esc(t(h))}</h1><p>${p}</p>`,
-    mailF=`<div class="fg"><label for="cl-mail">${esc(t(step==='in'?'cl_who':'cl_mail'))}</label><input id="cl-mail" class="ltr-in" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" value="${E}"></div>`,
+    mailF=`<div class="fg"><label for="cl-mail">${esc(t(step==='in'||PHONE_CODE?'cl_who':'cl_mail'))}</label><input id="cl-mail" class="ltr-in" type="text" inputmode="email" ${step==='up'&&PHONE_CODE?'oninput="upKind()"':''} autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" value="${E}"></div>`,
     passF=(a,k)=>`<div class="fg"><label for="cl-pass">${esc(t(k))}</label><div class="cl-pw"><input id="cl-pass" dir="ltr" type="password" autocomplete="${a}" maxlength="72"><button type="button" class="link-btn" id="cl-eye" onclick="showPass()">${esc(t('cl_show'))}</button></div></div>`,
     typed=(document.getElementById('cl-pass')||{}).value||'';
   const body={
     load:()=>`<div class="cl-spin"></div><p role="status">${esc(t('cl_load'))}</p>`,
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
-    in:()=>head('cl_h',esc(t(_link?'cl_ph_link':'cl_p_in')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass_in')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('buy')",'by_new')}${link("loginView('forgot')",'cl_forgot')}</div>`,
+    in:()=>head('cl_h',esc(t(_link?'cl_ph_link':'cl_p_in')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass_in')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'by_new')}${link("loginView('forgot')",'cl_forgot','cl-forgot')}</div>`,
     // what a new visitor sees first: what Billpad is, an example to open, the price, how to start
     buy:()=>`<div class="by-a"><h1>${esc(t('by_h'))}</h1><p>${esc(t('by_p'))}</p><button type="button" class="by-shot" onclick="openTry()"><img src="icons/exemple-${S.lang||'en'}.webp" alt="" width="960" height="600"><span>${esc(t('by_try'))}</span></button></div><div class="by-b"><h2>${esc(t('by_pl'))}</h2><div class="pl-zone">${planCards()}</div><h2>${esc(t('by_st'))}</h2><ol>${[1,2,3,4].map(i=>`<li><span>${esc(t('by_s'+i))}</span></li>`).join('')}</ol></div>`,
-    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
+    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':PHONE_CODE?'sm_up_p':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head(ph?'cl_ph_h':'cl_pw_h',`${esc(t(ph?'cl_ph_p':'cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="text" autocomplete="username" value="${E}" hidden>${passF('new-password',ph?'cl_ph_new':'cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
-    code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>.<br>${esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form>${mailBox(_mail)?`<a class="cl-box" id="cl-box" href="${mailBox(_mail)[1]}" target="_blank" rel="noopener noreferrer">${esc(t('cl_open'))} ${mailBox(_mail)[0]}</a>`:''}<div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("codeDrop();loginView(_way||'in')",'cl_other')}</div>`,
+    code:()=>head('cl_code_h',`${esc(t(ph?_ch==='whatsapp'?'sm_code_w':'sm_code_p':'cl_code_p'))} <b dir="ltr">${E}</b>.${ph?'':'<br>'+esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form>${mailBox(_mail)?`<a class="cl-box" id="cl-box" href="${mailBox(_mail)[1]}" target="_blank" rel="noopener noreferrer">${esc(t('cl_open'))} ${mailBox(_mail)[0]}</a>`:''}<div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${ph&&_ch!=='whatsapp'?link("smsSend('whatsapp')",'sm_wa'):''}${link("codeDrop();loginView(_way||'in')",'cl_other')}</div>`,
     none:()=>head('cl_no_h',`${esc(t('cl_no_p'))} <b dir="ltr">${E}</b>`)+`<p>${esc(t('cl_no_h2'))}</p>${er}`+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     wait:()=>head('tr_wait_h',`${esc(t('tr_wait_p'))} <b dir="ltr">${E}</b>`)+`<div class="pl-zone">${planCards()}</div><div class="cl-links">${link('cloudBoot()','tr_paid')}${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     ended:()=>head('tr_end_h',esc(t('tr_end_p')))+`<div class="pl-zone">${planCards()}</div>`+(S.docs.some(d=>!d.demo)?main('type="button" onclick="saveAll(this)"','tr_save_all'):'')+`<p class="cl-note" id="cl-keep">${keepTxt()}</p><div class="cl-links">${S._look?link('location.reload()','ad_back'):link('cloudBoot()','tr_paid')+link('otherMail()','cl_out')+`<button type="button" class="link-btn cl-del" onclick="deleteMe()">${esc(t('del_me'))}</button>`}</div>`,
     local:()=>head('cl_loc_h',`${esc(t('cl_loc_p'))} <b>${S.docs.filter(d=>!d.demo).length}</b><br>${esc(t('cl_loc_q'))}`)+main('type="button" onclick="keepLocal(true)"','cl_loc_yes')+`<div class="cl-links">${link('keepLocal(false)','cl_loc_no')}</div>`
   }[step]();
-  el.innerHTML=`<nav class="setup-topbar">${logo}<div class="cl-nav">${step==='buy'?`<button type="button" onclick="${owner()||localStorage.getItem(AUTHK)?'cloudBoot()':"loginView('in')"}">${esc(t('by_in'))}</button>`:''}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} onclick="loginLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div></div></nav><main class="cl-card${step==='buy'?' by':''}">${body}</main>`;
+  el.innerHTML=`<nav class="setup-topbar"><a class="cl-home" href="${S.lang||'en'}/" aria-label="Billpad">${logo}</a><div class="cl-nav">${step==='buy'?`<button type="button" onclick="${owner()||localStorage.getItem(AUTHK)?'cloudBoot()':"loginView('in')"}">${esc(t('by_in'))}</button>`:''}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} onclick="loginLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div></div></nav><main class="cl-card${step==='buy'?' by':''}">${body}</main>`;
   el.classList.remove('hidden');
   const pw=document.getElementById('cl-pass');if(pw){pw.value=_link&&step==='in'?_link.code:typed;if(_link||(ph||_first)&&step==='pass')showPass();if(ph&&step==='pass')pw.inputMode='numeric';}
   const f=[...el.querySelectorAll('input:not([hidden])')].find((x,i,l)=>!x.value||i===l.length-1);if(f)f.focus();
   if(step==='code')tickResend();
+  if(step==='up')upKind();
 }
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at the price page
-addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy|up|in$)/.test(location.hash))location.reload();});
 function openTry(){location.hash='#try.'+(S.lang||'en');}
 // the link sent on WhatsApp: #n=<number>.<code> or #e=<email>.<code>. The code is taken out of the address at once.
 let _link=null,_linkGo=false,_first=false;
@@ -4438,6 +4447,9 @@ function loginHome(err){
   if(_link){_mail=_link.mail;loginView('in',err);if(_linkGo&&!err){_linkGo=false;return signIn();}return;}
   const i=/^#i=(.+)$/.exec(location.hash);
   if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;linkSeen(m);return loginView('up',err);}}
+  // from the website: #up, #up=year, #up=half and #in
+  const w=/^#(up|in)(?:=(year|half))?$/.exec(location.hash);
+  if(w){history.replaceState(null,'',location.pathname);if(w[2])planKeep(w[2]);visited(false,w[2]);if(w[1]==='up'&&codeBack())return;return loginView(w[1],err);}
   if(!err&&codeBack())return;
   visited();loginView(_mail||localStorage.getItem('billpad_seen')?'in':'buy',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
@@ -4452,7 +4464,7 @@ function readMail(step){
   const i=document.getElementById('cl-mail'),m=toLogin(i.value);_mail=m||i.value.trim();
   if(!m){loginView(step,step==='in'?'cl_bad_who':'cl_bad_mail');return false;}
   // a phone account is opened by the owner and has no mailbox: nothing to create here, no code by email
-  if(step!=='in'&&isPhone(m)){loginView(step==='up'?'up':'in',step==='up'?'cl_ph_up':'cl_ph_forgot');return false;}
+  if(step!=='in'&&isPhone(m)&&!PHONE_CODE){loginView(step==='up'?'up':'in',step==='up'?'cl_ph_up':'cl_ph_forgot');return false;}
   return true;
 }
 const typedPass=()=>document.getElementById('cl-pass').value;
@@ -4461,9 +4473,9 @@ const typedClear=()=>{const i=document.getElementById('cl-pass');if(i)i.value=''
 const easyCode=pw=>/^(.)\1*$/.test(pw)||'01234567890123456789'.includes(pw)||'98765432109876543210'.includes(pw)||('0'+whoIs(_mail).slice(-9)).includes(pw)||pw.includes(whoIs(_mail).slice(-8));
 // People leave to read the email and the phone may reload this page: the code screen comes back. Only the email is kept here, never the password.
 const CODEK='fp_v7_code';
-function codeKeep(){try{localStorage.setItem(CODEK,JSON.stringify({m:_mail,w:_way,at:Date.now()}));}catch(e){}}
+function codeKeep(){try{localStorage.setItem(CODEK,JSON.stringify({m:_mail,w:_way,c:_ch,at:Date.now()}));}catch(e){}}
 function codeDrop(){localStorage.removeItem(CODEK);}
-function codeBack(){try{const c=JSON.parse(localStorage.getItem(CODEK));if(!c||Date.now()-c.at>36e5||!toLogin(c.m)||isPhone(c.m)){codeDrop();return false;}_mail=c.m;_way=c.w==='up'?'up':'forgot';_pw='';_resendAt=c.at+60000;loginView('code');return true;}catch(e){codeDrop();return false;}}
+function codeBack(){try{const c=JSON.parse(localStorage.getItem(CODEK));if(!c||Date.now()-c.at>36e5||!toLogin(whoIs(c.m))||isPhone(c.m)&&!PHONE_CODE){codeDrop();return false;}_mail=c.m;_way=['up','sms'].includes(c.w)?c.w:'forgot';_ch=c.c||'sms';_pw='';_resendAt=c.at+60000;loginView('code');return true;}catch(e){codeDrop();return false;}}
 // opens the mailbox on the message itself, Spam included
 function mailBox(m){return/@(gmail|googlemail)\.com$/i.test(m)?['Gmail','https://mail.google.com/mail/u/0/#search/in%3Aanywhere+Billpad']:/@(outlook|hotmail|live|msn)\./i.test(m)?['Outlook','https://outlook.live.com/mail/0/']:/@(yahoo|ymail)\./i.test(m)?['Yahoo','https://mail.yahoo.com/']:null;}
 function codeSent(way){_way=way;_resendAt=Date.now()+60000;codeKeep();loginView('code');}
@@ -4477,13 +4489,16 @@ async function signIn(){
   }catch(e){const x=loginErr(e);if(_link&&x==='cl_bad_pass'){_link=null;typedClear();}loginView('in',x==='cl_bad_pass'&&isPhone(_mail)?'cl_ph_bad':x);}
 }
 // gmial.com, gmail.con: the code would go nowhere. The corrected address is shown, the person presses again.
+Object.assign(T.ar,{sm_up_p:'اكتب رقم هاتفك أو بريدك. نرسل لك رمزاً لندخلك.',sm_code_p:'أرسلنا رمزاً في رسالة SMS إلى',sm_code_w:'أرسلنا رمزاً في WhatsApp إلى',sm_wa:'أرسله في WhatsApp',sm_country:'رسائل SMS غير متاحة لهذا البلد بعد. استعمل بريدك.'});
+Object.assign(T.fr,{sm_up_p:'Écrivez votre numéro ou votre e-mail. Nous vous envoyons un code pour entrer.',sm_code_p:'Nous avons envoyé un code par SMS au',sm_code_w:'Nous avons envoyé un code sur WhatsApp au',sm_wa:'L’envoyer sur WhatsApp',sm_country:'Les SMS ne sont pas encore disponibles pour ce pays. Utilisez votre e-mail.'});
+Object.assign(T.en,{sm_up_p:'Write your phone number or your email. We send you a code to get in.',sm_code_p:'We sent a code by SMS to',sm_code_w:'We sent a code on WhatsApp to',sm_wa:'Send it on WhatsApp',sm_country:'SMS is not available for this country yet. Use your email.'});
 Object.assign(T.en,{cl_spam:'Not there after one minute? Look in Spam.',cl_typo:'We corrected your email. Check it, then press again.'});
 Object.assign(T.fr,{cl_spam:'Rien après une minute ? Regardez dans Spam.',cl_typo:'Nous avons corrigé votre e-mail. Vérifiez-le, puis appuyez encore.'});
 Object.assign(T.ar,{cl_spam:'لم يصل بعد دقيقة؟ ابحث في Spam.',cl_typo:'صححنا بريدك. تأكد منه، ثم اضغط من جديد.'});
 const MAILFIX=[[/^(g[mn]?a?i?a?m?a?i?l|gmaill|gmal|gmil|gmial|gamil|gnail|gmali|gmaul)\.(com|con|cm|co|om|comm|cpm|vom)$/,'gmail.com'],[/^(hotmail|hotmial|hotmil|hotmal|hotamil)\.(com|con|cm|co|om|comm)$/,'hotmail.com'],[/^(outlook|outlok|outloock|oultook)\.(com|con|cm|co|om|comm)$/,'outlook.com'],[/^(yahoo|yaho|yhoo|yahooo)\.(com|con|cm|co|om|comm)$/,'yahoo.com']];
 const mailFix=m=>{const i=m.lastIndexOf('@'),d=m.slice(i+1),f=MAILFIX.find(x=>x[0].test(d));return f?m.slice(0,i+1)+f[1]:m;};
 async function signUp(){
-  if(!readMail('up'))return;const pw=typedPass();if(pw.length<8)return loginView('up','cl_weak');
+  if(!readMail('up'))return;if(isPhone(_mail))return smsSend('sms');const pw=typedPass();if(pw.length<8)return loginView('up','cl_weak');
   const fx=mailFix(_mail);if(fx!==_mail){_mail=fx;return loginView('up','cl_typo');}
   loginBusy(true);
   try{
@@ -4494,7 +4509,8 @@ async function signUp(){
   }catch(e){loginView('up',/exists/.test(e&&e.code||'')?'cl_exists':loginErr(e));}
 }
 async function sendCode(again){
-  if(!again){if(!readMail('forgot'))return;_way='forgot';_pw='';}
+  if(!again&&!readMail('forgot'))return;if(isPhone(_mail))return smsSend(again?_ch:'sms');
+  if(!again){_way='forgot';_pw='';}
   loginBusy(true);
   try{
     await cloudLib();
@@ -4502,12 +4518,29 @@ async function sendCode(again){
     if(error)throw error;codeSent(_way);
   }catch(e){loginView(again?'code':'forgot',loginErr(e));}
 }
+// ── A phone number proves itself with a code by SMS or WhatsApp. The server then gives this device one entry, and the person chooses a secret code ──
+let _ch='sms';
+function upKind(){const i=document.getElementById('cl-mail'),p=document.getElementById('cl-pass');if(!i||!p||!PHONE_CODE)return;p.closest('.fg').hidden=/^[+\d٠-٩][\d٠-٩\s().-]{3,}$/.test(i.value.trim());}
+async function phoneFn(body){const r=await fetch(CLOUD.url+'/functions/v1/phone-access',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error('phone'),{status:r.status,code:d.code||''});return d;}
+const smsErr=e=>({sms_many:'cl_many',sms_country:'sm_country',sms_off:'cl_ph_up',sms_number:'cl_bad_who',sms_code:'cl_bad_code'})[e&&e.code]||loginErr(e);
+async function smsSend(ch){
+  loginBusy(true);const from=_step;
+  try{await phoneFn({act:'sms',phone:whoIs(_mail).slice(1),ch,lang:S.lang});_ch=ch;_pw='';codeSent('sms');}
+  catch(e){loginView(from==='code'?'code':from==='forgot'?'forgot':'up',smsErr(e));}
+}
+async function smsCheck(code){
+  loginBusy(true);let ses;
+  try{const g=await phoneFn({act:'sms_check',phone:whoIs(_mail).slice(1),code});await cloudLib();const{data,error}=await SB.auth.signInWithPassword({email:g.email,password:g.code});if(error)throw error;ses=data.session;}
+  catch(e){return loginView('code',smsErr(e));}
+  codeDrop();await openSession(ses);
+}
 async function openSession(ses){
   // the password or the code was right: from here, a problem means "try again", not "wrong"
   try{await entered(ses);}catch(e){console.warn('open',e&&(e.code||e.name),e&&e.message);loginView('net');}
 }
 async function checkCode(){
   const code=latin(document.getElementById('cl-code').value).replace(/\D/g,'');if(code.length<6)return loginView('code','cl_bad_code');
+  if(isPhone(_mail))return smsCheck(code);
   loginBusy(true);let ses;
   try{const{data,error}=await SB.auth.verifyOtp({email:_mail,token:code,type:'email'});if(error)throw error;ses=data.session;}
   catch(e){return loginView('code',loginErr(e));}
@@ -4545,8 +4578,8 @@ async function cloudLib(){
 let _booted=false;const appOpen=()=>_booted;
 async function cloudBoot(){
   readLink();
-  const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(['fr','en'].find(x=>x===localStorage.getItem('billpad_cours_lang'))||'ar'):(navigator.language||'').slice(0,2);
-  if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr'].includes(nl)))loginLang(nl);
+  const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(['fr','en'].find(x=>x===localStorage.getItem('billpad_cours_lang'))||'ar'):(localStorage.getItem('billpad_site_l')||navigator.language||'').slice(0,2);
+  if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr','en'].includes(nl)))loginLang(nl);
   if(location.hash==='#buy'){history.replaceState(null,'',location.pathname);visited();loginView('buy');return;}
   if(o&&!_step&&Date.now()-(o.ok||0)<GRACE&&!isEnded()){if(!appOpen())bootLocal();}
   else loginView('load');
@@ -4630,7 +4663,7 @@ function planAsked(p){
   if(SB&&(owner()||_step==='wait')){SB.rpc('want_plan',{plan:p}).then(({error})=>{const o=owner();if(!error&&o){o.wants=p;localStorage.setItem(OWN,JSON.stringify(o));const k=document.getElementById('cl-keep');if(k)k.innerHTML=keepTxt();}},()=>{});}
   else visited(false,p);
 }
-function pickPlan(p){_plan=p;const f=document.activeElement,z=f&&f.closest('.pl-zone');document.querySelectorAll('.pl-zone').forEach(e=>{e.innerHTML=planCards();});const b=z&&z.querySelector('.pl-card.on');if(b)b.focus();}
+function pickPlan(p){planKeep(p);const f=document.activeElement,z=f&&f.closest('.pl-zone');document.querySelectorAll('.pl-zone').forEach(e=>{e.innerHTML=planCards();});const b=z&&z.querySelector('.pl-card.on');if(b)b.focus();}
 function keepTxt(){
   const o=owner()||{},at=(o.until||Date.now())+(o.keep||30)*864e5;
   return esc(t(o.wants?'tr_keep_w':'tr_keep'))+(o.wants?'':` <b>${fmtDate(ymd(new Date(at)))}</b>.`);
@@ -4646,7 +4679,8 @@ async function deleteMe(){
 // the WhatsApp number of Billpad, with the country code and without +
 const WA='';
 const PRICE={half:149,year:249};
-let _plan='';
+let _plan='';try{_plan=localStorage.getItem('billpad_plan')||'';}catch(e){}
+function planKeep(p){_plan=p;try{localStorage.setItem('billpad_plan',p);}catch(e){}}
 function planCards(){
   const o=(cloudOn()&&owner())||{},rn=o.email&&!_step&&!trialInfo()?'rn':'by',p=_plan||o.wants||'year',mail=_step==='buy'?'':o.email||(_step==='wait'?_mail:''),dh=n=>`<span dir="${S.lang==='ar'?'rtl':'ltr'}">${n} ${esc(t('pl_dh'))}</span>`,
     card=(k,n,x)=>`<button type="button" class="pl-card${k===p?' on':''}" aria-pressed="${k===p}" onclick="pickPlan('${k}')"><b>${esc(t(n))}</b><div class="pl-p">${dh(PRICE[k])}</div>${x?`<small class="pl-s">${x}</small>`:''}<i class="pl-r"></i></button>`,
@@ -4899,5 +4933,6 @@ if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(r=>{seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>6e5){seen=Date.now();r.update().catch(()=>{});}});}).catch(function(){});});
 }
 </script>
+<script defer src="guide/guide.js"></script>
 </body>
 </html>
