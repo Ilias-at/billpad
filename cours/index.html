@@ -7,7 +7,7 @@
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 header{background:linear-gradient(160deg,#1e40af,#2563eb);color:#fff;padding:18px 18px 92px;text-align:center}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:732px;margin:0 auto}.lg{display:flex;background:#ffffff26;border-radius:12px;padding:3px}.lg button{min-height:44px;padding:4px 14px;border-radius:9px;font-weight:800;font-size:15px;color:#fff}.lg .on{background:#fff;color:#1d4ed8}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo img{width:36px;height:36px;border-radius:10px;border:2px solid #ffffff55}
+@media(max-width:400px){.lg button{padding:4px 7px;font-size:13.5px}}.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo img{width:36px;height:36px;border-radius:10px;border:2px solid #ffffff55}
 h1{font-size:27px;line-height:1.4;margin:14px auto 4px;max-width:560px}header p{margin:0 auto;max-width:520px;color:#dbeafe;font-size:16px}
 main{max-width:760px;margin:-72px auto 48px;padding:0 14px}.card{background:#fff;border-radius:20px;box-shadow:0 10px 34px #1e3a8a1f;padding:16px;margin-bottom:16px}
 .steps{display:flex;gap:8px;list-style:none;margin:0 0 14px;padding:0}.steps li{flex:1;text-align:center;font-size:14px;line-height:1.4;color:#64748b;font-weight:700;padding-top:10px;border-top:5px solid #dbeafe}.steps .on{color:#1d4ed8;border-color:#2563eb}.steps .ok{color:#15803d;border-color:#22c55e}
@@ -26,7 +26,7 @@ h2{font-size:19px;margin:2px 4px 8px}.ch{width:100%;display:flex;align-items:cen
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="backw" id="backw" hidden><button type="button" class="back" id="back"></button></div>
-<header><div class="top"><div class="logo" dir="ltr"><img src="../icons/icon-192.png" alt=""><span>Billpad</span></div><div class="lg" dir="ltr" role="group" aria-label="Language"><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="en" lang="en">English</button></div></div><h1 id="h">شاهد الدرس أولاً، ثم أنشئ حسابك</h1><p id="p"></p></header>
+<header><div class="top"><div class="logo" dir="ltr"><img src="../icons/icon-192.png" alt=""><span>Billpad</span></div><div class="lg" dir="ltr" role="group" aria-label="Language"><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="en" lang="en">English</button></div></div><h1 id="h">شاهد الدرس أولاً، ثم أنشئ حسابك</h1><p id="p"></p></header>
 <main>
 <section class="card thx" id="thx" hidden><div class="c"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h2 tabindex="-1" id="th">شكراً لك! أنت الآن جاهز</h2><p data-t="d14">لديك 14 يوماً مجاناً. تبدأ من يوم إنشاء حسابك، وليس قبل ذلك.</p><div class="mail" id="mail" hidden><span data-t="m">أنشئ حسابك بهذا البريد فقط:</span><bdi dir="ltr" id="em"></bdi></div><a class="go" id="go" href="../" data-t="go">أنشئ حسابي الآن</a><p style="margin:14px 0 0;font-size:15px" data-t="spam">سيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.</p></section>
 <section class="card"><div class="vid"><video id="v" playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload" disablepictureinpicture></video><button class="big" id="big" type="button"><i><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z"/></svg></i><span id="bt">ابدأ الدرس</span></button></div>
@@ -39,24 +39,31 @@ h2{font-size:19px;margin:2px 4px 8px}.ch{width:100%;display:flex;align-items:cen
 // MUST = the main lesson. It is optional: the account button is always open.
 // A link for a phone account (#n=<number>.<code>) skips chapter 1: it explains the account by email.
 const PH=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);
-// Opened from inside the app (#r=ar or #r=en): the person already has an account. Every lesson is open, in order, nothing to finish.
-const RV=/^#r=(ar|en)$/.exec(location.hash);
+// Opened from inside the app (#r=ar, #r=fr or #r=en): the person already has an account. Every lesson is open, in order, nothing to finish.
+const RV=/^#r=(ar|fr|en)$/.exec(location.hash);
 const MUST=RV?[...Array(14).keys()]:PH?[0,2,5,6,7,8]:[0,1,2,5,6,7,8];
-const D=[46,73,50,62,101,86,63,41,55,41,48,50,53,25];
+// Two sets of videos: c = Arabic voice with English subtitles, f = French voice and subtitles.
+const DD={c:[46,73,50,62,101,86,63,41,55,41,48,50,53,25],f:[33,54,46,49,77,71,46,46,42,32,40,43,41,21]};
+let D=DD.c;
 const X={ar:{title:'Billpad: ابدأ من هنا',c:['البداية','إنشاء الحساب والدخول','معلومات شركتك','التعرف على التطبيق','الشعار والختم والتوقيع','أول عرض سعر','تحميل الملف وإرساله','من عرض السعر إلى الفاتورة','متابعة أموالك','الإيصال وأمر الشراء','العملاء والتقارير','Billpad على الهاتف','حماية بياناتك','الخاتمة'],
 h:'ادخل إلى حسابك الآن، أو شاهد الدرس',h2:'أكملت الدرس. حسابك ينتظرك',p:n=>`الدرس اختياري، مدته ${n} دقائق. تجده أيضاً داخل Billpad.`,p2:'يمكنك أن تعيد أي جزء متى أردت.',th:'شكراً لك! أنت الآن جاهز',th0:'حسابك جاهز',d14:'لديك 14 يوماً مجاناً. تبدأ من يوم إنشاء حسابك، وليس قبل ذلك.',m:'أنشئ حسابك بهذا البريد فقط:',go:'أنشئ حسابي الآن',spam:'سيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.',
 play:'تشغيل',pause:'توقف',bk:'رجوع 10',sp:'السرعة',fs:'تكبير',l1h:'الدرس المهم',l2h:'دروس إضافية، متى أردت',b0:'ابدأ الدرس',b1:'أكمل من هنا',b2:'شاهد هذا الجزء',bar:'تقدم الدرس',err:'لم يفتح الفيديو. تأكد من الاتصال، ثم اضغط على تشغيل.',all:'أكملت الدرس المهم.',seen:'شاهدت',left:l=>l<60?'بقي أقل من دقيقة.':'بقي حوالي '+(Math.ceil(l/60)===2?'دقيقتين.':Math.ceil(l/60)+' دقائق.')},
+fr:{title:'Billpad : commencez ici',c:['Introduction','Créer votre compte','Votre activité','Découvrir l’application','Logo, cachet et signature','Votre premier devis','Télécharger et envoyer','Du devis à la facture','Suivre votre argent','Reçus et bons de commande','Clients et rapports','Billpad sur le téléphone','Protéger vos données','Conclusion'],
+h:'Créez votre compte maintenant, ou regardez la leçon',h2:'Leçon terminée. Votre compte vous attend',p:n=>`La leçon est facultative : ${n} minutes. Vous la retrouvez aussi dans Billpad.`,p2:'Vous pouvez revoir chaque partie quand vous voulez.',th:'Merci ! Vous êtes prêt',th0:'Commencez maintenant',d14:'Vous avez 14 jours gratuits. Ils commencent le jour où vous créez votre compte, pas avant.',m:'Créez votre compte avec cet e-mail uniquement :',go:'Créer mon compte',spam:'Vous recevez un code par e-mail. S’il manque, regardez dans Spam.',
+play:'Lire',pause:'Pause',bk:'Reculer 10',sp:'Vitesse',fs:'Agrandir',l1h:'La leçon principale',l2h:'Autres leçons, quand vous voulez',b0:'Commencer la leçon',b1:'Continuer ici',b2:'Regarder cette partie',bar:'Progression de la leçon',err:'La vidéo ne s’ouvre pas. Vérifiez votre connexion, puis touchez Lire.',all:'Vous avez terminé la leçon principale.',seen:'Vu',left:l=>l<60?'Il reste moins d’une minute.':`Il reste environ ${Math.ceil(l/60)} minutes.`},
 en:{title:'Billpad: start here',c:['Introduction','Create your account','Your business details','Get to know the app','Logo, stamp and signature','Your first quote','Download and send','From quote to invoice','Follow your money','Receipts and purchase orders','Clients and reports','Billpad on your phone','Keep your data safe','The end'],
 h:'Create your account now, or watch the lesson',h2:'Lesson done. Your account is ready',p:n=>`The lesson is optional: ${n} minutes, with English subtitles. You also find it inside Billpad.`,p2:'You can watch any part again.',th:'Thank you! You are ready',th0:'Your account is ready',d14:'You have 14 free days. They start the day you create your account, not before.',m:'Create your account with this email only:',go:'Create my account now',spam:'You will receive a code by email. If you do not see it, look in Spam.',
 play:'Play',pause:'Pause',bk:'Back 10',sp:'Speed',fs:'Full screen',l1h:'The main lesson',l2h:'More lessons, when you want',b0:'Start the lesson',b1:'Continue from here',b2:'Watch this part',bar:'Lesson progress',err:'The video did not open. Check your connection, then select Play.',all:'You finished the main lesson.',seen:'Watched',left:l=>l<60?'Less than a minute left.':`About ${Math.ceil(l/60)} minutes left.`}};
 if(PH){Object.assign(X.ar,{h:'ادخل إلى حسابك الآن، أو شاهد الدرس',d14:'لديك 14 يوماً مجاناً. تبدأ من أول دخول، وليس قبل ذلك.',m:'حسابك بهذا الرقم:',go:'ادخل إلى حسابي الآن',spam:'اختر رمزاً سرياً لك وحدك، ثم اكتب اسم عملك.'});
+Object.assign(X.fr,{h:'Ouvrez votre compte maintenant, ou regardez la leçon',d14:'Vous avez 14 jours gratuits. Ils commencent à votre première entrée, pas avant.',m:'Votre compte utilise ce numéro :',go:'Ouvrir mon compte',spam:'Choisissez votre propre code secret, puis écrivez le nom de votre activité.'});
 Object.assign(X.en,{h:'Open your account now, or watch the lesson',d14:'You have 14 free days. They start the first time you enter, not before.',m:'Your account uses this number:',go:'Open my account now',spam:'Choose your own secret code, then write the name of your business.'})}
 if(RV){document.documentElement.classList.add('rv');Object.assign(X.ar,{h:'الدروس',l1h:'اختر الدرس الذي تريده',p:()=>'اضغط على أي درس لتشاهده من جديد.',b0:'شاهد هذا الدرس',back:'رجوع إلى Billpad'});
-Object.assign(X.en,{h:'Lessons',l1h:'Choose a lesson',p:()=>'Select any lesson to watch it again, with English subtitles.',b0:'Watch this lesson',back:'Back to Billpad'});X.ar.b2=X.ar.b0;X.en.b2=X.en.b0}
-let L='ar';try{if(localStorage.getItem('billpad_cours_lang')==='en')L='en'}catch(e){}
+Object.assign(X.fr,{h:'Leçons',l1h:'Choisissez une leçon',p:()=>'Touchez une leçon pour la revoir.',b0:'Regarder cette leçon',back:'Retour à Billpad'});
+Object.assign(X.en,{h:'Lessons',l1h:'Choose a lesson',p:()=>'Select any lesson to watch it again, with English subtitles.',b0:'Watch this lesson',back:'Back to Billpad'});X.ar.b2=X.ar.b0;X.en.b2=X.en.b0;X.fr.b2=X.fr.b0}
+let L='ar';try{const x=localStorage.getItem('billpad_cours_lang');if(x in X)L=x}catch(e){}
 if(RV)L=RV[1];
-const t=k=>X[L][k];
-const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=D.map((_,i)=>i).filter(i=>!MUST.includes(i)),tot=MUST.reduce((a,i)=>a+D[i],0);
+const t=k=>X[L][k],set=l=>l==='fr'?'f':'c';D=DD[set(L)];
+const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=D.map((_,i)=>i).filter(i=>!MUST.includes(i)),sum=()=>MUST.reduce((a,i)=>a+D[i],0);let tot=sum();
 let S={max:{},ok:{},cur:MUST[0]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 if(RV)S={max:{},ok:Object.fromEntries(MUST.map(i=>[i,1])),cur:0};
 const save=()=>{if(RV)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -72,7 +79,7 @@ function tell(pc){
 const all=()=>MUST.every(i=>S.ok[i]),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const next=()=>MUST.find(i=>!S.ok[i]);
 let cur=-1,want=0;
-function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`c${i}.mp4`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
+function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`${set(L)}${i}.mp4`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
 function draw(){
   const done=all()&&!RV,n=next();
   for(const[id,L]of[['l1',MUST],['l2',MORE]])$(id).innerHTML=L.map((i,k)=>`<button type="button" class="ch${S.ok[i]&&!RV?' ok':''}${i===cur?' on':''}" data-i="${i}"><i>${S.ok[i]&&!RV?'✓':k+1}</i><span>${t('c')[i]}</span><small dir="ltr">${mm(D[i])}</small></button>`).join('');
@@ -103,7 +110,10 @@ $('sp').onclick=e=>{rate=rate===1?1.25:rate===1.25?1.5:1;v.playbackRate=v.defaul
 $('fs').onclick=()=>{const w=v.parentNode;if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
 document.addEventListener('click',e=>{const b=e.target.closest('.ch');if(b&&!b.disabled){open_(+b.dataset.i,true);v.scrollIntoView({behavior:'smooth',block:'center'})}});
 addEventListener('pagehide',save);
-function lang(l){L=l;$('back').textContent=t('back')||'';if(!RV)try{localStorage.setItem('billpad_cours_lang',l)}catch(e){}
+function lang(l){
+  // the French videos have other lengths: keep the same place in the lesson
+  if(set(l)!==S.set){const N=DD[set(l)],O=DD[S.set||'c'];for(const i in S.max)S.max[i]=S.max[i]/O[i]*N[i];S.set=set(l);D=N;tot=sum();L=l;save();if(cur>=0)open_(cur,!v.paused)}
+  L=l;$('back').textContent=t('back')||'';if(!RV)try{localStorage.setItem('billpad_cours_lang',l)}catch(e){}
   const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';document.title=t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('.lg button').forEach(b=>{b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
   $('barw').setAttribute('aria-label',t('bar'));spd();if($('err').textContent)$('err').textContent=t('err');if(cur>=0){draw();st()}}

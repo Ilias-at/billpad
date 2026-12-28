@@ -3756,7 +3756,7 @@ let _lsFrom=null;
 function openLessons(){
   if(document.getElementById('lessons'))return;closeTbMenus();toggleSidebar(false);_lsFrom=document.activeElement;
   const d=document.createElement('div');d.id='lessons';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t('ls'));
-  d.innerHTML=`<iframe title="${esc(t('ls'))}" allow="fullscreen; autoplay" allowfullscreen src="cours/#r=${S.lang==='ar'?'ar':'en'}"></iframe>`;
+  d.innerHTML=`<iframe title="${esc(t('ls'))}" allow="fullscreen; autoplay" allowfullscreen src="cours/#r=${['ar','fr'].includes(S.lang)?S.lang:'en'}"></iframe>`;
   document.body.appendChild(d);document.getElementById('screen-app').inert=true;d.firstChild.onload=e=>e.target.focus();
   history.pushState({ls:1},''); // the phone's back button closes the lessons, not the app
 }
@@ -3772,7 +3772,7 @@ function clearLocal(){
   S._gone=true;
   Object.keys(localStorage).forEach(k=>{if((k.startsWith('fp_v7_')&&!k.startsWith(STASH))||k===DEMO_PREV)localStorage.removeItem(k);});
 }
-function emptyState(){S.profile={lang:S.lang};S.docs=[];S.clients=[];S.currentDoc=null;S.country=null;SEEN={};DEL=new Set();KNOWN=new Set();S._gone=false;}
+function clearState(){S.profile={lang:S.lang};S.docs=[];S.clients=[];S.currentDoc=null;S.country=null;SEEN={};DEL=new Set();KNOWN=new Set();S._gone=false;}
 
 // ── Sign-in screen ──
 function loginView(step,err){
@@ -3927,7 +3927,7 @@ async function cloudLib(){
 let _booted=false;const appOpen=()=>_booted;
 async function cloudBoot(){
   readLink();
-  const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(localStorage.getItem('billpad_cours_lang')==='en'?'en':'ar'):(navigator.language||'').slice(0,2);
+  const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(['fr','en'].find(x=>x===localStorage.getItem('billpad_cours_lang'))||'ar'):(navigator.language||'').slice(0,2);
   if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr'].includes(nl)))loginLang(nl);
   if(o&&!_step&&Date.now()-(o.ok||0)<GRACE&&!isEnded()){if(!appOpen())bootLocal();}
   else loginView('load');
@@ -4093,7 +4093,7 @@ async function entered(ses){
   if(o&&o.id!==u.id){
     // another account used this device: keep its unsent work aside for it, never mix
     if(unsent().length){const x={};[LSK.profile,LSK.docs,LSK.clients,'fp_v7_img',DELK,BASEK].forEach(k=>{x[k]=localStorage.getItem(k);});localStorage.setItem(STASH+o.id,JSON.stringify(x));}
-    const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);emptyState();
+    const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);clearState();
   }else if(!o&&S.docs.some(d=>!d.demo)){loginView('local');return;}
   await openAccount(u);
 }
@@ -4101,7 +4101,7 @@ async function keepLocal(yes){
   loginBusy(true);
   try{
     const{data}=await SB.auth.getUser();if(!data.user)throw new Error('network');
-    if(!yes){await exportBackup();const s=localStorage.getItem(AUTHK);clearLocal();localStorage.setItem(AUTHK,s);emptyState();}
+    if(!yes){await exportBackup();const s=localStorage.getItem(AUTHK);clearLocal();localStorage.setItem(AUTHK,s);clearState();}
     await openAccount(data.user);
   }catch(e){loginView('net');}
 }
