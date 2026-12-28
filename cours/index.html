@@ -43,7 +43,7 @@ const PH=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);
 const RV=/^#r=(ar|fr|en)$/.exec(location.hash);
 const MUST=RV?[...Array(14).keys()]:PH?[0,2,5,6,7,8]:[0,1,2,5,6,7,8];
 // Two sets of videos: c = Arabic voice with English subtitles, f = French voice and subtitles.
-const DD={c:[42,73,51,62,101,88,63,41,56,52,48,50,54,25],f:[33,54,46,49,77,71,46,46,42,32,40,43,41,21]};
+const DD={c:[42,73,51,62,101,88,63,57,56,52,48,54,54,25],f:[33,54,46,49,77,71,46,46,42,32,40,43,41,21]};
 let D=DD.c;
 const X={ar:{title:'Billpad: ابدأ من هنا',c:['البداية','إنشاء الحساب والدخول','معلومات شركتك','التعرف على التطبيق','الشعار والختم والتوقيع','أول عرض سعر','تحميل الملف وإرساله','من عرض السعر إلى الفاتورة','متابعة أموالك','الإيصال وأمر الشراء','العملاء والتقارير','Billpad على الهاتف','حماية بياناتك','الخاتمة'],
 h:'ادخل إلى حسابك الآن، أو شاهد الدرس',h2:'أكملت الدرس. حسابك ينتظرك',p:n=>`الدرس اختياري، مدته ${n} دقائق. تجده أيضاً داخل Billpad.`,p2:'يمكنك أن تعيد أي جزء متى أردت.',th:'شكراً لك! أنت الآن جاهز',th0:'حسابك جاهز',d14:'لديك 14 يوماً مجاناً. تبدأ من يوم إنشاء حسابك، وليس قبل ذلك.',m:'أنشئ حسابك بهذا البريد فقط:',go:'أنشئ حسابي الآن',spam:'سيصلك رمز في بريدك. إذا لم تجده، ابحث في Spam.',
@@ -79,7 +79,7 @@ function tell(pc){
 const all=()=>MUST.every(i=>S.ok[i]),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const next=()=>MUST.find(i=>!S.ok[i]);
 let cur=-1,want=0;
-function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`${set(L)}${i}.mp4${L==='fr'?'':'?v=2'}`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
+function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`${set(L)}${i}.mp4${L==='fr'?'':'?v=3'}`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
 function draw(){
   const done=all()&&!RV,n=next();
   for(const[id,L]of[['l1',MUST],['l2',MORE]])$(id).innerHTML=L.map((i,k)=>`<button type="button" class="ch${S.ok[i]&&!RV?' ok':''}${i===cur?' on':''}" data-i="${i}"><i>${S.ok[i]&&!RV?'✓':k+1}</i><span>${t('c')[i]}</span><small dir="ltr">${mm(D[i])}</small></button>`).join('');
