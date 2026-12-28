@@ -2538,9 +2538,11 @@ function waMsg(d,kind){
   const late=daysLate(d);
   const L=S.lang;
   if(kind==='remind'){
-    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\nإذا كنتم قد أديتم المبلغ، المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
-    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
-    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
+    const got=partOf(d),rest=`${sym} ${fmt(owedOf(d))}`; // part already paid: ask only for what is left
+    const part=got>0&&owedOf(d)>0?{ar:`توصلنا بمبلغ ${sym} ${fmt(got)}، والباقي هو ${rest}.\n`,fr:`Nous avons reçu ${sym} ${fmt(got)}. Il reste ${rest} à régler.\n`,en:`We have received ${sym} ${fmt(got)}. The amount left to pay is ${rest}.\n`}[L]||'':'';
+    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${part}${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\n${got>0?'إذا كنتم قد أديتم الباقي،':'إذا كنتم قد أديتم المبلغ،'} المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
+    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${part}${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
+    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${part}${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
   if(kind==='follow'){
     if(L==='ar')return `السلام عليكم ${client}،\nأرسلت لكم عرض السعر رقم ${d.number} بتاريخ ${d.date}، بمبلغ ${amt}.\n\nهل اطلعتم عليه؟ إذا كان لديكم أي سؤال أو تعديل، فأنا رهن إشارتكم.\n\nشكراً لكم،\n${seller}`;
