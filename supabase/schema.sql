@@ -64,11 +64,15 @@ create trigger touch before insert or update on public.settings for each row exe
 
 -- The three numbers of the trial. Change them here only.
 create or replace function private.trial_days() returns int language sql immutable set search_path = '' as $$ select 14 $$;
-create or replace function private.trial_places() returns int language sql immutable set search_path = '' as $$ select 5 $$;
+create or replace function private.trial_places() returns int language sql immutable set search_path = '' as $$ select 30 $$;
 -- After the end, the documents wait this many days, then the account is deleted.
 create or replace function private.keep_days() returns int language sql immutable set search_path = '' as $$ select 30 $$;
 -- true = only people in the access table can use the app, the others are on the waiting list. false = the free plan is open to everyone.
 create or replace function private.invite_only() returns boolean language sql immutable set search_path = '' as $$ select true $$;
+
+-- true = anyone who proves an email gets the trial at once, nobody has to accept him. false = back to the waiting list, for an emergency.
+create or replace function private.open_signup() returns boolean language sql immutable set search_path = '' as $$ select true $$;
+revoke all on function private.open_signup() from public, anon, authenticated;
 
 -- open, wait (no invitation), ended (trial over), stopped (closed by you)
 create or replace function private.my_state() returns text
@@ -96,13 +100,13 @@ end $$;
 drop trigger if exists check_trial on public.access;
 create trigger check_trial before insert or update on public.access for each row execute function private.check_trial();
 
--- 5 people is the goal. One more is possible, but only on purpose (extra = true).
+-- The owner adds a person himself (a phone number, mostly). The places are counted only when the sign-up is closed.
 drop function if exists private.invite(text);
 create or replace function private.invite(mail text, extra boolean default false) returns text
 language plpgsql set search_path = '' as $$
 begin
   perform pg_advisory_xact_lock(7311);
-  if not extra and (select count(*) from public.access where trial) >= private.trial_places() then
+  if not extra and not private.open_signup() and (select count(*) from public.access where trial) >= private.trial_places() then
     raise exception 'all % trial places are taken', private.trial_places() using errcode = 'BP010'; end if;
   insert into public.access (email, trial, note) values (lower(trim(mail)), true, 'trial');
   return 'invited: ' || (select count(*) from public.access where trial) || ' of ' || private.trial_places();
@@ -116,6 +120,19 @@ language sql volatile security definer set search_path = '' as $$
 $$;
 revoke all on function private.check_trial(), private.invite(text, boolean), private.start_trial() from public, anon, authenticated;
 
+-- Open sign-up: the first time a proven email opens the app, it gets a trial. The email is read from the account, never from the page.
+-- Somebody already in the list (stopped, ended, paid) keeps his own row: nothing changes for him.
+create or replace function private.join_trial() returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.open_signup() then return; end if;
+  insert into public.access (email, trial, note)
+    select lower(u.email), true, 'self' from auth.users u
+    where u.id = (select auth.uid()) and u.email_confirmed_at is not null and u.email like '%@%' and u.email not like '%@phone.billpad.invalid'
+  on conflict (email) do nothing;
+end $$;
+revoke all on function private.join_trial() from public, anon, authenticated;
+
 -- The free plan: how many clients it includes. Change the number here only.
 create or replace function private.free_clients() returns int language sql immutable set search_path = '' as $$ select 3 $$;
 grant execute on function private.free_clients() to authenticated;
@@ -127,20 +144,29 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function private.is_paid() from public, anon, authenticated;
 
--- Applies the free plan after every write, whatever the app sends. Deleting always works.
+create or replace function private.is_trial() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.access a where a.trial and a.email = lower((select auth.jwt() ->> 'email')))
+$$;
+revoke all on function private.is_trial() from public, anon, authenticated;
+
+-- Applies the limits after every write, whatever the app sends. Deleting a document always works.
+-- Free plan: 3 clients. Free plan and trial: 1000 documents and 10 MB, so that one account cannot fill the database for everybody. Paid: no limit.
 create or replace function private.check_documents() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid(); clients int; total int;
+declare me uuid := auth.uid(); paid boolean; clients int; total int; size bigint;
 begin
   if me is null then return null; end if;
   perform private.start_trial();
-  if not exists (select 1 from new_rows where not deleted) or private.is_paid() then return null; end if;
+  if not exists (select 1 from new_rows where tg_op = 'INSERT' or not deleted or pg_column_size(data) > 2000) then return null; end if;
+  paid := private.is_paid();
+  if paid and not private.is_trial() then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0)); -- two devices at the same moment: one after the other
   select count(distinct lower(regexp_replace(d.data ->> 'clientName', '^\s+|\s+$', '', 'g')))
-           filter (where not d.deleted and d.data ->> 'clientName' ~ '\S'), count(*)
-    into clients, total from public.documents d where d.user_id = me;
-  if clients > private.free_clients() then raise exception 'free plan: client limit' using errcode = 'BP003'; end if;
-  if total > 1000 then raise exception 'free plan: too many documents' using errcode = 'BP004'; end if;
+           filter (where not d.deleted and d.data ->> 'clientName' ~ '\S'), count(*), coalesce(sum(pg_column_size(d.data)), 0)
+    into clients, total, size from public.documents d where d.user_id = me;
+  if not paid and clients > private.free_clients() and exists (select 1 from new_rows where not deleted) then raise exception 'free plan: client limit' using errcode = 'BP003'; end if;
+  if total > 1000 or size > 10000000 then raise exception 'too many documents' using errcode = 'BP004'; end if;
   return null;
 end $$;
 drop trigger if exists free_plan_add on public.documents;
@@ -150,11 +176,12 @@ create trigger free_plan_edit after update on public.documents referencing new t
 
 create or replace function private.check_images() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid();
+declare me uuid := auth.uid(); full_plan boolean;
 begin
   if me is null then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0));
-  if (select count(*) from public.images i where i.user_id = me) > (case when private.is_paid() then 2000 else 100 end) then
+  full_plan := private.is_paid() and not private.is_trial();
+  if (select count(*) > case when full_plan then 2000 else 100 end or (not full_plan and coalesce(sum(length(i.data)), 0) > 15000000) from public.images i where i.user_id = me) then
     raise exception 'too many images' using errcode = 'BP005'; end if;
   return null;
 end $$;
@@ -219,6 +246,7 @@ drop function if exists public.my_plan();
 create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
+  perform private.join_trial();
   perform private.start_trial();
   update private.steps s set first_at = coalesce(s.first_at, now()), seen_at = now()
     where s.email = lower((select auth.jwt() ->> 'email')) and (s.seen_at is null or s.seen_at < now() - interval '5 minutes');
