@@ -907,6 +907,21 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:.6}
 .cl-pw{direction:ltr}
 @media(max-width:480px){.lang-dd-btn .gl{display:none}.lang-dd-btn::after{content:attr(data-c);font-size:15px;font-weight:800;color:var(--blue)}}
 @media(max-width:350px){#notif-dd{display:none}}
+.cl-box{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border:1.5px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-size:15px;font-weight:700;text-decoration:none}
+.form-card-hdr{gap:10px}.form-card-hdr>svg{flex:none;transition:transform .15s}.form-card:has(>.form-card-body:not([style*="none"]))>.form-card-hdr>svg{transform:rotate(180deg)}
+.convert-cta[hidden]{display:none}.hd-sum{margin-inline-start:auto;font-style:normal;font-weight:500;color:var(--gray-500);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.miss{border-color:#dc2626!important;box-shadow:0 0 0 3px #fecaca!important}#cl-more-b{min-height:40px;font-size:13.5px;white-space:normal;text-align:start}#cl-more{margin-top:10px}#cl-more[hidden]{display:none}
+.tax-sw{display:flex;align-items:center;gap:12px;margin:12px 0;padding:11px 14px;border:1px solid var(--gray-200);border-radius:12px;background:#fff;cursor:pointer}.tax-sw input{width:22px;height:22px;flex:none;accent-color:#2563eb;margin:0}.tax-sw b{display:block;font-size:14px}.tax-sw small{display:block;font-size:12.5px;color:var(--gray-500);margin-top:2px}
+.doc-tbl .cl-name{cursor:pointer}
+body:has(.pc-editor) #toast{bottom:128px}
+@media(max-width:1500px){.tr-pill .lg,.tr-prog{display:none}}
+@media(max-width:900px){body:has(.pc-editor) #toast{bottom:88px}#toast{white-space:normal;width:max-content;max-width:calc(100vw - 40px);box-sizing:border-box;text-align:center;font-size:14px}.nav-section-title{font-size:12px;color:rgba(255,255,255,.5)}.nav-badge,.user-plan{font-size:12px}.ed-top select{min-height:44px;min-width:0}.ed-top #ed-type{flex:1 1 0!important}.ed-top #ed-status{max-width:40%}.btn{min-height:42px}.ed-top .btn-sm{min-height:44px}}
+@media(max-width:640px){.filter-strip{width:100%;overflow-x:auto}.f-tab{flex:1 0 auto;min-height:40px;padding:0 10px;font-size:13.5px}.seg-b{min-height:38px}
+.ph-tbl,.ph-tbl tbody{display:block;width:100%}.ph-tbl thead{display:none}.ph-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:14px 16px;border-bottom:1px solid var(--gray-200)}.ph-tbl tr:last-child{border-bottom:0}.ph-tbl tr[style*="none"]{display:none!important}.ph-tbl td{padding:0!important;border:0!important;background:none!important}
+.doc-tbl td:nth-child(3){order:1;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:none}.doc-tbl td.num{order:2;font-size:16px}.doc-tbl td:nth-child(1){order:3;display:flex;gap:8px;font-size:13px}.doc-tbl td:nth-last-child(3){order:4;text-align:end}.doc-tbl td:nth-child(2){order:5;font-size:13px}.doc-tbl td.col-act{order:6;width:auto}.doc-tbl td.muted{display:none}
+body.rtl .doc-tbl .cl-name{text-align:right}.tbl-card:has(.ph-tbl){padding-top:0}.tbl-scroll:has(.ph-tbl){padding-top:0;margin-top:0;overflow:visible}
+.doc-tbl .icon-btn,.doc-tbl .wa-ic{min-width:40px;min-height:40px}
+.cli-tbl td:nth-child(1){order:1}.cli-tbl td:nth-child(4){order:2;text-align:end}.cli-tbl td:nth-child(2){order:3}.cli-tbl td:nth-child(5){order:4;text-align:end}.cli-tbl .c-n,.cli-tbl td:nth-child(6){display:none}.cli-tbl td.col-act{order:5;grid-column:1/-1;width:auto}.cli-tbl .row-actions{display:flex;flex-wrap:wrap;gap:8px}.cli-tbl .cli-btn{flex:1;min-height:42px;justify-content:center}.cli-tbl .cli-btn span{display:inline}.cli-tbl td[data-l]::before{content:attr(data-l) ": ";font-weight:500;font-size:12px;color:var(--gray-500)}}
 /* phone: who still owes money comes right after the welcome, not at the bottom */
 @media(max-width:760px){.dash{display:flex;flex-direction:column;align-items:stretch}.dash-main,.dash-side{display:contents}.dash>*>*{min-width:0}.dash-main>.hero,.dash-main>:not(.hero):has(~.hero){order:-2}.owed-card:has(.owed-row){order:-1}}
 @media(max-width:560px){#notif-dd{position:static}#notif-dd .notif-menu{inset-inline:12px;width:auto;top:calc(100% + 6px)}}
@@ -1407,6 +1422,8 @@ function arLocale(){const c=(S.profile&&S.profile.country)||(S.country&&S.countr
 function locale(){return S.lang==='ar'?arLocale():S.lang==='fr'?'fr-FR':'en-GB'}
 // Arabic day count: يوم واحد / يومين / 3 أيام / 11 يوماً / 100 يوم
 function arDays(n){const m=n%100;return n===1?'يوم واحد':n===2?'يومين':m>=3&&m<=10?n+' أيام':m>=11?n+' يوماً':n+' يوم'}
+const CNT={fr:{d:['document','documents'],c:['client','clients'],i:['facture','factures']},en:{d:['document','documents'],c:['client','clients'],i:['invoice','invoices']},ar:{d:['مستند واحد','مستندان','مستندات','مستنداً','مستند'],c:['عميل واحد','عميلان','عملاء','عميلاً','عميل'],i:['فاتورة واحدة','فاتورتان','فواتير','فاتورة','فاتورة']}};
+function cntTxt(n,k){const w=(CNT[S.lang]||CNT.en)[k],m=n%100;if(S.lang==='ar')return n===1?w[0]:n===2?w[1]:n+' '+(m>=3&&m<=10?w[2]:m>=11?w[3]:w[4]);return n+' '+w[n===1||n===0&&S.lang==='fr'?0:1];}
 function daysTxt(n){return S.lang==='ar'?arDays(n):S.lang==='fr'?n+(n>1?' jours':' jour'):n+(n===1?' day':' days')}
 function lateTxt(n){return S.lang==='ar'?'تأخير '+arDays(n):daysTxt(n)+(S.lang==='fr'?' de retard':' late')}
 function fmtDate(s){if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(locale(),{day:'2-digit',month:'short',year:'numeric'})}
@@ -1511,7 +1528,7 @@ function latestRow(d){
   return `<div class="lrow" onclick="editDoc('${d.id}')"><div class="lrow-ic t-${d.type}">${ic(d.type,16)}</div><div class="lrow-main"><div class="lrow-t">${esc(d.number||'')}</div><div class="lrow-s">${esc(d.clientName||'')}</div><div class="lrow-s">${t(d.type)} · ${fmtDate(d.date)}</div></div><div class="lrow-end"><div class="lrow-amt">${esc(d.symbol||S.profile.symbol||'')} ${fmt(calcTotal(d))}</div>${pill(d)}</div>${waBtn(d.id)}</div>`;
 }
 function docTable(list,ext){
-  return `<div class="tbl-scroll"><table class="dtbl"><thead><tr><th>${t('doc_type')}</th><th>${t('doc_num')}</th><th>${t('client_name_col')}</th><th>${t('doc_date')}</th>${ext?`<th>${t('doc_due')}</th>`:''}<th>${t('col_status')}</th><th class="num">${t('col_amount')}</th><th class="col-act">${t('col_actions')}</th></tr></thead><tbody>${list.map(d=>docRow(d,ext)).join('')}</tbody></table></div>`;
+  return `<div class="tbl-scroll"><table class="dtbl ph-tbl doc-tbl"><thead><tr><th>${t('doc_type')}</th><th>${t('doc_num')}</th><th>${t('client_name_col')}</th><th>${t('doc_date')}</th>${ext?`<th>${t('doc_due')}</th>`:''}<th>${t('col_status')}</th><th class="num">${t('col_amount')}</th><th class="col-act">${t('col_actions')}</th></tr></thead><tbody>${list.map(d=>docRow(d,ext)).join('')}</tbody></table></div>`;
 }
 function emptyState(){
   const f=S.page==='docs'?(S.filter||'all'):'all';
@@ -1547,7 +1564,7 @@ function openRowMenu(e,id){
 function sendWADoc(id,e){
   if(e)e.stopPropagation();closeRowMenu();
   const d=S.docs.find(x=>x.id===id);if(!d)return;
-  if(markSent(d)){save();updateSidebar();updateNotif();}
+  if(askNeed(d))return;
   openWASheet(d,'send');
 }
 function waBtn(id,lbl){return `<button class="wa-ic${lbl?' wa-lbl':''}" onclick="sendWADoc('${id}',event)" title="${esc(t('wa_send'))}" aria-label="${esc(t('wa_send'))}">${WA_ICON}${lbl?`<span>${lbl}</span>`:''}</button>`}
@@ -1816,7 +1833,7 @@ function itemPrice(e,d){
 function sugPick(i,n){
   const d=S.currentDoc,e=_sug[n];if(!d||!e||!d.items[i])return;
   const it=d.items[i],p=itemPrice(e,d);
-  it.desc=e.name;if(e.unit)it.unit=e.unit;it.price=p.price==null?0:p.price;if(p.tax!=null)it.tax=p.tax;it.disc=p.disc||0;
+  it.desc=e.name;if(e.unit)it.unit=e.unit;it.price=p.price==null?0:p.price;if(p.tax!=null)it.tax=S.profile.noTax?0:p.tax;it.disc=p.disc||0;
   _sug=[];refreshItems();save();
   const q=document.getElementById('it-qty-'+i);if(q){q.focus();q.select();}
 }
@@ -1988,7 +2005,7 @@ function renderReports(){
 <div class="hd-acts"><label class="sel-wrap"><span>${t('rep_year')}</span><select class="sel" onchange="setRepYear(this.value)">${years.map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('')}</select></label>
 <button class="btn btn-ghost" onclick="saveAll(this)">${ic('dl',14)}<span>${t('bk_all')}</span></button><button class="btn btn-primary" onclick="exportRegister()">${ic('dl',14)}<span>${t('rep_export')}</span></button></div></div>
 <div class="kpi-row rkpi">
- <div class="rk"><div class="rk-l">${t('rep_invoiced')}</div><div class="rk-v">${sym} ${fmt(R.invoiced)}</div><div class="rk-s">${R.inv.length} ${t('nav_invoices').toLowerCase()}</div></div>
+ <div class="rk"><div class="rk-l">${t('rep_invoiced')}</div><div class="rk-v">${sym} ${fmt(R.invoiced)}</div><div class="rk-s">${cntTxt(R.inv.length,'i')}</div></div>
  <div class="rk"><div class="rk-l">${t('rep_collected')}</div><div class="rk-v ok">${sym} ${fmt(R.collected)}</div><div class="rk-s">${R.invoiced?Math.round(R.collected/R.invoiced*100):0}%</div></div>
  <div class="rk"><div class="rk-l">${t('rep_outstanding')}</div><div class="rk-v warn">${sym} ${fmt(R.invoiced-R.collected)}</div><div class="rk-s">${(R.st.overdue||0)} ${t('status_overdue').toLowerCase()}</div></div>
  <div class="rk"><div class="rk-l">${t('rep_tax')}</div><div class="rk-v">${sym} ${fmt(R.tax)}</div><div class="rk-s">${t('ht')}: ${sym} ${fmt(R.invoiced-R.tax)}</div></div>
@@ -2347,7 +2364,7 @@ function xlsDoc(id){const d=S.docs.find(x=>x.id===id);if(d)dlBlob(buildXlsx(d),f
 function docxDoc(id){const d=S.docs.find(x=>x.id===id);if(d)dlBlob(buildDocx(d),fileBase(d)+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document');}
 // ── one "Download" button with 3 choices ──
 function toggleDL(e){e.stopPropagation();const m=document.getElementById('dl-dd');if(m)m.classList.toggle('open');}
-function pickDL(k){const m=document.getElementById('dl-dd');if(m)m.classList.remove('open');if(k==='pdf')exportPDF();else if(k==='xlsx')exportExcel();else exportWord();}
+function pickDL(k){const m=document.getElementById('dl-dd');if(m)m.classList.remove('open');if(askNeed(S.currentDoc))return;if(k==='pdf')exportPDF();else if(k==='xlsx')exportExcel();else exportWord();}
 document.addEventListener('click',e=>{const m=document.getElementById('dl-dd');if(m&&!m.contains(e.target))m.classList.remove('open');});
 function dlMenuHTML(){
   const o=(k,cls,lbl,sub)=>`<button class="dl-opt" data-k="${k}" onclick="pickDL('${k}')"><span class="dl-badge">${fileIc(k==='xlsx'?'xls':k==='docx'?'doc':'pdf',40)}</span><span class="dl-txt"><b>${lbl==='PDF'?'PDF':lbl==='XLS'?'Excel':'Word'}</b><small>${sub}</small></span></button>`;
@@ -3043,22 +3060,22 @@ function waMsg(d,kind){
   const type=t(d.type).toLowerCase();
   const bank=docBank(d).map(([l,v])=>`${l}: ${v}`).join('\n');
   const late=daysLate(d);
-  const L=S.lang;
+  const L=S.lang,hi=client?' '+client:'';
   if(kind==='remind'){
     const got=partOf(d),rest=`${sym} ${fmt(owedOf(d))}`; // part already paid: ask only for what is left
     const part=got>0&&owedOf(d)>0?{ar:`توصلنا بمبلغ ${sym} ${fmt(got)}، والباقي هو ${rest}.\n`,fr:`Nous avons reçu ${sym} ${fmt(got)}. Il reste ${rest} à régler.\n`,en:`We have received ${sym} ${fmt(got)}. The amount left to pay is ${rest}.\n`}[L]||'':'';
-    if(L==='ar')return `السلام عليكم ${client}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${part}${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\n${got>0?'إذا كنتم قد أديتم الباقي،':'إذا كنتم قد أديتم المبلغ،'} المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
-    if(L==='fr')return `Bonjour ${client},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${part}${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
-    return `Hello ${client},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${part}${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
+    if(L==='ar')return `السلام عليكم${hi}،\nنذكّركم بلطف بأن الفاتورة رقم ${d.number} بمبلغ ${amt} كان موعد أدائها ${d.due}${late>0?` (منذ ${arDays(late)})`:''}.\n${part}${bank?`\nيمكنكم الأداء عبر التحويل البنكي:\n${bank}\n`:''}\n${got>0?'إذا كنتم قد أديتم الباقي،':'إذا كنتم قد أديتم المبلغ،'} المرجو تجاهل هذه الرسالة. شكراً لكم.\n${seller}`;
+    if(L==='fr')return `Bonjour${hi},\nPetit rappel : la facture n° ${d.number} d'un montant de ${amt} était à régler le ${d.due}${late>0?` (il y a ${daysTxt(late)})`:''}.\n${part}${bank?`\nVous pouvez régler par virement :\n${bank}\n`:''}\nSi le paiement a déjà été effectué, merci d'ignorer ce message.\nCordialement,\n${seller}`;
+    return `Hello${hi},\nA friendly reminder that invoice no. ${d.number} for ${amt} was due on ${d.due}${late>0?` (${daysTxt(late)} ago)`:''}.\n${part}${bank?`\nYou can pay by bank transfer:\n${bank}\n`:''}\nIf you have already paid, please ignore this message. Thank you!\n${seller}`;
   }
   if(kind==='follow'){
-    if(L==='ar')return `السلام عليكم ${client}،\nأرسلت لكم عرض السعر رقم ${d.number} بتاريخ ${d.date}، بمبلغ ${amt}.\n\nهل اطلعتم عليه؟ إذا كان لديكم أي سؤال أو تعديل، فأنا رهن إشارتكم.\n\nشكراً لكم،\n${seller}`;
-    if(L==='fr')return `Bonjour ${client},\nJe vous ai envoyé le devis n° ${d.number} du ${d.date}, d'un montant de ${amt}.\n\nAvez-vous pu le consulter ? Si vous avez une question ou une modification à demander, je reste disponible.\n\nCordialement,\n${seller}`;
-    return `Hello ${client},\nI sent you quote no. ${d.number} dated ${d.date}, for ${amt}.\n\nHave you had a chance to look at it? If you have a question or want a change, just let me know.\n\nThank you,\n${seller}`;
+    if(L==='ar')return `السلام عليكم${hi}،\nأرسلت لكم عرض السعر رقم ${d.number} بتاريخ ${d.date}، بمبلغ ${amt}.\n\nهل اطلعتم عليه؟ إذا كان لديكم أي سؤال أو تعديل، فأنا رهن إشارتكم.\n\nشكراً لكم،\n${seller}`;
+    if(L==='fr')return `Bonjour${hi},\nJe vous ai envoyé le devis n° ${d.number} du ${d.date}, d'un montant de ${amt}.\n\nAvez-vous pu le consulter ? Si vous avez une question ou une modification à demander, je reste disponible.\n\nCordialement,\n${seller}`;
+    return `Hello${hi},\nI sent you quote no. ${d.number} dated ${d.date}, for ${amt}.\n\nHave you had a chance to look at it? If you have a question or want a change, just let me know.\n\nThank you,\n${seller}`;
   }
-  if(L==='ar')return `السلام عليكم ${client}،\nتجدون ${t(d.type)} رقم ${d.number} بتاريخ ${d.date}.\nالمبلغ الإجمالي: ${amt}${d.due&&d.type==='invoice'?`\nتاريخ الاستحقاق: ${d.due}`:''}\n${bank?`\nمعلومات الدفع:\n${bank}\n`:''}\nشكراً لكم،\n${seller}`;
-  if(L==='fr')return `Bonjour ${client},\nVeuillez trouver ${type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
-  return `Hello ${client},\nPlease find ${type} no. ${d.number} dated ${d.date}.\nTotal amount: ${amt}${d.due&&d.type==='invoice'?`\nDue date: ${d.due}`:''}\n${bank?`\nPayment details:\n${bank}\n`:''}\nThank you,\n${seller}`;
+  if(L==='ar')return `السلام عليكم${hi}،\nتجدون ${t(d.type)} رقم ${d.number} بتاريخ ${d.date}.\nالمبلغ الإجمالي: ${amt}${d.due&&d.type==='invoice'?`\nتاريخ الاستحقاق: ${d.due}`:''}\n${bank?`\nمعلومات الدفع:\n${bank}\n`:''}\nشكراً لكم،\n${seller}`;
+  if(L==='fr')return `Bonjour${hi},\nVeuillez trouver ${type} n° ${d.number} du ${d.date}.\nMontant total : ${amt}${d.due&&d.type==='invoice'?`\nÉchéance : ${d.due}`:''}\n${bank?`\nCoordonnées de paiement :\n${bank}\n`:''}\nCordialement,\n${seller}`;
+  return `Hello${hi},\nPlease find ${type} no. ${d.number} dated ${d.date}.\nTotal amount: ${amt}${d.due&&d.type==='invoice'?`\nDue date: ${d.due}`:''}\n${bank?`\nPayment details:\n${bank}\n`:''}\nThank you,\n${seller}`;
 }
 function waOpen(phone,msg){
   const num=normPhone(phone);
@@ -3069,8 +3086,8 @@ function waOpen(phone,msg){
   }
 }
 function sendWA(){
-  const d=S.currentDoc;if(!d)return;
-  markSent(d);saveDoc();
+  const d=S.currentDoc;if(!d||askNeed(d))return;
+  if(!saveDoc())return;
   openWASheet(d,'send');
 }
 function followWA(id){
@@ -3114,14 +3131,14 @@ function openWASheet(d,kind){
       <textarea class="wa-msg" id="wa-msg" oninput="syncWALinks()">${esc(msg)}</textarea>
       <div class="wa-tip">💡 ${t('wa_tip')}</div>
       <div class="wa-actions">
-        <a class="wa-go" id="wa-go" href="${L.web}" target="_blank" rel="noopener noreferrer">${WA_ICON}<span>${t('wa_open')}</span></a>
+        <a class="wa-go" id="wa-go" onclick="waSent()" href="${L.web}" target="_blank" rel="noopener noreferrer">${WA_ICON}<span>${t('wa_open')}</span></a>
         <button class="wa-copy" id="wa-copy" onclick="copyWA()">${IC.copy}<span>${t('wa_copy')}</span></button>
       </div>
-      <a class="wa-app" id="wa-app" href="${L.app}">${t('wa_app')} →</a>
+      <a class="wa-app" id="wa-app" onclick="waSent()" href="${L.app}">${t('wa_app')} →</a>
     </div></div>`;
   ov.addEventListener('click',e=>{if(e.target===ov)closeWASheet();});
   ov.dataset.phone=d.clientPhone||'';
-  document.body.appendChild(ov);waPdf(d);
+  document.body.appendChild(ov);_waDoc=kind==='send'?d:null;waPdf(d);
 }
 Object.assign(T.en,{wa_follow:'Follow up on the quote',biz_name:'Business name, or your name',ph_company:'e.g. Nizar Painting',setup_h1:'Your business',setup_p:'This name appears at the top of your quotes and invoices.',create_ws:'Start now',setup_more:'Add address and phone (optional)',first_quote:'Your first quote: the name, then the work and the price.',wa_pdf:'Send the PDF',wa_pdf_w:'Preparing the PDF',wa_pdf_dl:'Download the PDF',wa_pdf_p:'Choose WhatsApp, then the person.',wa_pdf_dp:'Download it, then attach it in the WhatsApp chat.'});
 Object.assign(T.fr,{wa_follow:'Relancer le devis',biz_name:'Nom de votre activité, ou votre nom',ph_company:'ex. Nizar Peinture',setup_h1:'Votre activité',setup_p:'Ce nom apparaît en haut de vos devis et factures.',create_ws:'Commencer',setup_more:'Ajouter adresse et téléphone (facultatif)',first_quote:'Votre premier devis : le nom, puis le travail et le prix.',wa_pdf:'Envoyer le PDF',wa_pdf_w:'Préparation du PDF',wa_pdf_dl:'Télécharger le PDF',wa_pdf_p:'Choisissez WhatsApp, puis la personne.',wa_pdf_dp:'Téléchargez-le, puis joignez-le dans la discussion WhatsApp.'});
@@ -3142,15 +3159,18 @@ async function waPdf(d){
 }
 async function sendPdf(){
   const x=_waPdf;if(!x)return;if(x.bad)return pdfDoc(x.d.id);
-  if(x.share)try{await navigator.share({files:[x.f]});return;}catch(e){if(e&&e.name==='AbortError')return;console.warn('share',e&&e.name);}
-  await dlBlob(x.u,x.f.name,'application/pdf');toast(t('dl_ready'));
+  if(x.share)try{await navigator.share({files:[x.f]});waSent();return;}catch(e){if(e&&e.name==='AbortError')return;console.warn('share',e&&e.name);}
+  await dlBlob(x.u,x.f.name,'application/pdf');waSent();toast(t('dl_ready'));
 }
 function syncWALinks(){
   const ov=document.getElementById('wa-sheet');if(!ov)return;
   const L=waLinks(ov.dataset.phone,document.getElementById('wa-msg').value);
   document.getElementById('wa-go').href=L.web;document.getElementById('wa-app').href=L.app;
 }
-function closeWASheet(){_waPdf=null;const o=document.getElementById('wa-sheet');if(o)o.remove();}
+// "sent" is written when the message or the file really leaves, not when this window opens
+let _waDoc=null;
+function waSent(){const d=_waDoc;if(!d)return;const x=S.docs.find(y=>y.id===d.id),a=markSent(d),b=x&&x!==d&&markSent(x);if(a||b){save();updateSidebar();updateNotif();if(S.page==='docs'||S.page==='dashboard')renderPage(S.page);}}
+function closeWASheet(){_waPdf=null;_waDoc=null;const o=document.getElementById('wa-sheet');if(o)o.remove();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWASheet();});
 async function copyText(s){
   const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
@@ -3160,7 +3180,7 @@ async function copyText(s){
   return Promise.race([navigator.clipboard.writeText(s).then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),1500))]);
 }
 async function copyWA(){
-  const ok=await copyText(document.getElementById('wa-msg').value);
+  const ok=await copyText(document.getElementById('wa-msg').value);if(ok)waSent();
   const b=document.getElementById('wa-copy');
   if(ok&&b){b.classList.add('done');b.innerHTML=IC.check.replace('<svg ','<svg width="16" height="16" ')+`<span>${t('copied_short')}</span>`;}
   toast(ok?t('wa_copied'):t('wa_tip'),3000);
@@ -3606,7 +3626,7 @@ function finishSetup(){
   document.body.classList.remove('setup-new');
   launchApp();
   // nothing here yet: the first quote opens at once
-  if(cloudOn()&&!S.docs.length&&!isOver()){newDoc('quote');[...document.querySelectorAll('.ed-form .form-card-hdr')].slice(0,2).forEach(toggleCard);toast(t('first_quote'),4000);}
+  if(cloudOn()&&!S.docs.length&&!isOver()&&S.page!=='editor'){newDoc('quote');toast(t('first_quote'),4000);}
 }
 
 function launchApp(){
@@ -3615,7 +3635,7 @@ function launchApp(){
   if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
   applyLang();
   updateSidebar();
-  navigate('dashboard');
+  const dr=localStorage.getItem(DRAFTK);navigate('dashboard');draftBack(dr);
   if(_pdfWant){givePdf();setTimeout(()=>givePdf(true),9000);}
 }
 
@@ -3649,8 +3669,9 @@ function updateSidebar(){
 function navigate(page){
   if(page!=='editor')S._prev=false;
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
-    if(confirm(t('unsaved_q'))){if(!saveDoc())return;}
+    if(confirm(t('unsaved_q'))){if(!saveDoc()){if(_popping)history.pushState({p:'editor',f:S.filter||'all',id:S.currentDoc.id},'');return;}}
   }
+  if(page!=='editor')draftDrop();
   S.page=page;S._ro=isOver();
   document.body.classList.remove('sb-open');
   closeTbMenus();closeRowMenu();
@@ -3661,7 +3682,7 @@ function navigate(page){
   const titles={dashboard:t('nav_dashboard'),docs:f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]),clients:t('clients_title'),items:t('nav_items'),costs:t('co_h'),reports:t('reports_title'),settings:t('settings_title'),
     editor:S.currentDoc?`${t(S.currentDoc.type)} ${S.currentDoc.number||''}`:''};
   if(ptEl)ptEl.textContent=titles[page]||'';
-  renderPage(page);
+  histPut(page);renderPage(page);
 }
 
 function renderPage(page){
@@ -3742,7 +3763,7 @@ function renderDocs(){
   const title=f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]);
   const stList=f==='all'?['draft','sent','pending','accepted','refused','partial','paid','overdue']:[...STATUSES[f],...(f==='invoice'?['overdue']:[])];
   const total=list.filter(sameCur).reduce((s,d)=>s+calcTotal(d),0);
-  return `<div class="page-hd"><div><h2>${title}</h2><div class="page-sub">${list.length} ${t('docs_count')} · ${sym} ${fmt(total)}</div></div>
+  return `<div class="page-hd"><div><h2>${title}</h2><div class="page-sub">${cntTxt(list.length,'d')} · ${sym} ${fmt(total)}</div></div>
 <button class="btn btn-primary" onclick="newDoc('${f==='all'?'invoice':f}')">${ic('plus',14)}<span>${f==='all'?t('nav_new_doc'):t('new_'+f)}</span></button></div>
 <div class="toolbar"><div class="filter-strip">${['all','quote','invoice','po','receipt'].map(x=>`<button class="f-tab${f===x?' active':''}" onclick="setFilter('${x}')">${t('filter_'+x)}</button>`).join('')}</div>
 <select class="sel" id="st-filter" onchange="S.stFilter=this.value;renderPage('docs')"><option value="all">${t('all_status')}</option>${stList.map(s=>`<option value="${s}"${sf===s?' selected':''}>${t('status_'+s)}</option>`).join('')}</select></div>
@@ -3754,7 +3775,7 @@ function docRow(d,ext=false){
   return `<tr data-id="${d.id}">
     <td><span class="tcell"><span class="lrow-ic sm t-${d.type}">${ic(d.type,14)}</span>${t(d.type)}</span></td>
     <td><a class="doc-link" onclick="editDoc('${d.id}')">${esc(d.number||'')}</a></td>
-    <td class="cl-name" dir="auto" title="${esc(d.clientName||'')}">${esc(d.clientName||'')}</td>
+    <td class="cl-name" dir="auto" onclick="editDoc('${d.id}')" title="${esc(d.clientName||'')}">${esc(d.clientName||'')}</td>
     <td class="muted">${fmtDate(d.date)}</td>
     ${ext?`<td class="muted">${d.due?fmtDate(d.due):''}</td>`:''}
     <td>${pill(d)}</td>
@@ -3779,7 +3800,7 @@ function newDoc(type,client){
     number:genNum(type),date:today(),due:type==='receipt'?'':todayPlus(30),
     sellerName:S.profile.company||'',sellerPhone:S.profile.phone||'',sellerEmail:S.profile.email||'',sellerAddress:S.profile.address||'',
     clientName:c.name||'',clientPhone:c.phone||'',clientEmail:c.email||'',clientAddress:c.address||'',
-    items:[{desc:'',qty:1,unit:'',price:0,tax:S.profile.tax||0}],
+    items:[{desc:'',qty:1,unit:'',price:0,tax:defTax()}],
     notes:'',terms:S.profile.terms||'',currency:S.profile.currency||'USD',symbol:S.profile.symbol||'$',
     sigSellerImg:S.profile.signature||'',stampImg:'',stampM:'',clientIce:c.ice||'',clientSlot:type==='quote'||type==='po',sigClient:'',
     showBank:!!S.profile.bankDefault&&(type==='invoice'||type==='quote')
@@ -3796,12 +3817,15 @@ function editDoc(id){
   S.page='editor';navigate('editor');
 }
 
+// Cards that are already filled in stay closed, and what they hold is written on their title. S._cards: what the person opened or closed in this document.
+function cardOpen(k,def){if(S._cardsOf!==S.currentDoc.id){S._cards={};S._cardsOf=S.currentDoc.id;}return S._cards[k]==null?def:S._cards[k];}
+function cardSum(k){const d=S.currentDoc;return k==='num'?`<bdi>${esc(d.number||'')}</bdi>`:`<bdi>${esc(d.sellerName||'')}</bdi>`;}
 function renderEditor(){
   if(!S.currentDoc)return'';
   const d=S.currentDoc;const sym=d.symbol||'$';
   const sub=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0),0);
   const tax=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0)*(it.tax||0)/100,0);
-  const grand=sub+tax;
+  const grand=sub+tax,cm=cardOpen('cm',!!(d.clientEmail||d.clientAddress||d.clientIce));
   return`<div class="editor-wrap${S._prev?' prev':''}">
 <div class="ed-tabs" role="tablist"><button type="button" role="tab" class="${S._prev?'':'on'}" onclick="edTab(false)">${t('ed_fill')}</button><button type="button" role="tab" class="${S._prev?'on':''}" onclick="edTab(true)">${t('ed_prev')}</button></div>
 <div class="ed-form">
@@ -3815,11 +3839,11 @@ function renderEditor(){
     </select>
     <div id="ed-part" style="display:${d.status==='partial'?'flex':'none'};align-items:center;gap:6px;font-size:13px"><span>${t('paid_amt')}</span><input id="ed-paid" type="text" inputmode="decimal" class="ltr-in" style="width:120px;border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px" value="${d.paidAmt?numShow(d.paidAmt,'price'):''}" oninput="edf('paidAmt',Math.max(0,numIn(this.value,'price')))" onchange="this.value=this.value.trim()?numShow(Math.max(0,numIn(this.value,'price')),'price'):''"></div>
   </div>
-  ${d.type==='quote'?`<button class="convert-cta" onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
+  ${d.type==='quote'?`<button class="convert-cta" id="ed-conv"${S.docs.some(x=>x.id===d.id)?'':' hidden'} onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('doc_number')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body">
+    <div class="form-card-hdr" data-k="num" onclick="toggleCard(this)"><span>${t('doc_number')}</span><em class="hd-sum">${cardSum('num')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body"${cardOpen('num',false)?'':' style="display:none"'}>
       <div class="fg2"><div class="fg"><label>${t('doc_number')}</label><input id="ed-num" value="${esc(d.number)}" oninput="edf('number',this.value)"></div>
       <div class="fg"><label>${t('doc_date')}</label><input type="date" value="${d.date}" oninput="edf('date',this.value)"></div></div>
       <div class="fg2"><div class="fg"><label>${t('doc_due')}</label><input type="date" value="${d.due}" oninput="edf('due',this.value)"></div>
@@ -3830,8 +3854,8 @@ function renderEditor(){
   </div>
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('seller_info')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body">
+    <div class="form-card-hdr" data-k="sel" onclick="toggleCard(this)"><span>${t('seller_info')}</span><em class="hd-sum">${cardSum('sel')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body"${cardOpen('sel',!d.sellerName)?'':' style="display:none"'}>
       <div class="fg2"><div class="fg"><label>${t('company_name')}</label><input value="${esc(d.sellerName)}" oninput="edf('sellerName',this.value)"></div>
       <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.sellerPhone)}" oninput="edf('sellerPhone',this.value)"></div></div>
       <div class="fg2"><div class="fg"><label>${t('email')}</label><input value="${esc(d.sellerEmail)}" oninput="edf('sellerEmail',this.value)"></div>
@@ -3842,11 +3866,12 @@ function renderEditor(){
   <div class="form-card">
     <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('client_info')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body">
-      <div class="fg2"><div class="fg"><label>${t('client_name_col')}</label><input value="${esc(d.clientName)}" oninput="edf('clientName',this.value)"></div>
+      <div class="fg2"><div class="fg"><label for="ed-cname">${t('ed_cname')}</label><input id="ed-cname" value="${esc(d.clientName)}" placeholder="${esc(t('ed_cname_ph'))}" oninput="edf('clientName',this.value)"></div>
       <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.clientPhone)}" oninput="edf('clientPhone',this.value)"></div></div>
+      ${cm?'':`<button type="button" class="link-btn" id="cl-more-b" onclick="moreClient()">+ ${t('ed_cmore')}</button>`}<div id="cl-more"${cm?'':' hidden'}>
       <div class="fg2"><div class="fg"><label>${t('email')}</label><input value="${esc(d.clientEmail)}" oninput="edf('clientEmail',this.value)"></div>
       <div class="fg"><label>${t('address')}</label><input value="${esc(d.clientAddress)}" oninput="edf('clientAddress',this.value)"></div></div>
-      <div class="fg"><label>${clientIdLbl(1)}</label><input id="ed-client-ice" class="ltr-in" value="${esc(d.clientIce||'')}" placeholder="${isMA()?'000000000000000':''}" oninput="edf('clientIce',this.value)"><div class="set-hint" style="margin-top:4px">${t('lg_client_hint')}</div></div>
+      <div class="fg"><label>${clientIdLbl(1)}</label><input id="ed-client-ice" class="ltr-in" value="${esc(d.clientIce||'')}" placeholder="${isMA()?'000000000000000':''}" oninput="edf('clientIce',this.value)"><div class="set-hint" style="margin-top:4px">${t('lg_client_hint')}</div></div></div>
     </div>
   </div>
 
@@ -3900,7 +3925,7 @@ function renderItems(){
   <div class="item-nums-row">
     <div class="item-nf">
       <label>${t('item_qty')}</label>
-      <input type="text" inputmode="decimal" id="it-qty-${i}" value="${numShow(it.qty??1,'qty')}" oninput="editIt(${i},'qty',numIn(this.value,'qty'))" onchange="this.value=numShow(numIn(this.value,'qty'),'qty')">
+      <input type="text" inputmode="decimal" id="it-qty-${i}" onfocus="this.select()" value="${numShow(it.qty??1,'qty')}" oninput="editIt(${i},'qty',numIn(this.value,'qty'))" onchange="this.value=numShow(numIn(this.value,'qty'),'qty')">
     </div>
     <div class="item-nf">
       <label>${t('item_unit')}</label>
@@ -3908,15 +3933,15 @@ function renderItems(){
     </div>
     <div class="item-nf w2">
       <label>${t('item_price')}</label>
-      <input type="text" inputmode="decimal" value="${numShow(it.price??0,'price')}" oninput="editIt(${i},'price',numIn(this.value,'price'))" onchange="this.value=numShow(numIn(this.value,'price'),'price')">
+      <input type="text" inputmode="decimal" id="it-price-${i}" onfocus="this.select()" value="${numShow(it.price??0,'price')}" oninput="editIt(${i},'price',numIn(this.value,'price'))" onchange="this.value=numShow(numIn(this.value,'price'),'price')">
     </div>
     <div class="item-nf">
       <label>${t('item_tax').replace(/\s*%\s*$/,'')} %</label>
-      <input type="text" inputmode="decimal" value="${numShow(it.tax??0,'pct')}" oninput="editIt(${i},'tax',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
+      <input type="text" inputmode="decimal" onfocus="this.select()" value="${numShow(it.tax??0,'pct')}" oninput="editIt(${i},'tax',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
     </div>
     <div class="item-nf">
       <label>${t('item_disc')}</label>
-      <input type="text" inputmode="decimal" value="${numShow(it.disc??0,'pct')}" oninput="editIt(${i},'disc',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
+      <input type="text" inputmode="decimal" onfocus="this.select()" value="${numShow(it.disc??0,'pct')}" oninput="editIt(${i},'disc',numIn(this.value,'pct'))" onchange="this.value=numShow(numIn(this.value,'pct'),'pct')">
     </div>
     <div class="item-total-cell">
       <small>${t('item_total')}</small>
@@ -3933,6 +3958,7 @@ function renderItems(){
   ${t('add_item')}
 </button>${S.docs.length<3&&!Object.keys(S.profile).some(k=>k.indexOf(PI)===0)?`<button type="button" class="add-line pi-tip" onclick="pasteSheet()">${ic('copy',12)} ${t('pi_tip')}</button>`:''}
 ${discBoxHTML(d)}
+${!S._ro&&(stdTax()>0||d.items.some(it=>it.tax>0))?`<label class="tax-sw"><input type="checkbox" id="tax-on" ${d.items.some(it=>it.tax>0)?'checked':''} onchange="taxAll(this.checked)"><span><b>${t('tax_add')} (${stdTax()||Math.max(...d.items.map(it=>+it.tax||0))}%)</b><small>${t('tax_add_p')}</small></span></label>`:''}
 <div class="totals-box"><div id="totals-box-wrap">${totalsHTML(d)}</div></div>`;
 }
 
@@ -3990,14 +4016,14 @@ function renderA4(){
 function renderClients(){
   const sym=S.profile.symbol||'$';
   const list=S._cli=clientList();
-  return `<div class="page-hd"><div><h2>${t('clients_title')}</h2><div class="page-sub">${list.length} ${t('nav_clients').toLowerCase()}</div></div>
+  return `<div class="page-hd"><div><h2>${t('clients_title')}</h2><div class="page-sub">${cntTxt(list.length,'c')}</div></div>
 <div class="hd-acts"><div class="inp-search">${ic('search',15)}<input id="cli-q" placeholder="${esc(t('cli_search'))}" value="${esc(S.cliQ||'')}" oninput="filterClients(this.value)"></div>
 <button class="btn btn-primary" onclick="newDoc('invoice')">${ic('plus',14)}<span>${t('nav_new_doc')}</span></button></div></div>
-${list.length?`<div class="card tbl-card"><div class="tbl-scroll"><table class="dtbl"><thead><tr><th>${t('client_name_col')}</th><th>${t('phone')}</th><th class="num">${t('kpi_docs')}</th><th class="num">${t('cli_total')}</th><th class="num">${t('cli_owed')}</th><th>${t('cli_last')}</th><th class="col-act">${t('col_actions')}</th></tr></thead>
+${list.length?`<div class="card tbl-card"><div class="tbl-scroll"><table class="dtbl ph-tbl cli-tbl"><thead><tr><th>${t('client_name_col')}</th><th>${t('phone')}</th><th class="num">${t('kpi_docs')}</th><th class="num">${t('cli_total')}</th><th class="num">${t('cli_owed')}</th><th>${t('cli_last')}</th><th class="col-act">${t('col_actions')}</th></tr></thead>
 <tbody id="cli-body">${list.map((c,i)=>`<tr data-s="${esc([c.name,c.email,c.phone].join(' ').toLowerCase())}">
 <td><div class="cli-cell"><span class="cli-avi sm">${esc(c.name.charAt(0).toUpperCase())}</span><div><b>${esc(c.name)}</b><small>${esc(c.email||c.address||'')}</small></div></div></td>
-<td class="muted"><span dir="ltr">${esc(c.phone||'')}</span></td><td class="num">${c.docs}</td><td class="num fw7">${sym} ${fmt(c.inv)}</td>
-<td class="num${c.owed?' fw7':''}" style="${c.owed?'color:var(--orange)':''}">${sym} ${fmt(c.owed)}</td><td class="muted">${fmtDate(c.last)}</td>
+<td class="muted"><span dir="ltr">${esc(c.phone||'')}</span></td><td class="num c-n">${c.docs}</td><td class="num fw7" data-l="${esc(t('cli_total'))}">${sym} ${fmt(c.inv)}</td>
+<td class="num${c.owed?' fw7':''}" data-l="${esc(t('cli_owed'))}" style="${c.owed?'color:var(--orange)':''}">${sym} ${fmt(c.owed)}</td><td class="muted">${fmtDate(c.last)}</td>
 <td class="col-act"><div class="row-actions">${c.lastId&&c.phone?waBtn(c.lastId):''}<button class="btn btn-ghost btn-sm cli-btn" title="${esc(t('cli_new_inv'))}" aria-label="${esc(t('cli_new_inv'))}" onclick="newDocFor(${i},'invoice')">${ic('invoice',13)}<span>${t('cli_new_inv')}</span></button><button class="btn btn-ghost btn-sm cli-btn" title="${esc(t('cli_new_quote'))}" aria-label="${esc(t('cli_new_quote'))}" onclick="newDocFor(${i},'quote')">${ic('quote',13)}<span>${t('cli_new_quote')}</span></button></div></td></tr>`).join('')}</tbody></table></div>
 <div class="empty-mini" id="cli-none" style="display:none">${t('search_none')}</div></div>`
 :`<div class="card empty-big"><div class="empty-ic">${ic('users',26)}</div><p>${t('no_clients')}</p><button class="btn btn-primary" onclick="newDoc('invoice')">${ic('plus',14)}<span>${t('empty_cta')}</span></button><button class="btn btn-ghost" style="margin-top:8px" onclick="loadDemo()">${ic('zap',14)}<span>${t('demo_load')}</span></button></div>`}`;
@@ -4075,15 +4101,50 @@ function saveDoc(){
   if(dup()){toast(t('num_dup'),5000);return false;}
   const idx=S.docs.findIndex(d=>d.id===cd.id);
   if(idx>=0)S.docs[idx]=cd;else S.docs.push(cd);
-  const ok=save();updateSidebar();
+  const ok=save();updateSidebar();if(ok)draftDrop();
   if(renum&&S.page==='editor')renderPage('editor');
+  const cv=document.getElementById('ed-conv');if(cv)cv.hidden=false;
   if(ok)toast(renum?t('num_new')+' '+cd.number:t('saved'),renum?6000:2500);
   return ok;
 }
+function hasWork(d){return!!((d.clientName||'').trim()||(d.notes||'').trim()||(d.items||[]).some(it=>(it.desc||'').trim()||+it.price>0));}
+// The document being written is kept on this device until it is saved: a phone can close the page at any moment.
+const DRAFTK='fp_v7_draft';let _draftT=null;
+function draftKeep(){
+  clearTimeout(_draftT);if(!_booted||S._gone||S._leaving||S._look||S.page!=='editor')return;
+  try{const d=S.currentDoc;if(S._ro||!d||d.demo||!docDirty())return draftDrop();const o=S.docs.find(x=>x.id===d.id);localStorage.setItem(DRAFTK,JSON.stringify({d,auto:S._autoNum,was:o?JSON.stringify(o):''}));}catch(e){}
+}
+function draftDrop(){clearTimeout(_draftT);localStorage.removeItem(DRAFTK);}
+function draftBack(raw){
+  try{
+    const x=JSON.parse(raw||'null');if(!x)return;
+    if(S._ro||!x.d||!hasWork(x.d)||DEL.has(x.d.id))return;
+    const o=S.docs.find(y=>y.id===x.d.id);if((o?JSON.stringify(o):'')!==x.was)return; // saved since, here or on another device: the saved one wins
+    S.currentDoc=x.d;S._autoNum=x.auto;S.page='editor';navigate('editor');draftKeep();toast(t('draft_back'),4500);
+  }catch(e){draftDrop();}
+}
+['input','change'].forEach(n=>document.addEventListener(n,()=>{if(S.page==='editor'){clearTimeout(_draftT);_draftT=setTimeout(draftKeep,600);}}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)draftKeep();});addEventListener('pagehide',draftKeep);
+// Back goes to the page before, inside the app
+let _popping=false;
+function histPut(page){
+  if(_popping)return;const st={p:page,f:S.filter||'all',id:page==='editor'&&S.currentDoc?S.currentDoc.id:''},c=history.state;
+  try{if(!c||!c.p||c.p===st.p&&c.f===st.f&&c.id===st.id)history.replaceState(st,'');else history.pushState(st,'');}catch(e){}
+}
+addEventListener('popstate',e=>{
+  const st=e.state,ed=S.page==='editor'&&S.currentDoc;if(!st||!st.p||!appOpen()||_step)return;
+  if(document.getElementById('wa-sheet')||document.body.classList.contains('sb-open')){
+    closeWASheet();document.body.classList.remove('sb-open');
+    history.pushState({p:S.page,f:S.filter||'all',id:ed?ed.id:''},'');return;
+  }
+  if(st.p===S.page&&st.f===(S.filter||'all')&&(!ed||st.id===ed.id))return;
+  _popping=true;
+  try{if(st.p!=='editor'){S.filter=st.f;navigate(st.p);}else if(S.docs.some(d=>d.id===st.id))editDoc(st.id);else navigate('dashboard');}finally{_popping=false;}
+});
 function docDirty(){
   const cd=S.currentDoc;if(!cd)return false;
   const sv=S.docs.find(d=>d.id===cd.id);
-  if(!sv)return true;
+  if(!sv)return hasWork(cd);
   return JSON.stringify(sv)!==JSON.stringify(cd);
 }
 function delDoc(id){
@@ -4137,7 +4198,7 @@ function updateTotalsBox(){
   if(el)el.innerHTML=totalsHTML(d);
   costPaint();
 }
-function addIt(){if(S.currentDoc){S.currentDoc.items.push({desc:'',qty:1,unit:'',price:0,tax:S.profile.tax||0});refreshItems();}}
+function addIt(){if(S.currentDoc){S.currentDoc.items.push({desc:'',qty:1,unit:'',price:0,tax:defTax()});refreshItems();}}
 function delIt(i){if(S.currentDoc&&S.currentDoc.items.length>1){S.currentDoc.items.splice(i,1);refreshItems();}}
 function setCurr(code){const c=COUNTRIES.find(x=>x.code===code);if(c&&S.currentDoc){S.currentDoc.currency=c.currency;S.currentDoc.symbol=c.symbol;refreshItems();}}
 function updNum(){if(S.currentDoc){S._autoNum=S.currentDoc.number=genNum(S.currentDoc.type);const el=document.getElementById('ed-num');if(el)el.value=S.currentDoc.number;}}
@@ -4158,7 +4219,22 @@ function scaleA4(){
 window.addEventListener('resize',scaleA4);
 function edTab(v){S._prev=v;const w=document.querySelector('.editor-wrap');if(!w)return;w.classList.toggle('prev',v);w.querySelectorAll('.ed-tabs button').forEach((b,i)=>b.classList.toggle('on',v===!!i));if(v){refreshPreview();scaleA4();}}
 function refreshItems(){const w=document.getElementById('items-wrap');if(w)w.innerHTML=renderItems();refreshPreview();}
-function toggleCard(hdr){const b=hdr.nextElementSibling;if(b)b.style.display=b.style.display==='none'?'':('none');}
+function toggleCard(hdr){const b=hdr.nextElementSibling,k=hdr.dataset.k;if(!b)return;const open=b.style.display==='none';b.style.display=open?'':'none';if(k){cardOpen(k);S._cards[k]=open;hdr.querySelector('.hd-sum').innerHTML=cardSum(k);}}
+function moreClient(){cardOpen('cm');S._cards.cm=true;document.getElementById('cl-more').hidden=false;document.getElementById('cl-more-b').remove();}
+// what is missing before a document can be sent. The price stops it, the name is asked for once.
+function needs(d){if(S._ro||!d||d.demo||d.type==='po')return'';if(!(d.items||[]).some(it=>(it.qty||0)*(it.price||0)>0))return'price';if(!(d.clientName||'').trim()&&S._noName!==d.id){S._noName=d.id;return'name';}return'';}
+function askNeed(d){
+  const n=needs(d);if(!n)return false;
+  if(!S.currentDoc||S.page!=='editor'||S.currentDoc.id!==d.id)editDoc(d.id);else if(S._prev)edTab(false);
+  toast(t('need_'+n),4500);
+  const i=Math.max(0,S.currentDoc.items.findIndex(it=>!((it.qty||0)*(it.price||0)>0))),e=document.getElementById(n==='price'?'it-price-'+i:'ed-cname');
+  if(e){const c=e.closest('.form-card-body');if(c)c.style.display='';e.classList.add('miss');e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.addEventListener('input',()=>e.classList.remove('miss'),{once:true});}
+  return true;
+}
+// tax on or off for every line of this document, and for the next ones
+function stdTax(){const c=COUNTRIES.find(x=>x.code===S.profile.country);return c&&c.tax||S.profile.tax||0;}
+function defTax(){return S.profile.noTax?0:S.profile.tax||0;}
+function taxAll(on){const d=S.currentDoc;if(!d)return;if(on)delete S.profile.noTax;else S.profile.noTax='1';d.items.forEach(it=>{it.tax=on?stdTax():0;});save();refreshItems();toast(t('tax_keep'),3500);}
 function updP(f,v){S.profile[f]=v;save();updateSidebar();}
 function setColor(c){S.profile.color=c;document.documentElement.style.setProperty('--blue',c);save();renderPage('settings');}
 function setLangSave(l){S.profile.lang=l;save();setLang(l);}
@@ -4229,9 +4305,9 @@ const CLOUD={url:'https://ggrywkcmieidvjaatfvr.supabase.co',key:'sb_publishable_
 const OWN='fp_v7_owner',BASEK='fp_v7_base',AUTHK='fp_v7_auth',STASH='fp_v7_stash_',GRACE=30*864e5;
 const LOCAL_ONLY=['lastBackup','backupSnooze'];
 let SB=null,_run=null,_again=false,_applying=false,_cloudT=null,_cloudState='',_mail='',_pw='',_way='',_step='',_resendAt=0,_resendT=null,_okd='';
-Object.assign(T.en,{cl_h:'Sign in to Billpad',cl_p:'Enter your email. We send you a code, no password needed.',cl_mail:'Email',cl_send:'Send me the code',cl_code_h:'Enter the code',cl_code_p:'We sent a code to',cl_code:'Code',cl_in:'Sign in',cl_other:'Use another email',cl_again:'Send a new code',cl_wait:'New code in',cl_bad_mail:'Check the email address.',cl_bad_code:'This code is wrong or expired. Check it or ask for a new one.',cl_many:'Too many tries. Wait a minute, then try again.',cl_net:'No connection. Check your internet, then try again.',cl_srv:'We cannot send the code right now. The problem is on our side, not your connection. Try again in a few minutes.',cl_err:'Something went wrong. Try again.',cl_no_h:'No access for this email yet',cl_no_p:'You are signed in with this email, but it has no active access:',cl_no_h2:'If you paid with another email, use that one.',cl_retry:'Try again',cl_load:'Opening your account...',cl_loc_h:'Documents found on this device',cl_loc_p:'Documents saved here before you signed in:',cl_loc_q:'Do you want to add them to your account?',cl_loc_yes:'Add them to my account',cl_loc_no:'No, save them in a backup file',cl_ok:'Saved in your account',cl_busy:'Saving to your account...',cl_off:'Saved here. Will be sent when you are connected.',cl_err_s:'Saved here, but some documents could not be sent.',cl_out:'Sign out',cl_out_q:'Sign out? Your documents stay in your account and leave this device.',cl_out_lose:'Some changes are not in your account yet. If you sign out now, they are lost. Sign out anyway?',cl_twice:'Two documents have the same number. Change one of them:',cl_data:'Your documents are saved in your account. Sign in on any device to find them.'});
-Object.assign(T.fr,{cl_h:'Connexion à Billpad',cl_p:'Entrez votre e-mail. Nous vous envoyons un code, sans mot de passe.',cl_mail:'E-mail',cl_send:'Recevoir le code',cl_code_h:'Entrez le code',cl_code_p:'Nous avons envoyé un code à',cl_code:'Code',cl_in:'Se connecter',cl_other:'Utiliser un autre e-mail',cl_again:'Renvoyer un code',cl_wait:'Nouveau code dans',cl_bad_mail:'Vérifiez l’adresse e-mail.',cl_bad_code:'Ce code est faux ou expiré. Vérifiez-le ou demandez-en un nouveau.',cl_many:'Trop d’essais. Attendez une minute, puis réessayez.',cl_net:'Pas de connexion. Vérifiez votre internet, puis réessayez.',cl_srv:'Impossible d’envoyer le code pour le moment. Le problème vient de chez nous, pas de votre connexion. Réessayez dans quelques minutes.',cl_err:'Un problème est survenu. Réessayez.',cl_no_h:'Pas encore d’accès pour cet e-mail',cl_no_p:'Vous êtes connecté avec cet e-mail, mais il n’a pas d’accès actif :',cl_no_h2:'Si vous avez payé avec un autre e-mail, utilisez celui-là.',cl_retry:'Réessayer',cl_load:'Ouverture de votre compte...',cl_loc_h:'Documents trouvés sur cet appareil',cl_loc_p:'Documents enregistrés ici avant votre connexion :',cl_loc_q:'Voulez-vous les ajouter à votre compte ?',cl_loc_yes:'Les ajouter à mon compte',cl_loc_no:'Non, les garder dans un fichier de sauvegarde',cl_ok:'Enregistré dans votre compte',cl_busy:'Enregistrement dans votre compte...',cl_off:'Enregistré ici. L’envoi se fera dès que vous serez connecté.',cl_err_s:'Enregistré ici, mais certains documents n’ont pas pu être envoyés.',cl_out:'Se déconnecter',cl_out_q:'Se déconnecter ? Vos documents restent dans votre compte et quittent cet appareil.',cl_out_lose:'Des changements ne sont pas encore dans votre compte. Si vous vous déconnectez maintenant, ils sont perdus. Continuer ?',cl_twice:'Deux documents ont le même numéro. Changez l’un des deux :',cl_data:'Vos documents sont enregistrés dans votre compte. Connectez-vous sur n’importe quel appareil pour les retrouver.'});
-Object.assign(T.ar,{cl_h:'الدخول إلى Billpad',cl_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً، بدون كلمة سر.',cl_mail:'البريد الإلكتروني',cl_send:'أرسل لي الرمز',cl_code_h:'اكتب الرمز',cl_code_p:'أرسلنا رمزاً إلى',cl_code:'الرمز',cl_in:'دخول',cl_other:'استعمال بريد آخر',cl_again:'إرسال رمز جديد',cl_wait:'رمز جديد بعد',cl_bad_mail:'تحقق من البريد الإلكتروني.',cl_bad_code:'هذا الرمز خاطئ أو انتهت صلاحيته. تحقق منه أو اطلب رمزاً جديداً.',cl_many:'محاولات كثيرة. انتظر دقيقة ثم حاول من جديد.',cl_net:'لا يوجد اتصال. تحقق من الإنترنت ثم حاول من جديد.',cl_srv:'لم نتمكن من إرسال الرمز الآن. المشكلة عندنا وليست في اتصالك. حاول بعد بضع دقائق.',cl_err:'حدث مشكل. حاول من جديد.',cl_no_h:'لا يوجد اشتراك مفعّل لهذا البريد',cl_no_p:'دخلت بهذا البريد، لكنه غير مفعّل بعد:',cl_no_h2:'إذا دفعت ببريد آخر، فاستعمل ذلك البريد.',cl_retry:'حاول من جديد',cl_load:'جارٍ فتح حسابك...',cl_loc_h:'وجدنا مستندات على هذا الجهاز',cl_loc_p:'عدد المستندات المحفوظة هنا قبل الدخول:',cl_loc_q:'هل تريد إضافتها إلى حسابك؟',cl_loc_yes:'أضفها إلى حسابي',cl_loc_no:'لا، احفظها في ملف نسخة احتياطية',cl_ok:'محفوظ في حسابك',cl_busy:'جارٍ الحفظ في حسابك...',cl_off:'محفوظ هنا، وسيُرسل إلى حسابك عند عودة الاتصال.',cl_err_s:'محفوظ هنا، لكن تعذر إرسال بعض المستندات.',cl_out:'تسجيل الخروج',cl_out_q:'تسجيل الخروج؟ تبقى مستنداتك في حسابك وتُحذف من هذا الجهاز.',cl_out_lose:'بعض التغييرات لم تصل إلى حسابك بعد. إذا خرجت الآن ستضيع. هل تريد الخروج؟',cl_twice:'مستندان يحملان نفس الرقم. غيّر أحدهما:',cl_data:'مستنداتك محفوظة في حسابك. ادخل من أي جهاز لتجدها.'});
+Object.assign(T.en,{cl_h:'Sign in to Billpad',cl_p:'Enter your email. We send you a code, no password needed.',cl_mail:'Email',cl_send:'Send me the code',cl_code_h:'Enter the code',cl_code_p:'We sent a code to',cl_code:'Code',cl_in:'Sign in',cl_other:'Use another email',cl_again:'Send a new code',cl_wait:'New code in',cl_bad_mail:'Check the email address.',cl_bad_code:'This code is not right. Copy the code from the last email you received: the older ones no longer work.',cl_many:'Too many tries. Wait a minute, then try again.',cl_net:'No connection. Check your internet, then try again.',cl_srv:'We cannot send the code right now. The problem is on our side, not your connection. Try again in a few minutes.',cl_err:'Something went wrong. Try again.',cl_no_h:'No access for this email yet',cl_no_p:'You are signed in with this email, but it has no active access:',cl_no_h2:'If you paid with another email, use that one.',cl_retry:'Try again',cl_load:'Opening your account...',cl_loc_h:'Documents found on this device',cl_loc_p:'Documents saved here before you signed in:',cl_loc_q:'Do you want to add them to your account?',cl_loc_yes:'Add them to my account',cl_loc_no:'No, save them in a backup file',cl_ok:'Saved in your account',cl_busy:'Saving to your account...',cl_off:'Saved here. Will be sent when you are connected.',cl_err_s:'Saved here, but some documents could not be sent.',cl_out:'Sign out',cl_out_q:'Sign out? Your documents stay in your account and leave this device.',cl_out_lose:'Some changes are not in your account yet. If you sign out now, they are lost. Sign out anyway?',cl_twice:'Two documents have the same number. Change one of them:',cl_data:'Your documents are saved in your account. Sign in on any device to find them.'});
+Object.assign(T.fr,{cl_h:'Connexion à Billpad',cl_p:'Entrez votre e-mail. Nous vous envoyons un code, sans mot de passe.',cl_mail:'E-mail',cl_send:'Recevoir le code',cl_code_h:'Entrez le code',cl_code_p:'Nous avons envoyé un code à',cl_code:'Code',cl_in:'Se connecter',cl_other:'Utiliser un autre e-mail',cl_again:'Renvoyer un code',cl_wait:'Nouveau code dans',cl_bad_mail:'Vérifiez l’adresse e-mail.',cl_bad_code:'Ce code n’est pas bon. Copiez le code du dernier e-mail reçu : les anciens ne marchent plus.',cl_many:'Trop d’essais. Attendez une minute, puis réessayez.',cl_net:'Pas de connexion. Vérifiez votre internet, puis réessayez.',cl_srv:'Impossible d’envoyer le code pour le moment. Le problème vient de chez nous, pas de votre connexion. Réessayez dans quelques minutes.',cl_err:'Un problème est survenu. Réessayez.',cl_no_h:'Pas encore d’accès pour cet e-mail',cl_no_p:'Vous êtes connecté avec cet e-mail, mais il n’a pas d’accès actif :',cl_no_h2:'Si vous avez payé avec un autre e-mail, utilisez celui-là.',cl_retry:'Réessayer',cl_load:'Ouverture de votre compte...',cl_loc_h:'Documents trouvés sur cet appareil',cl_loc_p:'Documents enregistrés ici avant votre connexion :',cl_loc_q:'Voulez-vous les ajouter à votre compte ?',cl_loc_yes:'Les ajouter à mon compte',cl_loc_no:'Non, les garder dans un fichier de sauvegarde',cl_ok:'Enregistré dans votre compte',cl_busy:'Enregistrement dans votre compte...',cl_off:'Enregistré ici. L’envoi se fera dès que vous serez connecté.',cl_err_s:'Enregistré ici, mais certains documents n’ont pas pu être envoyés.',cl_out:'Se déconnecter',cl_out_q:'Se déconnecter ? Vos documents restent dans votre compte et quittent cet appareil.',cl_out_lose:'Des changements ne sont pas encore dans votre compte. Si vous vous déconnectez maintenant, ils sont perdus. Continuer ?',cl_twice:'Deux documents ont le même numéro. Changez l’un des deux :',cl_data:'Vos documents sont enregistrés dans votre compte. Connectez-vous sur n’importe quel appareil pour les retrouver.'});
+Object.assign(T.ar,{cl_h:'الدخول إلى Billpad',cl_p:'اكتب بريدك الإلكتروني. نرسل لك رمزاً، بدون كلمة سر.',cl_mail:'البريد الإلكتروني',cl_send:'أرسل لي الرمز',cl_code_h:'اكتب الرمز',cl_code_p:'أرسلنا رمزاً إلى',cl_code:'الرمز',cl_in:'دخول',cl_other:'استعمال بريد آخر',cl_again:'إرسال رمز جديد',cl_wait:'رمز جديد بعد',cl_bad_mail:'تحقق من البريد الإلكتروني.',cl_bad_code:'هذا الرمز غير صحيح. انسخ الرمز من آخر بريد وصلك، فالرموز القديمة لا تعمل.',cl_many:'محاولات كثيرة. انتظر دقيقة ثم حاول من جديد.',cl_net:'لا يوجد اتصال. تحقق من الإنترنت ثم حاول من جديد.',cl_srv:'لم نتمكن من إرسال الرمز الآن. المشكلة عندنا وليست في اتصالك. حاول بعد بضع دقائق.',cl_err:'حدث مشكل. حاول من جديد.',cl_no_h:'لا يوجد اشتراك مفعّل لهذا البريد',cl_no_p:'دخلت بهذا البريد، لكنه غير مفعّل بعد:',cl_no_h2:'إذا دفعت ببريد آخر، فاستعمل ذلك البريد.',cl_retry:'حاول من جديد',cl_load:'جارٍ فتح حسابك...',cl_loc_h:'وجدنا مستندات على هذا الجهاز',cl_loc_p:'عدد المستندات المحفوظة هنا قبل الدخول:',cl_loc_q:'هل تريد إضافتها إلى حسابك؟',cl_loc_yes:'أضفها إلى حسابي',cl_loc_no:'لا، احفظها في ملف نسخة احتياطية',cl_ok:'محفوظ في حسابك',cl_busy:'جارٍ الحفظ في حسابك...',cl_off:'محفوظ هنا، وسيُرسل إلى حسابك عند عودة الاتصال.',cl_err_s:'محفوظ هنا، لكن تعذر إرسال بعض المستندات.',cl_out:'تسجيل الخروج',cl_out_q:'تسجيل الخروج؟ تبقى مستنداتك في حسابك وتُحذف من هذا الجهاز.',cl_out_lose:'بعض التغييرات لم تصل إلى حسابك بعد. إذا خرجت الآن ستضيع. هل تريد الخروج؟',cl_twice:'مستندان يحملان نفس الرقم. غيّر أحدهما:',cl_data:'مستنداتك محفوظة في حسابك. ادخل من أي جهاز لتجدها.'});
 Object.assign(T.en,{ov_h:'Your access ended on',ov_h2:'Your access has ended',ov_p:'You can still open, send and download all your documents. To create or change documents, renew your access.',ov_soon:'Your access ends on',ov_soon_p:'It does not renew by itself. After this date, you can still open and download all your documents.',ov_until:'Access until',ov_chip:'Read only',ov_t:'Your access has ended. Renew it to create or change documents.',ov_none:'There are no documents in this account. Renew your access to start.'});
 Object.assign(T.en,{cl_p:'Enter your email and your password.',cl_pass:'Password',cl_pass_new:'Password (8 characters or more)',cl_show:'Show',cl_hide:'Hide',cl_up:'Create a free account',cl_up_h:'Create your free account',cl_up_p:'Free for up to 3 clients. No bank card needed.',cl_have:'I already have an account',cl_forgot:'Forgot your password?',cl_forgot_p:'Enter your email. We send you a code to choose a new password.',cl_pw_h:'Choose your password',cl_pw_p:'For the account',cl_pw_go:'Save and open',cl_bad_pass:'Wrong email or password. If you never chose a password, use "Forgot your password?".',cl_weak:'Choose a password of 8 characters or more.',cl_exists:'This email already has an account. Sign in.',cl_no_acc:'No account with this email. Create a free account.',cl_no_h:'This account is stopped',cl_no_p:'You are signed in, but this email cannot be used right now:',ov_p:'You can still open, send and download all your documents. To create or change documents, renew.',ov_soon_p:'After this date, you can still open and download all your documents.',pl_see:'See the plans',pl_year:'One year',pl_half:'6 months',pl_dh:'MAD',pl_save:'You save'});
 Object.assign(T.fr,{ov_h:'Votre accès a pris fin le',ov_h2:'Votre accès a pris fin',ov_p:'Vous pouvez toujours ouvrir, envoyer et télécharger tous vos documents. Pour en créer ou les modifier, renouvelez votre accès.',ov_soon:'Votre accès prend fin le',ov_soon_p:'Il ne se renouvelle pas tout seul. Après cette date, vous pourrez toujours ouvrir et télécharger tous vos documents.',ov_until:'Accès jusqu’au',ov_chip:'Lecture seule',ov_t:'Votre accès a pris fin. Renouvelez-le pour créer ou modifier des documents.',ov_none:'Ce compte ne contient aucun document. Renouvelez votre accès pour commencer.'});
@@ -4247,6 +4323,9 @@ Object.assign(T.fr,{ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'100 % gratuit p
 ad_nav:'Testeurs',ad_left:'Il reste',ad_p:'Chaque personne a 14 jours gratuits, comptés à partir de la première ouverture. Vous pouvez dépasser 30.',ad_invite:'Inviter',ad_none:'Personne pour le moment. Écrivez un e-mail et choisissez Inviter.',ad_wait:'Liste d’attente',ad_code:'Code non saisi',ad_invited:'Invité, pas encore ouvert',ad_ended:'Essai terminé',ad_paid:'Abonné',ad_stopped:'Suspendu',ad_trial:'Essai',ad_docs:'Documents :',ad_last:'Dernière utilisation :',ad_wants:'Souhaite :',ad_more:'Ajouter 7 jours',ad_year:'Abonné : an',ad_month:'Abonné : mois',ad_stop:'Suspendre',ad_start:'Rouvrir',ad_del:'Supprimer',ad_copy:'Copier l’invitation',ad_copied:'Invitation copiée',ad_ok:'C’est fait',ad_twice:'Cet e-mail est déjà dans la liste.',ad_full:'Les 5 places sont prises. Ajouter une personne de plus ?',ad_del_q:'Supprimer cette personne, son compte et tous ses documents ? Cette action est définitive.',ad_pay_q:'Ouvrir un abonnement pour cette personne ? Faites-le seulement après avoir reçu le paiement.',ad_see:'Voir ce que voit un testeur',ad_see1:'Premier jour',ad_see2:'Derniers jours',ad_see3:'Fin de l’essai',ad_look:'Ceci est un aperçu. Rien n’est enregistré.',ad_back:'Revenir à mon compte',ad_msg:'Bonjour, vous faites partie des personnes choisies pour essayer Billpad, gratuitement pendant 14 jours.\n\n1. Ouvrez : {link}\n2. Créez votre compte avec cet e-mail : {mail}\n3. Nous vous envoyons un code. Si vous ne le voyez pas, regardez dans les spams.\n\nVos 14 jours commencent quand vous ouvrez votre compte.'});
 Object.assign(T.ar,{ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'مجاني 100% لمدة 14 يوماً. بدون بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها. نكمل معك الاشتراك في WhatsApp.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
 ad_nav:'المجرّبون',ad_left:'باقي له',ad_p:'لكل شخص 14 يوماً مجاناً، تبدأ من أول دخول. يمكنك إضافة أكثر من 30.',ad_invite:'دعوة',ad_none:'لا يوجد أحد بعد. اكتب بريداً واضغط على دعوة.',ad_wait:'لائحة الانتظار',ad_code:'لم يكتب الرمز',ad_invited:'مدعو، لم يدخل بعد',ad_ended:'انتهت التجربة',ad_paid:'مشترك',ad_stopped:'متوقف',ad_trial:'تجربة',ad_docs:'المستندات:',ad_last:'آخر استعمال:',ad_wants:'يريد:',ad_more:'زيادة 7 أيام',ad_year:'اشترك: سنة',ad_month:'اشترك: شهر',ad_stop:'إيقاف',ad_start:'فتح من جديد',ad_del:'حذف',ad_copy:'نسخ رسالة الدعوة',ad_copied:'تم نسخ الدعوة',ad_ok:'تم',ad_twice:'هذا البريد موجود في اللائحة.',ad_full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',ad_del_q:'حذف هذا الشخص وحسابه وكل مستنداته؟ لا يمكن التراجع عن هذا.',ad_pay_q:'فتح اشتراك لهذا الشخص؟ افعل ذلك فقط بعد أن يصلك الدفع.',ad_see:'شاهد ما يراه المجرّب',ad_see1:'أول يوم',ad_see2:'آخر الأيام',ad_see3:'نهاية التجربة',ad_look:'هذه معاينة فقط. لا يُحفظ أي شيء.',ad_back:'الرجوع إلى حسابي',ad_msg:'مرحباً، أنت من الأشخاص الذين اخترناهم لتجربة Billpad مجاناً لمدة 14 يوماً.\n\n1. افتح: {link}\n2. أنشئ حسابك بهذا البريد: {mail}\n3. نرسل لك رمزاً. إذا لم تجده، ابحث في Spam.\n\nتبدأ 14 يوماً عندما تفتح حسابك.'});
+Object.assign(T.ar,{cl_open:'افتح',ed_cname:'اسم العميل',ed_cname_ph:'مثال: كريم',ed_cmore:'البريد والعنوان والرقم الضريبي (اختياري)',need_price:'اكتب الثمن أولاً، ثم أرسل.',need_name:'اكتب اسم العميل. بدون اسم؟ اضغط مرة ثانية.',tax_add:'إضافة الضريبة',tax_add_p:'لا تحسب الضريبة؟ أزل العلامة. نتذكر اختيارك.',tax_keep:'حُفظ اختيارك للمستندات القادمة',draft_back:'هذا ما كنت تكتبه. لم يضع شيء.'});
+Object.assign(T.fr,{cl_open:'Ouvrir',ed_cname:'Nom du client',ed_cname_ph:'Exemple : Karim',ed_cmore:'E-mail, adresse et identifiant fiscal (facultatif)',need_price:'Écrivez d’abord le prix, puis envoyez.',need_name:'Écrivez le nom du client. Sans nom ? Appuyez encore une fois.',tax_add:'Ajouter la TVA',tax_add_p:'Vous ne facturez pas la TVA ? Décochez. Votre choix est retenu.',tax_keep:'Choix retenu pour les prochains documents',draft_back:'Voici ce que vous écriviez. Rien n’est perdu.'});
+Object.assign(T.en,{cl_open:'Open',ed_cname:'Client name',ed_cname_ph:'Example: Karim',ed_cmore:'Email, address and tax ID (optional)',need_price:'Write the price first, then send.',need_name:'Write the client name. No name? Press once more.',tax_add:'Add tax',tax_add_p:'You do not charge tax? Untick it. Your choice is kept.',tax_keep:'Kept for your next documents',draft_back:'This is what you were writing. Nothing is lost.'});
 // Same switch as private.invite_only() on the server. false = the free plan is open to everyone. Here it changes words only.
 const INVITE=true;
 if(INVITE){
@@ -4321,7 +4400,7 @@ function loginView(step,err){
     up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head(ph?'cl_ph_h':'cl_pw_h',`${esc(t(ph?'cl_ph_p':'cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="text" autocomplete="username" value="${E}" hidden>${passF('new-password',ph?'cl_ph_new':'cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
-    code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>.<br>${esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("loginView(_way||'in')",'cl_other')}</div>`,
+    code:()=>head('cl_code_h',`${esc(t('cl_code_p'))} <b dir="ltr">${E}</b>.<br>${esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form>${mailBox(_mail)?`<a class="cl-box" id="cl-box" href="${mailBox(_mail)[1]}" target="_blank" rel="noopener noreferrer">${esc(t('cl_open'))} ${mailBox(_mail)[0]}</a>`:''}<div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${link("codeDrop();loginView(_way||'in')",'cl_other')}</div>`,
     none:()=>head('cl_no_h',`${esc(t('cl_no_p'))} <b dir="ltr">${E}</b>`)+`<p>${esc(t('cl_no_h2'))}</p>${er}`+main('type="button" onclick="cloudBoot()"','cl_retry')+`<div class="cl-links">${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     wait:()=>head('tr_wait_h',`${esc(t('tr_wait_p'))} <b dir="ltr">${E}</b>`)+`<div class="pl-zone">${planCards()}</div><div class="cl-links">${link('cloudBoot()','tr_paid')}${link('otherMail()','cl_other')}${owner()&&S.docs.length?link('exportBackup()','menu_backup'):''}</div>`,
     ended:()=>head('tr_end_h',esc(t('tr_end_p')))+`<div class="pl-zone">${planCards()}</div>`+(S.docs.some(d=>!d.demo)?main('type="button" onclick="saveAll(this)"','tr_save_all'):'')+`<p class="cl-note" id="cl-keep">${keepTxt()}</p><div class="cl-links">${S._look?link('location.reload()','ad_back'):link('cloudBoot()','tr_paid')+link('otherMail()','cl_out')+`<button type="button" class="link-btn cl-del" onclick="deleteMe()">${esc(t('del_me'))}</button>`}</div>`,
@@ -4359,6 +4438,7 @@ function loginHome(err){
   if(_link){_mail=_link.mail;loginView('in',err);if(_linkGo&&!err){_linkGo=false;return signIn();}return;}
   const i=/^#i=(.+)$/.exec(location.hash);
   if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;linkSeen(m);return loginView('up',err);}}
+  if(!err&&codeBack())return;
   visited();loginView(_mail||localStorage.getItem('billpad_seen')?'in':'buy',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
 function loginBusy(on){const e=document.querySelector('.cl-err');if(on&&e)e.textContent='';const b=document.getElementById('cl-go');if(b){b.disabled=on;b.classList.toggle('busy',on);}}
@@ -4379,7 +4459,14 @@ const typedPass=()=>document.getElementById('cl-pass').value;
 const typedClear=()=>{const i=document.getElementById('cl-pass');if(i)i.value='';};
 // secret code of a phone account: not one digit repeated, not 12345678, not a part of the number
 const easyCode=pw=>/^(.)\1*$/.test(pw)||'01234567890123456789'.includes(pw)||'98765432109876543210'.includes(pw)||('0'+whoIs(_mail).slice(-9)).includes(pw)||pw.includes(whoIs(_mail).slice(-8));
-function codeSent(way){_way=way;_resendAt=Date.now()+60000;loginView('code');}
+// People leave to read the email and the phone may reload this page: the code screen comes back. Only the email is kept here, never the password.
+const CODEK='fp_v7_code';
+function codeKeep(){try{localStorage.setItem(CODEK,JSON.stringify({m:_mail,w:_way,at:Date.now()}));}catch(e){}}
+function codeDrop(){localStorage.removeItem(CODEK);}
+function codeBack(){try{const c=JSON.parse(localStorage.getItem(CODEK));if(!c||Date.now()-c.at>36e5||!toLogin(c.m)||isPhone(c.m)){codeDrop();return false;}_mail=c.m;_way=c.w==='up'?'up':'forgot';_pw='';_resendAt=c.at+60000;loginView('code');return true;}catch(e){codeDrop();return false;}}
+// opens the mailbox on the message itself, Spam included
+function mailBox(m){return/@(gmail|googlemail)\.com$/i.test(m)?['Gmail','https://mail.google.com/mail/u/0/#search/in%3Aanywhere+Billpad']:/@(outlook|hotmail|live|msn)\./i.test(m)?['Outlook','https://outlook.live.com/mail/0/']:/@(yahoo|ymail)\./i.test(m)?['Yahoo','https://mail.yahoo.com/']:null;}
+function codeSent(way){_way=way;_resendAt=Date.now()+60000;codeKeep();loginView('code');}
 async function signIn(){
   if(!readMail('in'))return;const pw=typedPass();if(!pw)return loginView('in','cl_bad_pass');
   loginBusy(true);
@@ -4424,6 +4511,7 @@ async function checkCode(){
   loginBusy(true);let ses;
   try{const{data,error}=await SB.auth.verifyOtp({email:_mail,token:code,type:'email'});if(error)throw error;ses=data.session;}
   catch(e){return loginView('code',loginErr(e));}
+  codeDrop();
   // always set the password here: only the person who received the code chooses it
   if(!_pw)return loginView('pass');
   await setPass(_pw,ses);
