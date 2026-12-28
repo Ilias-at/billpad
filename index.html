@@ -693,6 +693,18 @@ body.rtl .ch-tip{direction:rtl}
 .rk-v.ok{color:var(--green-txt)}.rk-v.warn{color:var(--orange)}
 .rk-s{font-size:11.5px;color:var(--gray-400);margin-top:2px}
 .rep-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.co-card .form-card-hdr span{display:inline-flex;align-items:center;gap:7px}.co-card em{font-style:normal;background:#fee2e2;color:#b91c1c;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px}.co-card em[hidden]{display:none}
+.co-priv{display:flex;gap:7px;align-items:flex-start;margin:0 0 12px;font-size:12.5px;line-height:1.5;color:#166534;background:#f0fdf4;border-radius:10px;padding:8px 11px}.co-priv svg{flex:none;margin-top:2px}.co-for{margin:-4px 0 12px;font-size:13.5px;color:var(--gray-500)}
+.co-rows{display:grid;gap:8px}.co-r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--gray-700)}.co-r.x{grid-template-columns:minmax(0,1fr) 150px 30px}.co-r label{margin:0}
+.co-r input,.co-r select,.co-po{border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 10px;min-height:42px;font:inherit;font-weight:600;color:var(--gray-900);background:var(--white);min-width:0;width:100%;box-sizing:border-box}.co-r input:focus,.co-r select:focus,.co-po:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.co-amt{position:relative;display:block;direction:ltr}.co-amt input{padding-right:50px;text-align:left!important}.co-amt input[readonly]{background:var(--gray-50)}.co-amt i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--gray-500);pointer-events:none}
+.co-n{display:flex;gap:6px;align-items:center;min-width:0}.co-n select{flex:0 0 40%}.co-n bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-n svg{flex:none}.co-x{border:0;background:none;color:var(--gray-500);font-size:20px;line-height:1;min-height:42px;cursor:pointer}.co-x:hover{color:#b91c1c}
+.co-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}.co-acts .btn{min-height:42px}.co-po{flex:1 1 180px;width:auto;font-size:13px}
+.co-res{background:var(--gray-50);border-radius:12px;padding:12px 14px;display:grid;gap:7px;font-size:14px;color:var(--gray-700)}.co-res>div{display:flex;justify-content:space-between;gap:10px}.co-res .co-w{border-top:1px solid var(--gray-200);padding-top:9px;font-size:17px;font-weight:800;color:var(--green-txt)}.co-res .co-w.bad,.cr-v.bad b,.co-3 .bad b{color:#b91c1c}.co-res small{font-size:12px;opacity:.8}.co-0{margin:0;font-size:12.5px;line-height:1.5;color:var(--gray-500)}.co-bad{margin:0;font-size:13px;font-weight:600;color:#b91c1c}
+.co-grid{align-items:start}.co-side{display:grid;gap:20px}.co-c{background:var(--gray-100);border-radius:20px;padding:1px 9px;font-size:12px}.co-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}.co-3>div{background:var(--gray-50);border-radius:12px;padding:11px 12px;min-width:0}.co-3 span{display:block;font-size:12px;color:var(--gray-500);margin-bottom:3px}.co-3 b{font-size:16px;color:var(--navy)}.co-3 .ok b,.cr-v.ok b{color:var(--green-txt)}
+.cr{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border:0;border-bottom:1px solid var(--gray-100);background:none;font:inherit;text-align:start}.cr:last-child{border-bottom:0}button.cr{cursor:pointer}button.cr:hover{background:var(--gray-50)}.cr-n{min-width:0;display:grid}.cr-n b{font-size:13.5px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr small{font-size:12px;color:var(--gray-500)}.cr-v{display:grid;text-align:end;flex:none}.cr-v b{font-size:14.5px}
+.co-start{text-align:center;padding:30px 22px}.co-start p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--gray-500)}.co-start .empty-ic{margin:0 auto 10px}
+@media(max-width:480px){.co-r{grid-template-columns:minmax(0,1fr) 128px}.co-r.x{grid-template-columns:minmax(0,1fr) 116px 24px}.co-r.x .co-n:has(select){flex-direction:column;align-items:stretch}.co-n select{flex:none}.co-3{grid-template-columns:1fr}.co-3>div{display:flex;justify-content:space-between;align-items:center}.co-3 span{margin:0;font-size:13px}.co-r input,.co-r select,.co-po{font-size:16px}}
 .mbars{display:flex;align-items:stretch;gap:8px;height:200px;padding-top:6px;direction:ltr}
 .mb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .mb-cols{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
@@ -1507,12 +1519,13 @@ function openRowMenu(e,id){
   if(d.type==='quote')it.push(['zap',t('convert_to_invoice'),`convertDoc('${id}','invoice')`]);
   if(quoteOpen(d))it.push(['bell',t('wa_follow'),`followWA('${id}')`]);
   if(d.type==='invoice'&&d.status!=='paid'){it.push(['check',t('mark_paid'),`setDocStatus('${id}','paid')`]);it.push(['bell',t('wa_remind'),`remindWA('${id}')`]);}
+  if(coOk(d))it.push(['money',t('co_h'),`costSheet('${id}')`]);
   it.push(['f-pdf',t('download_pdf'),`pdfDoc('${id}')`]);
   it.push(['f-xls',t('dl_xls'),`xlsDoc('${id}')`]);
   it.push(['f-doc',t('dl_doc'),`docxDoc('${id}')`]);
   it.push(['copy',t('duplicate'),`dupDoc('${id}')`]);
   it.push(['trash',t('delete'),`delDoc('${id}')`,'danger']);
-  if(S._ro){it[0][1]=t('view');for(let i=it.length;i--;)if(/^(setDocStatus|convertDoc|dupDoc)/.test(it[i][2]))it.splice(i,1);}
+  if(S._ro){it[0][1]=t('view');for(let i=it.length;i--;)if(/^(setDocStatus|convertDoc|dupDoc|costSheet)/.test(it[i][2]))it.splice(i,1);}
   const m=document.createElement('div');m.className='pop-menu';m.id='row-menu';m.dataset.for=id;m.setAttribute('role','menu');
   m.innerHTML=it.map(([i,l,f,c])=>`<button class="pop-item${c?' '+c:''}" role="menuitem" onclick="closeRowMenu();${f}">${i==='wa'?waLogo(18):i.startsWith('f-')?fileIc(i.slice(2),18):ic(i,15)}<span>${esc(l)}</span></button>`).join('');
   document.body.appendChild(m);
@@ -1970,6 +1983,7 @@ function renderReports(){
  <div class="rk"><div class="rk-l">${t('rep_outstanding')}</div><div class="rk-v warn">${sym} ${fmt(R.invoiced-R.collected)}</div><div class="rk-s">${(R.st.overdue||0)} ${t('status_overdue').toLowerCase()}</div></div>
  <div class="rk"><div class="rk-l">${t('rep_tax')}</div><div class="rk-v">${sym} ${fmt(R.tax)}</div><div class="rk-s">${t('ht')}: ${sym} ${fmt(R.invoiced-R.tax)}</div></div>
 </div>
+${costRep(R.inv)}
 <div class="rep-grid">
  <div class="card"><div class="card-hd"><div class="card-title">${t('rep_monthly')}</div><div class="legend-inline"><span><i style="background:var(--blue)"></i>${t('ser_invoiced')}</span><span><i style="background:#16a34a"></i>${t('ser_paid')}</span></div></div>
   ${R.inv.length?`<div class="mbars">${R.months.map(m=>`<div class="mb" title="${esc(m.lbl)} · ${t('ser_invoiced')}: ${sym} ${fmt(m.inv)} · ${t('ser_paid')}: ${sym} ${fmt(m.paid)}"><div class="mb-cols"><i style="height:${(m.inv/mx*100).toFixed(1)}%;background:var(--blue)"></i><i style="height:${(m.paid/mx*100).toFixed(1)}%;background:#16a34a"></i></div><div class="mb-l">${esc(m.lbl)}</div></div>`).join('')}</div>`:`<div class="empty-mini">${t('rep_empty')}</div>`}
@@ -2401,6 +2415,8 @@ function loadDemo(){
       items:its.map(i=>{const it=DEMO_ITEMS[i];const q=it.unit==='h'?4+rnd(12):it.unit==='mois'?1+rnd(3):1;return{desc:it[lang],qty:q,unit:it.unit,price:it.price,tax:baseTax==null?it.tax:baseTax};}),
       notes:'',terms:p.terms||'',currency:p.currency||'USD',symbol:p.symbol||'$',sigSellerImg:type==='po'?'':p.signature,clientSlot:type==='quote'||type==='po',sigClient:'',showBank:type==='invoice'||type==='quote'};
     if(k===6)d.disc=10;if(k===12&&d.items[0])d.items[0].disc=15;
+    // some jobs with their expenses, one of them at a loss
+    if((type==='invoice'&&status!=='draft'&&k%4!==3)||(type==='quote'&&status==='sent')){const n=docCalc(d).net,e=v=>Math.round(n*v/50)*50;d.costs=coText(ago===55?[{k:'w',a:e(.7)},{k:'m',a:e(.35)},{k:'t',a:250}]:[{k:'w',a:e(.22+k%3*.06)},{k:'m',a:e(.12+k%5*.04)},{k:'t',a:k%2?150:300}]);}
     if(status==='paid')d.paidAt=type==='receipt'?date:todayPlus(-Math.max(0,ago-12));
     if(type==='invoice'&&ago===25)d.notes=lang==='ar'?'تم أداء تسبيق 50%.':lang==='fr'?'Acompte de 50 % reçu.':'50% deposit received.';
     S.docs.push(d);
@@ -2675,6 +2691,88 @@ function totalsHTML(d){
    +(C.disc>0.005?`<div class="tot-line disc"><span>${t('disc_lbl')}</span><span><bdi dir="ltr">- ${sym} ${fmt(C.disc)}</bdi></span></div>`:'')
    +`<div class="tot-line"><span>${t('tax_lbl')}</span><span>${sym} ${fmt(C.tax)}</span></div><div class="tot-line grand"><span>${t('grand_lbl')}</span><span>${sym} ${fmt(C.grand)}</span></div>`
    +partRows(d).map(([l,v],i)=>`<div class="tot-line${i?' rest':''}"><span>${l}</span><span>${sym} ${fmt(v)}</span></div>`).join('');
+}
+// ── Expenses and profit of each job. Private: no PDF, Excel, Word or message reads this ──
+// Kept as text in the document (d.costs), so an older open window does not drop it
+Object.assign(T.en,{co_h:'Expenses and profit',co_priv:'Only you see this. It never appears in the document you send.',co_w:'Workers',co_m:'Goods and materials',co_t:'Transport',co_o:'Other',co_what:'What is it?',co_add:'Another expense',co_po:'Add a purchase order',co_net:'Amount',co_ht:'Amount before tax',co_sum:'Expenses',co_win:'Profit',co_exp:'Expected profit',co_loss:'The expenses are higher than the price. You lose money on this job.',co_low:'This price is lower than the expenses. Check it before you send it.',co_0:'Write the expenses and your profit appears here.',co_was:'In the quote you expected a profit of',co_tax:'If you get the tax back, write the expenses without tax.',co_rep:'Profit of each job',co_rep_p:'Counted on the invoices with expenses, even if they are not paid yet.',co_where:'Where the money goes',co_none:'Invoices without expenses',co_fill:'Add',co_all:'See all',co_start:'Write what each job cost you, and see what you really earned.'});
+Object.assign(T.fr,{co_h:'Dépenses et bénéfice',co_priv:'Vous seul voyez ceci. Rien n’apparaît dans le document envoyé.',co_w:'Ouvriers',co_m:'Marchandise et matériel',co_t:'Transport',co_o:'Autre',co_what:'C’est quoi ?',co_add:'Autre dépense',co_po:'Ajouter un bon de commande',co_net:'Montant',co_ht:'Montant HT',co_sum:'Dépenses',co_win:'Bénéfice',co_exp:'Bénéfice prévu',co_loss:'Les dépenses dépassent le prix. Vous perdez de l’argent sur ce travail.',co_low:'Ce prix est plus bas que les dépenses. Vérifiez-le avant l’envoi.',co_0:'Écrivez les dépenses, votre bénéfice s’affiche ici.',co_was:'Dans le devis, vous aviez prévu un bénéfice de',co_tax:'Si vous récupérez la TVA, écrivez les dépenses hors taxe.',co_rep:'Bénéfice de chaque travail',co_rep_p:'Calculé sur les factures avec dépenses, même si elles ne sont pas encore payées.',co_where:'Où part l’argent',co_none:'Factures sans dépenses',co_fill:'Ajouter',co_all:'Tout voir',co_start:'Écrivez ce que chaque travail vous a coûté, et voyez ce que vous avez vraiment gagné.'});
+Object.assign(T.ar,{co_h:'المصاريف والربح',co_priv:'لك وحدك. لا يظهر أي شيء منها في المستند الذي ترسله.',co_w:'العمال',co_m:'السلعة والمواد',co_t:'النقل',co_o:'أخرى',co_what:'ما هو؟',co_add:'مصروف آخر',co_po:'أضف أمر شراء',co_net:'المبلغ',co_ht:'المبلغ بلا ضريبة',co_sum:'المصاريف',co_win:'الربح',co_exp:'الربح المتوقع',co_loss:'المصاريف أكبر من الثمن. أنت تخسر في هذه الخدمة.',co_low:'هذا الثمن أقل من المصاريف. راجعه قبل أن ترسله.',co_0:'اكتب المصاريف، ويظهر لك الربح هنا.',co_was:'في عرض السعر توقعت ربحاً قدره',co_tax:'إذا كنت تسترجع الضريبة، اكتب المصاريف بلا ضريبة.',co_rep:'ربح كل خدمة',co_rep_p:'محسوب على الفواتير التي كتبت مصاريفها، حتى لو لم تُدفع بعد.',co_where:'أين تذهب المصاريف',co_none:'فواتير بلا مصاريف',co_fill:'أضف',co_all:'عرض الكل',co_start:'اكتب كم كلفتك كل خدمة، لترى كم ربحت فعلاً.'});
+const CO_K=['w','m','t','o'],coOk=d=>!!d&&(d.type==='quote'||d.type==='invoice');
+// what a purchase order costs: without tax when the job itself has tax
+function coPo(d,id){const p=S.docs.find(x=>x.id===id&&x.type==='po');if(!p)return null;const C=docCalc(p);return docCalc(d).tax>0?C.net:C.grand;}
+function coLines(d,raw){
+  let l=[];try{l=JSON.parse(d.costs||'[]');}catch(e){}
+  return (Array.isArray(l)?l:[]).filter(isObj).slice(0,60).map(x=>{
+    const o={k:CO_K.includes(x.k)?x.k:'o',a:Math.max(0,cleanNum(x.a))};if(x.n)o.n=String(x.n).slice(0,80);
+    if(x.po){o.po=String(x.po).slice(0,64);if(!raw){const v=coPo(d,o.po);if(v!=null)o.a=v;}}return o;}).filter(x=>x.a>0||x.n||x.po);
+}
+const coText=l=>{const x=l.filter(o=>o.a>0||o.n||o.po);return x.length?JSON.stringify(x):'';};
+const coSum=d=>coOk(d)?coLines(d).reduce((s,x)=>s+x.a,0):0;
+// always the three usual expenses first, ready to fill, then the others
+function coRows(d){const l=coLines(d),f=['w','m','t'].map(k=>{const i=l.findIndex(x=>x.k===k&&!x.n&&!x.po);return i<0?{k,a:0}:l.splice(i,1)[0];});return f.concat(l);}
+const coDoc=()=>document.getElementById('co-sheet')?S._cod:S.currentDoc;
+// purchase orders not yet counted in another job (a quote and its invoice are the same job)
+function coPos(d){
+  const pair=x=>x.id===d.id||x.type==='quote'&&d.fromQuote&&x.number===d.fromQuote||d.type==='quote'&&x.fromQuote&&x.fromQuote===d.number,used=new Set();
+  S.docs.forEach(x=>{if(!pair(x)&&coOk(x))coLines(x,1).forEach(o=>o.po&&used.add(o.po));});coLines(d,1).forEach(o=>o.po&&used.add(o.po));
+  return S.docs.filter(p=>p.type==='po'&&p.status!=='refused'&&!used.has(p.id)&&(p.currency||'')===(d.currency||'')&&calcTotal(p)>0).sort(byRecent).slice(0,40);
+}
+const coName=p=>[p.number,(p.clientName||'').trim()].filter(Boolean).join(' · ').slice(0,80);
+function costBody(d){
+  const R=S._co=coRows(d),sym=esc(d.symbol||S.profile.symbol||''),pos=coPos(d);
+  return `<p class="co-priv">${ic('shield',14)}<span>${t('co_priv')}</span></p><div class="co-rows">${R.map((x,i)=>{
+    const amt=`<span class="co-amt"><input id="co-a-${i}" class="ltr-in" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="${esc(x.n||t('co_'+x.k))}" value="${x.a?numShow(+x.a.toFixed(decOf(d.currency)),'price'):''}"${x.po?' readonly':''} oninput="coSet(${i},'a',Math.max(0,numIn(this.value,'price')))" onchange="this.value=numIn(this.value,'price')>0?numShow(numIn(this.value,'price'),'price'):''"><i>${sym}</i></span>`,
+      del=`<button type="button" class="co-x" aria-label="${esc(t('delete'))}" onclick="coDel(${i})">×</button>`;
+    return i<3?`<div class="co-r"><label for="co-a-${i}">${t('co_'+x.k)}</label>${amt}</div>`
+     :x.po?`<div class="co-r x"><span class="co-n">${ic('po',14)}<bdi>${esc(x.n||t('po'))}</bdi></span>${amt}${del}</div>`
+     :`<div class="co-r x"><span class="co-n"><select aria-label="${esc(t('co_what'))}" onchange="coSet(${i},'k',this.value)">${CO_K.map(k=>`<option value="${k}"${x.k===k?' selected':''}>${t('co_'+k)}</option>`).join('')}</select><input id="co-n-${i}" maxlength="80" autocomplete="off" dir="auto" placeholder="${esc(t('co_what'))}" value="${esc(x.n||'')}" oninput="coSet(${i},'n',this.value)"></span>${amt}${del}</div>`;}).join('')}</div>
+<div class="co-acts"><button type="button" class="btn btn-ghost btn-sm" onclick="coAdd()">${ic('plus',14)}<span>${t('co_add')}</span></button>${pos.length?`<select class="co-po" aria-label="${esc(t('co_po'))}" onchange="coAddPo(this.value)"><option value="">${t('co_po')}</option>${pos.map(p=>`<option value="${p.id}">${esc(coName(p))} · ${esc(p.symbol||'')} ${fmt(coPo(d,p.id))}</option>`).join('')}</select>`:''}</div>
+<div class="co-res" id="co-res">${costRes(d)}</div>`;
+}
+function costRes(d){
+  const C=docCalc(d),sym=esc(d.symbol||S.profile.symbol||''),c=coSum(d),w=C.net-c,m=v=>`<bdi dir="ltr">${v<0?'- ':''}${sym} ${fmt(Math.abs(v))}</bdi>`;
+  if(!c)return `<p class="co-0">${t('co_0')}</p>`;
+  const q=d.type==='invoice'&&d.fromQuote&&S.docs.find(x=>x.type==='quote'&&x.number===d.fromQuote),qc=q?coSum(q):0,qw=q?docCalc(q).net-qc:0;
+  return `<div><span>${t(C.tax>0?'co_ht':'co_net')}</span><b>${m(C.net)}</b></div><div><span>${t('co_sum')}</span><b>${m(-c)}</b></div>
+<div class="co-w${w<0?' bad':''}"><span>${t(d.type==='quote'?'co_exp':'co_win')}</span><b>${m(w)}${C.net>0&&w>0?` <small dir="ltr">${Math.round(w/C.net*100)}%</small>`:''}</b></div>
+${w<0?`<p class="co-bad">${t(d.type==='quote'?'co_low':'co_loss')}</p>`:''}${qc&&Math.abs(qw-w)>0.005?`<p class="co-0">${t('co_was')} ${m(qw)}</p>`:''}${C.tax>0?`<p class="co-0">${t('co_tax')}</p>`:''}`;
+}
+// the amount changed, or the kind of document: only the result is written again, never the field being typed
+function costPaint(){
+  const d=coDoc();if(!d)return;const e=document.getElementById('co-res');if(e)e.innerHTML=costRes(d);
+  const c=document.getElementById('co-card');if(c&&d===S.currentDoc){c.style.display=coOk(d)?'':'none';const n=coSum(d);document.getElementById('co-b').hidden=!(n&&docCalc(d).net<n);}
+}
+function coWrite(){const d=coDoc();if(!d)return;const x=coText(S._co);if(x)d.costs=x;else delete d.costs;}
+function coSet(i,f,v){const x=S._co[i];if(!x)return;x[f]=v;coWrite();costPaint();}
+function coDraw(){const b=document.getElementById(document.getElementById('co-sheet')?'co-sheet':'co-body');if(b)b.innerHTML=costBody(coDoc());costPaint();}
+function coDel(i){S._co.splice(i,1);coWrite();coDraw();}
+function coAdd(){
+  // the empty line lives on the screen until something is written in it
+  const l=S._co.concat({k:'o',a:0,n:' '}),d=coDoc();d.costs=coText(l);coDraw();
+  const i=S._co.length-1,e=document.getElementById('co-n-'+i);S._co[i].n='';coWrite();if(e){e.value='';e.focus();}
+}
+function coAddPo(id){const p=S.docs.find(x=>x.id===id),d=coDoc();if(!p)return;S._co.push({k:'m',a:coPo(d,id),n:coName(p),po:id});coWrite();coDraw();}
+// From a list or from the reports: write the expenses without opening the document
+function costSheet(id){
+  const d=S.docs.find(x=>x.id===id);if(!coOk(d))return;S._cod=JSON.parse(JSON.stringify(d));
+  piSheet(`<h3>${t('co_h')}</h3><p class="co-for"><bdi>${esc(d.number||'')}</bdi>${d.clientName?' · <bdi>'+esc(d.clientName)+'</bdi>':''}</p><div id="co-sheet"></div><button class="btn btn-primary pi-go" onclick="costSave()">${t('pi_save')}</button>`);
+  coDraw();if(innerWidth>720)document.getElementById('co-a-0').focus();
+}
+function costSave(){
+  const c=S._cod;try{syncStore();}catch(e){}const d=S.docs.find(x=>x.id===c.id);closeWASheet();if(!d)return;
+  if(c.costs)d.costs=c.costs;else delete d.costs;if(save())toast(t('saved'));renderPage(S.page);
+}
+function costRep(inv){
+  const sym=esc(S.profile.symbol||''),L=inv.map(d=>({d,c:coSum(d),n:docCalc(d).net})).sort((a,b)=>byRecent(a.d,b.d)),Y=L.filter(x=>x.c>0),N=L.filter(x=>!x.c);if(!L.length)return'';
+  const m=v=>`<bdi dir="ltr">${v<0?'- ':''}${sym} ${fmt(Math.abs(v))}</bdi>`,who=d=>`<span class="cr-n"><b><bdi>${esc((d.clientName||'').trim()||d.number||'')}</bdi></b><small><bdi>${esc(d.number||'')}</bdi> · ${fmtDate(d.date)}</small></span>`;
+  const none=N.length?`<div class="card"><div class="card-title">${t('co_none')} <span class="co-c">${N.length}</span></div>${N.slice(0,5).map(x=>`<div class="cr">${who(x.d)}${S._ro?'':`<button class="btn btn-ghost btn-sm" onclick="costSheet('${x.d.id}')">${ic('plus',13)}<span>${t('co_fill')}</span></button>`}</div>`).join('')}</div>`:'';
+  if(!Y.length)return `<div class="rep-grid co-grid"><div class="card co-start"><div class="empty-ic">${ic('money',24)}</div><div class="card-title">${t('co_h')}</div><p>${t('co_start')}</p></div>${none}</div>`;
+  const n=Y.reduce((s,x)=>s+x.n,0),c=Y.reduce((s,x)=>s+x.c,0),k={};Y.forEach(x=>coLines(x.d).forEach(o=>{k[o.k]=(k[o.k]||0)+o.a;}));
+  return `<div class="rep-grid co-grid"><div class="card"><div class="card-title">${t('co_rep')}</div><p class="co-0">${t('co_rep_p')}</p>
+<div class="co-3"><div><span>${t(Y.some(x=>taxOf(x.d)>0)?'co_ht':'co_net')}</span><b>${m(n)}</b></div><div><span>${t('co_sum')}</span><b>${m(-c)}</b></div><div class="${n<c?'bad':'ok'}"><span>${t('co_win')}</span><b>${m(n-c)}</b></div></div>
+${Y.slice(0,S.coAll?500:6).map(x=>`<button type="button" class="cr" onclick="costSheet('${x.d.id}')">${who(x.d)}<span class="cr-v ${x.n<x.c?'bad':'ok'}"><b>${m(x.n-x.c)}</b><small>${t('co_sum')} ${m(x.c)}</small></span></button>`).join('')}
+${Y.length>6&&!S.coAll?`<button class="link-btn" onclick="S.coAll=1;renderPage('reports')">${t('co_all')} (${Y.length})</button>`:''}</div>
+<div class="co-side"><div class="card"><div class="card-title">${t('co_where')}</div>${CO_K.filter(x=>k[x]).sort((a,b)=>k[b]-k[a]).map(x=>`<div class="hbar"><div class="hbar-t"><b>${t('co_'+x)}</b><span>${m(k[x])} · ${Math.round(k[x]/c*100)}%</span></div><div class="hbar-tr"><i style="width:${(k[x]/c*100).toFixed(1)}%"></i></div></div>`).join('')}</div>${none}</div></div>`;
 }
 function discBoxHTML(d){
   const sym=d.symbol||'$',at=d.discType==='amt';
@@ -2987,6 +3085,7 @@ function cleanDocs(list){
     ['date','due','paidAt','stampDate'].forEach(k=>{if(d[k]!=null&&d[k]!==''&&!RX_DAY.test(d[k]))d[k]='';});
     ['disc','paidAmt'].forEach(k=>{if(d[k]!=null&&d[k]!=='')d[k]=cleanNum(d[k]);});
     IMGK.forEach(k=>{if(d[k]&&!RX_IMG.test(d[k]))d[k]='';});if(d.stampM)d.stampM=JSON.stringify(stRead(d.stampM));
+    if(d.costs!=null){const x=coText(coLines(d,1));if(x)d.costs=x;else delete d.costs;}
     if(d.symbol!=null)d.symbol=cleanSym(d.symbol);if(d.currency!=null)d.currency=cleanCur(d.currency);
     d.items=(Array.isArray(d.items)?d.items:[]).filter(isObj).map(it=>{cleanText(it,[]);['qty','price','tax','disc'].forEach(k=>{if(it[k]!=null)it[k]=cleanNum(it[k]);});return it;});
     return d;
@@ -3604,6 +3703,11 @@ function renderEditor(){
     <div class="form-card-body" id="items-wrap">${renderItems()}</div>
   </div>
 
+  <div class="form-card co-card" id="co-card" style="${coOk(d)?'':'display:none'}">
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${ic('money',15)}${t('co_h')}<em id="co-b"${coSum(d)>docCalc(d).net?'':' hidden'}>!</em></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body" id="co-body" style="display:none">${costBody(d)}</div>
+  </div>
+
   <div class="form-card">
     <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('bank_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body" id="bank-doc-body">${bankDocCard()}</div>
@@ -3837,7 +3941,7 @@ function delDoc(id){
 function dupDoc(id){
   const d=S.docs.find(x=>x.id===id);if(!d)return;
   const c=JSON.parse(JSON.stringify(d));c.id=Date.now().toString();c.number=genNum(c.type);c.date=today();c.status=c.type==='receipt'?'paid':'draft';
-  c.sigClient='';delete c.stampDate;delete c.paidAt;if(c.type==='receipt')c.paidAt=today();if(c.due)c.due=todayPlus(30);
+  c.sigClient='';delete c.stampDate;delete c.paidAt;delete c.costs;delete c.fromQuote;if(c.type==='receipt')c.paidAt=today();if(c.due)c.due=todayPlus(30);
   S.docs.push(c);save();updateSidebar();toast(t('duplicated'));renderPage(S.page);
 }
 function convertDoc(id,toType){
@@ -3879,6 +3983,7 @@ function updateTotalsBox(){
   const d=S.currentDoc;if(!d)return;
   const el=document.getElementById('totals-box-wrap');
   if(el)el.innerHTML=totalsHTML(d);
+  costPaint();
 }
 function addIt(){if(S.currentDoc){S.currentDoc.items.push({desc:'',qty:1,unit:'',price:0,tax:S.profile.tax||0});refreshItems();}}
 function delIt(i){if(S.currentDoc&&S.currentDoc.items.length>1){S.currentDoc.items.splice(i,1);refreshItems();}}
@@ -4355,7 +4460,7 @@ function lockPage(){
   q('.form-card,.ed-top select,.ed-top input,.convert-cta,#act-save,.sig-card,.profile-cta,.clr-row').forEach(e=>{e.inert=true;});
   if(S.page==='settings')q('.scard').forEach(e=>{if(!e.querySelector('.lang-btn-group,.data-btns,.profile-cta'))e.inert=true;});
 }
-['newDoc','dupDoc','convertDoc','setDocStatus','saveDocBtn','importBackup','loadDemo','openProfileEdit','itemSheet','pasteSheet','delItem'].forEach(n=>{
+['newDoc','dupDoc','convertDoc','setDocStatus','saveDocBtn','importBackup','loadDemo','openProfileEdit','itemSheet','pasteSheet','delItem','costSheet'].forEach(n=>{
   const f=window[n];window[n]=function(){if(isOver()&&(S._ro||S.page!=='editor')){upSheet();return false;}return f.apply(this,arguments);};
 });
 // the example is only for looking: nothing leaves it and nothing enters it
