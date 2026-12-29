@@ -40,6 +40,7 @@ alter table public.access add column if not exists admin boolean not null defaul
 
 -- A new person who did not pay: one quote or invoice in all, without an end date. Paying sets it back to false.
 alter table public.access add column if not exists free boolean not null default false;
+alter table public.access add column if not exists free_to text; -- free document already sent: fingerprint of the name it went to
 
 -- 2) Invoices, quotes, orders, receipts. One row per document.
 create table if not exists public.documents (
@@ -213,6 +214,12 @@ begin
     insert into private.free_used (key, uid) values (private.mail_key((select auth.jwt() ->> 'email')), me) on conflict (key) do nothing;
     select f.uid into owner_of from private.free_used f where f.key = private.mail_key((select auth.jwt() ->> 'email'));
     if owner_of <> me then raise exception 'one free document' using errcode = 'BP006'; end if;
+    -- one document for one person: once it was sent or downloaded, the name on it stays
+    update public.access a set free_to = md5(lower(btrim(n.data ->> 'clientName'))) from new_rows n
+      where a.email = lower((select auth.jwt() ->> 'email')) and a.free_to is null and not n.deleted and btrim(n.data ->> 'clientName') <> ''
+        and n.data ? 'fto';
+    if exists (select 1 from new_rows n join public.access a on a.email = lower((select auth.jwt() ->> 'email'))
+        where not n.deleted and a.free_to <> md5(lower(btrim(coalesce(n.data ->> 'clientName', ''))))) then raise exception 'one free document' using errcode = 'BP006'; end if;
     return null;
   end if;
   if paid and not private.is_trial() then return null; end if;
