@@ -3,6 +3,7 @@
 The price, the countries and the WhatsApp number come from index.html, so they are written once."""
 import re,json,os,sys
 from html import escape as e
+from urllib.parse import quote
 from texts import L
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');rd=lambda f:open(os.path.join(R,f),encoding='utf8').read()
 app=rd('index.html')
@@ -12,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://ilias-at.github.io/billpad/'
-V='3'
+V='5'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -48,7 +49,7 @@ def bp(l):
     t=L[l]
     return dict(u=re.search(r"const CLOUD=\{url:'([^']+)',key:'([^']+)'",app).groups(),l=l,b=V,x=t['v_x'],c=countries(l),**{'def':{'ar':'MA','fr':'FR','en':'GB'}[l]},
       w=dict(co=t['d_co'],inv=t['d_i'],quo=t['d_q'],to=t['d_to'],desc=t['d_desc'],price=t['d_pt'],item=t['svc'],tax=t['d_tax'],tot=t['d_tot'],**t['w3']),
-      t=dict(ma=t['p_ma'],ot=t['p_ot'],hr=t['r_b'],hs=t['r_b2'],ok=t['m_ok'],no=t['m_no'],ask=t['p_ask']),v=['home1','ed1','ed3','ed4'] if l=='ar' else ['Hello, I am the Billpad helper. To write your first quote, press this button.','Write the name of the person you are sending it to.','Then type the price.','Everything is ready. Press here to send it.'])
+      t=dict(ma=t['p_ma'],ot=t['p_ot'],hr=t['r_b'],hs=t['r_b2'],ok=t['m_ok'],no=t['m_no'],wc=t['w_c']),v=['home1','ed1','ed3','ed4'] if l=='ar' else ['Hello, I am the Billpad helper. To write your first quote, press this button.','Write the name of the person you are sending it to.','Then type the price.','Everything is ready. Press here to send it.'])
 def out(l,file,title,desc,body,cls=''):
     return page(l,file,title,desc,body,cls)+f'<script>const BP={json.dumps(bp(l),ensure_ascii=False,separators=(",",":"))}</script><script src="../site/s.js?{V}"></script></body></html>'
 def kit(l):
@@ -97,13 +98,13 @@ def profit(l):
 {k.strip}</main>'''
     return out(l,'profit.html',t['m_h']+' | Billpad',t['c_p'],body)
 def plans(l):
-    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);qs=[t['f'][i] for i in(1,2,3)]
+    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower(),n=m(PRICE[p]))));qs=[t['f'][i] for i in(1,2,3)]
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="plan"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>
-<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n">{PRICE['year']}<span>{g('cur')}</span></div><p><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p><a class="btn wht" data-plan href="../#up=year">{g('p_go')}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n">{PRICE['half']}<span>{g('cur')}</span></div><p>{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p><a class="btn alt" data-plan href="../#up=half">{g('p_go6')}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n">{PRICE['quarter']}<span>{g('cur')}</span></div><p>{g('p_hn')}</p><a class="btn alt" data-plan href="../#up=quarter">{g('p_go2')}</a></div></div>
-<p class="mb"><a href="refund.html">{g('p_30')}</a></p><p class="und">{k.try_('txt-b')}</p></div></section>
-<section class="sec"><div class="w pd"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p><p id="p-m" hidden><a href="contact.html">{g('r_hu')}</a></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div><div><h2>{g('p_inc')}</h2>{k.tick(t['p_l'])}</div></div></section>
+<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n">{PRICE['year']}<span>{g('cur')}</span></div><p><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p><a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}">{g('p_go')}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n">{PRICE['half']}<span>{g('cur')}</span></div><p>{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p><a class="btn alt" data-plan="half" target="_blank" rel="noopener" href="{wa("half")}">{g('p_go6')}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n">{PRICE['quarter']}<span>{g('cur')}</span></div><p>{g('p_hn')}</p><a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}">{g('p_go2')}</a></div></div>
+<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p><p class="und">{k.try_('txt-b')}</p></div></section>
+<section class="sec"><div class="w pd"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div><div><h2>{g('p_inc')}</h2>{k.tick(t['p_l'])}</div></div></section>
 <section style="padding-bottom:var(--sec)"><div class="w faq"><h2>{g('p_q')}</h2><div>{k.faq(qs)}</div></div></section></main>'''
     return out(l,'plans.html',t['l_h']+' | Billpad',t['ps_p'].format(m=m(MONTH)),body)
 def help_(l):
@@ -130,7 +131,7 @@ def text(l,k):
     f=dict(seller=e(seller(l)),year=m(PRICE['year']),half=m(PRICE['half']),quarter=m(PRICE['quarter']))
     b=f'<h1>{e(h)}</h1><small>{e(t["upd"])}</small>'
     if k=='contact':
-        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p>{e(t["ct_n"])}</p><p style="margin-top:12px">{f["seller"]}</p>'
+        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi></p><p>{e(t["ct_n"])}</p><p style="margin-top:12px">{f["seller"]}</p>'
     b+=''.join(f'<h2>{e(a)}</h2><p>{c.format(**f)}</p>' for a,c in xs).replace('href="../cours/"',f'href="../cours/#r={l}"')
     return page(l,k+'.html',h+' | Billpad',xs[0][1] if '<' not in xs[0][1] and '{' not in xs[0][1] else h+' | Billpad',f'<main class="w txt">{b}</main>')+JS
 for l in L:
