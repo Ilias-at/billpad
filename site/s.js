@@ -12,14 +12,16 @@ let cc='',W3=null;try{cc=localStorage.getItem('billpad_site_c')||TZ[Intl.DateTim
 if(!find(cc))cc=BP.def||'GB';
 const cur=()=>(find(cc)||[0,0,'MAD',20]),fmt=(n,s)=>n.toLocaleString('en-US',{minimumFractionDigits:s&&Number.isInteger(n)?0:2,maximumFractionDigits:2})+' '+cur()[2];
 const doc3=()=>({price:$('pr')?num($('pr').value):2500,tax:cur()[3],cur:cur()[2],item:$('sv')?$('sv').value.trim()||BP.w.item:BP.w.item,co:BP.w.co,who:BP.w.who});
-const pick=f=>e=>{cc=e.target.value;try{localStorage.setItem('billpad_site_c',cc);}catch(x){}f();};
+const pick=f=>e=>{cc=e.target.value;try{localStorage.setItem(e.target.id==='ct2'?'billpad_site_p':'billpad_site_c',cc);}catch(x){}f();};
 const fill=(s,f)=>{s.innerHTML=C.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');s.value=cc;s.onchange=pick(f);f();};
 // first page: the paper in the 3D scene shows what is typed
 if($('sv')){const draw=()=>{$('cu').textContent=cur()[2];if(W3)W3.set(doc3());};fill($('ct'),draw);$('sv').oninput=$('pr').oninput=draw;}
 // prices: the way to pay depends on the country
-if($('ct2'))fill($('ct2'),()=>{const c=cur(),ma=cc==='MA';$('p-c').textContent=c[2];$('p-t').textContent=c[3]+'%';$('p-w').textContent=ma?BP.t.ma:BP.t.ot;
+// the country of the price is kept apart from the country of the example document on the first page
+if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}if(!find(cc))cc=BP.def;}
+if($('ct2'))fill($('ct2'),()=>{const c=cur(),ma=cc==='MA';document.documentElement.classList.toggle('ab',!ma);$('p-c').textContent=c[2];$('p-t').textContent=c[3]+'%';$('p-w').textContent=ma?BP.t.ma:BP.t.ot;
   // the button opens WhatsApp with the period, the price and the country already written
-  document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=a.dataset.h+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));a.onclick=()=>ping(a.dataset.plan);});});
+  document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=(ma?a.dataset.h:a.dataset.q)+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));a.onclick=()=>ping(a.dataset.plan);});});
 try{if($('own')&&localStorage.getItem('billpad_owner'))$('own').hidden=false;}catch(e){}
 // profit of one job
 const calc=()=>{const[a,w,g]=['m1','m2','m3'].map(i=>num($(i).value)),n=Math.round((a-w-g)*100)/100,r=$('mr');r.classList.toggle('bad',n<0);r.textContent=!a?'':(n<0?BP.t.no:BP.t.ok).replace('{n}','\u2066'+fmt(Math.abs(n),1)+'\u2069').replace('{p}','\u2066'+(a?Math.round(n/a*100):0)+'%\u2069');return{price:a,w,g,cur:cur()[2]};};
