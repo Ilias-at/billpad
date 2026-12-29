@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='11'
+V='12'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -99,7 +99,7 @@ def profit(l):
     k=kit(l);t,g=k.t,k.g;f=lambda i,lb,v:f'<label for="{i}">{g(lb)}</label><input id="{i}" dir="ltr" inputmode="decimal" value="{v}" maxlength="12">'
     body=f'''<main>
 <section class="calc"><div class="w"><div class="tx"><h1>{g('m_h')}</h1><p class="lead">{g('m_p')}</p><form id="mf" onsubmit="return false">{f('m1','m_a',2500)}{f('m2','m_w',800)}{f('m3','m_g',700)}</form><p id="mr" role="status"></p><small>{g('m_z')}</small></div><div class="stage" aria-hidden="true"><canvas></canvas>{k.still(5,0)}</div></div></section>
-<section class="sec"><div class="w"><div class="hd2"><h2>{g('m_h2')}</h2><p class="lead">{g('m_p2')}</p></div><div class="lap">{k.img('d','costs',t['c_alt'])}</div></div></section>
+<section class="sec"><div class="w"><div class="hd2"><h2>{g('m_h2')}</h2><p class="lead">{g('m_p2')}</p><p class="mb"><a href="plans.html">{g('m_y')}</a></p></div><div class="lap">{k.img('d','costs',t['c_alt'])}</div></div></section>
 <section class="sec mist"><div class="w two rev"><div class="solo ph">{k.img('m','home',t['b_alt'])}</div><div><h2>{g('b_h')}</h2><p class="lead">{g('b_p')}</p><p class="lead">{g('b_p2')}</p><div class="row" style="margin-top:28px">{k.try_('')}</div></div></div></section>
 {k.strip}</main>'''
     return out(l,'profit.html',t['m_h']+' | Billpad',t['c_p'],body)
@@ -108,16 +108,17 @@ NO='<svg viewBox="0 0 24 24" class="x" aria-hidden="true"><path d="m7 7 10 10M17
 def table(l): # what every subscription has, and what Billpad does not do
     t=L[l];ks=('year','half','quarter');mo=lambda k:(lambda n,q:str(PRICE[k]//n) if not PRICE[k]%n else t['tb_lt'].format(n=PRICE[k]//n+1))({'year':12,'half':6,'quarter':3}[k],0)
     row=lambda h,cs,c='':f'<tr{c}><th scope="row">{e(h)}</th>'+''.join(f'<td>{x}</td>' for x in cs)+'</tr>'
-    mk=lambda sv,w:[sv+f'<span class="sr">{e(t[w])}</span>']*3
+    mk=lambda sv,w:[sv+f'<span class="sr">{e(t[w])}</span>']*3;inc=lambda n:mk(YES,'tb_y')[:4-n]+mk(NO,'tb_n')[:n-1]
     return f'''<section class="sec cmp"><div class="w"><h2>{e(t['tb_h'])}</h2><p class="lead">{e(t['tb_p'])}</p>
-<table><thead><tr><td></td>{''.join(f'<th scope="col">{e(x)}</th>' for x in t['tb_c'])}</tr></thead><tbody>{row(t['tb_t'],[f'<b>{PRICE[k]}</b> <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_m'],[f'{e(mo(k))} <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{''.join(row(x,mk(YES,'tb_y')) for x in t['tb_l'])}</tbody>
+<table><thead><tr><td></td>{''.join(f'<th scope="col">{e(x)}</th>' for x in t['tb_c'])}</tr></thead><tbody>{row(t['tb_t'],[f'<b>{PRICE[k]}</b> <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_m'],[f'{e(mo(k))} <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{''.join(row(x,inc(n)) for x,n in t['tb_l'])}</tbody>
 <tbody class="nt"><tr><th colspan="4" scope="rowgroup">{e(t['tb_x'])}</th></tr>{''.join(row(x,mk(NO,'tb_n')) for x in t['tb_no'])}</tbody></table></div></section>'''
 def plans(l):
     k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower(),n=m(PRICE[p]))));qa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_q'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower())));qs=[t['f'][i] for i in(1,2,3)]
+    ul=lambda q:'<ul class="in">'+''.join(f'<li>{e(x)}</li>' for x in t[q])+'</ul>'
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="plan"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>
-<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n xab">{PRICE['year']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab"><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p><a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}" data-q="{qa("year")}">{two(g('p_go'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n xab">{PRICE['half']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p><a class="btn alt" data-plan="half" target="_blank" rel="noopener" href="{wa("half")}" data-q="{qa("half")}">{two(g('p_go6'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n xab">{PRICE['quarter']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{g('p_hn')}</p><a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}" data-q="{qa("quarter")}">{two(g('p_go2'),g('p_aq'))}</a></div></div>
+<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n xab">{PRICE['year']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab"><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p>{ul('p_ly')}<a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}" data-q="{qa("year")}">{two(g('p_go'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n xab">{PRICE['half']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p>{ul('p_lh')}<a class="btn alt" data-plan="half" target="_blank" rel="noopener" href="{wa("half")}" data-q="{qa("half")}">{two(g('p_go6'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n xab">{PRICE['quarter']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{g('p_hn')}</p>{ul('p_lq')}<a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}" data-q="{qa("quarter")}">{two(g('p_go2'),g('p_aq'))}</a></div></div>
 <p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p><p class="und">{k.try_('txt-b')}</p></div></section>
 {table(l)}
 <section class="sec mist"><div class="w pd two"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div></div></section>

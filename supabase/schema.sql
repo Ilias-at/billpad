@@ -22,6 +22,11 @@ alter table public.access add column if not exists plan text;
 alter table public.access drop constraint if exists access_plan_check;
 alter table public.access add constraint access_plan_check check (plan in ('year','quarter','half'));
 alter table public.access add column if not exists paid_at timestamptz;
+-- A person who renews with a shorter plan before the end keeps the features he already paid for until the old end.
+alter table public.access add column if not exists keep_plan text;
+alter table public.access drop constraint if exists access_keep_check;
+alter table public.access add constraint access_keep_check check (keep_plan in ('year','quarter','half'));
+alter table public.access add column if not exists keep_until timestamptz;
 
 -- Trial: closed for new people since the paid plans opened. People who had it keep it until its end.
 -- One person only, by hand: select private.invite('name@example.com', true); the days start when the person first opens the app.
@@ -247,7 +252,7 @@ grant execute on function public.lesson_seen(text, int) to anon, authenticated;
 
 -- What the app asks when it opens. One row for every signed-in account.
 drop function if exists public.my_plan();
-create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int)
+create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int, plan text)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
   perform private.join_trial();
@@ -256,7 +261,7 @@ begin
     where s.email = lower((select auth.jwt() ->> 'email')) and (s.seen_at is null or s.seen_at < now() - interval '5 minutes');
   return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
       coalesce(a.trial, false), greatest(private.trial_places(), (select count(*)::int from public.access x where x.trial)), private.trial_days(), a.wants,
-      coalesce(a.admin and a.active, false), private.keep_days()
+      coalesce(a.admin and a.active, false), private.keep_days(), case when a.keep_until > now() then a.keep_plan else a.plan end
     from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email;
 end $$;
 revoke all on function public.my_plan() from public, anon;
@@ -336,6 +341,12 @@ begin
   elsif act in ('add_quarter', 'add_half', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
     insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + case act when 'add_year' then interval '1 year' when 'add_half' then interval '6 months' else interval '3 months' end);
   elsif act in ('quarter', 'half', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
+    -- what he has now (a free day has everything) and until when, before the new period is written
+    update public.access a set keep_plan = o.p, keep_until = o.u
+      from (select x.email, case when x.trial or x.plan is null then 'year' when x.keep_until > now() then x.keep_plan else x.plan end as p,
+                   case when not x.trial and x.keep_until > now() then x.keep_until else x.expires_at end as u from public.access x where x.email = m) o where a.email = o.email;
+    update public.access a set keep_plan = null, keep_until = null where a.email = m
+      and (a.keep_until is null or a.keep_until <= now() or array_position(array['quarter','half','year'], act) >= array_position(array['quarter','half','year'], a.keep_plan));
     update public.access a set trial = false, plan = act, paid_at = now(), wants = null, wants_at = null,
       expires_at = greatest(coalesce(a.expires_at, now()), now()) + case act when 'year' then interval '1 year' when 'half' then interval '6 months' else interval '3 months' end where a.email = m; get diagnostics n = row_count;
   elsif act = 'remove' then perform private.erase(m);
