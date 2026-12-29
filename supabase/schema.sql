@@ -17,7 +17,7 @@ create table if not exists public.access (
 alter table public.access add column if not exists expires_at timestamptz;
 alter table public.access alter column expires_at set default (now() + interval '1 year');
 
--- What was paid last (year or quarter; 'half' is an older plan) and when.
+-- What was paid last (year, half or quarter) and when.
 alter table public.access add column if not exists plan text;
 alter table public.access drop constraint if exists access_plan_check;
 alter table public.access add constraint access_plan_check check (plan in ('year','quarter','half'));
@@ -333,11 +333,11 @@ begin
   elsif act = 'invite_extra' then perform private.invite(m, true);
   elsif act = 'more' then update public.access a set expires_at = greatest(a.expires_at, now()) + interval '7 days' where a.email = m and a.trial and a.expires_at is not null; get diagnostics n = row_count;
   elsif act in ('stop', 'start') then update public.access a set active = (act = 'start') where a.email = m; get diagnostics n = row_count;
-  elsif act in ('add_quarter', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
-    insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + case act when 'add_year' then interval '1 year' else interval '3 months' end);
-  elsif act in ('quarter', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
+  elsif act in ('add_quarter', 'add_half', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
+    insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + case act when 'add_year' then interval '1 year' when 'add_half' then interval '6 months' else interval '3 months' end);
+  elsif act in ('quarter', 'half', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
     update public.access a set trial = false, plan = act, paid_at = now(), wants = null, wants_at = null,
-      expires_at = greatest(coalesce(a.expires_at, now()), now()) + case act when 'year' then interval '1 year' else interval '3 months' end where a.email = m; get diagnostics n = row_count;
+      expires_at = greatest(coalesce(a.expires_at, now()), now()) + case act when 'year' then interval '1 year' when 'half' then interval '6 months' else interval '3 months' end where a.email = m; get diagnostics n = row_count;
   elsif act = 'remove' then perform private.erase(m);
   else raise exception 'unknown action'; end if;
   if n = 0 then raise exception 'not found'; end if;
@@ -390,7 +390,7 @@ begin
     insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
   end if;
   update private.visits x set opened_at = coalesce(x.opened_at, now()), tz = coalesce(x.tz, z), phone = coalesce(x.phone, ph) where x.id = v and (x.opened_at is null or x.tz is null);
-  if ask in ('year', 'quarter') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
+  if ask in ('year', 'half', 'quarter') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
   if me is not null and exists (select 1 from public.access a where a.email = me and not a.admin) then
     update private.visits x set email = me, entered_at = now() where x.id = v and x.email is null returning x.name into label;
     if label is not null then update private.steps s set name = label where s.email = me and s.name is null; end if;

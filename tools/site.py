@@ -6,13 +6,13 @@ from html import escape as e
 from texts import L
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');rd=lambda f:open(os.path.join(R,f),encoding='utf8').read()
 app=rd('index.html')
-WA=re.search(r"const WA='(\d*)'",app)[1];PRICE={k:int(v) for k,v in re.findall(r'(quarter|year):(\d+)',re.search(r'const PRICE=\{([^}]*)\}',app)[1])}
+WA=re.search(r"const WA='(\d*)'",app)[1];PRICE={k:int(v) for k,v in re.findall(r'(quarter|half|year):(\d+)',re.search(r'const PRICE=\{([^}]*)\}',app)[1])}
 CT=re.findall(r"\{code:'(\w\w)',flag:'[^']*',name:(?:'([^']*)'|\"([^\"]*)\"),nameAr:'([^']*)',nameFr:(?:'([^']*)'|\"([^\"]*)\"),currency:'(\w+)',symbol:'[^']*',tax:([\d.]+)",app)
 assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://ilias-at.github.io/billpad/'
-V='2'
+V='3'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -41,7 +41,7 @@ def page(l,file,title,desc,body,cls=''):
 VID='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
 def money(l,n):return f'{n} درهماً' if l=='ar' else f'{n} MAD'
 MONTH=-(-PRICE['year']//12) # "less than" this many a month
-assert PRICE['year']/12<MONTH and PRICE['quarter']*4>PRICE['year']
+assert PRICE['year']/12<MONTH and PRICE['quarter']*4>PRICE['year'] and PRICE['quarter']*2>PRICE['half'] and PRICE['half']*2>PRICE['year']
 def countries(l):
     return sorted([[c[0],c[3] if l=='ar' else (c[4] or c[5]) if l=='fr' else (c[1] or c[2]),c[6],float(c[7]) if '.' in c[7] else int(c[7])] for c in CT],key=lambda c:(c[0]!='MA' if l=='ar' else 0,c[1].replace('É','E').replace('ال','',1) if l!='en' else c[1]))
 def bp(l):
@@ -101,8 +101,8 @@ def plans(l):
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="plan"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>
-<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n">{PRICE['year']}<span>{g('cur')}</span></div><p><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p><a class="btn wht" data-plan href="../#up=year">{g('p_go')}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n">{PRICE['quarter']}<span>{g('cur')}</span></div><p>{g('p_hn')}</p><a class="btn alt" data-plan href="../#up=quarter">{g('p_go2')}</a></div></div>
-<p class="und">{k.try_('txt-b')} <a class="btn txt-b" href="refund.html">{g('ft_r')}</a></p></div></section>
+<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n">{PRICE['year']}<span>{g('cur')}</span></div><p><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p><a class="btn wht" data-plan href="../#up=year">{g('p_go')}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n">{PRICE['half']}<span>{g('cur')}</span></div><p>{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p><a class="btn alt" data-plan href="../#up=half">{g('p_go6')}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n">{PRICE['quarter']}<span>{g('cur')}</span></div><p>{g('p_hn')}</p><a class="btn alt" data-plan href="../#up=quarter">{g('p_go2')}</a></div></div>
+<p class="mb"><a href="refund.html">{g('p_30')}</a></p><p class="und">{k.try_('txt-b')}</p></div></section>
 <section class="sec"><div class="w pd"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p><p id="p-m" hidden><a href="contact.html">{g('r_hu')}</a></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div><div><h2>{g('p_inc')}</h2>{k.tick(t['p_l'])}</div></div></section>
 <section style="padding-bottom:var(--sec)"><div class="w faq"><h2>{g('p_q')}</h2><div>{k.faq(qs)}</div></div></section></main>'''
     return out(l,'plans.html',t['l_h']+' | Billpad',t['ps_p'].format(m=m(MONTH)),body)
@@ -127,7 +127,7 @@ def text(l,k):
         b=rd(f'tools/privacy.{l}.html');h=re.search('<h1>(.*?)</h1>',b)[1]
         return page(l,'privacy.html',h+' | Billpad',h,f'<main class="w txt">{b}</main>')+JS
     h,xs=t[k];m=lambda n:f'<bdi>{money(l,n)}</bdi>'
-    f=dict(seller=e(seller(l)),year=m(PRICE['year']),quarter=m(PRICE['quarter']))
+    f=dict(seller=e(seller(l)),year=m(PRICE['year']),half=m(PRICE['half']),quarter=m(PRICE['quarter']))
     b=f'<h1>{e(h)}</h1><small>{e(t["upd"])}</small>'
     if k=='contact':
         b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p>{e(t["ct_n"])}</p><p style="margin-top:12px">{f["seller"]}</p>'
