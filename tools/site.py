@@ -115,13 +115,14 @@ def help_(l):
 <section id="faq" style="padding-bottom:var(--sec)"><div class="w faq"><h2>{g('n_faq')}</h2><div>{k.faq(t['f'])}</div></div></section></main>'''
     return out(l,'help.html',t['e_h']+' | Billpad',t['e_lp'],body)
 def seller(l):
-    t=L[l];who=', '.join(x for x in(OWNER['name'],OWNER['address'],OWNER['ice'] and 'ICE '+OWNER['ice']) if x) or t['who0'];return t['seller'].format(who=who)
+    t=L[l];who=', '.join( # name, address and ICE: only in the terms, once they are known
+        x for x in(OWNER['name'],OWNER['address'],OWNER['ice'] and 'ICE '+OWNER['ice']) if x);return t['seller'].format(who=who) if who else ''
 def about(l):
     k=kit(l);t,g=k.t,k.g
-    body=f'''<main><section class="ph1"><div class="w"><h1>{g('o_h')}</h1><p class="lead">{e(seller(l))}</p><div class="row" style="margin-top:28px"><a class="btn" href="contact.html">{g('r_hu')}</a></div></div></section>
+    body=f'''<main><section class="ph1"><div class="w"><h1>{g('o_h')}</h1><p class="lead">{g('o_p')}</p><div class="row" style="margin-top:28px"><a class="btn" href="contact.html">{g('r_hu')}</a></div></div></section>
 <section class="sec mist"><div class="w safe"><div><h2>{g('x_h')}</h2><a href="privacy.html">{g('x_a')}</a></div>{k.facts(t['x'])}</div></section>
 <section class="sec"><div class="w faq"><h2>{g('o_n')}</h2><ul class="no">{''.join(f'<li>{e(x)}</li>' for x in t['o_np'])}</ul></div></section></main>'''
-    return out(l,'about.html',t['o_h']+' | Billpad',seller(l),body)
+    return out(l,'about.html',t['o_h']+' | Billpad',t['o_p'],body)
 def text(l,k):
     t=L[l];JS=f'<script>const BP={{c:[],l:"{l}"}}</script><script src="../site/s.js?{V}"></script></body></html>'
     if k=='privacy':
@@ -131,8 +132,8 @@ def text(l,k):
     f=dict(seller=e(seller(l)),year=m(PRICE['year']),half=m(PRICE['half']),quarter=m(PRICE['quarter']))
     b=f'<h1>{e(h)}</h1><small>{e(t["upd"])}</small>'
     if k=='contact':
-        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi></p><p>{e(t["ct_n"])}</p><p style="margin-top:12px">{f["seller"]}</p>'
-    b+=''.join(f'<h2>{e(a)}</h2><p>{c.format(**f)}</p>' for a,c in xs).replace('href="../cours/"',f'href="../cours/#r={l}"')
+        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi></p><p>{e(t["ct_n"])}</p>'
+    b+=''.join(f'<h2>{e(a)}</h2><p>{c.format(**f).strip()}</p>' for a,c in xs).replace('href="../cours/"',f'href="../cours/#r={l}"')
     return page(l,k+'.html',h+' | Billpad',xs[0][1] if '<' not in xs[0][1] and '{' not in xs[0][1] else h+' | Billpad',f'<main class="w txt">{b}</main>')+JS
 for l in L:
     os.makedirs(os.path.join(R,l),exist_ok=True)
