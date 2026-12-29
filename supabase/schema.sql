@@ -172,6 +172,10 @@ begin
       and not exists (select 1 from private.free_used f where f.key = private.mail_key(u.email) and f.uid <> u.id)
   on conflict (email) do nothing;
 end $$;
+-- No more free days: a person who had 14 of them, or who never came in, gets the one free document instead. Somebody with documents keeps his days.
+update public.access a set trial = false, free = true, note = 'free', expires_at = null
+  where a.trial and not a.admin and a.wants is null and not exists (select 1 from public.documents d join auth.users u on u.id = d.user_id where lower(u.email) = a.email and not d.deleted);
+
 create or replace function private.is_free() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.access a where a.free and a.email = lower((select auth.jwt() ->> 'email')))
