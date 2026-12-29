@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Billpad · Professional Invoice Platform</title>
 <script>
+// One home: https://getbillpad.com. The old address and www go there with the same page and the same link. On the old address, a device with an account or
+// documents stays (its work may not be sent yet) and the first page shows a button to move: see moveHome.
+var MOVED=(function(l){try{if(/^(ilias-at\.github\.io|www\.getbillpad\.com)$/.test(l.hostname)||l.host==='getbillpad.com'&&l.protocol==='http:'){if(l.hostname==='ilias-at.github.io'&&(localStorage.getItem('fp_v7_owner')||(localStorage.getItem('fp_v7_docs')||'').length>2))return false;l.replace('https://getbillpad.com'+l.pathname.replace(/^\/billpad(?=\/|$)/,'')+l.search+l.hash);return true}}catch(e){}return false})(location);
 // A new visitor sees the website first (ar/, fr/, en/). A device that knows Billpad, a link with something after #, or the installed app opens the app.
-(function(){try{if(location.hash||!/^https?:/.test(location.protocol)||matchMedia('(display-mode:standalone)').matches||navigator.standalone||document.referrer.indexOf(location.origin)===0||Object.keys(localStorage).some(function(k){return k.indexOf('fp_v7_')===0||k==='billpad_seen'||k==='billpad_owner'}))return;
+(function(){try{if(MOVED||location.hash||!/^https?:/.test(location.protocol)||matchMedia('(display-mode:standalone)').matches||navigator.standalone||document.referrer.indexOf(location.origin)===0||Object.keys(localStorage).some(function(k){return k.indexOf('fp_v7_')===0||k==='billpad_seen'||k==='billpad_owner'}))return;
 var l=localStorage.getItem('billpad_site_l')||(navigator.language||'').slice(0,2);location.replace((/^(ar|fr)$/.test(l)?l:'en')+'/');}catch(e){}})();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -4725,9 +4728,21 @@ function freshBanner(){
   if((e?e.textContent:'')!==d.textContent)renderPage('dashboard');
 }
 const endDate=()=>{const o=owner();return o&&o.until?fmtDate(ymd(new Date(o.until))):'';};
+const OLD_HOME=location.hostname==='ilias-at.github.io';
+Object.assign(T.ar,{mv_h:'انتقل Billpad إلى',mv_p:'مستنداتك محفوظة في حسابك. افتح العنوان الجديد وادخل بنفس البريد أو الرقم، وبنفس الرمز السري.',mv_b:'افتح العنوان الجديد',mv_no:'بعض عملك لم يُرسل بعد. تأكد من الاتصال، ثم حاول مرة أخرى.'});
+Object.assign(T.fr,{mv_h:'Billpad est maintenant sur',mv_p:'Vos documents sont dans votre compte. Ouvrez la nouvelle adresse et entrez avec le même e-mail ou numéro, et le même mot de passe.',mv_b:'Ouvrir la nouvelle adresse',mv_no:'Une partie de votre travail n’est pas encore envoyée. Vérifiez la connexion, puis réessayez.'});
+Object.assign(T.en,{mv_h:'Billpad is now at',mv_p:'Your documents are in your account. Open the new address and sign in with the same email or number, and the same password.',mv_b:'Open the new address',mv_no:'Some of your work is not sent yet. Check the connection, then try again.'});
+// Leaves the old address only when everything on this device is in the account
+async function moveHome(b){
+  b.disabled=true;
+  try{for(let i=0;i<3&&unsent().length;i++){await cloudSync();if(unsent().length)await new Promise(z=>setTimeout(z,1200));}}catch(e){}
+  b.disabled=false;if(unsent().length||localStorage.getItem(DRAFTK))return toast(t('mv_no'));
+  location.href='https://getbillpad.com/#in';
+}
 function endBanner(){
   if(TRY)return`<div class="bk-banner pl-bar" id="end-banner"><div class="bk-ic">${ic('check',18)}</div><div class="bk-txt"><b>${esc(t('ty_h'))}</b><span>${esc(t('ty_p'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="location.hash='#buy'">${esc(t('ty_go'))}</button></div></div>`;
   const o=cloudOn()&&owner(),i=trialInfo();if(!o)return'';
+  if(OLD_HOME)return`<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${esc(t('mv_h'))} <bdi dir="ltr">getbillpad.com</bdi></b><span>${esc(t('mv_p'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="moveHome(this)">${esc(t('mv_b'))}</button></div></div>`;
   if(i)return`<div class="bk-banner${i.n<=3?'':' pl-bar'}" id="end-banner"><div class="bk-ic">${ic(i.n<=3?'bell':'check',18)}</div><div class="bk-txt"><b>${esc(t('tr_one').replace('5',i.places))}</b><span>${esc(t(i.n<=3?'tr_last':'tr_free').replace('14',i.days))}</span></div><div class="bk-act"><button class="btn btn-ghost" onclick="saveAll(this)">${esc(t('tr_save'))}</button><button class="btn ${i.n<=3?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div></div>`;
   if(o.trial)return'';
   const bar=(h,p)=>`<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${h}</b><span>${esc(p)}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="upSheet()">${esc(t('rn_b'))}</button></div></div>`;

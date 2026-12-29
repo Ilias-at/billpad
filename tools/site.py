@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='9'
+V='10'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -41,7 +41,9 @@ def page(l,file,title,desc,body,cls=''):
 '''
 VID='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
 # Prices are shown in Morocco only. Elsewhere (class "ab" on the page) the button asks for the price on WhatsApp.
-AB="<script>try{var c=localStorage.getItem('billpad_site_p');if(c?c!=='MA':!/Casablanca|El_Aaiun/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))document.documentElement.classList.add('ab')}catch(e){}</script>"
+# One home: the old address and www go to https://getbillpad.com, same page. Same line in index.html, admin.html and cours/.
+MV="<script>(function(l){if(/^(ilias-at\\.github\\.io|www\\.getbillpad\\.com)$/.test(l.hostname)||l.host==='getbillpad.com'&&l.protocol==='http:')l.replace('https://getbillpad.com'+l.pathname.replace(/^\\/billpad(?=\\/|$)/,'')+l.search+l.hash)})(location)</script>"
+AB=MV+"<script>try{var c=localStorage.getItem('billpad_site_p');if(c?c!=='MA':!/Casablanca|El_Aaiun/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))document.documentElement.classList.add('ab')}catch(e){}</script>"
 two=lambda a,b:f'<span class="xab">{a}</span><span class="oab">{b}</span>'
 def money(l,n):return f'{n} درهماً' if l=='ar' else f'{n} MAD'
 MONTH=-(-PRICE['year']//12) # "less than" this many a month
