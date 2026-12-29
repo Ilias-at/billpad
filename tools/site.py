@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='10'
+V='11'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -50,13 +50,13 @@ MONTH=-(-PRICE['year']//12) # "less than" this many a month
 assert PRICE['year']/12<MONTH and PRICE['quarter']*4>PRICE['year'] and PRICE['quarter']*2>PRICE['half'] and PRICE['half']*2>PRICE['year']
 def countries(l):
     return sorted([[c[0],c[3] if l=='ar' else (c[4] or c[5]) if l=='fr' else (c[1] or c[2]),c[6],float(c[7]) if '.' in c[7] else int(c[7])] for c in CT],key=lambda c:(c[0]!='MA' if l=='ar' else 0,c[1].replace('É','E').replace('ال','',1) if l!='en' else c[1]))
-def bp(l):
+def bp(l,home=0):
     t=L[l]
     return dict(u=re.search(r"const CLOUD=\{url:'([^']+)',key:'([^']+)'",app).groups(),l=l,b=V,x=t['v_x'],c=countries(l),**{'def':{'ar':'SA','fr':'FR','en':'GB'}[l]},
-      w=dict(co=t['d_co'],inv=t['d_i'],quo=t['d_q'],to=t['d_to'],desc=t['d_desc'],price=t['d_pt'],item=t['svc'],tax=t['d_tax'],tot=t['d_tot'],**t['w3']),
+      w=dict(co=t['d_co'],inv=t['d_i'],quo=t['d_q'],to=t['d_to'],desc=t['d_desc'],price=t['d_pt'],item=t['svc'],tax=t['d_tax'],tot=t['d_tot'],**t['w3']),pp=[x[1:] for x in t['pp']] if home else [],
       t=dict(ma=t['p_ma'],ot=t['p_ot'],hr=t['r_b'],hs=t['r_b2'],ok=t['m_ok'],no=t['m_no'],wc=t['w_c']),v=['home1','ed1','ed3','ed4'] if l=='ar' else ['Hello, I am the Billpad helper. To write your first quote, press this button.','Write the name of the person you are sending it to.','Then type the price.','Everything is ready. Press here to send it.'])
 def out(l,file,title,desc,body,cls=''):
-    return page(l,file,title,desc,body,cls)+f'<script>const BP={json.dumps(bp(l),ensure_ascii=False,separators=(",",":"))}</script><script src="../site/s.js?{V}"></script></body></html>'
+    return page(l,file,title,desc,body,cls)+f'<script>const BP={json.dumps(bp(l,cls=='home'),ensure_ascii=False,separators=(",",":"))}</script><script src="../site/s.js?{V}"></script></body></html>'
 def kit(l):
     t=L[l];g=lambda k:e(t[k]);k=type('K',(),{})();k.t=t;k.g=g
     k.tick=lambda xs:'<ul class="tick">'+''.join(f'<li>{TICK}<span>{e(x)}</span></li>' for x in xs)+'</ul>'
@@ -71,12 +71,13 @@ def kit(l):
     return k
 def home(l):
     k=kit(l);t,g=k.t,k.g
-    say=f'''<p class="say">{g('s1')} <select id="ct" aria-label="{g('ctry_l')}"></select> {g('s2')} <input id="sv" aria-label="{g('svc_l')}" value="{g('svc')}" maxlength="60"> <span class="nw">{g('s3')} <input id="pr" dir="ltr" inputmode="decimal" aria-label="{g('pr_l')}" value="2500" maxlength="12"> <span id="cu"></span></span></p>'''
-    ch=lambda n,x='':f'<section class="ch"><div class="tx"><h2>{e(t["t%d"%n][0])}</h2>{x if n==1 else ""}<p class="lead">{e(t["t%d"%n][1])}</p>{x if n!=1 else ""}</div>{k.still(n)}</section>'
+    # real people at work, full screen; the 3D paper in front of them becomes the quote of each one. Stock footage (Mixkit free licence): never call them users of Billpad
+    ppl=f'''<section class="pp"><div class="pm" aria-hidden="true">{''.join(f'<div class="pl"><picture><source media="(max-aspect-ratio:1/1)" srcset="../site/w-{i}-m.webp"><img src="../site/w-{i}.webp" alt="" width="1600" height="900" loading="lazy"></picture><video muted loop playsinline preload="none" data-v="{i}" tabindex="-1"></video></div>' for i in range(len(t['pp'])))}<i class="sh"></i></div><div class="pt"><div><h2>{''.join(f'<span>{e(x)}</span> ' for x in t['t1'].split('|'))}</h2><ul>{''.join(f'<li{" class=a" if not i else ""}><button type="button">{e(x[0])}</button></li>' for i,x in enumerate(t['pp']))}</ul></div></div></section>'''
+    ch=lambda n,x='':f'<section class="ch"><div class="tx"><h2>{e(t["t%d"%n][0])}</h2><p class="lead">{e(t["t%d"%n][1])}</p>{x}</div>{k.still(n)}</section>'
     body=f'''<main>
 <div class="trip"><div class="rail" aria-hidden="true"><div class="stage"><canvas></canvas></div></div>
 <section class="ch first"><div class="tx"><h1>{g('h1') if l!='en' else g('h1').replace('. ','.<br>')}</h1><p class="lead">{g('sub')}</p><div class="row">{k.go('wht')}<button class="btn gh" type="button" data-film>{VID}<span>{g('v_b')}</span></button></div></div>{k.still(0,0)}</section>
-{ch(1,say)}{ch(2)}{ch(3)}{ch(4)}{ch(5)}{ch(6,f'<div class="row">{k.try_("wht")}{k.go("gh")}</div><small>{g("try_n")}</small>')}
+{ppl}{ch(2)}{ch(3)}{ch(4)}{ch(5)}{ch(6,f'<div class="row">{k.try_("wht")}{k.go("gh")}</div><small>{g("try_n")}</small>')}
 </div>
 <section class="doors"><div class="w">{''.join(f'<a class="door d{i}" href="{h}.html"><span><b>{e(a)}</b><i>{e(b)}</i></span><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></a>' for i,((h,a,b),n) in enumerate(zip(t['dr'],(3,5,'bot'))))}</div></section>
 {k.strip}

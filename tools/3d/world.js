@@ -33,7 +33,8 @@ export function createWorld(canvas,o){
   // paper ------------------------------------------------------------------
   const PW=2.1,PH=2.97,pc=cv(1024,1448),pT=tex(pc),pg=new T.PlaneGeometry(PW,PH,22,30),p0=pg.attributes.position.array.slice();
   const pM=mat(0xffffff,.78,0,{map:pT,side:T.DoubleSide,envMapIntensity:.9}),paper=new T.Mesh(pg,pM);
-  const bk=mat(0xf4f7fd,.8,0,{side:T.BackSide});const paperB=new T.Mesh(pg,bk);pM.side=T.FrontSide;const pG=new T.Group();pG.add(paper,paperB);scene.add(pG);
+  const bc=cv(512,724),bT=tex(bc),bk=mat(0xffffff,.8,0,{map:bT,side:T.BackSide});{const g=bc.getContext('2d');g.fillStyle='#f4f7fd';g.fillRect(0,0,512,724);g.translate(512,0);g.scale(-1,1);g.textAlign='center';g.direction='ltr';g.font=`700 76px ${FONT}`;g.fillStyle=BLUE;g.fillText('Billpad',256,388);}const paperB=new T.Mesh(pg,bk);pM.side=T.FrontSide;const pG=new T.Group();pG.add(paper,paperB);scene.add(pG);
+  const pS=plane(1,1,flat(sT,{depthWrite:false}));pS.renderOrder=-1;pS.visible=false;scene.add(pS); // its shadow on the picture behind
   let bent=null;const bend=(k,k2=0)=>{const id=k.toFixed(3)+k2.toFixed(3);if(id===bent)return;bent=id;const a=pg.attributes.position;for(let i=0;i<a.count;i++){const x=p0[i*3],y=p0[i*3+1];let Y=y,z=0;if(Math.abs(k)>1e-3){const R=1/k,h=(y+PH/2);Y=-PH/2+R*Math.sin(h/R);z=R*(1-Math.cos(h/R));}z+=k2*(x*x)*.35;a.setXYZ(i,x,Y,z);}a.needsUpdate=true;pg.computeVertexNormals();};
   let sig='';const D={...o.data};
   const drawPaper=(typed,inv,ink)=>{
@@ -55,7 +56,7 @@ export function createWorld(canvas,o){
     for(const y of[624,704])bar(rtl?S-26-230:S+26,y-7,230,14,'#eef2f8');
     const tot=typed>=.8,rows=[[X.sub,o.money(D.price)],[X.tax+' '+D.tax+'%',o.money(o.taxOf(D))]];
     if(tot){rows.forEach(([a,b],i)=>{const y=822+i*58;tx(a,rtl?W*.58:W*.42,y,30,500,'#475569',st);tx(b,E,y,31,500,INK,en,'ltr')});
-      const k=out(seg(typed,.86,1));g.globalAlpha=cl(k*1.6);g.fillStyle=BLUE;g.beginPath();const w=W*.58-m+20;g.roundRect(rtl?m-12:W-m-w+12,904,w,104,20);g.fill();tx(X.tot,rtl?W*.58-14:W*.42+14,970,36,700,'#fff',st);tx(o.money(D.price+o.taxOf(D)),rtl?E+14:E-14,972,42,700,'#fff',en,'ltr');g.globalAlpha=1;}
+      const k=out(seg(typed,.86,1));g.globalAlpha=cl(k*1.6);g.fillStyle=BLUE;g.beginPath();const w=W*.58-m+20;g.roundRect(rtl?m-12:W-m-w+12,904,w,104,20);g.fill();tx(X.tot,rtl?W*.58-14:W*.42+14,970,36,700,'#fff',st);const tt=o.money(D.price+o.taxOf(D)),room=w-76-g.measureText(X.tot).width;let tz=42;g.font=`700 ${tz}px ${FONT}`;tz=Math.min(42,Math.floor(tz*room/g.measureText(tt).width));tx(tt,rtl?E+14:E-14,972,tz,700,'#fff',en,'ltr');g.globalAlpha=1;}
     if(typed>=1){// signature
       const q=rtl?610:140;g.strokeStyle=INK;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(q,1210);g.bezierCurveTo(q+40,1120,q+72,1130,q+58,1200);g.bezierCurveTo(q+44,1268,q+110,1190,q+128,1170);g.bezierCurveTo(q+150,1150,q+128,1236,q+166,1204);g.bezierCurveTo(q+190,1184,q+206,1184,q+252,1192);g.stroke();
       bar(q-12,1252,290,4,'#cbd5e1');}
@@ -119,6 +120,10 @@ export function createWorld(canvas,o){
     const p=track(t,[[0,0,1.8,.2,-.12,-.46*sd,.06*sd,1.08],[.75,0,1.72,.3,-.03,0,0,1.02],[1.02,0,1.72,.3,-.03,0,0,1.02],[1.5,-.5*sd,2.3,1.1,-.55,.5*sd,-.2*sd,.6],[1.78,.1*sd,1.75,.6,-.1,.05*sd,0,.2],[2.3,.1*sd,1.75,.3,-.1,.1*sd,0,.2],[2.36,-3.2*sd,2.6,1,-.6,.7*sd,.3*sd,.9],[2.62,0,1.3,.2,-.62,.12*sd,.02*sd,1],[3.15,0,1.3,.2,-.62,.12*sd,.02*sd,1],[3.7,-1.75*sd,1.66,-.9,-.12,.42*sd,0,.84],[4.2,-1.75*sd,1.66,-.9,-.12,.42*sd,0,.84],[4.6,0,3.5,-1.5,-.35,0,0,.8],[5,0,5.7,-2,-.4,0,0,.8],[6,0,6.5,-2,-.4,0,0,.8]]);
     const hit=t>2.8&&t<3.02?Math.sin(seg(t,2.8,3.02)*Math.PI*3)*(1-seg(t,2.8,3.02))*.05:0,hov=1-seg(t,1,1.3);
     pG.position.set(p[0],p[1]+w*hov-hit,p[2]);pG.rotation.set(p[3]+my*.06*hov,p[4]+mx*.16*hov+w2*.5*hov,p[5]);pG.scale.setScalar(p[6]);
+    // in front of the people: smaller, between the text and the face (on a phone: low, on the side)
+    const pk=(x.on||0)*(1-seg(t,1.15,1.5));if(pk>0){const vw=2*(cam.position.z-p[2])*Math.tan(cam.fov*Math.PI/360)*cam.aspect,a=(x.turn||0)%1*Math.PI*2;
+      pG.position.x+=pk*vw*(x.far?-.24:.245)*sd;pG.position.y+=pk*(x.far?-.24:-1.02);pG.position.z+=pk*.2;pG.rotation.y+=(a+pk*.24)*sd;pG.rotation.z-=pk*.05*sd;pG.scale.setScalar(p[6]*(1-pk*(x.far?.3:.33)));
+      const s=pG.scale.x,a2=Math.abs(Math.cos(pG.rotation.y));pS.position.set(pG.position.x+.12*sd,pG.position.y-.2,pG.position.z-.75);pS.scale.set(PW*s*(.5+a2)*1.45,PH*s*1.5,1);pS.material.opacity=pk*.85;}pS.visible=pk>0;
     pG.visible=!(t>1.8&&t<2.31)&&t<5.05;const cu=seg(t,1.02,1.5)*(1-seg(t,1.62,1.8))+seg(t,2.31,2.36)*(1-seg(t,2.42,2.62));bend(.07+.05*Math.sin(time*.9)*hov*idle+cu*.62,.03+cu*.1);
     drawPaper(x.typed??1,t>=2.8?1:0,cl(seg(t,2.8,2.83)));
     // stamp
@@ -143,7 +148,7 @@ export function createWorld(canvas,o){
     const kb=back(seg(t,5.6,5.95));bot.visible=x.bot??t>5.6;const bx=x.botPos||[(f?-1.5:-2.75)*sd,0,1.5];bot.position.set(bx[0],mix(-2.8,0,x.bot?1:kb)+bx[1],bx[2]);bot.scale.setScalar(x.botS||(f?.62:.78));bot.rotation.y=(x.botR??.3*sd)+mx*.3;head.rotation.set(-my*.2+Math.sin(time*1.3)*.03,mx*.25+Math.sin(time*.7)*.08,Math.sin(time*.9)*.04);head.position.y=1.72+Math.sin(time*1.6)*.025;
     const bl=(time%3.7)<.12?.12:1;eyes.forEach(e=>e.scale.y=bl);mouth.scale.x=1+(x.talk||0)*1.9;const wa=x.wave??sm(seg(t,5.8,6));bot.userData.a[0].rotation.z=mix(-.25,sd>0?-.25:-2.5+Math.sin(time*6)*.25,wa);bot.userData.a[1].rotation.z=mix(.25,sd>0?2.5+Math.sin(time*6)*.25:.25,wa);
     // shadows
-    setSh(sh.p,pG.position.x,pG.position.z,Math.max(0,pG.position.y-1.3*p[6])*1.6+.35,pG.visible?.9:0);setSh(sh.s,stamp.position.x,1.1,stamp.position.y*.8,0);setSh(sh.h,phone.position.x,phone.position.z,Math.max(0,phone.position.y-1.6*h[5])*2+.2,phone.visible&&h[1]>0?1:0);setSh(sh.c,cal.position.x,1.45,.1,kc);PER.forEach((n,i)=>setSh(sh.k[i],cx[i],.62,.1,vis?seg(t,4.4,4.55)*(1-end):0));setSh(sh.l,0,.1,.1,lap.visible?kl*kl:0);setSh(sh.b,bot.position.x,bot.position.z,.1,bot.visible?(x.bot?1:cl(kb)):0);
+    setSh(sh.p,pG.position.x,pG.position.z,Math.max(0,pG.position.y-1.3*p[6])*1.6+.35,pG.visible?.9*(1-pk):0);setSh(sh.s,stamp.position.x,1.1,stamp.position.y*.8,0);setSh(sh.h,phone.position.x,phone.position.z,Math.max(0,phone.position.y-1.6*h[5])*2+.2,phone.visible&&h[1]>0?1:0);setSh(sh.c,cal.position.x,1.45,.1,kc);PER.forEach((n,i)=>setSh(sh.k[i],cx[i],.62,.1,vis?seg(t,4.4,4.55)*(1-end):0));setSh(sh.l,0,.1,.1,lap.visible?kl*kl:0);setSh(sh.b,bot.position.x,bot.position.z,.1,bot.visible?(x.bot?1:cl(kb)):0);
   }
   const sh={p:shadow(3,1.7),s:shadow(1.4,1),h:shadow(2.3,1.2),c:shadow(2.4,1.9),k:PER.map(()=>shadow(1.9,1.6)),l:shadow(6.6,4.6),b:shadow(1.9,1.5)};
   return{
