@@ -7,7 +7,7 @@ from urllib.parse import quote
 from texts import L
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');rd=lambda f:open(os.path.join(R,f),encoding='utf8').read()
 app=rd('index.html')
-WA=re.search(r"const WA='(\d*)'",app)[1];PRICE={k:int(v) for k,v in re.findall(r'(quarter|half|year):(\d+)',re.search(r'const PRICE=\{([^}]*)\}',app)[1])}
+WA=re.search(r"const WA='(\d*)'",app)[1];PRICE={k:int(v) for k,v in re.findall(r'(month|quarter|year):(\d+)',re.search(r'const PRICE=\{([^}]*)\}',app)[1])}
 CT=re.findall(r"\{code:'(\w\w)',flag:'[^']*',name:(?:'([^']*)'|\"([^\"]*)\"),nameAr:'([^']*)',nameFr:(?:'([^']*)'|\"([^\"]*)\"),currency:'(\w+)',symbol:'[^']*',tax:([\d.]+)",app)
 assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
@@ -47,7 +47,7 @@ AB=MV+"<script>try{var c=localStorage.getItem('billpad_site_p');if(c?c!=='MA':!/
 two=lambda a,b:f'<span class="xab">{a}</span><span class="oab">{b}</span>'
 def money(l,n):return f'{n} درهماً' if l=='ar' else f'{n} MAD'
 MONTH=-(-PRICE['year']//12) # "less than" this many a month
-assert PRICE['year']/12<MONTH and PRICE['quarter']*4>PRICE['year'] and PRICE['quarter']*2>PRICE['half'] and PRICE['half']*2>PRICE['year']
+assert PRICE['year']/12<MONTH and PRICE['month']*3>PRICE['quarter'] and PRICE['quarter']*4>PRICE['year']
 def countries(l):
     return sorted([[c[0],c[3] if l=='ar' else (c[4] or c[5]) if l=='fr' else (c[1] or c[2]),c[6],float(c[7]) if '.' in c[7] else int(c[7])] for c in CT],key=lambda c:(c[0]!='MA' if l=='ar' else 0,c[1].replace('É','E').replace('ال','',1) if l!='en' else c[1]))
 def bp(l,home=0):
@@ -68,7 +68,7 @@ def kit(l):
     k.go=lambda c='':f'<a class="btn {c}" href="plans.html">{g("go")}</a>'
     # still picture of a 3D scene: shown until the 3D is ready, and on devices that cannot show it
     k.still=lambda n,lazy=1:f'<img class="still" src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900"{" loading=lazy" if lazy else " fetchpriority=high"}>'
-    k.strip=f'''<section class="strip"><div class="w"><div><h2>{two(e(t['ps_h'].format(y=money(l,PRICE['year']))),g('ps_a'))}</h2><p class="lead">{two(e(t['ps_p'].format(m=money(l,MONTH))),g('ps_ap'))}</p></div><a class="btn wht" href="plans.html">{g('ps_b')}</a></div></section>'''
+    k.strip=f'''<section class="strip"><div class="w"><div><h2>{two(e(t['ps_h'].format(a=money(l,PRICE['month']))),g('ps_a'))}</h2><p class="lead">{two(e(t['ps_p'].format(m=money(l,MONTH))),g('ps_ap'))}</p></div><a class="btn wht" href="plans.html">{g('ps_b')}</a></div></section>'''
     return k
 def home(l):
     k=kit(l);t,g=k.t,k.g
@@ -107,21 +107,21 @@ def profit(l):
 YES='<svg viewBox="0 0 24 24" class="y" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12.4 3.4 3.4L17.2 9"/></svg>'
 NO='<svg viewBox="0 0 24 24" class="x" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>'
 def table(l): # what every subscription has, and what Billpad does not do
-    t=L[l];ks=('year','half','quarter');mo=lambda k:(lambda n,q:str(PRICE[k]//n) if not PRICE[k]%n else t['tb_lt'].format(n=PRICE[k]//n+1))({'year':12,'half':6,'quarter':3}[k],0)
+    t=L[l];ks=('year','quarter','month');mo=lambda k:(lambda n,q:str(PRICE[k]//n) if not PRICE[k]%n else t['tb_lt'].format(n=PRICE[k]//n+1))({'year':12,'quarter':3,'month':1}[k],0)
     row=lambda h,cs,c='':f'<tr{c}><th scope="row">{e(h)}</th>'+''.join(f'<td>{x}</td>' for x in cs)+'</tr>'
     mk=lambda sv,w:[sv+f'<span class="sr">{e(t[w])}</span>']*3;inc=lambda n:mk(YES,'tb_y')[:4-n]+mk(NO,'tb_n')[:n-1]
     return f'''<section class="sec cmp"><div class="w"><h2>{e(t['tb_h'])}</h2><p class="lead">{e(t['tb_p'])}</p>
-<table><thead><tr><td></td>{''.join(f'<th scope="col">{e(x)}</th>' for x in t['tb_c'])}</tr></thead><tbody>{row(t['tb_t'],[f'<b>{PRICE[k]}</b> <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_m'],[f'{e(mo(k))} <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{''.join(row(x,inc(n)) for x,n in t['tb_l'])}</tbody>
+<table><thead><tr><td></td>{''.join(f'<th scope="col">{e(x)}</th>' for x in t['tb_c'])}</tr></thead><tbody>{row(t['tb_t'],[f'<b>{PRICE[k]}</b> <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_m'],[f'{e(mo(k))} <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_who'][0],[f'<b>{e(x)}</b>' for x in t['tb_who'][1]])}{''.join(row(x,inc(n)) for x,n in t['tb_l'])}</tbody>
 <tbody class="nt"><tr><th colspan="4" scope="rowgroup">{e(t['tb_x'])}</th></tr>{''.join(row(x,mk(NO,'tb_n')) for x in t['tb_no'])}</tbody></table></div></section>'''
 def plans(l):
-    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower(),n=m(PRICE[p]))));qa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_q'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower())));qs=[t['f'][i] for i in(0,2,3,4)]
+    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','quarter':'p_hf','month':'p_mn'}[p]].lower(),n=m(PRICE[p]))));qa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_q'].format(p=t[{'year':'p_y','quarter':'p_hf','month':'p_mn'}[p]].lower())));qs=[t['f'][i] for i in(0,2,3,4)]
     ul=lambda q:'<ul class="in">'+''.join(f'<li>{e(x)}</li>' for x in t[q])+'</ul>'
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="plan"><div class="w"><h1>{g('l_h')}</h1>
 <div class="fre"><div class="fh"><div><h2>{g('fr_h')}</h2><p>{g('fr_p')}</p></div><div class="row">{k.free()}{k.try_('txt-b')}</div></div><div class="fl"><div><h3>{g('fr_yh')}</h3>{ul('fr_y')}</div><div class="lk"><h3>{g('fr_xh')}</h3>{ul('fr_x')}</div></div></div>
 <p class="lead">{g('l_p')}</p>
-<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n xab">{PRICE['year']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab"><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p>{ul('p_ly')}<a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}" data-q="{qa("year")}">{two(g('p_go'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n xab">{PRICE['half']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p>{ul('p_lh')}<a class="btn alt" data-plan="half" target="_blank" rel="noopener" href="{wa("half")}" data-q="{qa("half")}">{two(g('p_go6'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n xab">{PRICE['quarter']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{g('p_hn')}</p>{ul('p_lq')}<a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}" data-q="{qa("quarter")}">{two(g('p_go2'),g('p_aq'))}</a></div></div>
+<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n xab">{PRICE['year']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab"><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['month']*12-PRICE['year'])))}</p>{ul('p_ly')}<a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}" data-q="{qa("year")}">{two(g('p_go'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n xab">{PRICE['quarter']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{e(t['p_sv3'].format(n=m(PRICE['month']*3-PRICE['quarter'])))}</p>{ul('p_lh')}<a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}" data-q="{qa("quarter")}">{two(g('p_go2'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_mn')}</h2><div class="n xab">{PRICE['month']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{g('p_hn')}</p>{ul('p_lq')}<a class="btn alt" data-plan="month" target="_blank" rel="noopener" href="{wa("month")}" data-q="{qa("month")}">{two(g('p_gom'),g('p_aq'))}</a></div></div>
 <p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p></div></section>
 {table(l)}
 <section class="sec mist"><div class="w pd two"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div></div></section>
@@ -149,9 +149,9 @@ def text(l,k):
         b=rd(f'tools/privacy.{l}.html');h=re.search('<h1>(.*?)</h1>',b)[1]
         return page(l,'privacy.html',h+' | Billpad',h,f'<main class="w txt">{b}</main>')+JS
     h,xs=t[k];m=lambda n:f'<bdi>{money(l,n)}</bdi>'
-    AT={'ar':('{year} لسنة','لثلاثة أشهر'),'en':('{year} for one year','for three months'),'fr':('{year} pour un an','pour trois mois')}[l]
+    AT={'ar':('{year} لـ','لشهر واحد'),'en':('{year} for 12 months','for 1 month'),'fr':('{year} pour 12 mois','pour 1 mois')}[l]
     if k=='terms':xs=[(a,re.sub(re.escape(AT[0])+'.*?'+AT[1],lambda x:two(x[0],t['tm_a']),c)) for a,c in xs]
-    f=dict(seller=e(seller(l)),year=m(PRICE['year']),half=m(PRICE['half']),quarter=m(PRICE['quarter']))
+    f=dict(seller=e(seller(l)),year=m(PRICE['year']),quarter=m(PRICE['quarter']),month=m(PRICE['month']))
     b=f'<h1>{e(h)}</h1><small>{e(t["upd"])}</small>'
     if k=='contact':
         b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi></p><p>{e(t["ct_n"])}</p>'

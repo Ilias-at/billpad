@@ -94,7 +94,7 @@ async function answer(req: Request): Promise<Response> {
 
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!token) return say(401, { code: 'signin' });
-  if (act !== 'code' && !(act === 'add' && (plan === 'year' || plan === 'half' || plan === 'quarter' || plan === 'free'))) return say(400, { code: 'act' });
+  if (act !== 'code' && !(act === 'add' && ['month', 'quarter', 'half', 'year', 'free'].includes(String(plan)))) return say(400, { code: 'act' });
   const email = phone ? phone + PHONE_AT : mail;
 
   // As the caller: the database itself refuses anybody who is not the owner.

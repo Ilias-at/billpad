@@ -17,15 +17,15 @@ create table if not exists public.access (
 alter table public.access add column if not exists expires_at timestamptz;
 alter table public.access alter column expires_at set default (now() + interval '1 year');
 
--- What was paid last (year, half or quarter) and when.
+-- What was paid last (month, quarter or year) and when. 'half' (6 months) is not sold any more, kept for old rows.
 alter table public.access add column if not exists plan text;
 alter table public.access drop constraint if exists access_plan_check;
-alter table public.access add constraint access_plan_check check (plan in ('year','quarter','half'));
+alter table public.access add constraint access_plan_check check (plan in ('year','quarter','month','half'));
 alter table public.access add column if not exists paid_at timestamptz;
 -- A person who renews with a shorter plan before the end keeps the features he already paid for until the old end.
 alter table public.access add column if not exists keep_plan text;
 alter table public.access drop constraint if exists access_keep_check;
-alter table public.access add constraint access_keep_check check (keep_plan in ('year','quarter','half'));
+alter table public.access add constraint access_keep_check check (keep_plan in ('year','quarter','month','half'));
 alter table public.access add column if not exists keep_until timestamptz;
 
 -- Trial: closed for new people since the paid plans opened. People who had it keep it until its end.
@@ -195,12 +195,27 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function private.is_trial() from public, anon, authenticated;
 
+-- How many different clients a person can write for in one month (the month of the document's date). Null = no limit: 12 months, old trials, the owner. The free try has its own rule.
+-- The same numbers as CAP in index.html.
+create or replace function private.month_cap() returns int
+language sql stable security definer set search_path = '' as $$
+  select case when a.admin or a.trial or a.free then null else
+    case case when a.keep_until > now() then a.keep_plan else a.plan end when 'month' then 20 when 'quarter' then 60 when 'half' then 60 end end
+  from public.access a where a.email = lower((select auth.jwt() ->> 'email'))
+$$;
+-- How long each plan lasts, and its place from the smallest to the biggest
+create or replace function private.plan_time(p text) returns interval
+language sql immutable set search_path = '' as $$ select case p when 'year' then interval '1 year' when 'half' then interval '6 months' when 'quarter' then interval '3 months' when 'month' then interval '1 month' end $$;
+create or replace function private.plan_rank(p text) returns int
+language sql immutable set search_path = '' as $$ select array_position(array['month', 'quarter', 'half', 'year'], p) $$;
+revoke all on function private.month_cap(), private.plan_time(text), private.plan_rank(text) from public, anon, authenticated;
+
 -- Applies the limits after every write, whatever the app sends. Deleting a document always works.
--- After the paid period: nothing can be created or changed. Trial: 1000 documents and 10 MB, so that one account cannot fill the database for everybody. Paid: no limit.
+-- After the paid period: nothing can be created or changed. Trial: 1000 documents and 10 MB, so that one account cannot fill the database for everybody. Paid: a number of clients each month (month_cap), no limit with 12 months.
 -- Free: one document in all. A deleted one still counts, because its row stays.
 create or replace function private.check_documents() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid(); paid boolean; total int; size bigint; owner_of uuid;
+declare me uuid := auth.uid(); paid boolean; total int; size bigint; owner_of uuid; cap int; was text[];
 begin
   if me is null then return null; end if;
   perform private.start_trial();
@@ -222,7 +237,23 @@ begin
         where not n.deleted and a.free_to <> md5(lower(btrim(coalesce(n.data ->> 'clientName', ''))))) then raise exception 'one free document' using errcode = 'BP006'; end if;
     return null;
   end if;
-  if paid and not private.is_trial() then return null; end if;
+  if paid and not private.is_trial() then
+    cap := private.month_cap();
+    if cap is null then return null; end if;
+    perform pg_advisory_xact_lock(hashtextextended(me::text, 0));
+    if tg_op = 'UPDATE' then select array_agg(left(o.data ->> 'date', 7) || '|' || lower(btrim(o.data ->> 'clientName'))) into was from old_rows o where not o.deleted; end if;
+    -- Only a client who is new in that month is refused. Documents already there can always be changed, sent and marked as paid. Purchase orders are for suppliers: not counted.
+    if exists (
+      select 1 from (select distinct left(n.data ->> 'date', 7) as m, lower(btrim(n.data ->> 'clientName')) as c from new_rows n
+                     where not n.deleted and n.data ->> 'type' is distinct from 'po' and btrim(n.data ->> 'clientName') <> '') x
+      where not exists (select 1 from public.documents d where d.user_id = me and not d.deleted and d.data ->> 'type' is distinct from 'po'
+                          and left(d.data ->> 'date', 7) is not distinct from x.m and lower(btrim(d.data ->> 'clientName')) = x.c and d.id not in (select n.id from new_rows n))
+        and not coalesce(x.m || '|' || x.c = any (was), false)
+        and (select count(distinct lower(btrim(d.data ->> 'clientName'))) from public.documents d where d.user_id = me and not d.deleted and d.data ->> 'type' is distinct from 'po'
+               and left(d.data ->> 'date', 7) is not distinct from x.m and btrim(d.data ->> 'clientName') <> '') > cap
+    ) then raise exception 'too many clients this month' using errcode = 'BP007'; end if;
+    return null;
+  end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0)); -- two devices at the same moment: one after the other
   select count(*), coalesce(sum(pg_column_size(d.data)), 0) into total, size from public.documents d where d.user_id = me;
   if total > 1000 or size > 10000000 then raise exception 'too many documents' using errcode = 'BP004'; end if;
@@ -231,7 +262,7 @@ end $$;
 drop trigger if exists free_plan_add on public.documents;
 create trigger free_plan_add after insert on public.documents referencing new table as new_rows for each statement execute function private.check_documents();
 drop trigger if exists free_plan_edit on public.documents;
-create trigger free_plan_edit after update on public.documents referencing new table as new_rows for each statement execute function private.check_documents();
+create trigger free_plan_edit after update on public.documents referencing old table as old_rows new table as new_rows for each statement execute function private.check_documents();
 
 create or replace function private.check_images() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -310,7 +341,7 @@ begin
   perform private.start_trial();
   update private.steps s set first_at = coalesce(s.first_at, now()), seen_at = now()
     where s.email = lower((select auth.jwt() ->> 'email')) and (s.seen_at is null or s.seen_at < now() - interval '5 minutes');
-  return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
+  return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, coalesce(private.month_cap(), 0), private.my_state(),
       coalesce(a.trial, false), greatest(private.trial_places(), (select count(*)::int from public.access x where x.trial)), private.trial_days(), a.wants,
       coalesce(a.admin and a.active, false), private.keep_days(), case when a.keep_until > now() then a.keep_plan else a.plan end,
       coalesce(a.free, false), exists (select 1 from public.documents d where d.user_id = (select auth.uid()))
@@ -388,24 +419,24 @@ begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
   if exists (select 1 from public.access a where a.email = m and a.admin) then raise exception 'not on the owner' using errcode = '42501'; end if;
   -- somebody who used the free document pays: his account is already there, so it is opened like a renewal
-  if act in ('add_quarter', 'add_half', 'add_year') and exists (select 1 from public.access a where a.email = m and a.free) then act := substr(act, 5); end if;
+  if act in ('add_month', 'add_quarter', 'add_half', 'add_year') and exists (select 1 from public.access a where a.email = m and a.free) then act := substr(act, 5); end if;
   if act = 'invite' then perform private.invite(m, false);
   elsif act = 'invite_extra' then perform private.invite(m, true);
   elsif act = 'more' then update public.access a set expires_at = greatest(a.expires_at, now()) + interval '7 days' where a.email = m and a.trial and a.expires_at is not null; get diagnostics n = row_count;
   elsif act in ('stop', 'start') then update public.access a set active = (act = 'start') where a.email = m; get diagnostics n = row_count;
-  elsif act in ('add_quarter', 'add_half', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
-    insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + case act when 'add_year' then interval '1 year' when 'add_half' then interval '6 months' else interval '3 months' end);
+  elsif act in ('add_month', 'add_quarter', 'add_half', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
+    insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + private.plan_time(substr(act, 5)));
   elsif act = 'add_free' then -- one free document, for a person without email
     insert into public.access (email, free, note, expires_at) values (m, true, 'free', null);
-  elsif act in ('quarter', 'half', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
+  elsif act in ('month', 'quarter', 'half', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
     -- what he has now (a free day has everything) and until when, before the new period is written
     update public.access a set keep_plan = o.p, keep_until = o.u
       from (select x.email, case when x.trial or x.plan is null then 'year' when x.keep_until > now() then x.keep_plan else x.plan end as p,
                    case when not x.trial and x.keep_until > now() then x.keep_until else x.expires_at end as u from public.access x where x.email = m) o where a.email = o.email;
     update public.access a set keep_plan = null, keep_until = null where a.email = m
-      and (a.keep_until is null or a.keep_until <= now() or array_position(array['quarter','half','year'], act) >= array_position(array['quarter','half','year'], a.keep_plan));
+      and (a.keep_until is null or a.keep_until <= now() or private.plan_rank(act) >= private.plan_rank(a.keep_plan));
     update public.access a set trial = false, free = false, plan = act, paid_at = now(), wants = null, wants_at = null,
-      expires_at = greatest(coalesce(a.expires_at, now()), now()) + case act when 'year' then interval '1 year' when 'half' then interval '6 months' else interval '3 months' end where a.email = m; get diagnostics n = row_count;
+      expires_at = greatest(coalesce(a.expires_at, now()), now()) + private.plan_time(act) where a.email = m; get diagnostics n = row_count;
   elsif act = 'remove' then perform private.erase(m);
   else raise exception 'unknown action'; end if;
   if n = 0 then raise exception 'not found'; end if;
@@ -438,7 +469,7 @@ create table if not exists private.visits (
 -- the plan the person chose before opening WhatsApp
 alter table private.visits add column if not exists asked text;
 alter table private.visits drop constraint if exists visits_asked_check;
-alter table private.visits add constraint visits_asked_check check (asked in ('year','quarter','half'));
+alter table private.visits add constraint visits_asked_check check (asked in ('year','quarter','month','half'));
 alter table private.visits add column if not exists asked_at timestamptz;
 create index if not exists visits_email on private.visits (email);
 create index if not exists visits_created on private.visits (created_at);
@@ -458,7 +489,7 @@ begin
     insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
   end if;
   update private.visits x set opened_at = coalesce(x.opened_at, now()), tz = coalesce(x.tz, z), phone = coalesce(x.phone, ph) where x.id = v and (x.opened_at is null or x.tz is null);
-  if ask in ('year', 'half', 'quarter') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
+  if ask in ('year', 'quarter', 'month', 'half') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
   if me is not null and exists (select 1 from public.access a where a.email = me and not a.admin) then
     update private.visits x set email = me, entered_at = now() where x.id = v and x.email is null returning x.name into label;
     if label is not null then update private.steps s set name = label where s.email = me and s.name is null; end if;
