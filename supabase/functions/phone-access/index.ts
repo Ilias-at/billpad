@@ -94,7 +94,7 @@ async function answer(req: Request): Promise<Response> {
 
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!token) return say(401, { code: 'signin' });
-  if (act !== 'code' && !(act === 'add' && (plan === 'year' || plan === 'half' || plan === 'quarter'))) return say(400, { code: 'act' });
+  if (act !== 'code' && !(act === 'add' && (plan === 'year' || plan === 'half' || plan === 'quarter' || plan === 'free'))) return say(400, { code: 'act' });
   const email = phone ? phone + PHONE_AT : mail;
 
   // As the caller: the database itself refuses anybody who is not the owner.
@@ -105,11 +105,12 @@ async function answer(req: Request): Promise<Response> {
   const accepted = !!known && known.state !== 'wait' && known.state !== 'code';
 
   if (act === 'add') {
-    if (accepted) return say(409, { code: '23505' });
+    // a person who used the free document and now pays: the account is already there
+    if (accepted && !(known?.state === 'free' && plan !== 'free')) return say(409, { code: '23505' });
     const { error } = await me.rpc('admin_set', { mail: email, act: 'add_' + plan });
     if (error) return say(409, { code: error.code ?? 'db' });
     // this person already has an account with a proved email and a password: it only had to be opened
-    if (known?.state === 'wait') return say(200, { email, code: '' });
+    if (known?.state === 'wait' || known?.state === 'free') return say(200, { email, code: '' });
   } else if (!accepted) return say(404, { code: 'unknown' });
 
   // From here the caller is proved to be the owner.

@@ -151,7 +151,7 @@ body.rtl .phone-icon{left:auto;right:13px}
 .tr-pill{display:inline-flex;align-items:center;gap:9px;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;line-height:1.3;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(37,99,235,.28)}.tr-pill b{font-weight:800;font-size:16px}.tr-pill:hover{background:#1d4ed8}.tr-pill.last{background:#ea580c;box-shadow:0 3px 10px rgba(234,88,12,.3)}
 .tr-prog{display:block;width:64px;height:6px;border-radius:9px;background:rgba(255,255,255,.32);overflow:hidden}.tr-prog i{display:block;height:100%;background:#fff;border-radius:9px}
 .pl-card{position:relative}.pl-card b{padding-inline-end:26px}.pl-r{position:absolute;top:15px;inset-inline-end:13px;width:20px;height:20px;border:2px solid var(--gray-300);border-radius:50%;background:#fff}.pl-card.on .pl-r{border:6px solid var(--blue)}.wa-go{background:#15803d!important;box-shadow:none!important;text-decoration:none;gap:10px}.wa-go:hover{background:#166534!important}
-.by{max-width:1000px;margin-top:5vh;display:grid;gap:8px 44px}.by h1{font-size:clamp(25px,4.4vw,36px)}.by h2{font-size:17px;font-weight:800;color:var(--navy);margin:22px 0 10px}.by-a{min-width:0}.by-b{min-width:0}.by-shot{display:block;position:relative;border:1px solid var(--gray-200);border-radius:16px;overflow:hidden;background:#e8edf2;width:100%;padding:0;cursor:pointer;aspect-ratio:16/10}.by-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.by-shot span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 8px 24px rgba(15,23,42,.35)}.by-shot:hover span{background:var(--blue)}
+.by{max-width:1000px;margin-top:5vh;display:grid;gap:8px 44px}.by h1{font-size:clamp(25px,4.4vw,36px)}.by h2{font-size:17px;font-weight:800;color:var(--navy);margin:22px 0 10px}.by-a{min-width:0}.by .by-free{margin-top:18px}.by-fn{font-size:14px;margin:9px 0 16px!important;text-align:center}.by-b{min-width:0}.by-shot{display:block;position:relative;border:1px solid var(--gray-200);border-radius:16px;overflow:hidden;background:#e8edf2;width:100%;padding:0;cursor:pointer;aspect-ratio:16/10}.by-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.by-shot span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 8px 24px rgba(15,23,42,.35)}.by-shot:hover span{background:var(--blue)}
 .by ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:n}.by li{counter-increment:n;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.5;color:var(--gray-700)}.by li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:14px;display:grid;place-items:center}.by .pl-row{margin-top:4px}.cl-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cl-nav>button{border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700;line-height:1.3;font-family:inherit;cursor:pointer}
 @media(min-width:860px){.by{grid-template-columns:1.12fr 1fr;padding:38px}.by-b h2:first-child{margin-top:0}}@media(max-width:560px){.by{margin-top:14px}.by-shot{aspect-ratio:16/9}}
 .cl-note{font-size:13px!important;margin:14px 0 0!important}.cl-note a{color:var(--blue);font-weight:600}.cl-del{color:#b91c1c!important}
@@ -4123,6 +4123,7 @@ function saveDoc(){
   if(idx>=0)S.docs[idx]=cd;else S.docs.push(cd);
   const ok=save();updateSidebar();if(ok)draftDrop();
   if(renum&&S.page==='editor')renderPage('editor');
+  if(isFree())trialBar();
   const cv=document.getElementById('ed-conv');if(cv)cv.hidden=false;
   if(ok)toast(renum?t('num_new')+' '+cd.number:t('saved'),renum?6000:2500);
   return ok;
@@ -4168,7 +4169,7 @@ function docDirty(){
   return JSON.stringify(sv)!==JSON.stringify(cd);
 }
 function delDoc(id){
-  if(!confirm(t('confirm_delete')))return;
+  if(!confirm(t(isFree()?'fr_del':'confirm_delete')))return;
   S.docs=S.docs.filter(d=>d.id!==id);save();updateSidebar();toast(t('deleted'));renderPage(S.page);
 }
 function dupDoc(id){
@@ -4365,6 +4366,14 @@ Object.assign(T.en,{pf_quarter:'Unlimited quotes and invoices, PDF, WhatsApp',pf
 Object.assign(T.ar,{upd:'نسخة جديدة. اضغط للتحديث',ls:'الدروس',ls_bar:'نسيت شيئاً؟ شاهد الدروس من جديد',cl_who:'البريد الإلكتروني أو رقم الهاتف',cl_p_in:'اكتب بريدك أو رقم هاتفك، ثم كلمة السر أو الرمز.',cl_pass_in:'كلمة السر أو الرمز',cl_bad_who:'تحقق من البريد أو من رقم الهاتف.',cl_ph_link:'رقمك ورمزك مكتوبان. اضغط على دخول.',cl_ph_up:'التسجيل يكون بالبريد. ليس لديك بريد؟ راسلنا في WhatsApp، ونفتح لك الحساب برقمك.',cl_ph_forgot:'لهذا الرقم، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_bad:'الرقم أو الرمز غير صحيح. إذا اخترت رمزك الخاص، اكتبه هنا. إذا نسيته، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_h:'اختر رمزك السري',cl_ph_p:'8 أرقام أو أكثر، تتذكرها بسهولة. لا تعطه لأحد، حتى لنا. هذا الرمز لرقمك',cl_ph_new:'رمزك السري (8 أرقام أو أكثر)',cl_ph_weak:'هذا الرمز سهل على الآخرين. اختر رمزاً آخر من 8 أرقام أو أكثر.',cl_ph_same:'هذا هو الرمز الذي أرسلناه لك. اختر رمزاً آخر تعرفه أنت وحدك.'});
 Object.assign(T.fr,{upd:'Nouvelle version. Mettre à jour',ls:'Leçons',ls_bar:'Un oubli ? Revoir les leçons',cl_who:'E-mail ou numéro de téléphone',cl_p_in:'Entrez votre e-mail ou votre numéro, puis le mot de passe ou le code.',cl_pass_in:'Mot de passe ou code',cl_bad_who:'Vérifiez l’e-mail ou le numéro de téléphone.',cl_ph_link:'Votre numéro et votre code sont déjà écrits. Choisissez Se connecter.',cl_ph_up:'L’inscription se fait par e-mail. Pas d’e-mail ? Écrivez-nous sur WhatsApp, nous ouvrons le compte avec votre numéro.',cl_ph_forgot:'Pour ce numéro, demandez-nous un nouveau code sur WhatsApp.',cl_ph_bad:'Numéro ou code incorrect. Si vous avez choisi votre propre code, écrivez-le ici. Si vous l’avez oublié, demandez-nous un nouveau code sur WhatsApp.',cl_ph_h:'Choisissez votre code secret',cl_ph_p:'8 chiffres ou plus, faciles à retenir pour vous. Ne le donnez à personne, même pas à nous. Ce code est pour le numéro',cl_ph_new:'Votre code secret (8 chiffres ou plus)',cl_ph_weak:'Ce code est trop facile à deviner. Choisissez-en un autre, de 8 chiffres ou plus.',cl_ph_same:'C’est le code que nous vous avons envoyé. Choisissez-en un autre, connu de vous seul.'});
 Object.assign(T.en,{upd:'New version. Select to update',ls:'Lessons',ls_bar:'Forgot something? Watch the lessons again',cl_who:'Email or phone number',cl_p_in:'Enter your email or your number, then the password or the code.',cl_pass_in:'Password or code',cl_bad_who:'Check the email or the phone number.',cl_ph_link:'Your number and your code are already written. Select Sign in.',cl_ph_up:'Sign up with an email. No email? Write to us on WhatsApp, and we open the account with your number.',cl_ph_forgot:'For this number, ask us for a new code on WhatsApp.',cl_ph_bad:'Wrong number or code. If you chose your own code, write it here. If you forgot it, ask us for a new code on WhatsApp.',cl_ph_h:'Choose your secret code',cl_ph_p:'8 digits or more, easy for you to remember. Do not give it to anyone, not even us. This code is for the number',cl_ph_new:'Your secret code (8 digits or more)',cl_ph_weak:'This code is too easy to guess. Choose another one, 8 digits or more.',cl_ph_same:'This is the code we sent you. Choose another one that only you know.'});
+// ── One free document: the person makes one quote or invoice, sends it or downloads it. The second one needs a plan ──
+Object.assign(T.ar,{fr_go:'جرّب مجاناً',fr_no:'وثيقة واحدة مجاناً، بلا بطاقة بنكية.',fr_up:'أول وثيقة مجانية. اكتب بريدك، اختر كلمة سر، ثم اكتب الرمز الذي نرسله إلى بريدك.',fr_pill:'وثيقة مجانية',fr0_h:'أول وثيقة مجانية',fr0_p:'اكتب عرض سعر أو فاتورة، ثم أرسلها في WhatsApp أو نزّلها PDF.',fr1_h:'وثيقتك الأولى جاهزة',fr1_p:'تفتحها وترسلها وتنزّلها متى أردت. لكتابة وثيقة ثانية، اختر المدة. اسم عملك وشعارك وكل ما كتبته يبقى في مكانه.',fr2_h:'استعملت وثيقتك المجانية',fr2_p:'لكتابة وثيقة جديدة، اختر المدة. اسم عملك وشعارك يبقيان في مكانهما.',fr_b:'أريد الاستمرار',fr_del:'هذه وثيقتك المجانية الوحيدة. إذا حذفتها، تحتاج إلى اشتراك لكتابة وثيقة أخرى. هل تحذفها؟',fr_two:'حسابك المجاني فيه وثيقة واحدة. الوثيقة الثانية محفوظة على هذا الجهاز فقط حتى تشترك.'});
+Object.assign(T.fr,{fr_go:'Essayer gratuitement',fr_no:'Un document gratuit, sans carte bancaire.',fr_up:'Le premier document est gratuit. Votre e-mail, un mot de passe, puis le code reçu par e-mail.',fr_pill:'Document gratuit',fr0_h:'Votre premier document est gratuit',fr0_p:'Écrivez un devis ou une facture, puis envoyez-le sur WhatsApp ou téléchargez-le en PDF.',fr1_h:'Votre premier document est prêt',fr1_p:'Vous pouvez l’ouvrir, l’envoyer et le télécharger quand vous voulez. Pour en écrire un deuxième, choisissez la durée. Votre nom, votre logo et tout votre travail restent en place.',fr2_h:'Votre document gratuit est utilisé',fr2_p:'Pour en écrire un nouveau, choisissez la durée. Votre nom et votre logo restent en place.',fr_b:'Je continue',fr_del:'C’est votre seul document gratuit. Si vous le supprimez, il faut un abonnement pour en écrire un autre. Le supprimer ?',fr_two:'Votre compte gratuit contient un seul document. Le deuxième reste sur cet appareil jusqu’à votre abonnement.'});
+Object.assign(T.en,{fr_go:'Try it free',fr_no:'One free document, no bank card.',fr_up:'Your first document is free. Write your email, choose a password, then write the code we send you by email.',fr_pill:'Free document',fr0_h:'Your first document is free',fr0_p:'Write a quote or an invoice, then send it on WhatsApp or download it as PDF.',fr1_h:'Your first document is ready',fr1_p:'Open it, send it and download it whenever you want. To write a second one, choose how long. Your business name, your logo and all your work stay in place.',fr2_h:'You have used your free document',fr2_p:'To write a new one, choose how long. Your business name and your logo stay in place.',fr_b:'Continue',fr_del:'This is your only free document. If you delete it, you need a plan to write another one. Delete it?',fr_two:'Your free account holds one document. The second one stays on this device only until you subscribe.'});
+const isFree=()=>{const o=!TRY&&cloudOn()&&owner();return !!(o&&o.free)};
+// the free document exists, or existed: the server counts it for good, and decides
+const freeUsed=()=>isFree()&&(!!owner().used||S.docs.some(d=>!d.demo));
+const frKey=()=>!freeUsed()?'fr0':S.docs.some(d=>!d.demo)?'fr1':'fr2';
 // ── Phone accounts: a person without email. Inside, the number is stored as <digits>@phone.billpad.invalid (never a real mailbox) ──
 // true only when the SMS service is connected on the server (supabase/functions/phone-access: TWILIO_* secrets). Off: a phone account is opened by the owner, as before.
 const PHONE_CODE=false;
@@ -4421,8 +4430,8 @@ function loginView(step,err){
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
     in:()=>head('cl_h',esc(t(_link?'cl_ph_link':'cl_p_in')))+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass_in')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'by_new')}${link("loginView('forgot')",'cl_forgot','cl-forgot')}</div>`,
     // what a new visitor sees first: what Billpad is, an example to open, the price, how to start
-    buy:()=>`<div class="by-a"><h1>${esc(t('by_h'))}</h1><p>${esc(t('by_p'))}</p><button type="button" class="by-shot" onclick="openTry()"><img src="icons/exemple-${S.lang||'en'}.webp" alt="" width="960" height="600"><span>${esc(t('by_try'))}</span></button></div><div class="by-b"><h2>${esc(t('by_pl'))}</h2><div class="pl-zone">${planCards()}</div><h2>${esc(t('by_st'))}</h2><ol>${[1,2,3,4].map(i=>`<li><span>${esc(t('by_s'+i))}</span></li>`).join('')}</ol></div>`,
-    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':PHONE_CODE?'sm_up_p':'cl_up_p')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a> · <a href="${S.lang||'en'}/terms.html" target="_blank" rel="noopener">${esc(t('sm_terms'))}</a></p>`,
+    buy:()=>`<div class="by-a"><h1>${esc(t('by_h'))}</h1><p>${esc(t('by_p'))}</p><button type="button" class="create-btn cl-go by-free" onclick="loginView('up')">${esc(t('fr_go'))}</button><p class="by-fn">${esc(t('fr_no'))}</p><button type="button" class="by-shot" onclick="openTry()"><img src="icons/exemple-${S.lang||'en'}.webp" alt="" width="960" height="600"><span>${esc(t('by_try'))}</span></button></div><div class="by-b"><h2>${esc(t('by_pl'))}</h2><div class="pl-zone">${planCards()}</div><h2>${esc(t('by_st'))}</h2><ol>${[1,2,3,4].map(i=>`<li><span>${esc(t('by_s'+i))}</span></li>`).join('')}</ol></div>`,
+    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':PHONE_CODE?'sm_up_p':'fr_up')))+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a> · <a href="${S.lang||'en'}/terms.html" target="_blank" rel="noopener">${esc(t('sm_terms'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head(ph?'cl_ph_h':'cl_pw_h',`${esc(t(ph?'cl_ph_p':'cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="text" autocomplete="username" value="${E}" hidden>${passF('new-password',ph?'cl_ph_new':'cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
     code:()=>head('cl_code_h',`${esc(t(ph?_ch==='whatsapp'?'sm_code_w':'sm_code_p':'cl_code_p'))} <b dir="ltr">${E}</b>.${ph?'':'<br>'+esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form>${mailBox(_mail)?`<a class="cl-box" id="cl-box" href="${mailBox(_mail)[1]}" target="_blank" rel="noopener noreferrer">${esc(t('cl_open'))} ${mailBox(_mail)[0]}</a>`:''}<div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${ph&&_ch!=='whatsapp'?link("smsSend('whatsapp')",'sm_wa'):''}${link("codeDrop();loginView(_way||'in')",'cl_other')}</div>`,
@@ -4609,7 +4618,7 @@ async function cloudBoot(){
     loginHome();
   }catch(e){if(_step)loginView(isEnded()?'ended':'net');else cloudState('off');}
 }
-async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',plan:a.plan||'',admin:!!a.admin,keep:a.keep_days||30}:null;if(a&&!a.admin)visited(true);return !!(a&&a.state==='open');}
+async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',plan:a.plan||'',admin:!!a.admin,keep:a.keep_days||30,free:!!a.free,used:!!a.used}:null;if(a&&!a.admin)visited(true);return !!(a&&a.state==='open');}
 // ── Trial: chosen people use everything for some days, then the app closes until they subscribe ──
 function isEnded(){
   const o=owner();if(!cloudOn()||!o||!o.trial)return false;
@@ -4643,6 +4652,7 @@ function trialBar(){
   const nb=document.getElementById('nb-testers');if(nb)nb.textContent=_testers?_testers.filter(x=>x.trial).length+' / 30':'';
   if(!el)return;
   if(TRY){el.innerHTML=`<button type="button" class="tr-pill" onclick="location.hash='#buy'"><span class="lg">${esc(t('ty_bar'))}</span> <b>${esc(t('ty_sub'))}</b></button>`;return;}
+  if(isFree()){el.innerHTML=`<button type="button" class="tr-pill" onclick="upSheet()"><span class="tr-w">${esc(t('fr_pill'))}</span> <b dir="ltr">${freeUsed()?1:0} / 1</b></button>`;return;}
   const pill=(n,all,word,go)=>`<button type="button" class="tr-pill${n<=3?' last':''}" onclick="${go}"><span class="lg">${esc(t('tr_name'))}</span><i class="tr-prog"><i style="width:${Math.round(Math.min(1,n/all)*100)}%"></i></i><span class="tr-w">${esc(word)}</span> <b>${leftTxt(n)}</b></button>`;
   // the owner sees the days of the person in a trial who ends first
   if(adm&&!i){
@@ -4701,7 +4711,7 @@ function planKeep(p){_plan=p;try{localStorage.setItem('billpad_plan',p);}catch(e
 // prices are shown in Morocco only; elsewhere the button asks for the price on WhatsApp. Same rule as the website
 function abroad(){try{const c=localStorage.getItem('billpad_site_p');return c?c!=='MA':!/Casablanca|El_Aaiun/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);}catch(e){return false;}}
 function planCards(){
-  const o=(cloudOn()&&owner())||{},rn=_lk?'lk':o.email&&!_step&&!trialInfo()?'rn':'by',p=PRICE[_plan]?_plan:PRICE[o.wants]?o.wants:PRICE[o.plan]?o.plan:'year',mail=_step==='buy'?'':o.email||(_step==='wait'?_mail:''),ab=abroad(),dh=n=>`<span dir="${S.lang==='ar'?'rtl':'ltr'}">${n} ${esc(t('pl_dh'))}</span>`,
+  const o=(cloudOn()&&owner())||{},rn=_lk?'lk':o.email&&!_step&&!trialInfo()&&!isFree()?'rn':'by',p=PRICE[_plan]?_plan:PRICE[o.wants]?o.wants:PRICE[o.plan]?o.plan:'year',mail=_step==='buy'?'':o.email||(_step==='wait'?_mail:''),ab=abroad(),dh=n=>`<span dir="${S.lang==='ar'?'rtl':'ltr'}">${n} ${esc(t('pl_dh'))}</span>`,
     card=(k,n,x)=>_lk&&RANK[k]<NEED[_lk]?'':`<button type="button" class="pl-card${k===p?' on':''}" aria-pressed="${k===p}" onclick="pickPlan('${k}')"><b>${esc(t(n))}</b>${ab?'':`<div class="pl-p">${dh(PRICE[k])}</div>`}${x&&!ab?`<small class="pl-s">${x}</small>`:''}<small class="pl-f">${esc(t('pf_'+k))}</small><i class="pl-r"></i></button>`,
     msg=t(ab?'by_q':rn+'_m').replace('{p}',t('pl_'+p).toLowerCase()).replace('{n}',PRICE[p]+' '+t('pl_dh'))+(mail?'\n'+t('by_ma').replace('{a}','\u200e'+whoIs(mail)):'');
   return `<div class="pl-row">${card('year','pl_year',`${esc(t('pl_save'))} ${dh(PRICE.quarter*4-PRICE.year)}`)}${card('half','pl_half',`${esc(t('pl_save'))} ${dh(PRICE.quarter*2-PRICE.half)}`)}${card('quarter','pl_quarter')}</div>
@@ -4714,7 +4724,7 @@ let _acc=null;
 // ── What each period includes. 3 months: documents, PDF, WhatsApp. 6 months: also who has not paid, reminders, Excel and Word. 12 months: also expenses and profit.
 // The server gives the plan (my_plan). Free days, the example, the owner and an account without a plan have everything. Nothing is ever deleted when a plan is smaller: it is only closed.
 const RANK={quarter:1,half:2,year:3},NEED={owed:2,xls:2,costs:3};
-function can(f){const o=!TRY&&cloudOn()&&owner();return !o||o.admin||o.trial||(RANK[o.plan]||3)>=NEED[f];}
+function can(f){const o=!TRY&&cloudOn()&&owner();return !o||o.admin||o.trial||(o.free?1:RANK[o.plan]||3)>=NEED[f];}
 let _lk='';
 function lockSheet(f){closeWASheet();_lk=f;_plan=NEED[f]>2?'year':'half';upSheet();}
 function lockedPage(f){return`<div class="card lk-page"><div class="lk-ic">${ic('lock',26)}</div><h2>${esc(t('lk_'+f+'_h'))}</h2><p>${esc(t('lk_'+f+'_p'))}</p><p class="lk-in">${esc(t(NEED[f]>2?'lk_in3':'lk_in2'))}</p><button type="button" class="btn btn-primary btn-lg" onclick="lockSheet('${f}')">${esc(t('lk_see'))}</button></div>`;}
@@ -4728,9 +4738,9 @@ function isOver(){return cloudOn()&&!paid();}
 // the page of prices, the same one everybody sees on the website
 function openPlans(){if(TRY||isOver())return upSheet();location.href=S.lang+'/plans.html';}
 function upSheet(){
-  const f=_lk;closeWASheet();_lk=f;const o=document.createElement('div'),no=TRY&&'ty_no',k=no||(_lk?'lk_'+_lk:trialInfo()?'tr_pl':isOver()?'ov':'rn');o.id='wa-sheet';o.className='wa-ov';
+  const f=_lk;closeWASheet();_lk=f;const o=document.createElement('div'),no=TRY&&'ty_no',k=no||(_lk?'lk_'+_lk:isFree()?frKey():trialInfo()?'tr_pl':isOver()?'ov':'rn');o.id='wa-sheet';o.className='wa-ov';
   o.innerHTML=`<div class="wa-box pl-box" role="dialog" aria-modal="true"><button class="wa-x" onclick="closeWASheet()" aria-label="close">×</button>
-<h3>${esc(t(k==='ov'?'ov_h2':k+'_h'))}</h3><p>${esc(t(k+'_p'))}</p>${_lk&&!no?`<p class="lk-in">${esc(t('lk_in'+NEED[_lk]))}${isOver()?'':' '+esc(t('lk_k'))}</p>`:''}${no?`<button type="button" class="create-btn cl-go" style="margin-top:18px" onclick="location.hash='#buy'">${esc(t('ty_go'))}</button>`:`<div class="pl-zone">${planCards()}</div>`}</div>`;
+<h3>${esc(t(k==='ov'?'ov_h2':k+'_h'))}</h3><p>${esc(t(k+'_p'))}</p>${_lk&&!no?`<p class="lk-in">${esc(t('lk_in'+NEED[_lk]))}${isOver()||isFree()?'':' '+esc(t('lk_k'))}</p>`:''}${no?`<button type="button" class="create-btn cl-go" style="margin-top:18px" onclick="location.hash='#buy'">${esc(t('ty_go'))}</button>`:`<div class="pl-zone">${planCards()}</div>`}</div>`;
   o.addEventListener('click',e=>{if(e.target===o)closeWASheet();});document.body.appendChild(o);
 }
 // ── Accepted people: the owner manages them in admin.html. Here only the days left are shown ──
@@ -4765,6 +4775,7 @@ function endBanner(){
   if(OLD_HOME)return`<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${esc(t('mv_h'))} <bdi dir="ltr">getbillpad.com</bdi></b><span>${esc(t('mv_p'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="moveHome(this)">${esc(t('mv_b'))}</button></div></div>`;
   if(i)return`<div class="bk-banner${i.n<=3?'':' pl-bar'}" id="end-banner"><div class="bk-ic">${ic(i.n<=3?'bell':'check',18)}</div><div class="bk-txt"><b>${esc(t('tr_one').replace('5',i.places))}</b><span>${esc(t(i.n<=3?'tr_last':'tr_free').replace('14',i.days))}</span></div><div class="bk-act"><button class="btn btn-ghost" onclick="saveAll(this)">${esc(t('tr_save'))}</button><button class="btn ${i.n<=3?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div></div>`;
   if(o.trial)return'';
+  if(isFree()){const u=freeUsed(),k=frKey();return`<div class="bk-banner pl-bar" id="end-banner"><div class="bk-ic">${ic('check',18)}</div><div class="bk-txt"><b>${esc(t(k+'_h'))}</b><span>${esc(t(k+'_p'))}</span></div><div class="bk-act"><button class="btn ${u?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t(u?'fr_b':'pl_see'))}</button></div></div>`;}
   const bar=(h,p)=>`<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${h}</b><span>${esc(p)}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="upSheet()">${esc(t('rn_b'))}</button></div></div>`;
   if(isOver())return bar(o.until?`${esc(t('ov_h'))} ${endDate()}`:esc(t('ov_h2')),t('ov_p'));
   return o.until&&o.until-Date.now()<30*864e5?bar(`${esc(t('ov_soon'))} ${endDate()}`,t('ov_soon_p')):'';
@@ -4777,6 +4788,9 @@ function lockPage(){
 ['newDoc','dupDoc','convertDoc','setDocStatus','saveDocBtn','importBackup','loadDemo','openProfileEdit','itemSheet','pasteSheet','delItem','costSheet','cxSheet','cxCopy'].forEach(n=>{
   const f=window[n];window[n]=function(){if(isOver()&&(S._ro||S.page!=='editor')){upSheet();return false;}return f.apply(this,arguments);};
 });
+// the free document: a second one, a copy or an invoice made from the quote opens the price. The example opens on its own page.
+Object.entries({newDoc:freeUsed,dupDoc:isFree,convertDoc:isFree,importBackup:isFree}).forEach(([n,stop])=>{const f=window[n];window[n]=function(){if(stop()){upSheet();return false;}return f.apply(this,arguments);};});
+{const f=window.loadDemo;window.loadDemo=function(){if(isFree())return openTry();return f.apply(this,arguments);};}
 // a feature of a longer plan: say what it is and where it is, never fail in silence
 Object.entries({owed:['remindWA','followWA'],xls:['exportExcel','exportWord','xlsDoc','docxDoc','exportRegister'],costs:['costSheet','cxSheet','cxCopy','cxDel']}).forEach(([k,l])=>l.forEach(n=>{
   const f=window[n];if(typeof f!=='function')throw new Error(n);window[n]=function(){if(!can(k)){lockSheet(k);return false;}return f.apply(this,arguments);};
@@ -4815,16 +4829,16 @@ async function openAccount(u){
   if(_step)loginView('load');
   // on a new device the account must arrive before anything can be created
   if(first){S.profile.lang=S.lang;await doSync({id:u.id,email:u.email});}
-  setOwner(u);
+  setOwner(u);if(first)save(); // the language is kept, also when the page is opened again before the business name is written
   // another account was open in this window: start clean
   if(first&&appOpen()){save();S._gone=true;location.reload();return;}
   if(isEnded()){if(!first)await doSync(owner()).catch(()=>{});loginView('ended');return;}
   hideLogin();if(!appOpen())bootLocal();else{trialBar();freshBanner();}
   if(!first)cloudSync();else{cloudState(isOver()?'over':'ok');applyOver();}
 }
-function setOwner(u){const was=(owner()||{}).plan;localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now(),until:_acc?_acc.until:0,paid:!!(_acc&&_acc.paid),trial:!!(_acc&&_acc.trial),ended:!!(_acc&&_acc.state==='ended'),places:_acc&&_acc.places,wants:_acc?_acc.wants:'',plan:_acc?_acc.plan:'',admin:!!(_acc&&_acc.admin),days:_acc?_acc.days:14,keep:_acc?_acc.keep:30}));localStorage.setItem('billpad_seen','1');
+function setOwner(u){const wo=owner()||{},was=wo.plan===undefined?undefined:wo.plan+(wo.free?'+':'');localStorage.setItem(OWN,JSON.stringify({id:u.id,email:u.email,ok:Date.now(),until:_acc?_acc.until:0,paid:!!(_acc&&_acc.paid),trial:!!(_acc&&_acc.trial),ended:!!(_acc&&_acc.state==='ended'),places:_acc&&_acc.places,wants:_acc?_acc.wants:'',plan:_acc?_acc.plan:'',admin:!!(_acc&&_acc.admin),days:_acc?_acc.days:14,keep:_acc?_acc.keep:30,free:!!(_acc&&_acc.free),used:!!(_acc&&_acc.used)}));localStorage.setItem('billpad_seen','1');
   // the plan changed: show it at once, never while a document is being written
-  if(was!==undefined&&_acc&&was!==_acc.plan&&appOpen()&&S.page&&S.page!=='editor')renderPage(S.page);}
+  if(was!==undefined&&_acc&&was!==_acc.plan+(_acc.free?'+':'')&&appOpen()&&S.page&&S.page!=='editor')renderPage(S.page);}
 async function cloudOut(){
   closeTbMenus();if(S.page==='editor')navigate('dashboard');
   if(!confirm(t('cl_out_q')))return;
@@ -4864,6 +4878,7 @@ function cloudSync(){
   return _run;
 }
 async function rows(q){const out=[];for(let i=0;;i+=500){const{data,error}=await q().range(i,i+499);if(error)throw error;out.push(...data);if(data.length<500)return out;}}
+let _frTold=false;
 async function doSync(o){
   if(!o)return 0;
   const{data:{session},error:e0}=await SB.auth.getSession();
@@ -4931,10 +4946,10 @@ async function doSync(o){
   if(!ro)S.docs.forEach(d=>{if(d.demo)return;const p=packDoc(d,imgs);if(!(b.docs[d.id]&&same(p,b.docs[d.id])))send.push({user_id:o.id,id:d.id,data:p,deleted:false});});
   const pics=[...new Set(send.flatMap(r=>refs(r.data)))].filter(h=>imgs[h]&&!b.imgs.includes(h));
   for(const h of pics){const{error}=await SB.from('images').upsert({user_id:o.id,id:h,data:imgs[h]},{onConflict:'user_id,id',ignoreDuplicates:true});if(error)throw error;b.imgs.push(h);}
-  const put=async list=>{const{error}=await SB.from('documents').upsert(list,{onConflict:'user_id,id'});if(error)return error;list.forEach(r=>{if(r.deleted)delete b.docs[r.id];else b.docs[r.id]=r.data;});writeBase(b);};
+  const put=async list=>{const{error}=await SB.from('documents').upsert(list,{onConflict:'user_id,id'});if(error)return error;list.forEach(r=>{if(r.deleted)delete b.docs[r.id];else b.docs[r.id]=r.data;});if(_acc)_acc.used=true;writeBase(b);};
   for(let i=0;i<send.length;i+=50){
     const part=send.slice(i,i+50);let e=await put(part);if(!e)continue;if(netErr(e))throw e;
-    for(const r of part){e=await put([r]);if(e){if(netErr(e))throw e;bad++;}}
+    for(const r of part){e=await put([r]);if(e){if(netErr(e))throw e;bad++;if(e.code==='BP006'&&!_frTold){_frTold=true;toast(t('fr_two'),9000);}}}
   }
   if(!ro&&S.profile.company&&!hasDemo()){const p=cloudProfile();if(!same(p,b.set)){const{error}=await SB.from('settings').upsert({user_id:o.id,data:p},{onConflict:'user_id'});if(error){if(netErr(error))throw error;bad++;}else b.set=p;}}
   writeBase(b);if(owner())setOwner(o);

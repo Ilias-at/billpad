@@ -38,6 +38,9 @@ alter table public.access add column if not exists wants_at timestamptz;
 -- The owner of Billpad: sees the testers page. Set it by hand, never from the app.
 alter table public.access add column if not exists admin boolean not null default false;
 
+-- A new person who did not pay: one quote or invoice in all, without an end date. Paying sets it back to false.
+alter table public.access add column if not exists free boolean not null default false;
+
 -- 2) Invoices, quotes, orders, receipts. One row per document.
 create table if not exists public.documents (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -84,6 +87,19 @@ create or replace function private.invite_only() returns boolean language sql im
 -- true = anyone who proves an email gets the trial at once. false = nobody enters before the owner opened the account (after the payment).
 create or replace function private.open_signup() returns boolean language sql immutable set search_path = '' as $$ select false $$;
 revoke all on function private.open_signup() from public, anon, authenticated;
+
+-- true = anyone who proves an email enters at once and makes one document. false = nobody enters before the owner opened the account.
+create or replace function private.free_try() returns boolean language sql immutable set search_path = '' as $$ select true $$;
+-- The free document is given once to a person, also after the account was deleted: only a fingerprint of the email is kept, never the email.
+create table if not exists private.free_used (key text primary key, uid uuid not null, at timestamptz not null default now());
+alter table private.free_used enable row level security;
+revoke all on private.free_used from public, anon, authenticated;
+-- one mailbox = one fingerprint: name+1@ is the same mailbox as name@, and Gmail ignores the dots
+create or replace function private.mail_key(mail text) returns text language sql immutable set search_path = '' as $$
+  select encode(sha256(convert_to(case when d in ('gmail.com', 'googlemail.com') then replace(n, '.', '') || '@gmail.com' else n || '@' || d end || '|billpad', 'UTF8')), 'hex')
+  from (select split_part(split_part(lower(trim(mail)), '@', 1), '+', 1) as n, split_part(lower(trim(mail)), '@', 2) as d) x
+$$;
+revoke all on function private.free_try(), private.mail_key(text) from public, anon, authenticated;
 
 -- open, wait (no invitation), ended (trial over), stopped (closed by you)
 create or replace function private.my_state() returns text
@@ -144,6 +160,23 @@ begin
 end $$;
 revoke all on function private.join_trial() from public, anon, authenticated;
 
+-- The first time a proven email opens the app: one free document. Somebody already in the list keeps his own row.
+create or replace function private.join_free() returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.free_try() then return; end if;
+  insert into public.access (email, free, note, expires_at)
+    select lower(u.email), true, 'free', null from auth.users u
+    where u.id = (select auth.uid()) and u.email_confirmed_at is not null and u.email like '%@%' and u.email not like '%@phone.billpad.invalid'
+      and not exists (select 1 from private.free_used f where f.key = private.mail_key(u.email) and f.uid <> u.id)
+  on conflict (email) do nothing;
+end $$;
+create or replace function private.is_free() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.access a where a.free and a.email = lower((select auth.jwt() ->> 'email')))
+$$;
+revoke all on function private.join_free(), private.is_free() from public, anon, authenticated;
+
 -- There is no free plan any more. Kept for pages opened before the change.
 create or replace function private.free_clients() returns int language sql immutable set search_path = '' as $$ select 0 $$;
 grant execute on function private.free_clients() to authenticated;
@@ -163,15 +196,25 @@ revoke all on function private.is_trial() from public, anon, authenticated;
 
 -- Applies the limits after every write, whatever the app sends. Deleting a document always works.
 -- After the paid period: nothing can be created or changed. Trial: 1000 documents and 10 MB, so that one account cannot fill the database for everybody. Paid: no limit.
+-- Free: one document in all. A deleted one still counts, because its row stays.
 create or replace function private.check_documents() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid(); paid boolean; total int; size bigint;
+declare me uuid := auth.uid(); paid boolean; total int; size bigint; owner_of uuid;
 begin
   if me is null then return null; end if;
   perform private.start_trial();
   if not exists (select 1 from new_rows where tg_op = 'INSERT' or not deleted or pg_column_size(data) > 2000) then return null; end if;
   paid := private.is_paid();
   if not paid and exists (select 1 from new_rows where not deleted) then raise exception 'the paid period is over' using errcode = 'BP003'; end if;
+  if paid and private.is_free() then
+    perform pg_advisory_xact_lock(hashtextextended(me::text, 0)); -- two devices at the same moment: one after the other
+    select count(*) into total from public.documents d where d.user_id = me;
+    if total > 1 then raise exception 'one free document' using errcode = 'BP006'; end if;
+    insert into private.free_used (key, uid) values (private.mail_key((select auth.jwt() ->> 'email')), me) on conflict (key) do nothing;
+    select f.uid into owner_of from private.free_used f where f.key = private.mail_key((select auth.jwt() ->> 'email'));
+    if owner_of <> me then raise exception 'one free document' using errcode = 'BP006'; end if;
+    return null;
+  end if;
   if paid and not private.is_trial() then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0)); -- two devices at the same moment: one after the other
   select count(*), coalesce(sum(pg_column_size(d.data)), 0) into total, size from public.documents d where d.user_id = me;
@@ -189,7 +232,7 @@ declare me uuid := auth.uid(); full_plan boolean;
 begin
   if me is null then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(me::text, 0));
-  full_plan := private.is_paid() and not private.is_trial();
+  full_plan := private.is_paid() and not private.is_trial() and not private.is_free();
   if (select count(*) > case when full_plan then 2000 else 100 end or (not full_plan and coalesce(sum(length(i.data)), 0) > 15000000) from public.images i where i.user_id = me) then
     raise exception 'too many images' using errcode = 'BP005'; end if;
   return null;
@@ -252,16 +295,18 @@ grant execute on function public.lesson_seen(text, int) to anon, authenticated;
 
 -- What the app asks when it opens. One row for every signed-in account.
 drop function if exists public.my_plan();
-create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int, plan text)
+create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int, plan text, free boolean, used boolean)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
   perform private.join_trial();
+  perform private.join_free();
   perform private.start_trial();
   update private.steps s set first_at = coalesce(s.first_at, now()), seen_at = now()
     where s.email = lower((select auth.jwt() ->> 'email')) and (s.seen_at is null or s.seen_at < now() - interval '5 minutes');
   return query select private.my_state() = 'stopped', private.is_paid(), a.expires_at, private.free_clients(), private.my_state(),
       coalesce(a.trial, false), greatest(private.trial_places(), (select count(*)::int from public.access x where x.trial)), private.trial_days(), a.wants,
-      coalesce(a.admin and a.active, false), private.keep_days(), case when a.keep_until > now() then a.keep_plan else a.plan end
+      coalesce(a.admin and a.active, false), private.keep_days(), case when a.keep_until > now() then a.keep_plan else a.plan end,
+      coalesce(a.free, false), exists (select 1 from public.documents d where d.user_id = (select auth.uid()))
     from (select lower((select auth.jwt() ->> 'email')) as email) me left join public.access a on a.email = me.email;
 end $$;
 revoke all on function public.my_plan() from public, anon;
@@ -313,11 +358,12 @@ begin
     select coalesce(a.email, lower(u.email)::text),
       case when a.email is null then case when u.email_confirmed_at is null then 'code' else 'wait' end
            when not a.active then 'stopped'
+           when a.free then 'free'
            when a.trial and a.expires_at is null then 'invited'
            when a.trial and a.expires_at <= now() then 'ended'
            when a.trial then 'trial' when a.expires_at <= now() then 'late' else 'paid' end,
       coalesce(a.trial, false), a.expires_at,
-      (select count(*)::int from public.documents d where d.user_id = u.id and not d.deleted),
+      (select count(*)::int from public.documents d where d.user_id = u.id and (not d.deleted or a.free)),
       (select max(d.updated_at) from public.documents d where d.user_id = u.id), a.wants,
       s.name, coalesce(s.old, false), a.created_at, s.opened_at, coalesce(s.lesson, 0), s.lesson_at,
       s.first_at is not null or (a.email is not null and u.id is not null and a.expires_at is not null and (a.trial or coalesce(s.old, false))), s.seen_at, a.plan, a.paid_at
@@ -334,12 +380,16 @@ declare m text := lower(trim(mail)); n int := 1;
 begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
   if exists (select 1 from public.access a where a.email = m and a.admin) then raise exception 'not on the owner' using errcode = '42501'; end if;
+  -- somebody who used the free document pays: his account is already there, so it is opened like a renewal
+  if act in ('add_quarter', 'add_half', 'add_year') and exists (select 1 from public.access a where a.email = m and a.free) then act := substr(act, 5); end if;
   if act = 'invite' then perform private.invite(m, false);
   elsif act = 'invite_extra' then perform private.invite(m, true);
   elsif act = 'more' then update public.access a set expires_at = greatest(a.expires_at, now()) + interval '7 days' where a.email = m and a.trial and a.expires_at is not null; get diagnostics n = row_count;
   elsif act in ('stop', 'start') then update public.access a set active = (act = 'start') where a.email = m; get diagnostics n = row_count;
   elsif act in ('add_quarter', 'add_half', 'add_year') then -- a new person who paid. Already in the list = error 23505, nothing changes
     insert into public.access (email, trial, note, plan, paid_at, expires_at) values (m, false, 'paid', substr(act, 5), now(), now() + case act when 'add_year' then interval '1 year' when 'add_half' then interval '6 months' else interval '3 months' end);
+  elsif act = 'add_free' then -- one free document, for a person without email
+    insert into public.access (email, free, note, expires_at) values (m, true, 'free', null);
   elsif act in ('quarter', 'half', 'year') then -- somebody already in the list paid: the days left are kept, the new period is added after them
     -- what he has now (a free day has everything) and until when, before the new period is written
     update public.access a set keep_plan = o.p, keep_until = o.u
@@ -347,7 +397,7 @@ begin
                    case when not x.trial and x.keep_until > now() then x.keep_until else x.expires_at end as u from public.access x where x.email = m) o where a.email = o.email;
     update public.access a set keep_plan = null, keep_until = null where a.email = m
       and (a.keep_until is null or a.keep_until <= now() or array_position(array['quarter','half','year'], act) >= array_position(array['quarter','half','year'], a.keep_plan));
-    update public.access a set trial = false, plan = act, paid_at = now(), wants = null, wants_at = null,
+    update public.access a set trial = false, free = false, plan = act, paid_at = now(), wants = null, wants_at = null,
       expires_at = greatest(coalesce(a.expires_at, now()), now()) + case act when 'year' then interval '1 year' when 'half' then interval '6 months' else interval '3 months' end where a.email = m; get diagnostics n = row_count;
   elsif act = 'remove' then perform private.erase(m);
   else raise exception 'unknown action'; end if;
@@ -451,6 +501,11 @@ begin
   delete from private.visits x where x.email is null and x.created_at < now() - interval '90 days';
   -- only trials: a person who chose a plan, or who paid once, is never deleted
   for mail in select a.email from public.access a where a.trial and not a.admin and a.wants is null and a.expires_at < now() - make_interval(days => private.keep_days()) loop
+    perform private.erase(mail); gone := gone + 1;
+  end loop;
+  -- a free account nobody opened for a year, and that never asked for a plan
+  for mail in select a.email from public.access a left join private.steps s on s.email = a.email
+      where a.free and not a.admin and a.wants is null and greatest(a.created_at, s.seen_at) < now() - interval '1 year' loop
     perform private.erase(mail); gone := gone + 1;
   end loop;
   return 'deleted accounts: ' || gone;

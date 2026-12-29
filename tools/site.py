@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='12'
+V='13'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -64,6 +64,7 @@ def kit(l):
     k.facts=lambda xs:'<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in xs)+'</dl>'
     k.faq=lambda xs:''.join(f'<details><summary>{e(q)}{PLUS}</summary><p>{e(a)}</p></details>' for q,a in xs)
     k.try_=lambda c='alt':f'<a class="btn {c}" href="../#try.{l}">{g("try_")}</a>'
+    k.free=lambda c='':f'<a class="btn {c}" href="../#up">{g("fr_g")}</a>'
     k.go=lambda c='':f'<a class="btn {c}" href="plans.html">{g("go")}</a>'
     # still picture of a 3D scene: shown until the 3D is ready, and on devices that cannot show it
     k.still=lambda n,lazy=1:f'<img class="still" src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900"{" loading=lazy" if lazy else " fetchpriority=high"}>'
@@ -76,8 +77,8 @@ def home(l):
     ch=lambda n,x='':f'<section class="ch"><div class="tx"><h2>{e(t["t%d"%n][0])}</h2><p class="lead">{e(t["t%d"%n][1])}</p>{x}</div>{k.still(n)}</section>'
     body=f'''<main>
 <div class="trip"><div class="rail" aria-hidden="true"><div class="stage"><canvas></canvas></div></div>
-<section class="ch first"><div class="tx"><h1>{g('h1') if l!='en' else g('h1').replace('. ','.<br>')}</h1><p class="lead">{g('sub')}</p><div class="row">{k.go('wht')}<button class="btn gh" type="button" data-film>{VID}<span>{g('v_b')}</span></button></div></div>{k.still(0,0)}</section>
-{ppl}{ch(2)}{ch(3)}{ch(4)}{ch(5)}{ch(6,f'<div class="row">{k.try_("wht")}{k.go("gh")}</div><small>{g("try_n")}</small>')}
+<section class="ch first"><div class="tx"><h1>{g('h1') if l!='en' else g('h1').replace('. ','.<br>')}</h1><p class="lead">{g('sub')}</p><div class="row">{k.free('wht')}<button class="btn gh" type="button" data-film>{VID}<span>{g('v_b')}</span></button></div><small>{g('fr_n')}</small></div>{k.still(0,0)}</section>
+{ppl}{ch(2)}{ch(3)}{ch(4)}{ch(5)}{ch(6,f'<div class="row">{k.free("wht")}{k.go("gh")}</div><small>{g("fr_n")}</small>')}
 </div>
 <section class="doors"><div class="w">{''.join(f'<a class="door d{i}" href="{h}.html"><span><b>{e(a)}</b><i>{e(b)}</i></span><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></a>' for i,((h,a,b),n) in enumerate(zip(t['dr'],(3,5,'bot'))))}</div></section>
 {k.strip}
@@ -113,13 +114,14 @@ def table(l): # what every subscription has, and what Billpad does not do
 <table><thead><tr><td></td>{''.join(f'<th scope="col">{e(x)}</th>' for x in t['tb_c'])}</tr></thead><tbody>{row(t['tb_t'],[f'<b>{PRICE[k]}</b> <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{row(t['tb_m'],[f'{e(mo(k))} <small>{e(t["cur"])}</small>' for k in ks],' class="xab"')}{''.join(row(x,inc(n)) for x,n in t['tb_l'])}</tbody>
 <tbody class="nt"><tr><th colspan="4" scope="rowgroup">{e(t['tb_x'])}</th></tr>{''.join(row(x,mk(NO,'tb_n')) for x in t['tb_no'])}</tbody></table></div></section>'''
 def plans(l):
-    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower(),n=m(PRICE[p]))));qa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_q'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower())));qs=[t['f'][i] for i in(1,2,3)]
+    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower(),n=m(PRICE[p]))));qa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_q'].format(p=t[{'year':'p_y','half':'p_6','quarter':'p_hf'}[p]].lower())));qs=[t['f'][i] for i in(0,2,3,4)]
     ul=lambda q:'<ul class="in">'+''.join(f'<li>{e(x)}</li>' for x in t[q])+'</ul>'
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="plan"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>
 <div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n xab">{PRICE['year']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab"><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['quarter']*4-PRICE['year'])))}</p>{ul('p_ly')}<a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}" data-q="{qa("year")}">{two(g('p_go'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_6')}</h2><div class="n xab">{PRICE['half']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{e(t['p_6n'].format(n=m(PRICE['quarter']*2-PRICE['half'])))}</p>{ul('p_lh')}<a class="btn alt" data-plan="half" target="_blank" rel="noopener" href="{wa("half")}" data-q="{qa("half")}">{two(g('p_go6'),g('p_aq'))}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n xab">{PRICE['quarter']}<span>{g('cur')}</span></div><p class="oab">{g('p_ab')}</p><p class="xab">{g('p_hn')}</p>{ul('p_lq')}<a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}" data-q="{qa("quarter")}">{two(g('p_go2'),g('p_aq'))}</a></div></div>
-<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p><p class="und">{k.try_('txt-b')}</p></div></section>
+<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p>
+<div class="fre"><div><h2>{g('fr_h')}</h2><p>{g('fr_p')}</p></div><div class="row">{k.free()}{k.try_('txt-b')}</div></div></div></section>
 {table(l)}
 <section class="sec mist"><div class="w pd two"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div></div></section>
 <section style="padding-bottom:var(--sec)"><div class="w faq"><h2>{g('p_q')}</h2><div>{k.faq(qs)}</div></div></section></main>'''
