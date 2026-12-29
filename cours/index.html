@@ -120,6 +120,6 @@ function lang(l){
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang(L);
 if(PH){$('em').textContent='+'+PH[1];$('mail').hidden=false;$('go').href='../'+PH[0]}
 if(mail){$('em').textContent=mail;$('mail').hidden=false;$('go').href='../#i='+encodeURIComponent(mail)}
-if(RV){$('backw').hidden=false;const bk=()=>{if(parent!==window)parent.postMessage('billpad-lessons-close',location.origin);else location.href=/\/admin\.html/.test(document.referrer)?'../admin.html':'../'};$('back').onclick=bk;addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)bk()})}
+if(RV){$('backw').hidden=false;const bk=()=>{if(parent!==window)parent.postMessage('billpad-lessons-close',location.origin);else location.href=/\/admin(\.html)?(\?|$)/.test(document.referrer)?'../admin.html':'../'};$('back').onclick=bk;addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)bk()})}
 const n0=next();open_(n0!==undefined&&(S.ok[S.cur]||!D[S.cur]||MORE.includes(S.cur)||S.cur===OLD)?n0:S.cur in D?S.cur:0,false);st();
 </script></body></html>

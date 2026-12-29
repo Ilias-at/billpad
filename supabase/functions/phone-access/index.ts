@@ -17,8 +17,10 @@ const quiet = { auth: { persistSession: false, autoRefreshToken: false, detectSe
 
 // Same ending as PHONE_AT in index.html and admin.html. ".invalid" can never be a real mailbox.
 const PHONE_AT = '@phone.billpad.invalid';
+// The new address first, then the old one: it is kept until everybody has moved.
+const HOMES = (Deno.env.get('BILLPAD_ORIGIN') ?? 'https://getbillpad.com,https://www.getbillpad.com,https://ilias-at.github.io').split(',').map((x) => x.trim());
 const cors = {
-  'Access-Control-Allow-Origin': Deno.env.get('BILLPAD_ORIGIN') ?? 'https://ilias-at.github.io',
+  'Access-Control-Allow-Origin': HOMES[0],
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Vary': 'Origin',
@@ -79,7 +81,7 @@ async function bySms(req: Request, act: string, phone: string, body: { ch?: unkn
   return code ? say(200, { email, code }) : say(502, { code: 'auth' });
 }
 
-async function handle(req: Request): Promise<Response> {
+async function answer(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return say(405, { code: 'method' });
 
@@ -115,6 +117,13 @@ async function handle(req: Request): Promise<Response> {
   const code = await newEntry(admin, email);
   if (!code) return say(502, { code: 'auth' });
   return say(200, { email, code });
+}
+
+// A browser accepts one address in this header: the one that asked, when it is ours.
+async function handle(req: Request): Promise<Response> {
+  const res = await answer(req), from = req.headers.get('origin') ?? '';
+  if (HOMES.includes(from)) res.headers.set('Access-Control-Allow-Origin', from);
+  return res;
 }
 
 Deno.serve(handle);

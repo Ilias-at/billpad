@@ -1,0 +1,9 @@
+{
+  // Cloudflare serves the files of this repository at https://getbillpad.com. worker.js only cuts films and voices into pieces for iPhone. .assetsignore lists what stays private.
+  "name": "billpad",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "getbillpad.com", "custom_domain": true }, { "pattern": "www.getbillpad.com", "custom_domain": true }],
+  "assets": { "directory": "./", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/site/*.mp4", "/cours/*.mp4", "/guide/*.mp3"] }
+}
