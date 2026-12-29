@@ -33,9 +33,9 @@ const pp=document.querySelector('.pp');let ppNow=null;if(pp){
 // prices: the way to pay depends on the country
 // the country of the price is kept apart from the country of the example document on the first page
 if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}if(!find(cc))cc=BP.def;}
-if($('ct2'))fill($('ct2'),()=>{const c=cur(),ma=cc==='MA';document.documentElement.classList.toggle('ab',!ma);$('p-c').textContent=c[2];$('p-t').textContent=c[3]+'%';$('p-w').textContent=ma?BP.t.ma:BP.t.ot;
+if($('ct2'))fill($('ct2'),()=>{const c=cur(),ma=cc==='MA';$('p-c').textContent=c[2];$('p-t').textContent=c[3]+'%';$('p-w').textContent=ma?BP.t.ma:BP.t.ot;
   // the button opens WhatsApp with the period, the price and the country already written
-  document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=(ma?a.dataset.h:a.dataset.q)+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));a.onclick=()=>ping(a.dataset.plan);});});
+  document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=a.dataset.h+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));a.onclick=()=>ping(a.dataset.plan);});});
 try{if($('own')&&localStorage.getItem('billpad_owner'))$('own').hidden=false;}catch(e){}
 // profit of one job
 const calc=()=>{const[a,w,g]=['m1','m2','m3'].map(i=>num($(i).value)),n=Math.round((a-w-g)*100)/100,r=$('mr');r.classList.toggle('bad',n<0);r.textContent=!a?'':(n<0?BP.t.no:BP.t.ok).replace('{n}','\u2066'+fmt(Math.abs(n),1)+'\u2069').replace('{p}','\u2066'+(a?Math.round(n/a*100):0)+'%\u2069');return{price:a,w,g,cur:cur()[2]};};

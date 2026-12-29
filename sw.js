@@ -1,4 +1,4 @@
-const CACHE = 'billpad-v41-0';
+const CACHE = 'billpad-v42-0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './privacy.html', './admin.html', './vendor/supabase.js', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './guide/guide.js', './site/s.css', './site/s.js', './site/f-ar.woff2', './site/f-la.woff2', './ar/', './fr/', './en/', './ar/plans.html', './fr/plans.html', './en/plans.html', './icons/exemple-ar.webp', './icons/exemple-fr.webp', './icons/exemple-en.webp'];
 // Some servers answer /ar/plans.html with a jump to /ar/plans. A browser refuses a stored jump when a page opens, so only the clean page is stored.
 const clean = async res => res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res;
