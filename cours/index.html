@@ -38,13 +38,13 @@ h2{font-size:19px;margin:2px 4px 8px}.ch{width:100%;display:flex;align-items:cen
 </main>
 <script>
 // MUST = the main lesson. It is optional: the account button is always open.
-// Chapter 1 (OLD) showed how to create a free account by email: nobody does that any more, so it is not shown.
+// Chapter 1 = create the account. Someone who came with a number link already has one: for them it is only an extra lesson.
 const PH=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);
 // Opened from inside the app (#r=ar, #r=fr or #r=en): the person already has an account. Every lesson is open, in order, nothing to finish.
 const RV=/^#r=(ar|fr|en)$/.exec(location.hash);
-const OLD=1,MUST=RV?[...Array(14).keys()].filter(i=>i!==OLD):[0,2,5,6,7,8];
+const MUST=RV?[...Array(14).keys()]:PH?[0,2,5,6,7,8]:[0,1,2,5,6,7,8];
 // Two sets of videos: c = Arabic voice with English subtitles, f = French voice and subtitles.
-const DD={c:[42,73,51,62,101,88,63,57,56,52,48,54,54,25],f:[33,54,46,49,77,71,46,46,42,32,40,43,41,21]};
+const DD={c:[42,82,51,62,101,88,63,57,56,52,48,54,54,25],f:[33,64,46,49,77,71,46,46,42,32,40,43,41,21]};
 let D=DD.c;
 const X={ar:{title:'Billpad: ابدأ من هنا',c:['البداية','إنشاء الحساب والدخول','معلومات شركتك','التعرف على التطبيق','الشعار والختم والتوقيع','أول عرض سعر','تحميل الملف وإرساله','من عرض السعر إلى الفاتورة','متابعة أموالك','الإيصال وأمر الشراء','العملاء والتقارير','Billpad على الهاتف','حماية بياناتك','الخاتمة'],
 h:'شاهد الدرس، أو ابدأ الآن',h2:'أكملت الدرس. يمكنك أن تبدأ',p:n=>`الدرس اختياري، مدته ${n} دقائق. تجده أيضاً داخل Billpad.`,p2:'يمكنك أن تعيد أي جزء متى أردت.',th:'شكراً لك! أنت الآن جاهز',th0:'ابدأ مع Billpad',d14:'أول وثيقة مجانية. اكتبها وأرسلها الآن.',m:'حسابك بهذا البريد:',go:'افتح Billpad',spam:'عندك حساب؟ ادخل ببريدك أو رقمك.',
@@ -64,7 +64,7 @@ Object.assign(X.en,{h:'Lessons',l1h:'Choose a lesson',p:()=>'Select any lesson t
 let L='ar';try{const x=localStorage.getItem('billpad_cours_lang');if(x in X)L=x}catch(e){}
 if(RV)L=RV[1];
 const t=k=>X[L][k],set=l=>l==='fr'?'f':'c';D=DD[set(L)];
-const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=D.map((_,i)=>i).filter(i=>i!==OLD&&!MUST.includes(i)),sum=()=>MUST.reduce((a,i)=>a+D[i],0);let tot=sum();
+const $=i=>document.getElementById(i),v=$('v'),K='billpad_cours',MORE=D.map((_,i)=>i).filter(i=>!MUST.includes(i)),sum=()=>MUST.reduce((a,i)=>a+D[i],0);let tot=sum();
 let S={max:{},ok:{},cur:MUST[0]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 if(RV)S={max:{},ok:Object.fromEntries(MUST.map(i=>[i,1])),cur:0};
 const save=()=>{if(RV)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -80,7 +80,7 @@ function tell(pc){
 const all=()=>MUST.every(i=>S.ok[i]),mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const next=()=>MUST.find(i=>!S.ok[i]);
 let cur=-1,want=0;
-function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`${set(L)}${i}.mp4${L==='fr'?'':'?v=3'}`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
+function open_(i,play){cur=S.cur=i;save();$('err').textContent='';want=S.ok[i]?0:(S.max[i]||0);v.src=`${set(L)}${i}.mp4${i===1?'?v=4':L==='fr'?'':'?v=3'}`;v.load();v.playbackRate=v.defaultPlaybackRate=rate;if(play)v.play().catch(()=>{});draw()}
 function draw(){
   const done=all()&&!RV,n=next();
   for(const[id,L]of[['l1',MUST],['l2',MORE]])$(id).innerHTML=L.map((i,k)=>`<button type="button" class="ch${S.ok[i]&&!RV?' ok':''}${i===cur?' on':''}" data-i="${i}"><i>${S.ok[i]&&!RV?'✓':k+1}</i><span>${t('c')[i]}</span><small dir="ltr">${mm(D[i])}</small></button>`).join('');
@@ -122,5 +122,5 @@ document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>lang(b.dataset.
 if(PH){$('em').textContent='+'+PH[1];$('mail').hidden=false;$('go').href='../'+PH[0]}
 if(mail){$('em').textContent=mail;$('mail').hidden=false;$('go').href='../#i='+encodeURIComponent(mail)}
 if(RV){$('backw').hidden=false;const bk=()=>{if(parent!==window)parent.postMessage('billpad-lessons-close',location.origin);else location.href=/\/admin(\.html)?(\?|$)/.test(document.referrer)?'../admin.html':'../'};$('back').onclick=bk;addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)bk()})}
-const n0=next();open_(n0!==undefined&&(S.ok[S.cur]||!D[S.cur]||MORE.includes(S.cur)||S.cur===OLD)?n0:S.cur in D?S.cur:0,false);st();
+const n0=next();open_(n0!==undefined&&(S.ok[S.cur]||!D[S.cur]||MORE.includes(S.cur))?n0:S.cur in D?S.cur:0,false);st();
 </script></body></html>
