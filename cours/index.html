@@ -86,7 +86,7 @@ function draw(){
   for(const[id,L]of[['l1',MUST],['l2',MORE]])$(id).innerHTML=L.map((i,k)=>`<button type="button" class="ch${S.ok[i]&&!RV?' ok':''}${i===cur?' on':''}" data-i="${i}"><i>${S.ok[i]&&!RV?'✓':k+1}</i><span>${t('c')[i]}</span><small dir="ltr">${mm(D[i])}</small></button>`).join('');
   $('thx').hidden=!!RV;$('thx').classList.toggle('done',done);$('th').textContent=t(done?'th':'th0');
   $('h').textContent=t(done?'h2':'h');
-  $('p').textContent=done?t('p2'):t('p')(Math.round(tot/60));
+  $('p').textContent=done?t('p2'):t('p')(Math.ceil(tot/60));
   $('now').textContent=t('c')[cur];prog();
 }
 function prog(){
