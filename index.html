@@ -862,6 +862,34 @@ img.fp-logo-icon{width:34px;height:34px;border-radius:9px;object-fit:cover;flex-
 .disc-row{display:flex;gap:8px}.disc-row input{flex:1;min-width:0}.disc-row select{flex:1.2;min-width:0}
 .a4-itdisc{font-size:9px;color:#B45309;font-weight:600;margin-top:2px}
 .a4-tot.disc span:last-child{color:#B45309}
+/* choosing the shape */
+.ed-preview{flex-direction:column}.dz-bar{align-self:stretch;flex:none;min-width:0;margin-bottom:14px;padding:10px 12px 8px;background:#fff;border:1px solid var(--gray-200);border-radius:16px}.dz-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:14px}.dz-h b{white-space:nowrap}.dz-dots{display:flex;flex-wrap:wrap;gap:0;min-width:0}.dz-dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}.dz-dot:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(148,163,184,.35)}.dz-dot.on:before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.dz-row{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 6px;margin:0 -4px;scrollbar-width:thin}.dz-t{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer}.dz-t b{font-weight:600}.dz-pic{display:block;position:relative;overflow:hidden;background:#fff;border-radius:7px;box-shadow:0 0 0 1px #d5dce6;pointer-events:none}.dz-pic>span{position:absolute;top:0;left:0;width:794px;height:1123px;overflow:hidden;transform-origin:0 0;display:block;text-align:start}.dz-pic .a4{box-shadow:none;border-radius:0}.dz-t:hover .dz-pic{box-shadow:0 0 0 2px #93b4fb}.dz-t.on .dz-pic{box-shadow:0 0 0 3px #2563eb}.dz-t.on b{color:#2563eb;font-weight:800}.dz-t em{position:absolute;top:5px;inset-inline-start:5px;font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:4px 6px;border-radius:9px;background:#0f172a;color:#fff;white-space:nowrap}
+.dz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:20px 14px;margin-top:18px;justify-items:center}.dz-grid .dz-t{font-size:13.5px}#dz-set .dz-dot{width:38px;height:38px}#dz-set .dz-dot:before{width:26px;height:26px}
+.dz-go{display:none;width:100%;align-items:center;gap:14px;padding:10px 14px;text-align:start;font:inherit;color:inherit;cursor:pointer}.dz-go>span:nth-child(2){flex:1;display:flex;flex-direction:column}.dz-go b{font-size:15px}.dz-go small{font-size:13px;color:var(--gray-500)}.dz-go>svg{transform:rotate(-90deg)}[dir=rtl] .dz-go>svg{transform:rotate(90deg)}@media(max-width:900px){.dz-go{display:flex}.dz-bar{margin-bottom:10px}}
+/* the seven other shapes of the paper: .d-* = structure, --blue --dk --tn --tm = colour of the document, dark, light and medium */
+.a4[class*=" d-"] .a4-tbl{margin-bottom:18px}.a4[class*=" d-"] .a4-tbl th{background:none;color:#64748b;font-size:9.5px;letter-spacing:0;text-transform:none;vertical-align:bottom}.a4[class*=" d-"] .a4-tbl td{background:none;border-bottom:1px solid #e8ecf1;font-size:11.5px;padding:10px;vertical-align:top;overflow-wrap:anywhere}.a4[class*=" d-"] .a4-tbl tr>:first-child{padding-inline-start:0}.a4[class*=" d-"] .a4-tbl tr>:last-child{padding-inline-end:0}
+.a4[class*=" d-"] .a4-tbl .a4-e{text-align:end;white-space:nowrap}.a4[class*=" d-"] .a4-tbl .a4-c{text-align:center;white-space:nowrap}.a4-e{text-align:end}.a4 .a4-l{font-size:10.5px;color:#64748b;margin-top:1px;overflow-wrap:anywhere}.a4[class*=" d-"][dir=rtl] :is(.a4-l,.a4-brand .a4-co-name){text-align:right}.a4 .a4-n{display:block;font-size:14px;color:#0f172a;line-height:1.4}.a4 .a4-lb{font-size:9.5px;font-weight:700;color:var(--blue);margin-bottom:4px}.a4 .a4-m{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:#64748b;padding:2px 0}.a4 .a4-m b{color:#0f172a;font-weight:700}
+.a4 .a4-ttl{font-weight:800;line-height:1.15;color:var(--blue)}.a4[class*=" d-"] .a4-co-name{line-height:1.3}.a4[class*=" d-"] .a4-tot{padding:3px 0}.a4[class*=" d-"] .a4-tot.rest{font-weight:700;color:#0f172a}.a4[class*=" d-"] .a4-notes{padding:0;background:none}.a4[class*=" d-"] .a4-logo-img{flex-shrink:0}.a4[class*=" d-"] .a4-words{margin-bottom:14px}.a4-duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.a4-duo .a4-bank-row span:first-child{min-width:78px}.a4-duo .a4-notes:last-child{margin-bottom:10px}
+/* side: everything about who and when stands in a coloured column */
+.a4.d-side{display:grid;grid-template-columns:232px minmax(0,1fr);padding:0}.d-side .a4-rail{background:var(--dk);color:#fff;padding:44px 26px;display:flex;flex-direction:column}.a4.d-side .a4-rail .a4-brand{flex-direction:column;gap:14px;margin-bottom:10px}.a4.d-side .a4-rail .a4-logo-img{background:#fff;padding:9px;border-radius:12px;max-width:150px;max-height:84px}.a4.d-side .a4-logo-ini{background:#fff;color:var(--dk);width:58px;height:58px;font-size:20px}.a4.d-side .a4-rail :is(.a4-co-name,.a4-n,.a4-m b){color:#fff}.a4.d-side .a4-rail :is(.a4-l,.a4-m,.a4-lb){color:rgba(255,255,255,.86)}.d-side .a4-r{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.28)}.a4.d-side .a4-rail .a4-m{display:block;padding:0 0 12px}.a4.d-side .a4-rail .a4-m b{display:block;font-size:13px}
+.d-side .a4-main{padding:44px 40px 40px;display:flex;flex-direction:column;min-width:0}.d-side .a4-ttl{font-size:34px;color:var(--dk)}.d-side .a4-sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:16px 0 22px;padding:14px 18px;background:var(--tn);border-radius:12px;font-size:12px;color:#475569}.d-side .a4-sum b{font-size:20px;color:var(--dk)}.a4.d-side .a4-tbl th{border-bottom:2px solid var(--dk)}.a4.d-side .a4-tbl td{padding:10px 7px}.a4.d-side .a4-tbl th{padding:8px 7px}
+@media print{.a4.d-side{position:relative;z-index:0}.d-side .a4-rail:before{content:"";position:fixed;top:0;bottom:0;inset-inline-start:0;width:232px;background:var(--dk);z-index:-1}}
+/* band: coloured head over the whole width, with a white card that climbs on it */
+.a4.d-band{padding:0 50px 40px}.a4.d-band .a4-hdr{margin:0 -50px;padding:42px 50px 72px;border:0;background:var(--dk);align-items:center}.a4.d-band .a4-brand{align-items:center;gap:16px}.a4.d-band .a4-hdr :is(.a4-co-name,.a4-ttl){color:#fff}.a4.d-band .a4-hdr .a4-l{color:rgba(255,255,255,.86)}.a4.d-band .a4-hdr .a4-logo-img{background:#fff;padding:8px;border-radius:12px;max-height:76px}.a4.d-band .a4-logo-ini{background:#fff;color:var(--dk);width:62px;height:62px;font-size:22px}.d-band .a4-ttl{font-size:36px}.d-band .a4-card{margin:-44px 0 26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:1.25fr 1fr;gap:30px;box-shadow:0 10px 24px rgba(15,23,42,.08)}.d-band .a4-ms{border-inline-start:1px solid #e2e8f0;padding-inline-start:30px;align-self:center}.a4.d-band .a4-m{font-size:11.5px;padding:3px 0}
+.a4.d-band .a4-tbl th{background:var(--tn);color:var(--dk);padding:10px}.a4.d-band .a4-tbl tr>:first-child{padding-inline-start:14px}.a4.d-band .a4-tbl tr>:last-child{padding-inline-end:14px}.a4.d-band .a4-tots{min-width:300px}.a4.d-band .a4-tot{padding:3px 16px}.a4.d-band .a4-tot.grand{background:var(--dk);color:#fff;border:0;border-radius:12px;padding:12px 16px;margin:6px 0}
+/* line: no colour block, air and thin lines */
+.a4.d-line{padding:64px 60px 44px}.a4.d-line .a4-hdr{align-items:center;border:0;padding:0;margin-bottom:44px}.d-line .a4-ttl{font-size:46px;font-weight:300;color:#0f172a}.a4.d-line .a4-logo-img{max-height:72px;max-width:150px}.a4.d-line .a4-logo-ini{background:none;border:1.5px solid var(--blue);color:var(--blue);border-radius:50%}.a4.d-line .a4-parties{grid-template-columns:1fr 1fr 1fr;gap:26px;border-top:1px solid #0f172a;padding-top:16px;margin-bottom:38px}.a4.d-line .a4-lb{color:#64748b;font-weight:600}.a4.d-line .a4-tbl th{font-weight:600;border-bottom:1px solid #0f172a}.a4.d-line .a4-tbl td{padding-block:13px}.a4.d-line .a4-tots{min-width:290px;margin-top:6px}.a4.d-line .a4-tot.grand{border-top:1px solid #0f172a;color:var(--blue);font-size:24px;font-weight:400;align-items:baseline;gap:30px;padding-top:12px}.a4.d-line .a4-tot.grand span:first-child{font-size:12px;color:#0f172a;font-weight:600}.a4.d-line .a4-words{background:none;border:0;padding:0;margin:4px 0 20px}.a4.d-line .a4-bank{border:0;border-radius:0;padding:0}.a4.d-line .a4-sig-box{border:0;border-bottom:1px solid #0f172a;border-radius:0}
+/* center: on the axis, with letters like a printed card */
+.a4.d-center{padding:38px 60px 30px;font-family:Georgia,'Times New Roman','Geeza Pro','Traditional Arabic',serif}.a4.d-center .a4-hdr{display:block;text-align:center;border:0;padding:0;margin-bottom:16px}.a4.d-center .a4-hdr .a4-logo-img{max-width:180px;max-height:70px;margin:0 auto 8px}.a4.d-center .a4-logo-ini{margin:0 auto 12px;border-radius:50%;width:66px;height:66px;font-size:22px;background:none;border:1px solid var(--blue);color:var(--blue);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--tm)}.a4.d-center .a4-co-name{color:#0f172a;font-size:24px;font-weight:700}.d-center .a4-in{font-size:10.5px;color:#64748b;margin-top:4px}.d-center .a4-orn{display:flex;align-items:center;gap:12px;margin:12px auto 8px;width:300px}.d-center .a4-orn:before,.d-center .a4-orn:after{content:"";flex:1;height:1px;background:var(--blue)}.d-center .a4-orn i{width:8px;height:8px;transform:rotate(45deg);background:var(--blue)}.d-center .a4-ttl{font-size:30px;font-weight:400}.d-center .a4-ms{display:flex;justify-content:center;gap:26px;margin-top:10px}.a4.d-center .a4-m{gap:7px;font-size:11.5px}
+.d-center .a4-to{text-align:center;border:solid var(--tm);border-width:1px 0;padding:10px 0;margin-bottom:16px}.a4.d-center .a4-n{font-size:16px}.a4.d-center .a4-tbl td{padding-block:8px}.a4.d-center .a4-tbl th{border-bottom:1px solid var(--blue);font-weight:700;color:#0f172a}.a4.d-center .a4-tots{min-width:300px}.a4.d-center .a4-tot.grand{border:solid var(--blue);border-width:3px 0;border-style:double none;padding:9px 0;font-size:18px;font-weight:700}.a4.d-center .a4-words{background:none;border:0;text-align:center;padding:0;margin:0 0 14px;font-size:11.5px}.a4.d-center .a4-bank{border-radius:0;border-color:var(--tm)}.a4.d-center .a4-sig-box{border:1px solid var(--tm);border-radius:0}
+/* total: the amount is read first */
+.a4.d-total .a4-hdr{border:0;padding:0;margin-bottom:22px;align-items:center}.a4.d-total .a4-brand{align-items:center}.a4.d-total .a4-co-name{color:#0f172a}.d-total .a4-ttl{font-size:22px}.d-total .a4-hero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center;background:var(--tn);border-radius:20px;padding:26px 28px;margin-bottom:24px}.d-total .a4-big{font-size:46px;font-weight:800;line-height:1.15;color:var(--dk);white-space:nowrap}.a4.d-total .a4-hero .a4-lb{font-size:12px;color:#475569}.d-total .a4-hero .a4-ms{border-inline-start:2px solid var(--tm);padding-inline-start:22px}.a4.d-total .a4-hero .a4-m{padding:3px 0}.a4.d-total .a4-parties{margin-bottom:22px;align-items:center;gap:30px}.a4.d-total .a4-words{margin:0;background:none}.a4.d-total .a4-tbl th{border-bottom:1px solid #cbd5e1}.a4.d-total .a4-tot.grand{color:#0f172a;border-top:1px solid #cbd5e1;font-size:14px}
+/* box: ruled like a paper of an administration */
+.a4.d-box{padding:38px 44px 28px}.a4.d-box .a4-hdr{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:24px;align-items:stretch;border:0;padding:0;margin-bottom:16px}.a4.d-box .a4-co-name{color:#0f172a;font-size:18px}.d-box .a4-ref{border:1px solid #334155}.d-box .a4-ref .a4-ttl{background:var(--dk);color:#fff;font-size:17px;text-align:center;padding:9px}.a4.d-box .a4-ref .a4-m{padding:7px 12px;border-top:1px solid #cbd5e1;font-size:11px}.d-box .a4-to{border:1px solid #334155;display:grid;grid-template-columns:110px minmax(0,1fr);margin-bottom:16px}.a4.d-box .a4-to .a4-lb{margin:0;background:var(--tn);color:#0f172a;font-size:11px;display:flex;align-items:center;justify-content:center;border-inline-end:1px solid #334155}.d-box .a4-to>div:last-child{padding:10px 14px}
+.a4.d-box .a4-tbl{border:1px solid #334155;margin-bottom:0}.a4.d-box .a4-tbl th{background:var(--tn);color:#0f172a;border:1px solid #334155;padding:8px;text-align:center}.a4.d-box .a4-tbl td{border:solid #334155;border-width:0 1px;padding:8px}.a4.d-box .a4-tbl tr>:first-child{padding-inline-start:12px}.a4.d-box .a4-tbl tr>:last-child{padding-inline-end:12px}.d-box .a4-two{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:20px;margin-bottom:18px}.a4.d-box .a4-tots{width:auto;min-width:0;margin:0;gap:0;border:1px solid #334155;border-top:0}.a4.d-box .a4-tot{padding:7px 12px;border-bottom:1px solid #cbd5e1;gap:14px;color:#334155}.a4.d-box .a4-tot:last-child{border-bottom:0}.a4.d-box .a4-tot.grand{background:var(--tn);color:#0f172a;border:0;margin:0;font-size:14px;padding:10px 12px}.a4.d-box .a4-words{background:none;border:0;padding:0;margin:14px 0 0;font-size:11px}.a4.d-box .a4-bank{border-radius:0;border-color:#334155}.a4.d-box .a4-notes{border:0}.a4.d-box .a4-sig-box{border:1px solid #334155;border-radius:0}.a4.d-box .a4-logo-ini{border-radius:0}
+/* count: big letters and numbered works */
+.a4.d-count{padding:46px 50px 40px}.a4.d-count .a4-hdr{align-items:flex-end;border-bottom:7px solid #0f172a;padding-bottom:12px;margin-bottom:22px}.d-count .a4-ttl{font-size:52px;font-weight:900;color:#0f172a;line-height:1.05}.d-count .a4-id{font-size:17px;font-weight:800;color:var(--blue);white-space:nowrap;padding-bottom:5px}.a4.d-count .a4-parties{grid-template-columns:1.3fr 1fr 170px;gap:24px;margin-bottom:26px}.d-count .a4-fr{display:flex;gap:12px}.a4.d-count .a4-logo-img{max-width:84px;max-height:60px}.a4.d-count .a4-tbl td{padding:14px 10px;border-bottom:1px solid #cbd5e1;font-size:14px;color:#0f172a}.a4.d-count .a4-tbl .a4-no{width:58px;font-size:25px;font-weight:800;line-height:1;color:var(--blue);padding-top:15px}.a4.d-count .a4-tbl .a4-l{font-size:11px;margin-top:3px}.a4.d-count .a4-tots{width:auto;margin:0 0 18px}.a4.d-count .a4-tot{justify-content:flex-end;gap:24px;font-size:12px}.a4.d-count .a4-tot span:last-child{min-width:130px;text-align:end}.a4.d-count .a4-tot.grand{justify-content:space-between;background:var(--dk);color:#fff;border:0;padding:15px 20px;font-size:24px;font-weight:800;margin:8px 0;align-items:center}.a4.d-count .a4-tot.grand span:first-child{font-size:15px}.a4.d-count .a4-words{border-radius:0;border-color:#0f172a}.a4.d-count .a4-sig-box{border:2px solid #0f172a;border-radius:0}
 #page-content [inert]{opacity:.62}
 .bk-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;flex-wrap:wrap}
 .bk-ic{width:36px;height:36px;border-radius:10px;background:#F97316;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -1676,7 +1704,7 @@ status_accepted:'Accepted',status_refused:'Refused',status_pending:'Pending',
 sig_title:'Electronic signature',sig_hint:'Draw your signature with the mouse or your finger',sig_clear:'Clear',sig_validate:'Validate signature',sig_saved:'Signature saved',sig_empty:'Draw a signature first',sig_redo:'Redraw',sig_remove:'Remove',sig_remove_q:'Remove your saved signature?',sig_ready:'Ready to insert in your documents',sig_insert:'Insert my signature in this document',sig_create_here:'You have no signature yet, draw it once, it is saved for all your documents.',sig_client_slot:'Show a client signature box',sig_client_draw:'The client can sign right here, on this device (optional).',sig_seller_lbl:'Authorised signature',sig_client_lbl:'Client: read and approved',sig_client_signed:'Client signature captured',signatures:'Signatures',
 terms_title:'Terms & conditions',terms_ph:'e.g. Payment within 30 days. Quote valid for 30 days.',terms_default:'Default terms',terms_hint:'Added to every new document. You can edit them per document.',
 logo_title:'Company logo',logo_upload:'Upload a logo',logo_change:'Change logo',logo_remove:'Remove',logo_hint:'PNG, JPG or SVG. Shown at the top of all your documents.',logo_saved:'Logo saved',logo_bad:'This file is not an image',
-theme_color:'Document colour',language:'Language',
+theme_color:'Document colour',dz_h:'Document design',dz_p:'Touch a design to use it. The next documents start with the same one.',dz_me:'For you',dz_logo:'Colour of your logo',dz_to:'Client',dz_c:'Nour Company',dz_it:'Service',dz_:'Classic',dz_side:'Column',dz_band:'Banner',dz_line:'Minimal',dz_center:'Elegant',dz_total:'Amount first',dz_box:'Formal',dz_count:'Numbered',language:'Language',
 rep_year:'Year',rep_invoiced:'Invoiced (incl. tax)',rep_collected:'Collected',rep_outstanding:'Outstanding',rep_tax:'Tax invoiced',rep_monthly:'Invoiced vs collected per month',rep_top:'Top clients',rep_status:'Invoices by status',rep_quotes:'Quotes',rep_conv:'Conversion rate',rep_export:'Export to Excel',rep_note:'Based on issued invoices dated in the selected year, in your main currency. Quotes and purchase orders are not counted as revenue.',rep_empty:'No issued invoices for this year yet.',
 ht:'Excl. tax',ttc:'Incl. tax',
 cli_search:'Search a client…',cli_owed:'Outstanding',cli_last:'Last document',cli_new_inv:'New invoice',cli_new_quote:'New quote',cli_total:'Invoiced',no_clients:'No clients yet, they appear automatically when you create a document.',
@@ -1697,7 +1725,7 @@ status_accepted:'Accepté',status_refused:'Refusé',status_pending:'En attente',
 sig_title:'Signature électronique',sig_hint:'Dessinez votre signature à la souris ou au doigt',sig_clear:'Effacer',sig_validate:'Valider la signature',sig_saved:'Signature enregistrée',sig_empty:"Dessinez d'abord une signature",sig_redo:'Refaire',sig_remove:'Supprimer',sig_remove_q:'Supprimer votre signature enregistrée ?',sig_ready:'Prête à être insérée dans vos documents',sig_insert:'Insérer ma signature dans ce document',sig_create_here:"Vous n'avez pas encore de signature, dessinez-la une fois, elle sera enregistrée pour tous vos documents.",sig_client_slot:'Afficher une zone de signature client',sig_client_draw:'Le client peut signer ici, sur cet appareil (facultatif).',sig_seller_lbl:'Signature autorisée',sig_client_lbl:'Bon pour accord (client)',sig_client_signed:'Signature du client enregistrée',signatures:'Signatures',
 terms_title:'Conditions',terms_ph:'Ex. : Paiement à 30 jours. Devis valable 30 jours.',terms_default:'Conditions par défaut',terms_hint:'Ajoutées à chaque nouveau document. Modifiables document par document.',
 logo_title:"Logo de l'entreprise",logo_upload:'Importer un logo',logo_change:'Changer le logo',logo_remove:'Supprimer',logo_hint:'PNG, JPG ou SVG. Affiché en haut de tous vos documents.',logo_saved:'Logo enregistré',logo_bad:"Ce fichier n'est pas une image",
-theme_color:'Couleur du document',language:'Langue',
+theme_color:'Couleur du document',dz_h:'Design du document',dz_p:'Touchez un design pour l’utiliser. Les prochains documents commencent avec le même.',dz_me:'Conseillé',dz_logo:'Couleur de votre logo',dz_to:'Client',dz_c:'Société Nour',dz_it:'Prestation',dz_:'Classique',dz_side:'Colonne',dz_band:'Bandeau',dz_line:'Épuré',dz_center:'Élégant',dz_total:'Montant d’abord',dz_box:'Officiel',dz_count:'Numéroté',language:'Langue',
 rep_year:'Année',rep_invoiced:'Facturé TTC',rep_collected:'Encaissé',rep_outstanding:'Reste à encaisser',rep_tax:'TVA facturée',rep_monthly:'Facturé vs encaissé par mois',rep_top:'Meilleurs clients',rep_status:'Factures par statut',rep_quotes:'Devis',rep_conv:'Taux de transformation',rep_export:'Exporter en Excel',rep_note:"Basé sur les factures émises datées de l'année choisie, dans votre devise principale. Les devis et bons de commande ne sont pas comptés dans le chiffre d'affaires.",rep_empty:'Aucune facture émise pour cette année.',
 ht:'HT',ttc:'TTC',
 cli_search:'Rechercher un client…',cli_owed:'Reste dû',cli_last:'Dernier document',cli_new_inv:'Nouvelle facture',cli_new_quote:'Nouveau devis',cli_total:'Facturé',no_clients:'Aucun client pour le moment, ils apparaissent automatiquement quand vous créez un document.',
@@ -1718,7 +1746,7 @@ status_accepted:'مقبول',status_refused:'مرفوض',status_pending:'في ا
 sig_title:'التوقيع الإلكتروني',sig_hint:'ارسم توقيعك بالفأرة أو بإصبعك',sig_clear:'مسح',sig_validate:'اعتماد التوقيع',sig_saved:'تم حفظ التوقيع',sig_empty:'ارسم التوقيع أولاً',sig_redo:'إعادة الرسم',sig_remove:'حذف',sig_remove_q:'حذف توقيعك المحفوظ؟',sig_ready:'جاهز للإدراج في مستنداتك',sig_insert:'إدراج توقيعي في هذا المستند',sig_create_here:'ليس لديك توقيع بعد، ارسمه مرة واحدة وسيُحفظ لكل مستنداتك.',sig_client_slot:'إظهار خانة توقيع العميل',sig_client_draw:'يمكن للعميل التوقيع هنا على هذا الجهاز (اختياري).',sig_seller_lbl:'التوقيع المعتمد',sig_client_lbl:'العميل: قُرئ ووُوفق عليه',sig_client_signed:'تم تسجيل توقيع العميل',signatures:'التوقيعات',
 terms_title:'الشروط',terms_ph:'مثال: الدفع خلال 30 يوماً. العرض صالح لمدة 30 يوماً.',terms_default:'الشروط الافتراضية',terms_hint:'تُضاف إلى كل مستند جديد ويمكن تعديلها لكل مستند.',
 logo_title:'شعار الشركة',logo_upload:'رفع الشعار',logo_change:'تغيير الشعار',logo_remove:'حذف',logo_hint:'PNG أو JPG أو SVG. يظهر أعلى كل مستنداتك.',logo_saved:'تم حفظ الشعار',logo_bad:'هذا الملف ليس صورة',
-theme_color:'لون الوثيقة',language:'اللغة',
+theme_color:'لون الوثيقة',dz_h:'شكل الوثيقة',dz_p:'المس الشكل الذي يعجبك. الوثائق القادمة تبدأ بالشكل نفسه.',dz_me:'لمهنتك',dz_logo:'لون شعارك',dz_to:'العميل',dz_c:'شركة النور',dz_it:'خدمة',dz_:'الكلاسيكي',dz_side:'العمود',dz_band:'الشريط',dz_line:'البسيط',dz_center:'الراقي',dz_total:'المبلغ أولاً',dz_box:'الرسمي',dz_count:'المرقّم',language:'اللغة',
 rep_year:'السنة',rep_invoiced:'المفوتر شامل الضريبة',rep_collected:'المحصّل',rep_outstanding:'المتبقي للتحصيل',rep_tax:'الضريبة المفوترة',rep_monthly:'المفوتر مقابل المحصّل شهرياً',rep_top:'أفضل العملاء',rep_status:'الفواتير حسب الحالة',rep_quotes:'عروض الأسعار',rep_conv:'نسبة التحويل',rep_export:'تصدير إلى Excel',rep_note:'مبني على الفواتير الصادرة المؤرخة في السنة المختارة وبعملتك الرئيسية. عروض الأسعار وأوامر الشراء لا تُحتسب كإيرادات.',rep_empty:'لا توجد فواتير صادرة لهذه السنة بعد.',
 ht:'دون ضريبة',ttc:'شامل الضريبة',
 cli_search:'ابحث عن عميل…',cli_owed:'المستحق',cli_last:'آخر مستند',cli_new_inv:'فاتورة جديدة',cli_new_quote:'عرض سعر جديد',cli_total:'المفوتر',no_clients:'لا يوجد عملاء بعد، يظهرون تلقائياً عند إنشاء مستند.',
@@ -2425,7 +2453,7 @@ function docModel(d){
   const sub=C.gross,tax=C.tax;
   const co=d.sellerName||p.company||'';
   return{d,p,items:items.length?items:[{desc:'',qty:0,unit:'',price:0,tax:0,disc:0,net:0}],sub,tax,disc:C.disc,docDisc:C.docDisc,grand:C.grand,sym:d.symbol||p.symbol||'',rtl:S.lang==='ar',co,
-    blue:(p.color||'#2563eb').replace('#','').toUpperCase(),title:t(d.type).toUpperCase(),
+    blue:docColor(d).replace('#','').toUpperCase(),title:t(d.type).toUpperCase(),
     bank:docBank(d),
     showSig:!!(d.sigSellerImg||d.stampImg||d.stampM||d.clientSlot||d.sigClient),legal:legalLine(),words:wordsOn()?wordsLbl(d)+' '+amountWords(C.grand,d.currency,S.lang):'',clientBox:!!(d.clientSlot||d.sigClient),
     foot:[co,[d.sellerAddress||p.address,p.city].filter(Boolean).join(', '),d.sellerPhone||p.phone,d.sellerEmail||p.email].filter(Boolean).map(x=>S.lang==='ar'&&/^\+?\d/.test(x)?'\u200E'+x+'\u200E':x).join('  ·  ')};
@@ -2624,15 +2652,16 @@ async function pdfFile(d){
     await Promise.all([...a.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
     // where a page may end: never inside a line, a total, a signature
     const top=a.getBoundingClientRect().top,rng=e=>{const b=e.getBoundingClientRect();return[b.top-top,b.bottom-top];};
-    const solid=[...a.querySelectorAll('tr,.a4-hdr,.a4-parties,.a4-tots,.a4-words,.a4-bank,.a4-sigs,.a4-foot,.a4-notes')].map(rng),tall=Math.ceil(a.getBoundingClientRect().height),cuts=[0];
+    const solid=[...a.querySelectorAll('tr,.a4-hdr,.a4-parties,.a4-tots,.a4-words,.a4-bank,.a4-sigs,.a4-foot,.a4-notes,.a4-to,.a4-card,.a4-hero,.a4-two,.a4-brand,.a4-r')].map(rng),tall=Math.ceil(a.getBoundingClientRect().height),cuts=[0];
     while(tall-cuts.at(-1)>PH+1){const from=cuts.at(-1),max=from+PH-(cuts.length>1?90:50);let y=max;for(let i=0;i<60;i++){const hit=solid.find(([x,z])=>x<y-0.5&&z>y+0.5&&z-x<PH/2);if(!hit)break;y=hit[0];}cuts.push(y>from+200?y:max);}
+    const rail=a.querySelector('.a4-rail'),RX=rail?rail.getBoundingClientRect().left-a.getBoundingClientRect().left:0,RW=rail?rail.offsetWidth:0,RC=rail?getComputedStyle(rail).backgroundColor:'';
     const css=`<style xmlns="http://www.w3.org/1999/xhtml">${xe(_a4css).replace(/&quot;/g,'"')}\n.a4{--blue:${getComputedStyle(document.documentElement).getPropertyValue('--doc').trim()||'#2563eb'}}</style>`;
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${tall}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${css}${new XMLSerializer().serializeToString(a).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}</div></foreignObject></svg>`;
     const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
     const c=document.createElement('canvas');c.width=W*K;c.height=PH*K;const x=c.getContext('2d'),pages=[];
     // Safari draws the pictures of the page only from the second time
     if(a.querySelector('img')&&/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){x.drawImage(im,0,0);await new Promise(z=>setTimeout(z,120));}
-    for(let i=0;i<cuts.length;i++){const from=cuts[i],end=i+1<cuts.length?cuts[i+1]:tall,pad=i?40:0;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(0,pad*K,c.width,Math.min(end-from,PH-pad)*K);x.clip();x.drawImage(im,0,(pad-from)*K,W*K,tall*K);x.restore();
+    for(let i=0;i<cuts.length;i++){const from=cuts[i],end=i+1<cuts.length?cuts[i+1]:tall,pad=i?40:0;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(rail){x.fillStyle=RC;x.fillRect(RX*K,0,RW*K,c.height);}x.save();x.beginPath();x.rect(0,pad*K,c.width,Math.min(end-from,PH-pad)*K);x.clip();x.drawImage(im,0,(pad-from)*K,W*K,tall*K);x.restore();
       pages.push(b64bytes(c.toDataURL('image/jpeg',.93)));}
     return pdfOf(pages,W*K,PH*K,d.number||'');
   }finally{box.remove();}
@@ -3622,6 +3651,7 @@ function cleanDocs(list){
     ['disc','paidAmt'].forEach(k=>{if(d[k]!=null&&d[k]!=='')d[k]=cleanNum(d[k]);});
     IMGK.forEach(k=>{if(d[k]&&!RX_IMG.test(d[k]))d[k]='';});if(d.stampM)d.stampM=JSON.stringify(stRead(d.stampM));
     if(d.costs!=null){const x=coText(coLines(d,1));if(x)d.costs=x;else delete d.costs;}
+    if(d.look&&!LOOKS.includes(d.look))d.look='';if(d.color&&!RX_COL.test(d.color))d.color='';
     if(d.symbol!=null)d.symbol=cleanSym(d.symbol);if(d.currency!=null)d.currency=cleanCur(d.currency);
     d.items=(Array.isArray(d.items)?d.items:[]).filter(isObj).map(it=>{cleanText(it,[]);['qty','price','tax','disc'].forEach(k=>{if(it[k]!=null)it[k]=cleanNum(it[k]);});return it;});
     return d;
@@ -3633,7 +3663,7 @@ function cleanProfile(p){
   ['logo','signature','stamp'].forEach(k=>{if(p[k]&&!RX_IMG.test(p[k]))delete p[k];});
   if(p.stampM)p.stampM=JSON.stringify(stRead(p.stampM));if(p.stampUse&&p.stampUse!=='made'&&p.stampUse!=='photo')delete p.stampUse;if(p.stampUse==='photo'&&!p.stamp)delete p.stampUse;
   if(p.symbol!=null)p.symbol=cleanSym(p.symbol);if(p.currency!=null)p.currency=cleanCur(p.currency);
-  if(p.color&&!/^#[0-9a-f]{3,8}$/i.test(p.color))p.color='#2563eb';
+  if(p.color&&!/^#[0-9a-f]{3,8}$/i.test(p.color))p.color='#2563eb';if(p.look&&!LOOKS.includes(p.look))p.look='';if(p.lookColor&&!RX_COL.test(p.lookColor))delete p.lookColor;
   if(p.lang&&!['ar','fr','en'].includes(p.lang))p.lang='en';
   if(p.tax!=null)p.tax=cleanNum(p.tax);
   const h={};if(isObj(p.numHigh))Object.keys(p.numHigh).forEach(k=>{h[k]=cleanNum(p.numHigh[k]);});p.numHigh=h;
@@ -4270,7 +4300,7 @@ function newDoc(type,client){
     clientName:c.name||'',clientPhone:c.phone||'',clientEmail:c.email||'',clientAddress:c.address||'',
     items:[{desc:'',qty:1,unit:'',price:0,tax:defTax()}],
     notes:'',terms:S.profile.terms||'',currency:S.profile.currency||'USD',symbol:S.profile.symbol||'$',
-    sigSellerImg:S.profile.signature||'',stampImg:'',stampM:'',clientIce:c.ice||'',clientSlot:type==='quote'||type==='po',sigClient:'',
+    look:S.profile.look||'',color:S.profile.lookColor||'',sigSellerImg:S.profile.signature||'',stampImg:'',stampM:'',clientIce:c.ice||'',clientSlot:type==='quote'||type==='po',sigClient:'',
     showBank:!!S.profile.bankDefault&&(type==='invoice'||type==='quote')
   };
   if(stAuto()||stMode()==='photo'&&S.profile.stamp&&S.profile.stampAuto==null)stampPut(S.currentDoc);
@@ -4327,6 +4357,7 @@ function renderEditor(){
     <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm">${ic('quote')}</i>${t('items_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body" id="items-wrap">${renderItems()}</div>
   </div>
+  ${lookGo()}
 
   <button type="button" class="ed-more" id="ed-more" aria-expanded="${edMoreOn(d)}" onclick="edMore()">${ic('plus',16)}<span>${t('ed_more')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
   <div id="ed-more-b"${edMoreOn(d)?'':' hidden'}>
@@ -4388,7 +4419,7 @@ function renderEditor(){
     </div>
   </div>
 </div>
-<div class="ed-preview" id="ed-preview-panel"><div class="a4-scaler" id="a4-scaler"><div id="a4-wrap">${renderA4()}</div></div></div>
+<div class="ed-preview" id="ed-preview-panel">${lookBar()}<div class="a4-scaler" id="a4-scaler"><div id="a4-wrap">${renderA4()}</div></div></div>
 </div>`;
 }
 
@@ -4438,8 +4469,87 @@ ${!S._ro&&(stdTax()>0||d.items.some(it=>it.tax>0))?`<label class="tax-sw"><input
 <div class="totals-box"><div id="totals-box-wrap">${totalsHTML(d)}</div></div>`;
 }
 
+// ══ THE EIGHT SHAPES OF THE PAPER ══ same content, another structure. '' is the first shape: it never changes.
+// The shape and the colour stay with each document (d.look, d.color); a new document takes the last ones chosen (profile look, lookColor).
+const LOOKS=['','side','band','line','center','total','box','count'],COLORS=['#2563eb','#dc2626','#16a34a','#9333ea','#ea580c','#0891b2','#0f172a','#b45309'],RX_COL=/^#[0-9a-f]{6}$/i;
+const lookOf=d=>LOOKS.includes(d&&d.look)?d.look:'',docColor=d=>d&&RX_COL.test(d.color||'')?d.color:S.profile.color||'#2563eb',nextColor=()=>S.profile.lookColor||S.profile.color||COLORS[0];
+const LOOK_FOR={box:'build,tile,iron,alu,heavy,whole,ship,solar,org,farm',total:'paint,plumb,elec,mech,clean,phone,move,gyps,hvac',center:'event,photo,cater,sweet,beauty,jewel,decor,craft,sew',count:'web,design,ads,print,archi,advise,sport',line:'law,count,lang,teach,health',side:'estate,trip,rent,cctv,pc,garden',band:'shop,sofa,cafe,wood'};
+const lookMine=()=>Object.keys(LOOK_FOR).find(k=>LOOK_FOR[k].split(',').includes(S.profile.trade))||null;
+const rgb=c=>{c=c.slice(1);if(c.length<6)c=[...c.slice(0,3)].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16));},hexOf=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),mix=(c,w,to)=>hexOf(rgb(c).map(x=>x*w+to*(1-w)));
+const lumOf=c=>{const[r,g,b]=rgb(c).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
+// dark enough for small white letters
+const deep=c=>{let k=c;for(let i=0;i<12&&1.05/(lumOf(k)+.05)<4.9;i++)k=mix(k,.92,0);return k;};
+// ── choosing it: small true pictures of the person's own document, one touch
+function lookDoc(){
+  const d=S.currentDoc||S.docs.filter(x=>!x.deleted).at(-1);if(d&&(d.items||[]).some(i=>i.desc&&+i.price))return d;
+  const l=trLines(),p=S.profile,q=[[12,150],[4,320],[1,900]];
+  return Object.assign({type:'quote',number:'DEV-'+today().slice(0,4)+'-001',date:today(),due:todayPlus(30),sellerName:p.company||'Billpad',sellerPhone:p.phone||'',sellerEmail:p.email||'',sellerAddress:p.address||'',currency:p.currency,symbol:p.symbol||'$',clientSlot:true},d||{},{clientName:d&&d.clientName||t('dz_c'),items:q.map(([n,v],i)=>({desc:l[i]?l[i].name:t('dz_it')+' '+(i+1),unit:l[i]?l[i].unit:'',qty:n,price:v,tax:0}))});
+}
+function lookPic(d,k,z){
+  const was=S.currentDoc,x=Object.assign({},d,{look:k});let h='';S.currentDoc=k?x:Object.assign(x,{items:(x.items||[]).slice(0,8)});
+  try{h=k?renderLook(x,k,8):renderA4();}finally{S.currentDoc=was;}
+  return`<span class="dz-pic keep" aria-hidden="true" style="width:${Math.round(794*z)}px;height:${Math.round(1123*z)}px"><span style="transform:scale(${z})">${h}</span></span>`;
+}
+let _logoCol={};
+// the strongest colour of the logo, when it has one
+function logoColor(){
+  const u=S.profile.logo;if(!u)return'';if(_logoCol.u===u)return _logoCol.c;_logoCol={u,c:''};
+  const i=new Image();i.onload=()=>{try{const v=document.createElement('canvas'),n=48,g=v.getContext('2d');v.width=v.height=n;g.drawImage(i,0,0,n,n);const a=g.getImageData(0,0,n,n).data,b={};
+    for(let k=0;k<a.length;k+=4){const[x,y,z,o]=[a[k],a[k+1],a[k+2],a[k+3]],mx=Math.max(x,y,z),mn=Math.min(x,y,z);if(o<200||mx-mn<60||mx<50)continue;const q=[x>>5,y>>5,z>>5].join();(b[q]=b[q]||[0,0,0,0]).forEach((w,j)=>b[q][j]+=[x,y,z,1][j]);}
+    const w=Object.values(b).sort((p,q)=>q[3]-p[3])[0];if(!w||w[3]<40)return;let c=hexOf(w.slice(0,3).map(x=>x/w[3]));for(let k=0;k<10&&1.05/(lumOf(c)+.05)<3;k++)c=mix(c,.9,0);
+    if(COLORS.some(x=>rgb(x).every((m,j)=>Math.abs(m-rgb(c)[j])<26)))return;_logoCol.c=c;lookRedo();}catch(e){}};
+  i.src=u;return'';
+}
+const lookDots=(on,f)=>{const g=logoColor(),l=[...(g?[g]:[]),...COLORS];if(RX_COL.test(on)&&!l.includes(on))l.unshift(on);return`<div class="dz-dots" role="group" aria-label="${esc(t('theme_color'))}">${l.map(c=>`<button type="button" class="dz-dot${c===on?' on':''}" style="--c:${c}" onclick="${f}('${c}')" aria-pressed="${c===on}" aria-label="${esc(c===g?t('dz_logo'):t('theme_color')+' '+c)}"${c===g?` title="${esc(t('dz_logo'))}"`:''}></button>`).join('')}</div>`;};
+const lookTiles=(d,on,f,z)=>{const me=lookMine();return['',...(me?[me]:[]),...LOOKS.filter(k=>k&&k!==me)].map(k=>`<button type="button" class="dz-t${k===on?' on':''}" data-k="${k}" aria-pressed="${k===on}" onclick="${f}('${k}')">${lookPic(d,k,z)}<b>${esc(t('dz_'+k))}</b>${me&&k===me?`<em>${esc(t('dz_me'))}</em>`:''}</button>`).join('');};
+function lookBar(){const d=S.currentDoc;return!d||S._ro?'':`<div class="dz-bar" id="dz-bar"><div class="dz-h"><b>${esc(t('dz_h'))}</b>${lookDots(docColor(d),'colorSet')}</div><div class="dz-row">${lookTiles(lookDoc(),lookOf(d),'lookSet',.1)}</div></div>`;}
+function lookGo(){const d=S.currentDoc;return!d||S._ro?'':`<button type="button" class="form-card dz-go" id="dz-go" onclick="edTab(true)">${lookPic(lookDoc(),lookOf(d),.06)}<span><b>${esc(t('dz_h'))}</b><small>${esc(t('dz_'+lookOf(d)))}</small></span>${ic('chev',18)}</button>`;}
+function lookRedo(){
+  const b=document.getElementById('dz-bar'),g=document.getElementById('dz-go'),q=document.getElementById('dz-set');
+  if(b){const r=b.querySelector('.dz-row'),x=r.scrollLeft;b.outerHTML=lookBar();document.querySelector('#dz-bar .dz-row').scrollLeft=x;}
+  if(g)g.outerHTML=lookGo();if(q)q.outerHTML=lookSettings();
+}
+let _dzT;const lookSoon=()=>{clearTimeout(_dzT);_dzT=setTimeout(()=>{if(S.page==='editor')lookRedo();},700);};
+function lookSet(k){const d=S.currentDoc;if(!d||!LOOKS.includes(k))return;d.look=k;S.profile.look=k;save();refreshPreview();lookRedo();const e=document.querySelector(`#dz-bar [data-k="${k}"]`);if(e)e.focus({preventScroll:true});}
+function colorSet(c){const d=S.currentDoc;if(!d||!RX_COL.test(c))return;d.color=c;S.profile.lookColor=c;save();refreshPreview();lookRedo();}
+// settings: for the next documents
+function lookDef(k){if(!LOOKS.includes(k))return;S.profile.look=k;save();lookRedo();}
+function lookSettings(){const p=S.profile;return`<div class="scard s-doc" id="dz-set"><h3>${esc(t('dz_h'))}</h3><p class="data-p">${esc(t('dz_p'))}</p>${lookDots(nextColor(),'setColor')}<div class="dz-grid">${lookTiles(Object.assign({},lookDoc(),{color:nextColor()}),LOOKS.includes(p.look)?p.look:'','lookDef',.17)}</div></div>`;}
+function renderLook(d,look,few){
+  const p=S.profile,sym=d.symbol||'$',C=docCalc(d),rtl=S.lang==='ar',co=d.sellerName||p.company||'',c=docColor(d),m=v=>`<bdi>${sym} ${fmt(v)}</bdi>`,L=x=>x?`<span dir="ltr">${esc(x)}</span>`:'';
+  const logo=p.logo?`<img class="a4-logo-img" src="${p.logo}" alt="">`:`<div class="a4-logo-ini">${esc(initials(co))}</div>`,kind=esc(t(d.type)),day=x=>`<bdi>${esc(RX_DAY.test(x||'')?x.split('-').reverse().join('/'):x||'')}</bdi>`;
+  const lines=a=>a.filter(Boolean).map(x=>`<div class="a4-l">${x}</div>`).join('');
+  const me=lines([esc([d.sellerAddress,p.city&&!String(d.sellerAddress||'').includes(p.city)?p.city:''].filter(Boolean).join(', ')),L(d.sellerPhone),L(d.sellerEmail)]);
+  const to=`<b class="a4-n">${esc(d.clientName||'')}</b>${lines([esc(d.clientAddress||''),L(d.clientPhone),L(d.clientEmail),d.clientIce?`${esc(clientIdLbl())} : ${L(d.clientIce)}`:''])}`;
+  const toIn=`<b class="a4-n">${esc(d.clientName||'')}</b><div class="a4-in">${[esc(d.clientAddress||''),L(d.clientPhone),L(d.clientEmail),d.clientIce?`${esc(clientIdLbl())} : ${L(d.clientIce)}`:''].filter(Boolean).join(' · ')}</div>`;
+  const meta=[[t('doc_num'),`<bdi>${esc(d.number||'')}</bdi>`],[t('doc_date'),day(d.date)],...(d.due?[[t('doc_due'),day(d.due)]]:[])],mt=meta.map(([l,v])=>`<div class="a4-m"><span>${esc(l)}</span><b>${v}</b></div>`).join('');
+  const items=(d.items||[]).slice(0,few||undefined),taxed=(d.items||[]).some(i=>+i.tax),off=i=>+i.disc>0?`<div class="a4-itdisc">${t('disc_lbl')} ${+i.disc}%</div>`:'';
+  // the ruled table goes on empty while the page has room
+  const fill=few?90:Math.max(0,384-items.length*34-(bankBlockA4(d)?106:d.terms?74:0)-(d.notes?56:0)-(d.stampM?40:0));
+  const table=look==='count'
+    ?`<table class="a4-tbl"><tbody>${items.map((i,k)=>`<tr><td class="a4-no">${String(k+1).padStart(2,'0')}</td><td><b>${esc(i.desc||'')}</b><div class="a4-l"><bdi>${i.qty||0} ${esc(i.unit||'')}</bdi> × ${m(i.price||0)}${taxed?` · ${t('tax_lbl')} <bdi>${i.tax||0}%</bdi>`:''}</div>${off(i)}</td><td class="a4-e"><b>${m(lineNet(i))}</b></td></tr>`).join('')}</tbody></table>`
+    :`<table class="a4-tbl"><thead><tr><th>${t('item_desc')}</th><th class="a4-c">${t('item_qty')}</th><th class="a4-c">${t('item_unit')}</th><th class="a4-e">${t('item_price')}</th>${taxed?`<th class="a4-c">${t('item_tax')}</th>`:''}<th class="a4-e">${t('item_total')}</th></tr></thead><tbody>${items.map(i=>`<tr><td>${esc(i.desc||'')}${off(i)}</td><td class="a4-c">${i.qty||0}</td><td class="a4-c">${esc(i.unit||'')}</td><td class="a4-e">${m(i.price||0)}</td>${taxed?`<td class="a4-c">${i.tax||0}%</td>`:''}<td class="a4-e"><b>${m(lineNet(i))}</b></td></tr>`).join('')}${look==='box'&&fill?`<tr class="a4-fill">${`<td style="height:${fill}px"></td>`.repeat(taxed?6:5)}</tr>`:''}</tbody></table>`;
+  const part=partRows(d),tot=(l,v,k)=>`<div class="a4-tot${k?' '+k:''}"><span>${l}</span><span>${v}</span></div>`;
+  const tots=`<div class="a4-tots">${tot(t('subtotal'),m(C.gross))}${C.disc>0.005?tot(t('disc_lbl'),`<bdi dir="ltr">- ${sym} ${fmt(C.disc)}</bdi>`,'disc'):''}${tot(t('tax_lbl'),m(C.tax))}${tot(t('grand_lbl'),m(C.grand),'grand')}${part.map(([l,v],i)=>tot(l,m(v),i?'rest':'')).join('')}</div>`;
+  const words=wordsOn()?`<div class="a4-words"><span>${esc(wordsLbl(d))}</span> <b>${esc(amountWords(C.grand,d.currency,S.lang))}</b></div>`:'',bank=bankBlockA4(d);
+  const note=(h,x,k)=>x?`<div class="a4-notes${k||''}"><div class="a4-notes-lbl">${h}</div>${esc(x)}</div>`:'',notes=note(t('notes_title'),d.notes)+note(t('terms_title'),d.terms,' a4-terms');
+  const stp=stampOf(d),big=d.stampM?' st':'',two=d.clientSlot||d.sigClient;
+  const sigs=d.sigSellerImg||stp||two?`<div class="a4-sigs"><div class="a4-sig"><div class="a4-sig-lbl">${t('sig_seller_lbl')}</div><div class="a4-sig-box${big}">${d.sigSellerImg?`<img src="${d.sigSellerImg}" alt="">`:''}${stp?`<img class="a4-stamp" src="${stp}" alt="">`:''}</div><div class="a4-sig-name">${esc(co)}</div></div>${two?`<div class="a4-sig"><div class="a4-sig-lbl">${t('sig_client_lbl')}</div><div class="a4-sig-box${big}">${d.sigClient?`<img src="${d.sigClient}" alt="">`:''}</div><div class="a4-sig-name">${esc(d.clientName||'')}</div></div>`:'<div></div>'}</div>`:'';
+  const legal=legalLine(),foot=look==='side'||look==='box'?'':[esc(co),esc(d.sellerAddress||p.address||''),L(d.sellerPhone||p.phone),L(d.sellerEmail||p.email)].filter(Boolean).join(' · '),end=foot||legal?`<div class="a4-foot">${foot}${legal?`<div class="a4-legal" dir="ltr">${esc(legal)}</div>`:''}</div>`:'';
+  const lb=x=>`<div class="a4-lb">${esc(x)}</div>`,brand=`<div class="a4-brand">${logo}<div><div class="a4-co-name">${esc(co)}</div>${look==='side'||look==='center'?'':me}</div></div>`,ttl=`<div class="a4-ttl">${kind}</div>`,pay=bank&&notes&&look!=='side'?`<div class="a4-duo">${bank}<div>${notes}</div></div>`:bank+notes,rest=words+pay+sigs+end;
+  const body={
+    side:()=>`<aside class="a4-rail">${brand}${me}<div class="a4-r">${lb(t('dz_to'))}${to}</div><div class="a4-r">${mt}</div></aside><div class="a4-main">${ttl}<div class="a4-sum"><span>${t('grand_lbl')}</span><b>${m(C.grand)}</b></div>${table}${tots}${rest}</div>`,
+    band:()=>`<div class="a4-hdr">${brand}<div class="a4-e">${ttl}</div></div><div class="a4-card"><div class="a4-to">${lb(t('dz_to'))}${to}</div><div class="a4-ms">${mt}</div></div>${table}${tots}${rest}`,
+    line:()=>`<div class="a4-hdr">${ttl}${logo}</div><div class="a4-parties"><div>${lb(t('from'))}<b class="a4-n">${esc(co)}</b>${me}</div><div>${lb(t('dz_to'))}${to}</div><div>${mt}</div></div>${table}${tots}${rest}`,
+    center:()=>`<div class="a4-hdr">${logo}<div class="a4-co-name">${esc(co)}</div><div class="a4-in">${[esc(d.sellerAddress||''),L(d.sellerPhone),L(d.sellerEmail)].filter(Boolean).join(' · ')}</div><div class="a4-orn"><i></i></div>${ttl}<div class="a4-ms">${mt}</div></div><div class="a4-to">${lb(t('dz_to'))}${toIn}</div>${table}${tots}${rest}`,
+    total:()=>`<div class="a4-hdr">${brand}<div class="a4-e">${ttl}</div></div><div class="a4-hero"><div><div class="a4-lb">${esc(part.length?part[1][0]:t('grand_lbl'))}</div><div class="a4-big"${(n=>n>13?` style="font-size:${Math.max(20,Math.floor(620/n))}px"`:'')(`${sym} ${fmt(part.length?part[1][1]:C.grand)}`.length)}>${m(part.length?part[1][1]:C.grand)}</div></div><div class="a4-ms">${mt}</div></div><div class="a4-parties"><div class="a4-to">${lb(t('dz_to'))}${to}</div><div>${words}</div></div>${table}${tots}${pay}${sigs}${end}`,
+    box:()=>`<div class="a4-hdr">${brand}<div class="a4-ref">${ttl}${mt}</div></div><div class="a4-to">${lb(t('dz_to'))}<div>${to}</div></div>${table}<div class="a4-two"><div>${words}</div>${tots}</div>${pay}${sigs}${end}`,
+    count:()=>`<div class="a4-hdr">${ttl}<div class="a4-id"><bdi>${esc(d.number||'')}</bdi></div></div><div class="a4-parties"><div class="a4-fr">${logo}<div><b class="a4-n">${esc(co)}</b>${me}</div></div><div>${lb(t('dz_to'))}${to}</div><div>${mt.slice(mt.indexOf('</div>')+6)}</div></div>${table}${tots}${rest}`
+  }[look]();
+  return`<div class="a4 d-${look}" dir="${rtl?'rtl':'ltr'}" style="--blue:${c};--dk:${deep(c)};--tn:${mix(c,.07,255)};--tm:${mix(c,.22,255)}">${body}</div>`;
+}
 function renderA4(){
-  const d=S.currentDoc;if(!d)return'';
+  const d=S.currentDoc;if(!d)return'';const look=lookOf(d);if(look)return renderLook(d,look);
   const p=S.profile;const sym=d.symbol||'$';
   const C=docCalc(d),sub=C.gross,tax=C.tax,grand=C.grand;
   const isRTL=S.lang==='ar';
@@ -4447,7 +4557,7 @@ function renderA4(){
   const logo=p.logo?`<img class="a4-logo-img" src="${p.logo}" alt="">`:`<div class="a4-logo-ini">${esc(initials(co))}</div>`;
   const stp=stampOf(d),big=d.stampM?' st':'',showSig=d.sigSellerImg||stp||d.clientSlot||d.sigClient;const legal=legalLine();
   const foot=[esc(co),esc([d.sellerAddress||p.address,p.city].filter(Boolean).join(', ')),(d.sellerPhone||p.phone)?`<span dir="ltr">${esc(d.sellerPhone||p.phone)}</span>`:'',esc(d.sellerEmail||p.email||'')].filter(Boolean).join(' · ');
-  return`<div class="a4" dir="${isRTL?'rtl':'ltr'}">
+  return`<div class="a4" dir="${isRTL?'rtl':'ltr'}"${RX_COL.test(d.color||'')?` style="--blue:${d.color}"`:''}>
   <div class="a4-hdr">
     <div class="a4-brand">${logo}<div>
       <div class="a4-co-name">${esc(co)}</div>
@@ -4531,9 +4641,7 @@ function setItems(){const p=S.profile;return[
     <div class="fg"><textarea rows="4" placeholder="${esc(t('terms_ph'))}" oninput="updP('terms',this.value)">${esc(p.terms||'')}</textarea></div>
     <div class="set-hint" style="margin-top:0">${t('terms_hint')}</div>
   </div>`+docCardWords()],
-['color','doc','palette','i1',t('theme_color'),'',()=>`<div class="scard s-doc"><h3>${t('theme_color')}</h3>
-    <div class="clr-row">${['#2563eb','#dc2626','#16a34a','#9333ea','#ea580c','#0891b2','#0f172a','#b45309'].map(c=>`<div class="clr${p.color===c?' active':''}" style="background:${c}" onclick="setColor('${c}')"></div>`).join('')}</div>
-  </div>`],
+['color','doc','palette','i1',t('dz_h'),t('dz_'+(LOOKS.includes(p.look)?p.look:'')),()=>lookSettings()],
 ['lang','acc','langs','i5',t('language'),LANG_NAMES[S.lang][S.lang],()=>`<div class="scard s-acc"><h3>${t('language')}</h3><div class="lang-btn-group">${langSeg()}</div></div>`],
 ['plan','acc','crown','i2',t('pl_nav'),'',null],
 ['data','acc','data','i6',t('settings_data'),'',()=>`<div class="scard s-acc"><h3>${t('settings_data')}</h3>
@@ -4684,11 +4792,12 @@ function addIt(){if(S.currentDoc){S.currentDoc.items.push({desc:'',qty:1,unit:''
 function delIt(i){if(S.currentDoc&&S.currentDoc.items.length>1){S.currentDoc.items.splice(i,1);refreshItems();}}
 function setCurr(code){const c=COUNTRIES.find(x=>x.code===code);if(c&&S.currentDoc){S.currentDoc.currency=c.currency;S.currentDoc.symbol=c.symbol;refreshItems();}}
 function updNum(){if(S.currentDoc){S._autoNum=S.currentDoc.number=genNum(S.currentDoc.type);const el=document.getElementById('ed-num');if(el)el.value=S.currentDoc.number;}}
-function refreshPreview(){const w=document.getElementById('a4-wrap');if(w)w.innerHTML=renderA4();updHints();updateTotalsBox();}
+function refreshPreview(){const w=document.getElementById('a4-wrap');if(w)w.innerHTML=renderA4();lookSoon();updHints();updateTotalsBox();}
 function scaleA4(){
   const panel=document.getElementById('ed-preview-panel');
   const scaler=document.getElementById('a4-scaler');
   if(!panel||!scaler)return;
+  const on=panel.querySelector('.dz-t.on'),row=on&&on.parentNode;if(row){const a=on.getBoundingClientRect(),b=row.getBoundingClientRect();if(a.left<b.left||a.right>b.right)row.scrollLeft+=(a.left+a.right-b.left-b.right)/2;}
   const avail=panel.clientWidth-32; // 16px padding each side
   const sc=Math.min(0.98,Math.max(0.35,avail/794));
   scaler.style.transform=`scale(${sc})`;
@@ -4718,7 +4827,7 @@ function stdTax(){const c=COUNTRIES.find(x=>x.code===S.profile.country);return c
 function defTax(){return S.profile.noTax?0:S.profile.tax||0;}
 function taxAll(on){const d=S.currentDoc;if(!d)return;if(on)delete S.profile.noTax;else S.profile.noTax='1';d.items.forEach(it=>{it.tax=on?stdTax():0;});save();refreshItems();toast(t('tax_keep'),3500);}
 function updP(f,v){S.profile[f]=v;save();updateSidebar();}
-function setColor(c){S.profile.color=c;document.documentElement.style.setProperty('--doc',c);save();renderPage('settings');}
+function setColor(c){S.profile.color=S.profile.lookColor=c;document.documentElement.style.setProperty('--doc',c);save();lookRedo();}
 function setLangSave(l){S.profile.lang=l;save();setLang(l);}
 
 // ══ EXPORTS ══
