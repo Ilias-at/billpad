@@ -56,8 +56,8 @@ function step(n,quiet){
 function begin(n){const h=here();if(!h||!lang())return;on=true;ctx=h[0];let k=n===undefined?h[1].findIndex(s=>!s[2]||!s[2]()):n;root.innerHTML='';step(k<0?h[1].length-1:k);}
 function draw(ask){
   const h=here();root.hidden=!h||!lang()||on;if(root.hidden){root.innerHTML='';return;}
-  // inside the workspace it sits in the top bar and covers nothing; on the first screens it floats
-  const slot=$('#screen-login')||$('#screen-setup')?null:document.getElementById('help-slot'),home=slot||document.body;if(root.parentNode!==home)home.appendChild(root);root.classList.toggle('in',!!slot);
+  // inside the workspace it sits in the top bar and covers nothing; on the first screens too
+  const slot=document.getElementById($('#screen-login')?'lg-help':$('#screen-setup')?'su-help':'help-slot'),home=slot||document.body;if(root.parentNode!==home)home.appendChild(root);root.classList.toggle('in',!!slot);
   root.innerHTML=`<button type="button" class="bph-b" data-h="go" aria-label="${tt('ask')}" title="${tt('ask')}">${FACE}</button>${ask?`<div class="bph-o" role="status"><b>${tt('offer')}</b><div><button type="button" class="y" data-h="go${ask>1?ask-1:''}">${tt('yes')}</button><button type="button" data-h="no">${tt('no')}</button></div></div>`:''}`;root.dataset.k=ctxNow();
 }
 const ctxNow=()=>{const h=here();return(h?h[0]:'')+lang();};
