@@ -14,22 +14,21 @@ const cur=()=>(find(cc)||[0,0,'MAD',20]),fmt=(n,s)=>n.toLocaleString('en-US',{mi
 const doc3=()=>({price:2500,tax:cur()[3],cur:cur()[2],item:BP.w.item,co:BP.w.co,who:BP.w.who});
 const pick=f=>e=>{cc=e.target.value;try{localStorage.setItem(e.target.id==='ct2'?'billpad_site_p':'billpad_site_c',cc);}catch(x){}f();};
 const fill=(s,f)=>{s.innerHTML=C.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');s.value=cc;s.onchange=pick(f);f();};
-// first page: real people fill the screen one after the other. v = who is shown (0, 1, 2...), on = how much the scene fills the screen
+// first page: real people at work, one after the other. The section is one screen high and never holds the scroll: they change by themselves, or when a name is pressed
 const pp=document.querySelector('.pp');let ppNow=null;if(pp){
   const root=document.documentElement,L=[...pp.querySelectorAll('.pl')],B=[...pp.querySelectorAll('li')],N=L.length,V=L.map(l=>l.querySelector('video')),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=k=>k*k*(3-2*k);
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,still=calm||navigator.connection&&navigator.connection.saveData;
-  let cur=null,raf=0,last=0,act=-1;root.classList.add('ppj');
-  const aim=()=>{const r=pp.getBoundingClientRect(),h=innerHeight,f=cl(-r.top/(r.height-h))*N,i=Math.min(N-1,Math.floor(f)),k=i<N-1?cl((f-i-.6)/.4):0;return{v:i+k,on:Math.min(cl(1-r.top/(h*.62)),cl((r.bottom-h*.38)/(h*.62))),near:r.top<h*2&&r.bottom>-h};};
-  const paint=()=>{const{v,on}=cur,i=Math.round(v);pp.style.setProperty('--on',sm(on));root.style.setProperty('--on',sm(on));document.body.classList.toggle('fl',on>.97);
-    L.forEach((l,j)=>{const c=sm(cl(v-j+1)),o=sm(cl(v-j));l.style.visibility=c>0&&o<1?'visible':'hidden';l.style.setProperty('--c',j?c:1);l.style.setProperty('--o',o);});
-    if(i!==act){act=i;B.forEach((b,j)=>{b.classList.toggle('a',j===i);b.firstChild.setAttribute('aria-current',j===i);});}
-    ppNow={v,on:sm(on),i};if(W3&&W3.people)W3.people(ppNow);};
-  const run=n=>{raf=0;const g=aim(),dt=Math.min(.1,(n-last)/1000)||.016;last=n;if(!cur||calm)cur=g;else{const k=1-Math.exp(-dt*9);cur={v:cur.v+(g.v-cur.v)*k,on:cur.on+(g.on-cur.on)*k};}
-    if(Math.abs(g.v-cur.v)<.0006&&Math.abs(g.on-cur.on)<.0006)cur=g;else raf=requestAnimationFrame(run);paint();
-    // only the person on screen moves; the next one is made ready
-    if(!still)V.forEach((x,j)=>{const see=g.near&&g.on>0&&Math.abs(cur.v-j)<.98;if(g.near&&Math.abs(cur.v-j)<1.5&&!x.src){x.src='../site/w-'+x.dataset.v+(innerWidth<=innerHeight?'-m':'')+'.mp4';x.onplaying=()=>x.classList.add('go');}if(see&&x.paused)x.play().catch(()=>{});else if(!see&&!x.paused)x.pause();});};
-  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(run);}};addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
-  B.forEach((b,j)=>b.firstChild.onclick=()=>{const r=pp.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(j+.3)/N,behavior:calm?'auto':'smooth'});});}
+  let n=0,turn=0,i=0,on=0,near=false,gone=false,raf=0,last=0,next=0,hold=false;
+  const show=()=>{L.forEach((l,j)=>l.classList.toggle('a',j===i));B.forEach((b,j)=>{b.classList.toggle('a',j===i);b.firstChild.setAttribute('aria-current',j===i);});play();};
+  // only the person on screen moves; the next one is made ready
+  const play=()=>{if(!still)V.forEach((x,j)=>{const see=near&&on>.05&&j===i;if(near&&(j===i||j===(i+1)%N)&&!x.src){x.src='../site/w-'+x.dataset.v+(innerWidth<=innerHeight?'-m':'')+'.mp4';x.onplaying=()=>x.classList.add('go');}if(see&&x.paused)x.play().catch(()=>{});else if(!see&&!x.paused)x.pause();});};
+  const aim=()=>{const r=pp.getBoundingClientRect(),h=innerHeight,was=near,o=on>.05;on=cl((h-r.top)/(h*.62));gone=r.bottom<h*.45;root.style.setProperty('--sy',Math.min(0,r.top)+'px');near=r.top<h*1.6&&r.bottom>-h*.4;pp.style.setProperty('--on',sm(on));root.style.setProperty('--on',sm(on));document.body.classList.toggle('dark-top',r.top<40&&r.bottom>90);if(near!==was||o!==on>.05)play();};
+  const tell=()=>{ppNow={v:turn,on:sm(on),i};if(W3&&W3.people)W3.people(ppNow);};
+  const run=now=>{raf=0;const dt=Math.min(.1,(now-last)/1000)||.016;last=now;turn=calm?n:Math.min(n,turn+dt/1.1);const e=Math.floor(turn)+sm(turn%1);tell();ppNow.v=e;if(W3&&W3.people)W3.people(ppNow);if(turn<n)raf=requestAnimationFrame(run);};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(run);}},go=j=>{const d=(j-i+N)%N;if(!d)return;n=Math.ceil(turn-.001)+1;i=j;next=performance.now()+4200;show();kick();};
+  const sc=()=>{aim();kick();};addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);aim();show();tell();next=performance.now()+4200;
+  if(!calm)setInterval(()=>{if(on<.9||gone||hold||document.hidden){next=Math.max(next,performance.now()+1800);return;}if(performance.now()>next)go((i+1)%N);},300);
+  B.forEach((b,j)=>{b.firstChild.onclick=()=>{go(j);next=performance.now()+9000;};b.firstChild.onfocus=()=>hold=b.firstChild.matches(':focus-visible');b.firstChild.onblur=()=>hold=false;});}
 // prices: the way to pay depends on the country
 // the country of the price is kept apart from the country of the example document on the first page
 if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}if(!find(cc))cc=BP.def;}

@@ -142,3 +142,7 @@ for d,ps,p3,fa,t1,t2,rf,rn in((AR,'ومع 12 شهراً، أقل من {m} في �
     d['f']=[(q,one(a,fa) if fa[0] in a else a) for q,a in d['f']];assert any(fa[1] in a for _,a in d['f'])
     d['terms']=(d['terms'][0],[(h,one(one(x,t1),t2) if '{half}' in x else x) for h,x in d['terms'][1]]);assert '{half}' not in str(d['terms']) and '{month}' in str(d['terms'])
     h,x=d['refund'];d['refund']=(h,[(x[0][0],one(x[0][1],rf)),rn]+x[1:])
+# first page: six coloured icons, in the order of ICO in site.py
+AR.update(kt_h='كل شيء في مكانه',kt=[('عرض السعر','تكتبه مرة واحدة وترسله.'),('الفاتورة','تخرج من عرض السعر بضغطة.'),('من لم يدفع','الاسم والمبلغ وعدد الأيام.'),('المصاريف','العمال والسلع والنقل.'),('الربح','ما بقي لك من كل خدمة.'),('الختم والتوقيع','على كل وثيقة تخرج منك.')])
+FR.update(kt_h='Chaque chose à sa place',kt=[('Devis','Vous l’écrivez une fois et vous l’envoyez.'),('Facture','Elle sort du devis, en un bouton.'),('Qui n’a pas payé','Le nom, le montant et les jours.'),('Dépenses','Ouvriers, marchandises et transport.'),('Bénéfice','Ce qui vous reste de chaque travail.'),('Cachet et signature','Sur chaque document que vous sortez.')])
+EN.update(kt_h='Everything in its place',kt=[('Quote','Write it once and send it.'),('Invoice','Comes out of the quote in one press.'),('Who has not paid','The name, the amount and the days.'),('Expenses','Workers, goods and transport.'),('Profit','What is left from each job.'),('Stamp and signature','On every document you send.')])

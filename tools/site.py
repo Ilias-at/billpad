@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='15'
+V='16'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -68,18 +68,20 @@ def kit(l):
     k.still=lambda n,lazy=1:f'<img class="still" src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900"{" loading=lazy" if lazy else " fetchpriority=high"}>'
     k.strip=f'''<section class="strip"><div class="w"><div><h2>{e(t['ps_h'].format(a=money(l,PRICE['month'])))}</h2><p class="lead">{e(t['ps_p'].format(m=money(l,MONTH)))}</p></div><a class="btn wht" href="plans.html">{g('ps_b')}</a></div></section>'''
     return k
+ICO=dict(q='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',i='<path d="M5 2h14v20l-3.500-2-3.500 2-3.500-2L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',c='<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2"/>',x='<path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3"/><path d="M3 7.500V18a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5"/><path d="M17 14h.01"/>',p='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',s='<path d="M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2.200c-.6-1.700.9-3.200.9-5.300A2.700 2.700 0 0 0 12 5a2.700 2.700 0 0 0-2.700 2.700c0 2.100 1.500 3.600.9 5.300H8a2 2 0 0 0-2 2z"/>')
 def home(l):
     k=kit(l);t,g=k.t,k.g
     # real people at work, full screen; the 3D paper in front of them becomes the quote of each one. Stock footage (Mixkit free licence): never call them users of Billpad
     ppl=f'''<section class="pp"><div class="pm" aria-hidden="true">{''.join(f'<div class="pl"><picture><source media="(max-aspect-ratio:1/1)" srcset="../site/w-{i}-m.webp"><img src="../site/w-{i}.webp" alt="" width="1600" height="900" loading="lazy"></picture><video muted loop playsinline preload="none" data-v="{i}" tabindex="-1"></video></div>' for i in range(len(t['pp'])))}<i class="sh"></i></div><div class="pt"><div><h2>{''.join(f'<span>{e(x)}</span> ' for x in t['t1'].split('|'))}</h2><ul>{''.join(f'<li{" class=a" if not i else ""}><button type="button">{e(x[0])}</button></li>' for i,x in enumerate(t['pp']))}</ul></div></div></section>'''
-    ch=lambda n,x='':f'<section class="ch"><div class="tx"><h2>{e(t["t%d"%n][0])}</h2><p class="lead">{e(t["t%d"%n][1])}</p>{x}</div>{k.still(n)}</section>'
+    ti=lambda i,n:f'<i class="ti i{i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg></i>'
     body=f'''<main>
 <div class="trip"><div class="rail" aria-hidden="true"><div class="stage"><canvas></canvas></div></div>
 <section class="ch first"><div class="tx"><h1>{g('h1') if l!='en' else g('h1').replace('. ','.<br>')}</h1><p class="lead">{g('sub')}</p><div class="row">{k.free('wht')}<button class="btn gh" type="button" data-film>{VID}<span>{g('v_b')}</span></button></div><small>{g('fr_n')}</small></div>{k.still(0,0)}</section>
-{ppl}{ch(2)}{ch(3)}{ch(4)}{ch(5)}{ch(6,f'<div class="row">{k.free("wht")}{k.go("gh")}</div><small>{g("fr_n")}</small>')}
+{ppl}
 </div>
-<section class="doors"><div class="w">{''.join(f'<a class="door d{i}" href="{h}.html"><span><b>{e(a)}</b><i>{e(b)}</i></span><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></a>' for i,((h,a,b),n) in enumerate(zip(t['dr'],(3,5,'bot'))))}</div></section>
-{k.strip}
+<section class="kit"><div class="w"><h2>{g('kt_h')}</h2><ul>{''.join(f'<li>{ti(i,n)}<div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i,(n,(a,b)) in enumerate(zip(ICO,t['kt'])))}</ul></div></section>
+<section class="show"><div class="w">{''.join(f'<div class="shw s{n}"><h2>{e(t["t%d"%n][0])}</h2><p>{e(t["t%d"%n][1])}</p><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></div>' for n in (2,3,4,5))}</div></section>
+<section class="end"><div class="w"><div><h2>{e(t['t6'][0])}</h2><p class="lead">{e(t['t6'][1])}</p><div class="row">{k.free('wht')}<a class="btn gh" href="plans.html">{g('ps_b')}</a></div><small>{e(t['ps_h'].format(a=money(l,PRICE['month'])))}</small></div><img src="../site/{l}-3d-6.webp" alt="" width="900" height="900" loading="lazy"></div></section>
 </main>'''
     return out(l,'index.html',t['title'],t['desc'],body,'home')
 def film(l):
