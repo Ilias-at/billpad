@@ -159,3 +159,9 @@ footer{background:#0b1430;color:#b9c7e4;padding-block:64px 40px;font-size:15.5px
 .top .w{max-width:1240px}@media(max-width:1240px){.top .w{gap:14px}.top nav a,.in{padding-inline:9px}}@media(max-width:760px){.hero h1,[lang=ar] .hero h1{font-size:clamp(25px,7.9vw,36px)}}
 .top .logo{flex:none}@media(max-width:1340px){.lgx{display:none}}
 .tot small{font-size:14.5px}
+/* the small sun: one press for dark, one press for light */
+.top .sun.sun{color:#334155;margin-inline-end:-14px}
+@media(max-width:1420px){.top .w{gap:14px}.top .sun.sun{margin-inline-end:-10px}.top nav a,.in{padding-inline:9px}}
+@media(max-width:1060px){.top .w{gap:8px}.top .sun.sun{margin-inline-end:-6px}}
+@media(max-width:440px){.top .w{gap:3px}.top .sun.sun{width:36px;margin:0}.top .lang summary{padding:0 7px}.top .btn{padding-inline:11px;margin-inline:2px}.top .logo{gap:7px;font-size:18px}}
+@media(max-width:350px){.top .logo span{display:none}}
