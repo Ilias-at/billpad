@@ -9,7 +9,7 @@ en:{up1:'Hello, I am the helper. Write your email here.',up1p:'Hello, I am the h
 const seen=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height&&getComputedStyle(e).visibility!=='hidden'?e:null;},$=s=>{for(const e of document.querySelectorAll(s))if(seen(e))return e;return null;},full=s=>{const e=$(s);return!!e&&!!e.value.trim();};
 // what the person is looking at, and the sentences for it: [sentence, where to point, already done?]
 function here(){
-  if(document.getElementById('lessons')||document.getElementById('wa-sheet'))return null;
+  if(document.getElementById('lessons')||document.getElementById('easy')||document.getElementById('wa-sheet'))return null;
   const l=$('#screen-login'),p=S.page;
   if(l)return{up:['up',[[typeof PHONE_CODE!=='undefined'&&PHONE_CODE?'up1p':'up1','#cl-mail',()=>full('#cl-mail')],['up2','#cl-pass',()=>full('#cl-pass')||!$('#cl-pass')]]],code:['code',[['code1','#cl-code'],['code2','#cl-again']]],in:['in',[['in1','#cl-mail'],['in2','#cl-forgot']]],pass:['pass',[['pass1','#cl-pass']]],wait:['pay',[['pay1','.pl-row'],['pay2','.wa-go'],['pay3','']]],buy:['pay',[['pay1','.pl-row'],['pay2','.wa-go'],['pay3','']]]}[_step]||null;
   if($('#screen-setup'))return['biz',[['biz1','#s-company']]];

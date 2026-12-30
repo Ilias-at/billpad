@@ -939,6 +939,11 @@ body.rtl .doc-tbl .cl-name{text-align:right}.tbl-card:has(.ph-tbl){padding-top:0
 @media(max-width:760px){.dash{display:flex;flex-direction:column;align-items:stretch}.dash-main,.dash-side{display:contents}.dash>*>*{min-width:0}.dash-main>.hero,.dash-main>:not(.hero):has(~.hero){order:-2}.owed-card:has(.owed-row){order:-1}}
 @media(max-width:560px){#notif-dd{position:static}#notif-dd .notif-menu{inset-inline:12px;width:auto;top:calc(100% + 6px)}}
 @media(max-width:360px){.ed-form .fg2{grid-template-columns:1fr}.ed-actions .act-wa{flex:0 0 56px;padding:0}.ed-actions .act-wa .sm{display:none}}
+/* First page: three big buttons, then the last documents. On a phone the figures wait behind one button; with no document yet there is nothing to count. */
+.hm-t{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.hm-t .btn{flex-direction:column;justify-content:center;gap:10px;min-height:118px;border-radius:20px;font-size:17px;font-weight:800;white-space:normal;line-height:1.35;padding:14px 10px}.hm-t .hm-i{background:#fff;border:2px solid var(--blue-mid);color:var(--blue-dark)}.hm-m{display:none}
+.dash.none .kpi2,.dash.none .dash-2,.dash.none .tbl-card,.dash.none .dash-side,.dash.none .cx-dash{display:none}
+@media(max-width:720px){.hero-art{display:none}.hm-t{grid-template-columns:1fr 1fr}.hm-t .btn-primary{grid-column:1/-1;min-height:132px;font-size:22px}.dash:not(.none) .hm-m{display:flex;width:100%;min-height:52px;justify-content:center;font-size:16px}.dash:not(.more) .kpi2,.dash:not(.more) .chart-card,.dash:not(.more) .tbl-card,.dash:not(.more) .sig-card,.dash:not(.more) .data-card,.dash:not(.more) .cx-dash{display:none}}
+.ez-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-bottom:14px;border:0;border-radius:16px;background:#2563eb;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.ez-go svg{width:24px;height:24px}@media(max-width:900px){.ez-go{display:none}}.ed-tabs .ez-tab{flex:1.5;display:flex;align-items:center;justify-content:center;gap:6px;background:#2563eb;color:#fff;padding:10px 6px;white-space:nowrap}.ez-tab svg{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -3646,7 +3651,7 @@ function finishSetup(){
   document.body.classList.remove('setup-new');
   launchApp();
   // nothing here yet: the first quote opens at once
-  if(cloudOn()&&!S.docs.length&&!isOver()&&S.page!=='editor'){newDoc('quote');toast(t('first_quote'),4000);}
+  if(cloudOn()&&!S.docs.length&&!isOver()&&S.page!=='editor'){newDoc('quote');if(!document.getElementById('easy'))toast(t('first_quote'),4000);}
 }
 
 function launchApp(){
@@ -3727,15 +3732,14 @@ function renderDashboard(){
   const sorted=[...S.docs].sort(byRecent);
   const other=S.docs.filter(d=>d.type==='invoice'&&!sameCur(d)).length;
   const name=(p.company||'').trim();
-  return `<div class="dash">
+  return `<div class="dash${S.docs.length?S.homeMore?' more':'':' none'}">
 <div class="dash-main">
  ${cloudOn()?`<button type="button" class="ls-bar" onclick="openLessons()">${ic('play',20)}<span>${esc(t('ls_bar'))}</span></button>`:''}${endBanner()}${backupBanner()}
  <section class="hero">
   <div class="hero-txt">
    <div class="hero-hello">${t('hello')}${name?(S.lang==='ar'?'، ':', ')+esc(name):''}</div>
-   <h1>${t('hero_sub')}</h1>
-   <p>${t('hero_p')}</p>
-   <div class="hero-cta"><button class="btn btn-primary btn-lg" onclick="newDoc('quote')">${ic('plus',16)}<span>${t('cta_quote')}</span></button><button class="btn btn-ghost btn-lg" onclick="openDocs('all')">${ic('quote',16)}<span>${t('cta_docs')}</span></button></div>
+   <h1>${t('hm_q')}</h1>
+   <div class="hero-cta hm-t"><button class="btn btn-primary" onclick="newDoc('quote')">${ic('quote',34)}<span>${t('hm_quote')}</span></button><button class="btn hm-i" onclick="newDoc('invoice')">${ic('invoice',34)}<span>${t('hm_inv')}</span></button><button class="btn btn-ghost" onclick="openDocs('all')">${ic('copy',34)}<span>${t('cta_docs')}</span></button></div>
   </div>
   <div class="hero-art" aria-hidden="true">${heroArt()}</div>
  </section>
@@ -3757,6 +3761,7 @@ function renderDashboard(){
    ${sorted.length?sorted.slice(0,4).map(latestRow).join(''):`<div class="empty-mini">${t('no_docs')}</div>`}
   </div>
  </div>
+ <button type="button" class="btn btn-ghost hm-m" onclick="S.homeMore=!S.homeMore;renderPage('dashboard')">${ic('chart',18)}<span>${t(S.homeMore?'hm_less':'hm_more')}</span></button>
  <div class="card tbl-card"><div class="card-hd"><div class="card-title">${t('recent_docs')}</div><button class="link-btn" onclick="openDocs('all')">${t('see_all')}</button></div>
   ${sorted.length?docTable(sorted.slice(0,8)):`<div class="empty-mini">${t('no_docs')}</div>`}
  </div>
@@ -3846,9 +3851,11 @@ function renderEditor(){
   const sub=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0),0);
   const tax=d.items.reduce((s,it)=>s+(it.qty||0)*(it.price||0)*(it.tax||0)/100,0);
   const grand=sub+tax,cm=cardOpen('cm',!!(d.clientEmail||d.clientAddress||d.clientIce));
+  const ez=window.easyCan&&easyCan()&&!S._ro&&(d.type==='quote'||d.type==='invoice');
   return`<div class="editor-wrap${S._prev?' prev':''}">
-<div class="ed-tabs" role="tablist"><button type="button" role="tab" class="${S._prev?'':'on'}" onclick="edTab(false)">${t('ed_fill')}</button><button type="button" role="tab" class="${S._prev?'on':''}" onclick="edTab(true)">${t('ed_prev')}</button></div>
+<div class="ed-tabs" role="tablist"><button type="button" role="tab" class="${S._prev?'':'on'}" onclick="edTab(false)">${t('ed_fill')}</button><button type="button" role="tab" class="${S._prev?'on':''}" onclick="edTab(true)">${t('ed_prev')}</button>${ez?`<button type="button" class="ez-tab" onclick="easyOpen()">${window.easyIc}<span>${window.easyName()}</span></button>`:''}</div>
 <div class="ed-form">
+  ${ez?`<button type="button" class="ez-go" onclick="easyOpen()">${window.easyIc}<span>${window.easyName()}</span></button>`:''}
   <div class="ed-top">
     <button class="btn btn-ghost btn-sm" onclick="openDocs(S.currentDoc.type)">${ic('back',14).replace('<svg ','<svg class="flip-rtl" ')}<span>${t(TYPE_NAV[d.type])}</span></button>
     <select id="ed-type" onchange="setType(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900);flex:1">
@@ -4239,7 +4246,7 @@ function scaleA4(){
   scaler.style.marginInlineStart=`${Math.max(0,(panel.clientWidth-28-794*sc)/2)}px`;scaler.style.marginInlineEnd=`${(sc-1)*794}px`;
 }
 window.addEventListener('resize',scaleA4);
-function edTab(v){S._prev=v;const w=document.querySelector('.editor-wrap');if(!w)return;w.classList.toggle('prev',v);w.querySelectorAll('.ed-tabs button').forEach((b,i)=>b.classList.toggle('on',v===!!i));if(v){refreshPreview();scaleA4();}}
+function edTab(v){S._prev=v;const w=document.querySelector('.editor-wrap');if(!w)return;w.classList.toggle('prev',v);w.querySelectorAll('.ed-tabs [role=tab]').forEach((b,i)=>b.classList.toggle('on',v===!!i));if(v){refreshPreview();scaleA4();}}
 function refreshItems(){const w=document.getElementById('items-wrap');if(w)w.innerHTML=renderItems();refreshPreview();}
 function toggleCard(hdr){const b=hdr.nextElementSibling,k=hdr.dataset.k;if(!b)return;const open=b.style.display==='none';b.style.display=open?'':'none';if(k){cardOpen(k);S._cards[k]=open;hdr.querySelector('.hd-sum').innerHTML=cardSum(k);}}
 function moreClient(){cardOpen('cm');S._cards.cm=true;document.getElementById('cl-more').hidden=false;document.getElementById('cl-more-b').remove();}
@@ -4339,11 +4346,11 @@ Object.assign(T.ar,{cl_p:'اكتب بريدك الإلكتروني وكلمة ا
 Object.assign(T.en,{tr_name:'Free trial',tr_left:'Left:',tr_len:'Length:',tr_first:'First person:',tr_one:'Welcome to Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account and the same password. All your documents stay in place.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'Your account is waiting for a plan',tr_wait_p:'Choose a plan and write to us. After the payment, we open this account:'});
 Object.assign(T.fr,{tr_name:'Essai gratuit',tr_left:'Il reste',tr_len:'Durée :',tr_first:'Reste, 1re personne :',tr_one:'Bienvenue dans Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte et le même mot de passe. Tous vos documents restent en place.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Votre compte attend un abonnement',tr_wait_p:'Choisissez une durée et écrivez-nous. Après le paiement, nous ouvrons ce compte :'});
 Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_len:'المدة:',tr_first:'باقي لأول شخص',tr_one:'مرحباً بك في Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'حسابك ينتظر الاشتراك',tr_wait_p:'اختر المدة وراسلنا. بعد الدفع نفتح هذا الحساب:'});
-Object.assign(T.en,{ed_fill:'Fill in',ed_prev:'Preview',tr_free:'Your free try is open. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place. We finish your subscription on WhatsApp.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
+Object.assign(T.en,{hm_q:'What do you want to do?',hm_quote:'Make a quote',hm_inv:'Make an invoice',hm_more:'Show the figures',hm_less:'Hide the figures',ed_fill:'Fill in',ed_prev:'Preview',tr_free:'Your free try is open. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place. We finish your subscription on WhatsApp.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
 ad_nav:'Testers',ad_left:'Days left:',ad_invite:'Invite',ad_none:'Nobody yet. Write an email and select Invite.',ad_wait:'Waiting list',ad_code:'Code not entered',ad_invited:'Invited, not opened yet',ad_ended:'Trial ended',ad_paid:'Subscribed',ad_stopped:'Stopped',ad_trial:'Trial',ad_docs:'Documents:',ad_last:'Last use:',ad_wants:'Wants:',ad_more:'Add 7 days',ad_year:'Subscribed: year',ad_month:'Subscribed: month',ad_stop:'Stop',ad_start:'Open again',ad_del:'Delete',ad_copy:'Copy the invitation',ad_copied:'Invitation copied',ad_ok:'Done',ad_twice:'This email is already in the list.',ad_full:'The 5 places are taken. Add one more person?',ad_del_q:'Delete this person, the account and all the documents in it? This cannot be undone.',ad_pay_q:'Open a paid subscription for this person? Do it only after you received the payment.',ad_see:'See what a tester sees',ad_see1:'First day',ad_see2:'Last days',ad_see3:'End of the trial',ad_look:'This is only a view. Nothing is saved.',ad_back:'Back to my account',});
-Object.assign(T.fr,{ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'Votre essai gratuit est ouvert. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place. Nous terminons votre abonnement sur WhatsApp.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
+Object.assign(T.fr,{hm_q:'Que voulez-vous faire ?',hm_quote:'Faire un devis',hm_inv:'Faire une facture',hm_more:'Voir les chiffres',hm_less:'Cacher les chiffres',ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'Votre essai gratuit est ouvert. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place. Nous terminons votre abonnement sur WhatsApp.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
 ad_nav:'Testeurs',ad_left:'Il reste',ad_invite:'Inviter',ad_none:'Personne pour le moment. Écrivez un e-mail et choisissez Inviter.',ad_wait:'Liste d’attente',ad_code:'Code non saisi',ad_invited:'Invité, pas encore ouvert',ad_ended:'Essai terminé',ad_paid:'Abonné',ad_stopped:'Suspendu',ad_trial:'Essai',ad_docs:'Documents :',ad_last:'Dernière utilisation :',ad_wants:'Souhaite :',ad_more:'Ajouter 7 jours',ad_year:'Abonné : an',ad_month:'Abonné : mois',ad_stop:'Suspendre',ad_start:'Rouvrir',ad_del:'Supprimer',ad_copy:'Copier l’invitation',ad_copied:'Invitation copiée',ad_ok:'C’est fait',ad_twice:'Cet e-mail est déjà dans la liste.',ad_full:'Les 5 places sont prises. Ajouter une personne de plus ?',ad_del_q:'Supprimer cette personne, son compte et tous ses documents ? Cette action est définitive.',ad_pay_q:'Ouvrir un abonnement pour cette personne ? Faites-le seulement après avoir reçu le paiement.',ad_see:'Voir ce que voit un testeur',ad_see1:'Premier jour',ad_see2:'Derniers jours',ad_see3:'Fin de l’essai',ad_look:'Ceci est un aperçu. Rien n’est enregistré.',ad_back:'Revenir à mon compte',});
-Object.assign(T.ar,{ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'تجربتك المجانية مفتوحة. بلا بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها. نكمل معك الاشتراك في WhatsApp.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
+Object.assign(T.ar,{hm_q:'ماذا تريد أن تفعل؟',hm_quote:'اصنع عرض سعر',hm_inv:'اصنع فاتورة',hm_more:'أظهر الأرقام',hm_less:'أخف الأرقام',ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'تجربتك المجانية مفتوحة. بلا بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها. نكمل معك الاشتراك في WhatsApp.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
 ad_nav:'المجرّبون',ad_left:'باقي له',ad_invite:'دعوة',ad_none:'لا يوجد أحد بعد. اكتب بريداً واضغط على دعوة.',ad_wait:'لائحة الانتظار',ad_code:'لم يكتب الرمز',ad_invited:'مدعو، لم يدخل بعد',ad_ended:'انتهت التجربة',ad_paid:'مشترك',ad_stopped:'متوقف',ad_trial:'تجربة',ad_docs:'المستندات:',ad_last:'آخر استعمال:',ad_wants:'يريد:',ad_more:'زيادة 7 أيام',ad_year:'اشترك: سنة',ad_month:'اشترك: شهر',ad_stop:'إيقاف',ad_start:'فتح من جديد',ad_del:'حذف',ad_copy:'نسخ رسالة الدعوة',ad_copied:'تم نسخ الدعوة',ad_ok:'تم',ad_twice:'هذا البريد موجود في اللائحة.',ad_full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',ad_del_q:'حذف هذا الشخص وحسابه وكل مستنداته؟ لا يمكن التراجع عن هذا.',ad_pay_q:'فتح اشتراك لهذا الشخص؟ افعل ذلك فقط بعد أن يصلك الدفع.',ad_see:'شاهد ما يراه المجرّب',ad_see1:'أول يوم',ad_see2:'آخر الأيام',ad_see3:'نهاية التجربة',ad_look:'هذه معاينة فقط. لا يُحفظ أي شيء.',ad_back:'الرجوع إلى حسابي',});
 Object.assign(T.ar,{cl_open:'افتح',ed_cname:'اسم العميل',ed_cname_ph:'مثال: كريم',ed_cmore:'البريد والعنوان والرقم الضريبي (اختياري)',need_price:'اكتب الثمن أولاً، ثم أرسل.',need_name:'اكتب اسم العميل. بدون اسم؟ اضغط مرة ثانية.',tax_add:'إضافة الضريبة',tax_add_p:'لا تحسب الضريبة؟ أزل العلامة. نتذكر اختيارك.',tax_keep:'حُفظ اختيارك للمستندات القادمة',draft_back:'هذا ما كنت تكتبه. لم يضع شيء.'});
 Object.assign(T.fr,{cl_open:'Ouvrir',ed_cname:'Nom du client',ed_cname_ph:'Exemple : Karim',ed_cmore:'E-mail, adresse et identifiant fiscal (facultatif)',need_price:'Écrivez d’abord le prix, puis envoyez.',need_name:'Écrivez le nom du client. Sans nom ? Appuyez encore une fois.',tax_add:'Ajouter la TVA',tax_add_p:'Vous ne facturez pas la TVA ? Décochez. Votre choix est retenu.',tax_keep:'Choix retenu pour les prochains documents',draft_back:'Voici ce que vous écriviez. Rien n’est perdu.'});
@@ -5024,5 +5031,7 @@ if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
 }
 </script>
 <script defer src="guide/guide.js"></script>
+<script defer src="easy/hear.js"></script>
+<script defer src="easy/easy.js"></script>
 </body>
 </html>
