@@ -10,7 +10,7 @@
 var MOVED=(function(l){try{if(/^(ilias-at\.github\.io|www\.getbillpad\.com)$/.test(l.hostname)||l.host==='getbillpad.com'&&l.protocol==='http:'){if(l.hostname==='ilias-at.github.io'&&(localStorage.getItem('fp_v7_owner')||(localStorage.getItem('fp_v7_docs')||'').length>2))return false;l.replace('https://getbillpad.com'+l.pathname.replace(/^\/billpad(?=\/|$)/,'')+l.search+l.hash);return true}}catch(e){}return false})(location);
 // A new visitor sees the website first (ar/, fr/, en/). A device that knows Billpad, a link with something after #, or the installed app opens the app.
 (function(){try{if(MOVED||location.hash||!/^https?:/.test(location.protocol)||matchMedia('(display-mode:standalone)').matches||navigator.standalone||document.referrer.indexOf(location.origin)===0||Object.keys(localStorage).some(function(k){return k.indexOf('fp_v7_')===0||k==='billpad_seen'||k==='billpad_owner'}))return;
-var l=localStorage.getItem('billpad_site_l')||(navigator.language||'').slice(0,2);location.replace((/^(ar|fr)$/.test(l)?l:'en')+'/');}catch(e){}})();
+var l=localStorage.getItem('billpad_site_l')||(navigator.language||'').slice(0,2);location.replace((/^(ar|fr)$/.test(l)?l:'en')+'/'+location.search);}catch(e){}})();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2563EB">
@@ -1133,7 +1133,7 @@ body{font-family:BP,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-seri
 .cl-card .create-btn,body.setup-new .create-btn{height:48px;padding:0 20px;border-radius:10px;background:var(--blue);box-shadow:none;font-size:16px;font-weight:600;transition:background .15s,transform .12s}.cl-card .create-btn:hover,body.setup-new .create-btn:hover{background:var(--blue-dark);transform:none;box-shadow:none}.cl-card .create-btn:active,.g-btn:active{transform:scale(.985)}
 .cl-card .create-btn.alt{background:#fff;color:var(--navy);border:1px solid var(--gray-300)}.cl-card .create-btn.alt:hover{background:var(--gray-50)}
 .g-btn{width:100%;height:48px;border:1px solid var(--gray-300);border-radius:10px;background:#fff;color:var(--navy);font-size:16px;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;margin-bottom:12px;transition:background .15s,transform .12s}.g-btn:hover{background:var(--gray-50)}.g-btn:disabled{opacity:.6;cursor:wait}.g-btn svg{width:20px;height:20px}
-.cl-or{display:flex;align-items:center;gap:12px;color:var(--gray-500);font-size:13px;margin:4px 0 16px}.cl-or::before,.cl-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gs-d{display:flex;align-items:center;gap:12px;border:1px solid var(--gray-200);border-radius:14px;padding:12px 14px;margin:0 0 18px;background:var(--gray-50)}.gs-d span{flex:1;min-width:0}.gs-d b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;color:var(--navy)}.gs-d small{color:var(--gray-500);font-size:13px}.gs-d strong{font-size:17px;color:var(--navy);white-space:nowrap}.gs-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 6px;padding:0;font-size:14px}.cl-or{display:flex;align-items:center;gap:12px;color:var(--gray-500);font-size:13px;margin:4px 0 16px}.cl-or::before,.cl-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .st-fn{text-align:center;font-size:13px!important;margin:0 0 18px!important}.st-l{display:flex;justify-content:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}.st-l .link-btn{min-height:44px;padding:0 12px;font-size:14px;font-weight:500}.st-in{text-align:center;margin:6px 0 0!important}.st-in .link-btn{min-height:44px;padding:0 6px;font-size:14px}
 .cl-links .link-btn{min-height:44px;font-weight:500}.cl-nav #lg-help:empty{display:none}
 .by-d{border-top:1px solid var(--line);margin-top:18px}.by-d summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--navy);list-style:none}.by-d summary::-webkit-details-marker{display:none}.by-d summary::after{content:"+";font-size:20px;font-weight:400;color:var(--gray-500)}.by-d[open] summary::after{content:"\2212"}.by-d li::before{background:var(--gray-100);color:var(--navy);font-weight:600}.by-d ol{padding-bottom:14px!important}.by li{font-size:14px}
@@ -2068,8 +2068,8 @@ function buildNotif(){
 function buildAvatarMenu(){
   const p=S.profile,c=COUNTRIES.find(x=>x.code===p.country),m=document.getElementById('avatar-menu');if(!m)return;
   m.innerHTML=`<div class="av-hd"><span class="user-avi lg">${esc(initials(p.company))}</span><div><b>${esc(p.company||'')}</b><small>${c?esc(cname(c))+' · ':''}${esc(p.currency||'')}</small></div></div>
-<div class="av-local">${ic('shield',13)}<span>${cloudOn()?`<bdi dir="ltr">${esc(whoIs((owner()||{}).email))}</bdi><br>${cloudChip()}${endDate()?`<br>${esc(t(paid()?'ov_until':'ov_h'))} ${endDate()}`:''}`:t('local_note')}</span></div>`+
-  [['user',t('edit_profile'),'openProfileEdit()'],['receipt',t('pl_nav'),'openPlans()'],['gear',t('settings_title'),"navigate('settings')"],['dl',t('menu_backup'),'exportBackup()'],['up',t('menu_restore'),"document.getElementById('imp-g').click()"],cloudOn()?['back',t('cl_out'),'cloudOut()','danger']:['refresh',t('menu_reset'),'resetApp()','danger']]
+<div class="av-local">${ic('shield',13)}<span>${guest()?esc(t('gs_dev')):cloudOn()?`<bdi dir="ltr">${esc(whoIs((owner()||{}).email))}</bdi><br>${cloudChip()}${endDate()?`<br>${esc(t(paid()?'ov_until':'ov_h'))} ${endDate()}`:''}`:t('local_note')}</span></div>`+
+  [['user',t('edit_profile'),'openProfileEdit()'],['receipt',t('pl_nav'),'openPlans()'],['gear',t('settings_title'),"navigate('settings')"],['dl',t('menu_backup'),'exportBackup()'],['up',t('menu_restore'),"document.getElementById('imp-g').click()"],guest()?['back',t('gs_in'),"loginView('in')"]:cloudOn()?['back',t('cl_out'),'cloudOut()','danger']:['refresh',t('menu_reset'),'resetApp()','danger']]
   .map(([i,l,f,cl])=>`<button class="pop-item${cl?' '+cl:''}" onclick="closeTbMenus();${f}">${ic(i,15)}<span>${esc(l)}</span></button>`).join('')+langSeg();
 }
 function langSeg(){return`<div class="seg lang-seg">${['ar','fr','en'].map(l=>`<button type="button" class="seg-b${S.lang===l?' active':''}" lang="${l}" onclick="closeTbMenus();pickLang('${l}')">${LANG_NAMES[l][l]}</button>`).join('')}</div>`;}
@@ -3966,9 +3966,9 @@ Object.assign(T.en,{tl:'Tools',tl_items:'What you often sell, with the prices',t
 Object.assign(T.ar,{lm_go:'اصنع لي شعاراً',lm_new:'شكل آخر',lm_mk:'نصنع شعارك الآن',lm_h:'هذا شعارك',lm_p:'صنعناه من اسمك ومهنتك. هل يعجبك؟',lm_use:'استخدم هذا الشعار',lm_dl:'نزّل الشعار صورة',lm_up:'لدي شعار، أرفعه',lm_no:'بدون شعار',lm_mine:'شعارك',su_say:'اسمع السؤال',su_cc:'البلد',su_ch:'تغيير',pl_day:'في اليوم'});
 Object.assign(T.fr,{lm_go:'Créer mon logo',lm_new:'Un autre',lm_mk:'Nous créons votre logo',lm_h:'Voici votre logo',lm_p:'Créé à partir de votre nom et de votre métier. Il vous plaît ?',lm_use:'Utiliser ce logo',lm_dl:'Télécharger le logo',lm_up:'J’ai un logo, je l’importe',lm_no:'Sans logo',lm_mine:'Votre logo',su_say:'Écouter la question',su_cc:'Pays',su_ch:'Changer',pl_day:'par jour'});
 Object.assign(T.en,{lm_go:'Make me a logo',lm_new:'Another one',lm_mk:'We are making your logo',lm_h:'Here is your logo',lm_p:'Made from your name and your profession. Do you like it?',lm_use:'Use this logo',lm_dl:'Download the logo',lm_up:'I have a logo, upload it',lm_no:'No logo',lm_mine:'Your logo',su_say:'Listen to the question',su_cc:'Country',su_ch:'Change',pl_day:'a day'});
-Object.assign(T.ar,{su_next:'التالي',su_back:'رجوع',tr_h:'ما هي مهنتك؟',tr_p:'نجهّز لك أسماء الخدمات التي تكتبها كثيراً.',tr_q:'ابحث عن مهنتك',tr_none:'لم أجد مهنتي',tr_use:'استخدم',lo_h:'ضع شعارك',lo_p:'يظهر على كل وثيقة ترسلها.',lo_up:'لدي شعار',lo_up2:'أرفع صورته',lo_ch:'غيّر الصورة',lo_or:'أو اختر واحداً جاهزاً',lo_skip:'لاحقاً',ok_h:'حسابك جاهز',ok_p:'هكذا ستبدو وثائقك. اكتب أول عرض سعر الآن، أو تعرّف على التطبيق أولاً.',ok_1:'اكتب أول عرض سعر',ok_2:'أدخل إلى حسابي',tr_l:'المهنة',ed_more:'المزيد: التاريخ، الختم، البنك، الملاحظات',doc_kind:'نوع المستند'});
-Object.assign(T.fr,{su_next:'Continuer',su_back:'Retour',tr_h:'Quel est votre métier ?',tr_p:'Nous préparons les noms des services que vous écrivez souvent.',tr_q:'Chercher votre métier',tr_none:'Mon métier n’est pas dans la liste',tr_use:'Utiliser',lo_h:'Ajoutez votre logo',lo_p:'Il apparaît sur chaque document que vous envoyez.',lo_up:'J’ai un logo',lo_up2:'Je l’importe',lo_ch:'Changer l’image',lo_or:'Ou prenez-en un tout prêt',lo_skip:'Plus tard',ok_h:'Votre compte est prêt',ok_p:'Voici l’allure de vos documents. Écrivez votre premier devis, ou faites d’abord un tour.',ok_1:'Écrire mon premier devis',ok_2:'Voir mon espace',tr_l:'Métier',ed_more:'Plus : date, cachet, banque, notes',doc_kind:'Type de document'});
-Object.assign(T.en,{su_next:'Continue',su_back:'Back',tr_h:'What do you do?',tr_p:'We prepare the names of the services you write most often.',tr_q:'Search for your profession',tr_none:'My profession is not listed',tr_use:'Use',lo_h:'Add your logo',lo_p:'It appears on every document you send.',lo_up:'I have a logo',lo_up2:'Upload it',lo_ch:'Change the picture',lo_or:'Or take a ready one',lo_skip:'Later',ok_h:'Your account is ready',ok_p:'This is how your documents will look. Write your first quote now, or look around first.',ok_1:'Write my first quote',ok_2:'See my space',tr_l:'Profession',ed_more:'More: date, stamp, bank, notes',doc_kind:'Document type'});
+Object.assign(T.ar,{su_next:'التالي',su_back:'رجوع',tr_h:'ما هي مهنتك؟',tr_p:'نجهّز لك أسماء الخدمات التي تكتبها كثيراً.',tr_q:'ابحث عن مهنتك',tr_none:'لم أجد مهنتي',tr_use:'استخدم',lo_h:'ضع شعارك',lo_p:'يظهر على كل وثيقة ترسلها.',lo_up:'لدي شعار',lo_up2:'أرفع صورته',lo_ch:'غيّر الصورة',lo_or:'أو اختر واحداً جاهزاً',lo_skip:'لاحقاً',ok_h:'كل شيء جاهز',ok_p:'هكذا ستبدو وثائقك. اكتب أول عرض سعر الآن، أو تعرّف على التطبيق أولاً.',ok_1:'اكتب أول عرض سعر',ok_2:'أرى التطبيق أولاً',tr_l:'المهنة',ed_more:'المزيد: التاريخ، الختم، البنك، الملاحظات',doc_kind:'نوع المستند'});
+Object.assign(T.fr,{su_next:'Continuer',su_back:'Retour',tr_h:'Quel est votre métier ?',tr_p:'Nous préparons les noms des services que vous écrivez souvent.',tr_q:'Chercher votre métier',tr_none:'Mon métier n’est pas dans la liste',tr_use:'Utiliser',lo_h:'Ajoutez votre logo',lo_p:'Il apparaît sur chaque document que vous envoyez.',lo_up:'J’ai un logo',lo_up2:'Je l’importe',lo_ch:'Changer l’image',lo_or:'Ou prenez-en un tout prêt',lo_skip:'Plus tard',ok_h:'Tout est prêt',ok_p:'Voici l’allure de vos documents. Écrivez votre premier devis, ou faites d’abord un tour.',ok_1:'Écrire mon premier devis',ok_2:'Voir d’abord l’application',tr_l:'Métier',ed_more:'Plus : date, cachet, banque, notes',doc_kind:'Type de document'});
+Object.assign(T.en,{su_next:'Continue',su_back:'Back',tr_h:'What do you do?',tr_p:'We prepare the names of the services you write most often.',tr_q:'Search for your profession',tr_none:'My profession is not listed',tr_use:'Use',lo_h:'Add your logo',lo_p:'It appears on every document you send.',lo_up:'I have a logo',lo_up2:'Upload it',lo_ch:'Change the picture',lo_or:'Or take a ready one',lo_skip:'Later',ok_h:'Everything is ready',ok_p:'This is how your documents will look. Write your first quote now, or look around first.',ok_1:'Write my first quote',ok_2:'Look around first',tr_l:'Profession',ed_more:'More: date, stamp, bank, notes',doc_kind:'Document type'});
 // ── First steps of a new account: name, profession, logo. S.profile.step is kept until the end, so a closed page comes back to the same question ──
 let _trP=null;
 function loadTrades(){return _trP||(_trP=new Promise(r=>{const e=document.createElement('script');e.src='easy/trades.js';e.onload=()=>r(true);e.onerror=()=>{_trP=null;e.remove();r(false);};document.head.appendChild(e);}));}
@@ -4106,6 +4106,8 @@ function launchApp(){
   updateSidebar();
   const dr=localStorage.getItem(DRAFTK);navigate('dashboard');draftBack(dr);
   if(_pdfWant){givePdf();setTimeout(()=>givePdf(true),9000);}
+  if(guest())visited(false,'',2);
+  wantGo();
 }
 
 function applyLang(){
@@ -4535,13 +4537,13 @@ function setItems(){const p=S.profile;return[
 ['lang','acc','langs','i5',t('language'),LANG_NAMES[S.lang][S.lang],()=>`<div class="scard s-acc"><h3>${t('language')}</h3><div class="lang-btn-group">${langSeg()}</div></div>`],
 ['plan','acc','crown','i2',t('pl_nav'),'',null],
 ['data','acc','data','i6',t('settings_data'),'',()=>`<div class="scard s-acc"><h3>${t('settings_data')}</h3>
-    <p class="data-p">${t('data_p')}</p>${cloudOn()?`<div class="data-last">${cloudChip()}</div>`:''}
+    <p class="data-p">${t(guest()?'gs_bp':'data_p')}</p>${guest()?`<div class="data-last">${esc(t('gs_dev'))}</div>`:cloudOn()?`<div class="data-last">${cloudChip()}</div>`:''}
     <div class="data-btns">
       <button class="btn btn-ghost" onclick="saveAll(this)">${ic('dl',15)}<span>${t('bk_all')}</span></button>
       <button class="btn btn-ghost" onclick="exportBackup()">${ic('dl',15)}<span>${t('menu_backup')} (.billpad)</span></button>
       <button class="btn btn-ghost" onclick="document.getElementById('imp').click()">${ic('up',15)}<span>${t('menu_restore')}</span></button>
       <input type="file" id="imp" accept=".billpad,.faturapro,application/json" style="display:none" onchange="importBackup(this)">
-      ${cloudOn()?`<button class="btn btn-ghost danger-t" onclick="cloudOut()">${ic('back',15)}<span>${t('cl_out')}</span></button><button class="btn btn-ghost" onclick="window.open('privacy.html?l=${S.lang}','_blank','noopener')">${ic('shield',15)}<span>${t('cl_priv_a')}</span></button>${(owner()||{}).admin?'':`<button class="btn btn-ghost danger-t" onclick="deleteMe()">${ic('trash',15)}<span>${t('del_me')}</span></button>`}`:`<button class="btn btn-ghost danger-t" onclick="resetApp()">${ic('refresh',15)}<span>${t('menu_reset')}</span></button>`}
+      ${guest()?`<button class="btn btn-ghost" onclick="loginView('in')">${ic('back',15)}<span>${t('gs_in')}</span></button>`:cloudOn()?`<button class="btn btn-ghost danger-t" onclick="cloudOut()">${ic('back',15)}<span>${t('cl_out')}</span></button><button class="btn btn-ghost" onclick="window.open('privacy.html?l=${S.lang}','_blank','noopener')">${ic('shield',15)}<span>${t('cl_priv_a')}</span></button>${(owner()||{}).admin?'':`<button class="btn btn-ghost danger-t" onclick="deleteMe()">${ic('trash',15)}<span>${t('del_me')}</span></button>`}`:`<button class="btn btn-ghost danger-t" onclick="resetApp()">${ic('refresh',15)}<span>${t('menu_reset')}</span></button>`}
     </div>
     <div class="set-lbl" style="margin-top:16px">${t('demo_load')}</div>
     <div class="set-hint" style="margin-top:0">${t('demo_hint')}</div>
@@ -4628,7 +4630,7 @@ function docDirty(){
   return JSON.stringify(sv)!==JSON.stringify(cd);
 }
 function delDoc(id){
-  if(!confirm(t(isFree()?'fr_del':'confirm_delete')))return;
+  if(!confirm(t(isFree()&&!guest()?'fr_del':'confirm_delete')))return;
   S.docs=S.docs.filter(d=>d.id!==id);save();updateSidebar();toast(t('deleted'));renderPage(S.page);
 }
 function dupDoc(id){
@@ -4838,9 +4840,32 @@ const frList=()=>`<div class="fr-l">${['y','x'].map(k=>`<div class="fr-${k}"><b>
 const frHeld=d=>!!(d&&d.fto&&isFree());
 function frSent(d){if(!d||d.fto||!isFree()||!(d.clientName||'').trim())return false;d.fto='1';const e=S.page==='editor'&&S.currentDoc&&S.currentDoc.id===d.id&&document.getElementById('ed-cname');if(e&&!e.readOnly){e.readOnly=true;e.closest('.fg2').insertAdjacentHTML('afterend',frNote());}return true;}
 const frNote=()=>`<p class="fr-hold">${ic('lock',15)}<span>${esc(t('fr_lock'))} <button type="button" class="link-btn" onclick="upSheet()">${esc(t('pl_see'))}</button></span></p>`;
-const isFree=()=>{const o=!TRY&&cloudOn()&&owner();return !!(o&&o.free)};
+const isFree=()=>{const o=!TRY&&cloudOn()&&owner();return !!(o&&o.free)||guest()};
+// ── A visitor without an account: the first document is written on this device. The account is asked for only when the document has to leave: WhatsApp or PDF ──
+const GUESTK='fp_v7_guest',WANTK='fp_v7_want';
+const guest=()=>!TRY&&cloudOn()&&!owner()&&localStorage.getItem(GUESTK)==='1';
+const wantOf=()=>localStorage.getItem(WANTK)||'';
+function guestGo(){try{localStorage.setItem(GUESTK,'1');}catch(e){}localStorage.removeItem(CODEK);localStorage.removeItem(WANTK);visited(false,'',1);S.profile.lang=S.lang;hideLogin();if(!appOpen())bootLocal();}
+// k: what waits for the account. The number of the document, or 'keep' when the person only wants to save the work
+function guestAsk(k){closeWASheet();try{localStorage.setItem(WANTK,String(k||'keep'));}catch(e){}if(k)visited(false,'',3);document.getElementById('toast').classList.remove('show');loginView('up');}
+// the document that waits, seen above the form: the name and the amount
+function gsDoc(){const d=S.docs.find(x=>String(x.id)===wantOf());return d?`<div class="gs-d"><i class="lrow-ic ty-${d.type}">${ic(d.type,18)}</i><span><b><bdi>${esc(d.clientName||t(d.type))}</bdi></b><small>${esc(t(d.type))}</small></span><strong dir="ltr">${esc(d.symbol||'')} ${fmt(calcTotal(d))}</strong></div>`:'';}
+function guestBack(){localStorage.removeItem(CODEK);localStorage.removeItem(WANTK);hideLogin();if(!appOpen())bootLocal();}
+// a second document in a free account, written before signing in: it stays on this device and does not leave it
+const frExtra=d=>{const o=owner();if(!d||!o||!isFree()||!o.used)return false;return !readBase(o.id).docs[d.id];};
+// the account is open: the document that was waiting goes on by itself
+function wantGo(){
+  const k=wantOf();if(!k||!owner())return;localStorage.removeItem(WANTK);
+  const d=S.docs.find(x=>String(x.id)===k);if(!d)return;
+  if(frExtra(d)){upSheet();toast(t('fr_two'),9000);return;}
+  if(S.docs.some(x=>x!==d&&x.type===d.type&&x.number===d.number)){d.number=genNum(d.type);save();}
+  editDoc(d.id);openWASheet(S.currentDoc,'send');toast(t('gs_ok'),5000);
+}
+Object.assign(T.ar,{gs_go:'اكتب أول عرض سعر',gs_no:'بلا حساب. نطلبه منك عند الإرسال فقط.',gs_h:'عرضك جاهز للإرسال',gs_p:'أنشئ حسابك المجاني لترسله في WhatsApp أو تنزّله PDF. ما كتبته يبقى كما هو.',gs_hk:'احفظ عملك في حسابك',gs_pk:'تجده على كل أجهزتك، وترسله متى أردت.',gs_back:'الرجوع إلى وثيقتي',gs_pill:'أنشئ حسابك',gs_dev:'محفوظ على هذا الجهاز فقط',gs_bh:'وثيقتك محفوظة على هذا الجهاز فقط',gs_bp:'أنشئ حسابك المجاني لتجدها على كل أجهزتك، وترسلها في WhatsApp.',gs_ok:'حسابك جاهز. أرسل عرضك الآن.',gs_in:'دخول إلى حساب موجود',gs_open:'أكمل وثيقتي'});
+Object.assign(T.fr,{gs_go:'Écrire mon premier devis',gs_no:'Sans compte. Nous le demandons seulement pour l’envoi.',gs_h:'Votre devis est prêt à partir',gs_p:'Créez votre compte gratuit pour l’envoyer sur WhatsApp ou le télécharger en PDF. Tout ce que vous avez écrit reste en place.',gs_hk:'Gardez votre travail dans votre compte',gs_pk:'Vous le retrouvez sur tous vos appareils et vous l’envoyez quand vous voulez.',gs_back:'Revenir à mon document',gs_pill:'Créer mon compte',gs_dev:'Enregistré sur cet appareil seulement',gs_bh:'Votre document est enregistré sur cet appareil seulement',gs_bp:'Créez votre compte gratuit pour le retrouver partout et l’envoyer sur WhatsApp.',gs_ok:'Votre compte est prêt. Envoyez votre devis.',gs_in:'Entrer dans un compte existant',gs_open:'Continuer mon document'});
+Object.assign(T.en,{gs_go:'Write my first quote',gs_no:'No account. We ask for one only when you send it.',gs_h:'Your quote is ready to go',gs_p:'Create your free account to send it on WhatsApp or download it as PDF. Everything you wrote stays as it is.',gs_hk:'Keep your work in your account',gs_pk:'You find it on all your devices and send it whenever you want.',gs_back:'Back to my document',gs_pill:'Create my account',gs_dev:'Saved on this device only',gs_bh:'Your document is saved on this device only',gs_bp:'Create your free account to find it everywhere and send it on WhatsApp.',gs_ok:'Your account is ready. Send your quote now.',gs_in:'Open an existing account',gs_open:'Continue my document'});
 // the free document exists, or existed: the server counts it for good, and decides
-const freeUsed=()=>isFree()&&(!!owner().used||S.docs.some(d=>!d.demo));
+const freeUsed=()=>isFree()&&(!!(owner()||{}).used||S.docs.some(d=>!d.demo));
 const frKey=()=>!freeUsed()?'fr0':S.docs.some(d=>!d.demo)?'fr1':'fr2';
 // ── Phone accounts: a person without email. Inside, the number is stored as <digits>@phone.billpad.invalid (never a real mailbox) ──
 // true only when the SMS service is connected on the server (supabase/functions/phone-access: TWILIO_* secrets). Off: a phone account is opened by the owner, as before.
@@ -4915,7 +4940,7 @@ async function googleIn(){
   codeDrop();await openSession(ses);
 }
 // ── the paper in space, shown on the first screens. It writes the name of the business while the person types it ──
-const artName=()=>((document.getElementById('s-company')||{}).value||'').trim()||'Atlas Digital';
+const artName=()=>((document.getElementById('s-company')||{}).value||'').trim()||guest()&&S.profile.company||'Atlas Digital';
 function artHTML(){const n=artName(),r=x=>`<div class="art-r"><i></i><bdi>${x}</bdi></div>`;return`<aside class="art" aria-hidden="true"><div class="art-s"><div class="art-f"><div class="art-u"></div><div class="art-u"></div><div class="art-p"><div class="art-h"><i>${esc(initials(n))}</i><b dir="auto">${esc(n)}</b><span>${esc((T[S.lang]||T.en).quote||'')}</span></div>${r('3,200.00')}${r('1,450.00')}${r('850.00')}<div class="art-t"><span>${esc(t('grand_total'))}</span><bdi>5,500.00</bdi></div></div><div class="art-w">${waLogo(22)}${esc(t('art_ok'))}</div><div class="art-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div></div></div></aside>`;}
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)addEventListener('mousemove',e=>{const a=document.querySelector('.art-s');if(!a||!a.offsetWidth)return;a.style.setProperty('--rx',((e.clientX/innerWidth-.5)*16).toFixed(1));a.style.setProperty('--ry',((.5-e.clientY/innerHeight)*10).toFixed(1));},{passive:true});
 document.addEventListener('input',e=>{if(e.target.id!=='s-company')return;const n=artName();document.querySelectorAll('.art-h b').forEach(b=>{b.textContent=n;});document.querySelectorAll('.art-h i').forEach(i=>{i.textContent=initials(n);});});
@@ -4938,9 +4963,9 @@ function loginView(step,err){
     net:()=>head('cl_h',esc(t('cl_net')))+main('type="button" onclick="cloudBoot()"','cl_retry'),
     in:()=>head('cl_h',esc(t(_link?'cl_ph_link':'cl_p_in')))+(_link?'':soc)+`<form onsubmit="event.preventDefault();signIn()">${mailF}${passF('current-password','cl_pass_in')}${er}${main('type="submit"','cl_in')}</form><div class="cl-links">${link("loginView('up')",'by_new')}${link("loginView('forgot')",'cl_forgot','cl-forgot')}</div>`,
     // what a new visitor sees first: what Billpad is, an example to open, the price, how to start
-    start:()=>head('by_h',esc(t('st_p')))+(googleOn()?gBtn:'')+`<button type="button" class="create-btn cl-go by-free${googleOn()?' alt':''}" onclick="loginView('up')">${esc(t(googleOn()?'st_mail':'fr_go'))}</button><p class="st-fn">${esc(t('fr_no'))}</p>${er}<div class="st-l">${link('openTry()','st_see')}${link("loginView('buy')",'st_pr')}</div><p class="st-in">${esc(t('st_have'))}${link("loginView('in')",'by_in')}</p>`,
-    buy:()=>`<div class="by-b"><h1>${esc(t('by_pl'))}</h1><div class="pl-zone">${planCards()}</div><details class="by-d"><summary>${esc(t('by_how'))}</summary><ol>${[1,2,3,4].map(i=>`<li><span>${esc(t('by_s'+i))}</span></li>`).join('')}</ol></details></div><div class="by-a"><button type="button" class="create-btn cl-go by-free alt" onclick="loginView('up')">${esc(t('fr_go'))}</button><p class="st-fn">${esc(t('fr_no'))}</p><div class="st-l">${link('openTry()','st_see')}</div></div>`,
-    up:()=>head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':PHONE_CODE?'sm_up_p':'up_p')))+soc+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a> · <a href="${S.lang||'en'}/terms.html" target="_blank" rel="noopener">${esc(t('sm_terms'))}</a></p>`,
+    start:()=>head('by_h',esc(t('st_p')))+`<button type="button" class="create-btn cl-go by-free" onclick="guestGo()">${esc(t(guest()&&S.docs.length?'gs_open':'gs_go'))}</button><p class="st-fn">${esc(t('gs_no'))}</p>${googleOn()?`<div class="cl-or">${esc(t('st_or'))}</div>${gBtn}`:''}${er}<div class="st-l">${link('openTry()','st_see')}${link("loginView('buy')",'st_pr')}</div><p class="st-in">${esc(t('st_have'))}${link("loginView('in')",'by_in')}</p>`,
+    buy:()=>`<div class="by-b"><h1>${esc(t('by_pl'))}</h1><div class="pl-zone">${planCards()}</div><details class="by-d"><summary>${esc(t('by_how'))}</summary><ol>${[1,2,3,4].map(i=>`<li><span>${esc(t('by_s'+i))}</span></li>`).join('')}</ol></details></div><div class="by-a"><button type="button" class="create-btn cl-go by-free alt" onclick="guestGo()">${esc(t('fr_go'))}</button><p class="st-fn">${esc(t('fr_no'))}</p><div class="st-l">${link('openTry()','st_see')}</div></div>`,
+    up:()=>(guest()&&wantOf()?head(wantOf()==='keep'?'gs_hk':'gs_h',esc(t(wantOf()==='keep'?'gs_pk':'gs_p')))+gsDoc():head('cl_up_h',esc(t(_okd&&_okd===_mail?'cl_up_ok':PHONE_CODE?'sm_up_p':'up_p'))))+soc+`<form onsubmit="event.preventDefault();signUp()">${mailF}${passF('new-password','cl_pass_new')}${er}${main('type="submit"','cl_up')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}${link("loginView('forgot')",'cl_forgot')}</div><p class="cl-note">${esc(t('cl_priv'))} <a href="privacy.html?l=${S.lang||'en'}" target="_blank" rel="noopener">${esc(t('cl_priv_a'))}</a> · <a href="${S.lang||'en'}/terms.html" target="_blank" rel="noopener">${esc(t('sm_terms'))}</a></p>`,
     forgot:()=>head('cl_forgot',esc(t('cl_forgot_p')))+`<form onsubmit="event.preventDefault();sendCode()">${mailF}${er}${main('type="submit"','cl_send')}</form><div class="cl-links">${link("loginView('in')",'cl_have')}</div>`,
     pass:()=>head(ph?'cl_ph_h':'cl_pw_h',`${esc(t(ph?'cl_ph_p':'cl_pw_p'))} <b dir="ltr">${E}</b>`)+`<form onsubmit="event.preventDefault();savePass()"><input type="text" autocomplete="username" value="${E}" hidden>${passF('new-password',ph?'cl_ph_new':'cl_pass_new')}${er}${main('type="submit"','cl_pw_go')}</form>`,
     code:()=>head('cl_code_h',`${esc(t(ph?_ch==='whatsapp'?'sm_code_w':'sm_code_p':'cl_code_p'))} <b dir="ltr">${E}</b>.${ph?'':'<br>'+esc(t('cl_spam'))}`)+`<form onsubmit="event.preventDefault();checkCode()"><div class="fg"><label for="cl-code">${esc(t('cl_code'))}</label><input id="cl-code" class="cl-code" dir="ltr" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div>${er}${main('type="submit"','cl_in')}</form>${mailBox(_mail)?`<a class="cl-box" id="cl-box" href="${mailBox(_mail)[1]}" target="_blank" rel="noopener noreferrer">${esc(t('cl_open'))} ${mailBox(_mail)[0]}</a>`:''}<div class="cl-links">${link('sendCode(true)','cl_again','cl-again')}${ph&&_ch!=='whatsapp'?link("smsSend('whatsapp')",'sm_wa'):''}${link("codeDrop();loginView(_way||'in')",'cl_other')}</div>`,
@@ -4950,7 +4975,8 @@ function loginView(step,err){
     local:()=>head('cl_loc_h',`${esc(t('cl_loc_p'))} <b>${S.docs.filter(d=>!d.demo).length}</b><br>${esc(t('cl_loc_q'))}`)+main('type="button" onclick="keepLocal(true)"','cl_loc_yes')+`<div class="cl-links">${link('keepLocal(false)','cl_loc_no')}</div>`
   }[step]();
   const art=!['buy','wait','ended'].includes(step),had=art&&el.querySelector('.art');
-  el.innerHTML=`<nav class="setup-topbar"><a class="cl-home" href="${S.lang||'en'}/" aria-label="Billpad">${logo}</a><div class="cl-nav"><button type="button" class="sun"></button><span id="lg-help"></span>${step==='buy'?`<button type="button" onclick="${owner()||localStorage.getItem(AUTHK)?'cloudBoot()':"loginView('in')"}">${esc(t('by_in'))}</button>`:''}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} aria-label="${LANG_NAMES[l][l]}" onclick="loginLang('${l}')"><span class="lw">${LANG_NAMES[l][l]}</span><span class="ls">${{ar:'عربي',fr:'FR',en:'EN'}[l]}</span></button>`).join('')}</div></div></nav>${art?artHTML():''}<main class="cl-card${step==='buy'?' by':''}">${body}</main>`;
+  const back=guest()&&S.docs.length&&['up','in','code','forgot'].includes(step)?`<button type="button" class="link-btn gs-back" onclick="guestBack()">${ic('back',16).replace('<svg ','<svg class="flip-rtl" ')}<span>${esc(t('gs_back'))}</span></button>`:'';
+  el.innerHTML=`<nav class="setup-topbar"><a class="cl-home" href="${S.lang||'en'}/" aria-label="Billpad">${logo}</a><div class="cl-nav"><button type="button" class="sun"></button><span id="lg-help"></span>${step==='buy'?`<button type="button" onclick="${owner()||localStorage.getItem(AUTHK)?'cloudBoot()':"loginView('in')"}">${esc(t('by_in'))}</button>`:''}<div class="cl-langs">${['ar','fr','en'].map(l=>`<button type="button"${S.lang===l?' class="on"':''} aria-label="${LANG_NAMES[l][l]}" onclick="loginLang('${l}')"><span class="lw">${LANG_NAMES[l][l]}</span><span class="ls">${{ar:'عربي',fr:'FR',en:'EN'}[l]}</span></button>`).join('')}</div></div></nav>${art?artHTML():''}<main class="cl-card${step==='buy'?' by':''}">${back}${body}</main>`;
   // the paper does not start again at every step
   if(had&&el._l===S.lang){const n=el.querySelector('.art');n.replaceWith(had);}el._l=S.lang;
   el.className=(art?'lg':'')+(step==='start'?' st':'');
@@ -4962,23 +4988,27 @@ function loginView(step,err){
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at the price page
-addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy|up|in$|g$)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy|new$|up|in$|g$)/.test(location.hash))location.reload();});
 function openTry(){location.hash='#try.'+(S.lang||'en');}
 // the link sent on WhatsApp: #n=<number>.<code> or #e=<email>.<code>. The code is taken out of the address at once.
 let _link=null,_linkGo=false,_first=false;
 // the owner's page shows that the link was opened. Only the email or the number is sent, never the code. Not sent from the owner's own browser.
 function linkSeen(who){try{if(localStorage.getItem('billpad_owner'))return;}catch(e){}fetch(CLOUD.url+'/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({who,pct:0})}).catch(()=>{});}
 // counts who opened the sign-up page and who entered: a random number kept on this device, no email and no name. #v= is a link the owner made for one person.
-function visited(entered,ask){try{
+function visited(entered,ask,went){try{
   if(localStorage.getItem('billpad_owner'))return;
   let v=localStorage.getItem('billpad_v');if(v==='done'||(entered||ask)&&!v)return;
+  // 1 started, 2 finished the first questions, 3 wanted to send. Each is said once
+  if(went){if(+(localStorage.getItem('billpad_w')||0)>=went)return;localStorage.setItem('billpad_w',went);}
   if(!v){v=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b&31]).join('');localStorage.setItem('billpad_v',v);}
   // the country comes from the clock setting of the device, not from its address
-  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const d={v,tz,phone:matchMedia('(pointer:coarse)').matches};if(ask)d.ask=ask;
+  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const d={v,tz,phone:matchMedia('(pointer:coarse)').matches};if(ask)d.ask=ask;if(went)d.went=went;const a=localStorage.getItem('billpad_a');if(a)d.src=a;
   if(entered)SB.rpc('visit',d).then(({error})=>{if(!error)localStorage.setItem('billpad_v','done');},()=>{});
   else fetch(CLOUD.url+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{});
 }catch(e){}}
-function readLink(){googleBack();const k=/^#v=([a-z0-9]{8,24})$/.exec(location.hash);if(k){try{if(localStorage.getItem('billpad_v')!=='done')localStorage.setItem('billpad_v',k[1]);}catch(e){}history.replaceState(null,'',location.pathname);}
+// ?a=<name of the ad>: which opening of the video brought the person. The first one stays
+function readAd(){const a=/[?&]a=([a-z0-9-]{1,20})(?:&|$)/.exec(location.search);if(!a)return;try{if(!localStorage.getItem('billpad_a'))localStorage.setItem('billpad_a',a[1]);}catch(e){}history.replaceState(null,'',location.pathname+location.hash);}
+function readLink(){googleBack();readAd();const k=/^#v=([a-z0-9]{8,24})$/.exec(location.hash);if(k){try{if(localStorage.getItem('billpad_v')!=='done')localStorage.setItem('billpad_v',k[1]);}catch(e){}history.replaceState(null,'',location.pathname);}
   const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};_linkGo=true;linkSeen(n[1]);history.replaceState(null,'',location.pathname);}
   const e=/^#e=(.+)\.(\d{8})$/.exec(location.hash);if(e){let m='';try{m=decodeURIComponent(e[1]).trim().toLowerCase();}catch(x){}if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_link={mail:m,code:e[2]};_linkGo=true;linkSeen(m);}history.replaceState(null,'',location.pathname);}}
 function loginHome(err){
@@ -5120,6 +5150,12 @@ async function cloudBoot(){
   const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(['fr','en'].find(x=>x===localStorage.getItem('billpad_cours_lang'))||'ar'):(localStorage.getItem('billpad_site_l')||navigator.language||'').slice(0,2);
   if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr','en'].includes(nl)))loginLang(nl);
   if(location.hash==='#buy'){history.replaceState(null,'',location.pathname);visited();loginView('buy');return;}
+  // a visitor who starts, or comes back to the document written here: nothing to wait for
+  if(!o&&!_goog&&!_link&&!localStorage.getItem(AUTHK)&&(location.hash==='#new'||guest()&&!localStorage.getItem(CODEK)&&!/^#(up|in|i=|g$)/.test(location.hash))){
+    const n=location.hash==='#new';if(n)history.replaceState(null,'',location.pathname);
+    visited();if(n)return guestGo();if(!appOpen()){hideLogin();bootLocal();}return;
+  }
+  if(location.hash==='#new')history.replaceState(null,'',location.pathname);
   if(o&&!_step&&Date.now()-(o.ok||0)<GRACE&&!isEnded()&&!_goog){if(!appOpen())bootLocal();}
   else loginView('load');
   if(o)_mail=o.email;
@@ -5166,6 +5202,7 @@ function trialBar(){
   const nb=document.getElementById('nb-testers');if(nb)nb.textContent=_testers?_testers.filter(x=>x.trial).length+' / 30':'';
   if(!el)return;
   if(TRY){el.innerHTML=`<button type="button" class="tr-pill pro" onclick="location.hash='#buy'">${CROWN}<span class="lg">${esc(t('ty_bar'))}</span> <b>${esc(t('ty_sub'))}</b></button>`;return;}
+  if(guest()){el.innerHTML=S.docs.length?`<button type="button" class="tr-pill" onclick="guestAsk()">${ic('user',15)}<span>${esc(t('gs_pill'))}</span></button>`:'';return;}
   if(isFree()){el.innerHTML=`<button type="button" class="tr-pill pro" onclick="upSheet()">${CROWN}<span class="tr-w">${esc(t('fr_pill'))}</span> <b dir="ltr">${freeUsed()?1:0} / 1</b></button>`;return;}
   if(capN()&&!isOver()){const n=capN(),u=capUsed();el.innerHTML=`<button type="button" class="tr-pill${u>=n?' last':''}" onclick="lockSheet('cap')"><span class="tr-w">${esc(t('cap_pill'))}</span> <b dir="ltr">${u} / ${n}</b></button>`;return;}
   const pill=(n,all,word,go)=>`<button type="button" class="tr-pill${n<=3?' last':''}" onclick="${go}"><span class="lg">${esc(t('tr_name'))}</span><i class="tr-prog"><i style="width:${Math.round(Math.min(1,n/all)*100)}%"></i></i><span class="tr-w">${esc(word)}</span> <b>${leftTxt(n)}</b></button>`;
@@ -5239,7 +5276,7 @@ let _acc=null;
 // ── What each period includes. 1 month: documents, PDF, WhatsApp, who has not paid. 3 months: also the written reminder, Excel and Word. 12 months: also expenses and profit.
 // The server gives the plan (my_plan). Free days, the example, the owner and an account without a plan have everything. Nothing is ever deleted when a plan is smaller: it is only closed. 'half' is an old plan.
 const RANK={month:1,quarter:2,half:2,year:3},NEED={remind:2,xls:2,costs:3};
-function can(f){const o=!TRY&&cloudOn()&&owner();return !o||o.admin||o.trial||(o.free?1:RANK[o.plan]||3)>=NEED[f];}
+function can(f){const o=!TRY&&cloudOn()&&owner();return guest()?NEED[f]<2:!o||o.admin||o.trial||(o.free?1:RANK[o.plan]||3)>=NEED[f];}
 // different clients in one month (the month written on the document). 12 months: no limit. The same numbers as private.month_cap on the server, which checks them too
 const CAP={month:20,quarter:60,half:60};
 function capN(){const o=!TRY&&cloudOn()&&owner();return !o||o.admin||o.trial||o.free?0:CAP[o.plan]||0;}
@@ -5300,7 +5337,9 @@ async function moveHome(b){
 }
 function endBanner(){
   if(TRY)return`<div class="bk-banner pl-bar" id="end-banner"><div class="bk-ic">${ic('check',18)}</div><div class="bk-txt"><b>${esc(t('ty_h'))}</b><span>${esc(t('ty_p'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="location.hash='#buy'">${esc(t('ty_go'))}</button></div></div>`;
-  const o=cloudOn()&&owner(),i=trialInfo();if(!o)return'';
+  const o=cloudOn()&&owner(),i=trialInfo();
+  if(guest())return S.docs.length?`<div class="bk-banner pl-bar" id="end-banner"><div class="bk-ic">${ic('user',18)}</div><div class="bk-txt"><b>${esc(t('gs_bh'))}</b><span>${esc(t('gs_bp'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="guestAsk()">${esc(t('gs_pill'))}</button></div></div>`:'';
+  if(!o)return'';
   if(OLD_HOME)return`<div class="bk-banner" id="end-banner"><div class="bk-ic">${ic('bell',18)}</div><div class="bk-txt"><b>${esc(t('mv_h'))} <bdi dir="ltr">getbillpad.com</bdi></b><span>${esc(t('mv_p'))}</span></div><div class="bk-act"><button class="btn btn-primary" onclick="moveHome(this)">${esc(t('mv_b'))}</button></div></div>`;
   if(i)return`<div class="bk-banner${i.n<=3?'':' pl-bar'}" id="end-banner"><div class="bk-ic">${ic(i.n<=3?'bell':'check',18)}</div><div class="bk-txt"><b>${esc(t('tr_one').replace('5',i.places))}</b><span>${esc(t(i.n<=3?'tr_last':'tr_free'))}</span></div><div class="bk-act"><button class="btn btn-ghost" onclick="saveAll(this)">${esc(t('tr_save'))}</button><button class="btn ${i.n<=3?'btn-primary':'btn-ghost'}" onclick="upSheet()">${esc(t('pl_see'))}</button></div></div>`;
   if(o.trial)return'';
@@ -5324,6 +5363,10 @@ const docOf=x=>x&&typeof x==='object'?x:x?S.docs.find(d=>d.id===x):S.currentDoc,
 Object.entries({sendWA:docOf,exportPDF:()=>S.currentDoc,pdfDoc:docOf,dupDoc:x=>anew(docOf(x)),convertDoc:x=>anew(docOf(x))}).forEach(([n,g])=>{const f=window[n];if(typeof f!=='function')throw new Error(n);window[n]=function(x){if(capStop(g(x)))return false;return f.apply(this,arguments);};});
 Object.entries({newDoc:freeUsed,dupDoc:isFree,convertDoc:isFree,importBackup:isFree}).forEach(([n,stop])=>{const f=window[n];window[n]=function(){if(stop()){upSheet();return false;}return f.apply(this,arguments);};});
 {const f=window.loadDemo;window.loadDemo=function(){if(isFree())return openTry();return f.apply(this,arguments);};}
+// nothing leaves the device before the account. What is missing in the document is asked for first, and the document is saved
+const gate=d=>{if(!guest())return false;if(!d||askNeed(d))return true;if(S.page==='editor'&&S.currentDoc&&S.currentDoc.id===d.id&&!saveDoc())return true;guestAsk(d.id);return true;};
+Object.entries({sendWA:()=>S.currentDoc,sendWADoc:docOf,exportPDF:()=>S.currentDoc,pdfDoc:docOf,openWASheet:docOf}).forEach(([n,g])=>{const f=window[n];if(typeof f!=='function')throw new Error(n);window[n]=function(x){const d=g(x);if(gate(d))return false;if(frExtra(d)&&S.docs.some(y=>y.id===d.id)){upSheet();toast(t('fr_two'),9000);return false;}return f.apply(this,arguments);};});
+['saveAll','printA4'].forEach(n=>{const f=window[n];window[n]=function(){if(guest()){guestAsk();return false;}return f.apply(this,arguments);};});
 // a feature of a longer plan: say what it is and where it is, never fail in silence
 Object.entries({remind:['remindWA','followWA'],xls:['exportExcel','exportWord','xlsDoc','docxDoc','exportRegister'],costs:['costSheet','cxSheet','cxCopy','cxDel']}).forEach(([k,l])=>l.forEach(n=>{
   const f=window[n];if(typeof f!=='function')throw new Error(n);window[n]=function(){if(!can(k)){lockSheet(k);return false;}return f.apply(this,arguments);};
@@ -5345,7 +5388,7 @@ async function entered(ses){
     // another account used this device: keep its unsent work aside for it, never mix
     if(unsent().length){const x={};[LSK.profile,LSK.docs,LSK.clients,'fp_v7_img',DELK,BASEK].forEach(k=>{x[k]=localStorage.getItem(k);});localStorage.setItem(STASH+o.id,JSON.stringify(x));}
     const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);clearState();
-  }else if(!o&&S.docs.some(d=>!d.demo)){loginView('local');return;}
+  }else if(!o&&S.docs.some(d=>!d.demo)&&!(guest()&&wantOf())){loginView('local');return;}
   await openAccount(u);
 }
 async function keepLocal(yes){
@@ -5361,7 +5404,13 @@ async function openAccount(u){
   if(first&&st){const x=JSON.parse(st);Object.keys(x).forEach(k=>{if(x[k]!=null)localStorage.setItem(k,x[k]);});localStorage.removeItem(STASH+u.id);load();}
   if(_step)loginView('load');
   // on a new device the account must arrive before anything can be created
-  if(first){S.profile.lang=S.lang;await doSync({id:u.id,email:u.email});}
+  if(first){
+    // written before the account: an account that already has a business name and a logo keeps its own
+    const mine=guest()?S.profile:null;if(mine)S.profile={};S.profile.lang=S.lang;
+    try{await doSync({id:u.id,email:u.email});}catch(e){if(mine)S.profile=mine;throw e;}
+    if(mine&&!S.profile.company){S.profile=mine;S.country=COUNTRIES.find(x=>x.code===mine.country)||null;}
+    localStorage.removeItem(GUESTK);
+  }
   setOwner(u);if(first)save(); // the language is kept, also when the page is opened again before the business name is written
   // another account was open in this window: start clean
   if(first&&appOpen()){save();S._gone=true;location.reload();return;}

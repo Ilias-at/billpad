@@ -13,7 +13,7 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='21'
+V='22'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
@@ -36,7 +36,7 @@ def page(l,file,title,desc,body,cls=''):
 <link rel="canonical" href="{BASE}{l}/{p(file)}">{alt}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}site/{l}-d-edit.webp"><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="preload" href="../site/f-{"ar" if l=="ar" else "la"}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site/s.css?{V}"><script src="../easy/dark.js?{V}" data-w=".095"></script>{MV}</head><body class="{cls}">
 <header class="top"><div class="w"><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><nav aria-label="{e(t["menu"])}">{menu}</nav>
-<button type="button" class="sun"></button><details class="lang"><summary aria-label="Language: {t["name"]}">{GLOBE}<span class="ln">{t["name"]}</span></summary><div>{langs}</div></details><a class="in" href="../#in">{e(t["n_in"])}</a><a class="btn" href="../#up"><span>{e(t["fr_g"]).replace(" gratuitement","<span class=lgx> gratuitement</span>")}</span></a>
+<button type="button" class="sun"></button><details class="lang"><summary aria-label="Language: {t["name"]}">{GLOBE}<span class="ln">{t["name"]}</span></summary><div>{langs}</div></details><a class="in" href="../#in">{e(t["n_in"])}</a><a class="btn" href="../#new"><span>{e(t["fr_g"]).replace(" gratuitement","<span class=lgx> gratuitement</span>")}</span></a>
 <details class="lang burg"><summary aria-label="{e(t["menu"])}">{BURG}</summary><div><nav>{menu}<a href="../#in">{e(t["n_in"])}</a></nav></div></details></div></header>
 {body}
 {helper(l)}<footer><div class="w"><div class="g"><div><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><p style="margin-top:14px;max-width:18em">{e(t["ft_s"])}</p></div>
@@ -67,7 +67,7 @@ def kit(l):
     k.facts=lambda xs:'<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in xs)+'</dl>'
     k.faq=lambda xs:''.join(f'<details><summary>{e(q)}{PLUS}</summary><p>{e(a)}</p></details>' for q,a in xs)
     k.try_=lambda c='alt':f'<a class="btn {c}" href="../#try.{l}">{g("try_")}</a>'
-    k.free=lambda c='':f'<a class="btn {c}" href="../#up">{g("fr_g")}</a>'
+    k.free=lambda c='':f'<a class="btn {c}" href="../#new">{g("fr_g")}</a>'
     k.go=lambda c='':f'<a class="btn {c}" href="plans.html">{g("go")}</a>'
     # still picture of a 3D scene: shown until the 3D is ready, and on devices that cannot show it
     k.still=lambda n,lazy=1:f'<img class="still" src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900"{" loading=lazy" if lazy else " fetchpriority=high"}>'
@@ -76,8 +76,8 @@ def kit(l):
 ICO=dict(q='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',i='<path d="M5 2h14v20l-3.500-2-3.500 2-3.500-2L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',c='<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2"/>',x='<path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3"/><path d="M3 7.500V18a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5"/><path d="M17 14h.01"/>',p='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',s='<path d="M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2.200c-.6-1.700.9-3.200.9-5.300A2.700 2.700 0 0 0 12 5a2.700 2.700 0 0 0-2.700 2.700c0 2.100 1.500 3.600.9 5.300H8a2 2 0 0 0-2 2z"/>',r='<path d="M20 7 9.500 17.500 4 12"/>',l='<path d="m7.500 4.300 9 5.150M21 8a2 2 0 0 0-1-1.700l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.700l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.700zM3.300 7 12 12l8.700-5M12 22V12"/>',m='<circle cx="13.500" cy="6.500" r=".8"/><circle cx="17.500" cy="10.500" r=".8"/><circle cx="6.500" cy="12.500" r=".8"/><circle cx="8.500" cy="7.500" r=".8"/><path d="M12 2a10 10 0 1 0 0 20c.9 0 1.600-.7 1.600-1.700 0-.4-.2-.8-.4-1.100-.3-.3-.4-.7-.4-1.100a1.600 1.600 0 0 1 1.600-1.700h2a5.600 5.600 0 0 0 5.600-5.500C22 6 17.500 2 12 2z"/>',w='<path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>')
 CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>'
 ti=lambda i,n:f'<i class="ti i{i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg></i>'
-def signup(l,n): # Google or the email, on the page itself. Both open the app, where the account is made
-    t=L[l];return f'<div class="sgn"><a class="btn goo" href="../#g">{G_LOGO}<span>{e(t["ng"])}</span></a><form class="eml" action="../" novalidate><label class="sr" for="em{n}">{e(t["nm"])}</label><input id="em{n}" type="email" dir="auto" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="{e(t["nm"])}"><button class="btn" type="submit">{e(t["nc"])}</button></form></div>'
+def signup(l): # the first document is written without an account. Google is there for a person who wants the account first
+    t=L[l];return f'<div class="sgn"><a class="btn wr" href="../#new">{e(t["st_g"])}</a><a class="btn goo" href="../#g">{G_LOGO}<span>{e(t["ng"])}</span></a></div>'
 def cents(l,p,d): # price of one day, rounded up to the next centime: never lower than the truth
     n=-(-PRICE[p]*100//d);x=f'{n//100}.{n%100:02d}';assert n*d>=PRICE[p]*100;return x.replace('.',',') if l=='fr' else x
 def cards(l): # the same four cards on the first page and on the price page. The price of a day is big, what is paid is right under it
@@ -86,7 +86,7 @@ def cards(l): # the same four cards on the first page and on the price page. The
     def c(p,h,go,days,xs,plus='',best=0):
         was=PRICE['month']*{'year':12,'quarter':3,'month':0}[p]
         return f'<div class="pk {p}{" best" if best else ""}">{f"""<span class="tag">{e(t["pr_tag"])}</span>""" if best else ""}<h3>{e(t[h])}</h3><div class="day"><b>{cents(l,p,days)}</b><span>{cur} {e(t["pr_d"])}</span></div><p class="tot"><strong>{e(t["pr_t"][p].format(n=m(PRICE[p])))}</strong><br>{e(t["pr_o"])}{f"""<br><small>{e(t["pr_was"]).replace("{n}","<s>"+m(was)+"</s>")}</small>""" if was else ""}</p><a class="btn" data-plan="{p}" target="_blank" rel="noopener" href="{wa(p)}">{e(t[go])}</a>{ul(xs,plus)}</div>'
-    return f'<div class="pks"><div class="pk free"><h3>{e(t["pr_f"])}</h3><div class="day"><b>0</b><span>{cur}</span></div><p class="tot"><strong>{e(t["pr_fs"])}</strong><br>{e(t["fr_n"].split("،")[-1].split(",")[-1].strip().capitalize())}</p><a class="btn" href="../#up">{e(t["fr_g"])}</a>{ul(t["fr_y"][2:]+t["fr_y"][:1])}</div>'+c('month','p_mn','p_gom',30,t['p_lq'])+c('quarter','p_hf','p_go2',90,t['p_lh'],t['pr_pl'][0])+c('year','p_y','p_go',365,t['p_ly'],t['pr_pl'][1],1)+'</div>'
+    return f'<div class="pks"><div class="pk free"><h3>{e(t["pr_f"])}</h3><div class="day"><b>0</b><span>{cur}</span></div><p class="tot"><strong>{e(t["pr_fs"])}</strong><br>{e(t["fr_n"].split("،")[-1].split(",")[-1].strip().capitalize())}</p><a class="btn" href="../#new">{e(t["fr_g"])}</a>{ul(t["fr_y"][2:]+t["fr_y"][:1])}</div>'+c('month','p_mn','p_gom',30,t['p_lq'])+c('quarter','p_hf','p_go2',90,t['p_lh'],t['pr_pl'][0])+c('year','p_y','p_go',365,t['p_ly'],t['pr_pl'][1],1)+'</div>'
 def paper(l,cls,who,rows,tot=''):
     t=L[l];return f'<div class="ppr {cls}" aria-hidden="true"><div class="ph0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICO["q"]}</svg></i><b>{e(t["d_co"])}</b><span>{e(t["d_q"])}</span></div><small>{e(t["d_to"])}</small><strong class="who">{e(who)}</strong><div class="rw">{rows}</div><div class="tt"><span>{e(t["d_tot"])}</span><b>{tot}</b></div><svg class="sg" viewBox="0 0 120 36" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"><path d="M4 26c10-18 18-24 20-18s-10 20-4 20 12-16 18-16-2 14 4 14 8-10 14-10 0 8 6 8 14-6 54-4"/></svg></div>'
 def home(l):
@@ -97,19 +97,19 @@ def home(l):
     fw=list(zip(('q','w','i','p'),(0,4,1,2),t['fw']))
     p0=t['pp'][0]
     body=f"""<main>
-<section class="hero"><div class="w"><h1>{''.join(f'<span>{e(x)}</span> ' for x in t['nh1'].split('|'))}</h1><p class="lead">{g('nsub')}</p>{signup(l,1)}<p class="fn"><b>{g('fr_n')}</b><br>{t['nl']}</p>
+<section class="hero"><div class="w"><h1>{''.join(f'<span>{e(x)}</span> ' for x in t['nh1'].split('|'))}</h1><p class="lead">{g('nsub')}</p>{signup(l)}<p class="fn"><b>{g('st_n')}</b><br>{t['nl']}</p>
 <div class="shot"><div class="scr"><div class="bar"><i></i><i></i><i></i><span dir="ltr">getbillpad.com</span></div><img src="../site/{l}-d-home.webp" alt="{g('b_alt')}" width="1600" height="1000" fetchpriority="high"></div><div class="fon"><img src="../site/{l}-m-edit.webp" alt="" width="600" height="1200"></div>
 {''.join(f'<div class="flo f{i}">{x}<div><b>{e(a)}</b><small dir="auto">{e(b)}</small></div></div>' for i,(x,(a,b)) in enumerate(zip((f'<i class="ti wa">{WAL}</i>',ti(4,'r'),ti(2,'p')),t['fl'])))}</div>
 <p class="see"><a href="../#try.{l}">{g('nx')}</a><button type="button" data-film>{VID}<span>{g('v_b')}</span></button></p></div></section>
 <section class="flow"><div class="w"><div class="fbx"><h2>{g('fw_h')}</h2><p>{g('fw_p')}</p><ol>{''.join(f'<li><i class="dot">{n+1}</i><div class="fc c{n}">{ti(c,i)}<h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n,(i,c,(a,b)) in enumerate(fw))}</ol></div></div></section>
 <section class="trd" id="trades"><div class="w"><div><h2>{g('tr_h')}</h2><p class="lead">{g('tr_p')}</p><div class="tq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.500"/><path d="m21 21-4.500-4.500"/></svg><input id="tq" type="search" autocomplete="off" placeholder="{g('tr_q')}" aria-label="{g('tr_q')}"></div><div class="tl" id="tl"></div><p class="tn" id="tn" role="status" hidden>{g('tr_no')}</p><button class="lnk" type="button" id="ta">{g('tr_a')}</button></div>
-<div class="tp"><div class="tpi">{paper(l,'tr','Karim' if l!='ar' else 'كريم','',f'<em>{g("tr_pr")}</em>')}</div><a class="btn" id="tg" href="../#up">{g('tr_b')}</a></div></div></section>
+<div class="tp"><div class="tpi">{paper(l,'tr','Karim' if l!='ar' else 'كريم','',f'<em>{g("tr_pr")}</em>')}</div><a class="btn" id="tg" href="../#new">{g('tr_b')}</a></div></div></section>
 <section class="show"><div class="w">{''.join(f'<div class="shw s{n}"><h2>{e(t["t%d"%n][0])}</h2><p>{e(t["t%d"%n][1])}</p><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></div>' for n in (2,3,4,5))}</div></section>
 <section class="kit"><div class="w"><h2>{g('kt_h')}</h2><ul>{''.join(f'<li>{ti(c,i)}<div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i,c,(a,b) in tools)}</ul></div></section>
 <section class="ppl"><div class="w"><div class="pb"><div class="pm" aria-hidden="true">{''.join(f'<div class="pl{" a" if not i else ""}"><picture><source media="(max-width:760px)" srcset="../site/w-{i}-m.webp"><img src="../site/w-{i}.webp" alt="" width="1600" height="900" loading="lazy"></picture><video muted loop playsinline preload="none" data-v="{i}" tabindex="-1"></video></div>' for i in range(len(t['pp'])))}<i class="sh"></i></div>{paper(l,'pp0',p0[3],f'<p><span>{e(p0[1])}</span><b>{num(p0[2])}</b></p>',num(p0[2])+' MAD')}<div class="pt"><h2>{''.join(f'<span>{e(x)}</span> ' for x in t['t1'].split('|'))}</h2><ul>{''.join(f'<li{" class=a" if not i else ""}><button type="button">{e(x[0])}</button></li>' for i,x in enumerate(t['pp']))}</ul></div></div></div></section>
 <section class="prc" id="price"><div class="w"><h2>{g('pr_h')}</h2><p class="lead">{g('pr_p')}</p>{cards(l)}<p class="pw">{g('p_wa')} {g('p_30')}</p><p class="mb"><a href="plans.html">{g('pr_all')}</a></p></div></section>
 <section class="sec fqs"><div class="w faq"><h2>{g('fq_h')}</h2><div>{k.faq([t['f'][i] for i in(0,1,3,5,6)])}</div></div></section>
-<section class="end"><div class="w"><div><h2>{g('en_h')}</h2>{signup(l,2)}<small>{g('fr_n')}</small></div><img src="../site/{l}-3d-6.webp" alt="" width="900" height="900" loading="lazy"></div></section>
+<section class="end"><div class="w"><div><h2>{g('en_h')}</h2>{signup(l)}<small>{g('st_n')}</small></div><img src="../site/{l}-3d-6.webp" alt="" width="900" height="900" loading="lazy"></div></section>
 </main>"""
     return out(l,'index.html',t['title'],t['desc'],body,'home')
 def film(l):

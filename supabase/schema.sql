@@ -475,6 +475,13 @@ alter table private.visits add column if not exists asked text;
 alter table private.visits drop constraint if exists visits_asked_check;
 alter table private.visits add constraint visits_asked_check check (asked in ('year','quarter','month','half'));
 alter table private.visits add column if not exists asked_at timestamptz;
+-- which ad brought the visitor (?a= in the link), and how far they went before an account: 1 started, 2 finished the first questions, 3 wanted to send
+alter table private.visits add column if not exists src text;
+alter table private.visits drop constraint if exists visits_src_check;
+alter table private.visits add constraint visits_src_check check (src ~ '^[a-z0-9-]{1,20}$');
+alter table private.visits add column if not exists went smallint;
+alter table private.visits drop constraint if exists visits_went_check;
+alter table private.visits add constraint visits_went_check check (went between 1 and 3);
 create index if not exists visits_email on private.visits (email);
 create index if not exists visits_created on private.visits (created_at);
 alter table private.visits enable row level security;
@@ -482,9 +489,11 @@ revoke all on private.visits from public, anon, authenticated;
 
 -- called when the first page opens, when a plan is chosen, and once more after the person entered (the email comes from the session, never from the page)
 drop function if exists public.visit(text, text, boolean);
-create or replace function public.visit(v text, tz text default null, phone boolean default null, ask text default null) returns void
+drop function if exists public.visit(text, text, boolean, text);
+create or replace function public.visit(v text, tz text default null, phone boolean default null, ask text default null, src text default null, went integer default null) returns void
 language plpgsql volatile security definer set search_path = '' as $$
 declare me text := lower((select auth.jwt() ->> 'email')); label text; z text := case when tz ~ '^[A-Za-z_/+-]{2,40}$' then tz end; ph boolean := phone;
+  sr text := case when src ~ '^[a-z0-9-]{1,20}$' then src end; wn integer := case when went between 1 and 3 then went end;
 begin
   if v is null or v !~ '^[a-z0-9]{8,24}$' then return; end if;
   if not exists (select 1 from private.visits x where x.id = v) then
@@ -493,14 +502,15 @@ begin
     insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
   end if;
   update private.visits x set opened_at = coalesce(x.opened_at, now()), tz = coalesce(x.tz, z), phone = coalesce(x.phone, ph) where x.id = v and (x.opened_at is null or x.tz is null);
+  update private.visits x set src = coalesce(x.src, sr), went = greatest(x.went, wn) where x.id = v and (x.src is null and sr is not null or wn > coalesce(x.went, 0));
   if ask in ('year', 'quarter', 'month', 'half') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
   if me is not null and exists (select 1 from public.access a where a.email = me and not a.admin) then
     update private.visits x set email = me, entered_at = now() where x.id = v and x.email is null returning x.name into label;
     if label is not null then update private.steps s set name = label where s.email = me and s.name is null; end if;
   end if;
 end $$;
-revoke all on function public.visit(text, text, boolean, text) from public;
-grant execute on function public.visit(text, text, boolean, text) to anon, authenticated;
+revoke all on function public.visit(text, text, boolean, text, text, integer) from public;
+grant execute on function public.visit(text, text, boolean, text, text, integer) to anon, authenticated;
 
 -- the owner writes a name on a link, or removes it
 create or replace function public.admin_link(v text, label text) returns void
@@ -517,11 +527,11 @@ revoke all on function public.admin_link(text, text) from public, anon;
 grant execute on function public.admin_link(text, text) to authenticated;
 
 drop function if exists public.admin_visits();
-create function public.admin_visits() returns table (id text, name text, created_at timestamptz, opened_at timestamptz, email text, tz text, phone boolean, asked text, asked_at timestamptz)
+create function public.admin_visits() returns table (id text, name text, created_at timestamptz, opened_at timestamptz, email text, tz text, phone boolean, asked text, asked_at timestamptz, src text, went smallint)
 language plpgsql stable security definer set search_path = '' as $$
 begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
-  return query select x.id, x.name, x.created_at, x.opened_at, x.email, x.tz, x.phone, x.asked, x.asked_at from private.visits x order by x.created_at desc limit 5000;
+  return query select x.id, x.name, x.created_at, x.opened_at, x.email, x.tz, x.phone, x.asked, x.asked_at, x.src, x.went from private.visits x order by x.created_at desc limit 5000;
 end $$;
 revoke all on function public.admin_visits() from public, anon;
 grant execute on function public.admin_visits() to authenticated;

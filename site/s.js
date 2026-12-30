@@ -14,8 +14,6 @@ const cur=()=>(find(cc)||[0,0,'MAD',20]),fmt=(n,s)=>n.toLocaleString('en-US',{mi
 const doc3=()=>({price:2500,tax:cur()[3],cur:cur()[2],item:BP.w.item,co:BP.w.co,who:BP.w.who});
 const pick=f=>e=>{cc=e.target.value;try{localStorage.setItem(e.target.id==='ct2'?'billpad_site_p':'billpad_site_c',cc);}catch(x){}f();};
 const fill=(s,f)=>{s.innerHTML=C.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');s.value=cc;s.onchange=pick(f);f();};
-// first page: the email typed here goes with the person to the app (same site, kept on this device), never in the address
-document.querySelectorAll('.eml').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),v=i.value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);f.classList.toggle('bad',!!v&&!ok);if(v&&!ok)return i.focus();try{v?localStorage.setItem('billpad_mail',v):localStorage.removeItem('billpad_mail');}catch(x){}location.href='../#up';});
 // the screen of the app stands up while the page goes down
 const scr=document.querySelector('.scr');if(scr&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let w=0;const f=()=>{w=0;const r=scr.parentNode.getBoundingClientRect(),h=innerHeight;scr.style.setProperty('--t',Math.min(1,Math.max(0,(r.top-h*.18)/(h*.62))).toFixed(3));};const q=()=>{if(!w)w=requestAnimationFrame(f);};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f();}
 // the professions: the same list as in the app. The one chosen here is already chosen when the account opens
@@ -65,6 +63,10 @@ if(stage&&BP.w&&!/[?&]3d=0/.test(location.search)&&!(navigator.connection&&navig
 }
 
 // counts one visit, like the app: a random number kept on this device, no email and no name. Not on the owner's own browser. ask = the period that was pressed
+// Google refuses to open inside the browser of Instagram, Facebook or TikTok: the button is not shown there
+if(/FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|Snapchat|Line\/|; wv\)/i.test(navigator.userAgent))document.querySelectorAll('.goo').forEach(e=>e.remove());
+// ?a=<name of the ad> in the link: the first one stays on this device, and the app says it again
+try{const a=/[?&]a=([a-z0-9-]{1,20})(?:&|$)/.exec(location.search);if(a){if(!localStorage.getItem('billpad_a'))localStorage.setItem('billpad_a',a[1]);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
 function ping(ask){if(BP.u)try{if(!localStorage.getItem('billpad_owner')){let v=localStorage.getItem('billpad_v');if(v==='done')return;if(!v){v=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b&31]).join('');localStorage.setItem('billpad_v',v);}
-  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}fetch(BP.u[0]+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:BP.u[1],'Content-Type':'application/json'},body:JSON.stringify({v,tz,phone:matchMedia('(pointer:coarse)').matches,...ask?{ask}:{}})}).catch(()=>{});}}catch(e){}}
+  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}fetch(BP.u[0]+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:BP.u[1],'Content-Type':'application/json'},body:JSON.stringify({v,tz,phone:matchMedia('(pointer:coarse)').matches,...ask?{ask}:{},...localStorage.getItem('billpad_a')?{src:localStorage.getItem('billpad_a')}:{}})}).catch(()=>{});}}catch(e){}}
 ping();
