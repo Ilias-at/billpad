@@ -1,4 +1,4 @@
-// Billpad website: the document in the first screen, the country, the menu and the helper voice. Nothing typed here leaves the page.
+// Billpad website: the first page, the country, the menu, the price and the helper voice. Nothing typed here leaves the page.
 const $=i=>document.getElementById(i),C=BP.c,find=k=>C.find(c=>c[0]===k);
 addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('on',scrollY>8),{passive:true});
 document.addEventListener('click',e=>document.querySelectorAll('.top details[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('a'))d.open=false;}));
@@ -14,21 +14,27 @@ const cur=()=>(find(cc)||[0,0,'MAD',20]),fmt=(n,s)=>n.toLocaleString('en-US',{mi
 const doc3=()=>({price:2500,tax:cur()[3],cur:cur()[2],item:BP.w.item,co:BP.w.co,who:BP.w.who});
 const pick=f=>e=>{cc=e.target.value;try{localStorage.setItem(e.target.id==='ct2'?'billpad_site_p':'billpad_site_c',cc);}catch(x){}f();};
 const fill=(s,f)=>{s.innerHTML=C.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');s.value=cc;s.onchange=pick(f);f();};
-// first page: real people at work, one after the other. The section is one screen high and never holds the scroll: they change by themselves, or when a name is pressed
-const pp=document.querySelector('.pp');let ppNow=null;if(pp){
-  const root=document.documentElement,L=[...pp.querySelectorAll('.pl')],B=[...pp.querySelectorAll('li')],N=L.length,V=L.map(l=>l.querySelector('video')),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=k=>k*k*(3-2*k);
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,still=calm||navigator.connection&&navigator.connection.saveData;
-  let n=0,turn=0,i=0,on=0,near=false,gone=false,raf=0,last=0,next=0,hold=false;
-  const show=()=>{L.forEach((l,j)=>l.classList.toggle('a',j===i));B.forEach((b,j)=>{b.classList.toggle('a',j===i);b.firstChild.setAttribute('aria-current',j===i);});play();};
-  // only the person on screen moves; the next one is made ready
-  const play=()=>{if(!still)V.forEach((x,j)=>{const see=near&&on>.05&&j===i;if(near&&(j===i||j===(i+1)%N)&&!x.src){x.src='../site/w-'+x.dataset.v+(innerWidth<=innerHeight?'-m':'')+'.mp4';x.onplaying=()=>x.classList.add('go');}if(see&&x.paused)x.play().catch(()=>{});else if(!see&&!x.paused)x.pause();});};
-  const aim=()=>{const r=pp.getBoundingClientRect(),h=innerHeight,was=near,o=on>.05;on=cl((h-r.top)/(h*.62));gone=r.bottom<h*.45;root.style.setProperty('--sy',Math.min(0,r.top)+'px');near=r.top<h*1.6&&r.bottom>-h*.4;pp.style.setProperty('--on',sm(on));root.style.setProperty('--on',sm(on));document.body.classList.toggle('dark-top',r.top<40&&r.bottom>90);if(near!==was||o!==on>.05)play();};
-  const tell=()=>{ppNow={v:turn,on:sm(on),i};if(W3&&W3.people)W3.people(ppNow);};
-  const run=now=>{raf=0;const dt=Math.min(.1,(now-last)/1000)||.016;last=now;turn=calm?n:Math.min(n,turn+dt/1.1);const e=Math.floor(turn)+sm(turn%1);tell();ppNow.v=e;if(W3&&W3.people)W3.people(ppNow);if(turn<n)raf=requestAnimationFrame(run);};
-  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(run);}},go=j=>{const d=(j-i+N)%N;if(!d)return;n=Math.ceil(turn-.001)+1;i=j;next=performance.now()+4200;show();kick();};
-  const sc=()=>{aim();kick();};addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);aim();show();tell();next=performance.now()+4200;
-  if(!calm)setInterval(()=>{if(on<.9||gone||hold||document.hidden){next=Math.max(next,performance.now()+1800);return;}if(performance.now()>next)go((i+1)%N);},300);
-  B.forEach((b,j)=>{b.firstChild.onclick=()=>{go(j);next=performance.now()+9000;};b.firstChild.onfocus=()=>hold=b.firstChild.matches(':focus-visible');b.firstChild.onblur=()=>hold=false;});}
+// first page: the email typed here goes with the person to the app (same site, kept on this device), never in the address
+document.querySelectorAll('.eml').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),v=i.value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);f.classList.toggle('bad',!!v&&!ok);if(v&&!ok)return i.focus();try{v?localStorage.setItem('billpad_mail',v):localStorage.removeItem('billpad_mail');}catch(x){}location.href='../#up';});
+// the screen of the app stands up while the page goes down
+const scr=document.querySelector('.scr');if(scr&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let w=0;const f=()=>{w=0;const r=scr.parentNode.getBoundingClientRect(),h=innerHeight;scr.style.setProperty('--t',Math.min(1,Math.max(0,(r.top-h*.18)/(h*.62))).toFixed(3));};const q=()=>{if(!w)w=requestAnimationFrame(f);};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f();}
+// the professions: the same list as in the app. The one chosen here is already chosen when the account opens
+const tl=$('tl');if(tl&&window.TRADES){const n={ar:0,fr:1}[BP.l]??2,key=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim(),first=['alu','paint','plumb','elec','wood','photo','web','cater','sew','whole'],pr=document.querySelector('.ppr.tr');let me='alu',all=false;
+  const svg=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;
+  const list=()=>{const q=key($('tq').value),L=q?TRADES.filter(x=>x[3].some(v=>key(v).includes(q))||x[4].some(l=>l.slice(1).some(v=>key(v).includes(q)))):all?TRADES:first.map(i=>TRADES.find(x=>x[0]===i)).filter(Boolean);
+    tl.innerHTML=L.map(x=>`<button type="button" data-i="${x[0]}" class="${x[0]===me?'on':''}" aria-pressed="${x[0]===me}"><i class="ti i${x[1]}">${svg(x[2])}</i><span></span></button>`).join('');tl.querySelectorAll('button').forEach((b,j)=>b.lastChild.textContent=L[j][3][n]);$('tn').hidden=!!L.length;$('ta').hidden=!!q||all;};
+  const show=()=>{const x=TRADES.find(t=>t[0]===me),i=pr.querySelector('.ph0 i');i.innerHTML=svg(x[2]);i.className='i'+x[1];pr.querySelector('.rw').innerHTML=x[4].map(()=>'<p><span></span><u></u></p>').join('');pr.querySelectorAll('.rw span').forEach((s,j)=>s.textContent=x[4][j][1+n]);};
+  tl.onclick=e=>{const b=e.target.closest('button');if(!b)return;me=b.dataset.i;tl.querySelectorAll('button').forEach(o=>{const on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on);});show();};
+  $('tq').oninput=list;$('ta').onclick=()=>{all=true;list();};$('tg').onclick=()=>{try{localStorage.setItem('billpad_trade',me);}catch(e){}};list();show();}
+// people at work, one after the other; the paper in front changes with them. Nothing holds the scroll
+const pb=document.querySelector('.pb');if(pb&&BP.pp.length){const L=[...pb.querySelectorAll('.pl')],B=[...pb.querySelectorAll('.pt li')],V=L.map(l=>l.querySelector('video')),N=L.length,pr=pb.querySelector('.ppr'),still=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection&&navigator.connection.saveData;let i=0,see=false,next=0,hold=false;
+  const nf=v=>v.toLocaleString(BP.l==='fr'?'fr-FR':'en-US',{minimumFractionDigits:2});
+  const play=()=>{if(still)return;V.forEach((x,j)=>{if(see&&j===i){if(!x.src){x.src='../site/w-'+x.dataset.v+(innerWidth<=760?'-m':'')+'.mp4';x.onplaying=()=>x.classList.add('go');}x.play().catch(()=>{});}else if(!x.paused)x.pause();});};
+  const go=j=>{i=j;next=performance.now()+4600;L.forEach((l,k)=>l.classList.toggle('a',k===i));B.forEach((b,k)=>{b.classList.toggle('a',k===i);b.firstChild.setAttribute('aria-pressed',k===i);});pr.style.opacity=0;setTimeout(()=>{const[d,p,w]=BP.pp[i];pr.querySelector('.who').textContent=w;pr.querySelector('.rw span').textContent=d;pr.querySelector('.rw b').textContent=nf(p);pr.querySelector('.tt b').textContent=nf(p)+' MAD';pr.style.opacity='';},260);play();};
+  new IntersectionObserver(e=>{see=e[0].isIntersecting;next=performance.now()+4600;play();},{threshold:.3}).observe(pb);
+  if(!still)setInterval(()=>{if(see&&!hold&&!document.hidden&&performance.now()>next)go((i+1)%N);},300);
+  B.forEach((b,j)=>{b.firstChild.onclick=()=>{go(j);next+=5000;};b.firstChild.onfocus=()=>hold=b.firstChild.matches(':focus-visible');b.firstChild.onblur=()=>hold=false;});}
+document.addEventListener('click',e=>{const h=document.querySelector('.hlp[open]');if(h&&!h.contains(e.target))h.open=false;});addEventListener('keydown',e=>{const h=document.querySelector('.hlp[open]');if(e.key==='Escape'&&h){h.open=false;h.firstElementChild.focus();}});
 // prices: the way to pay depends on the country
 // the country of the price is kept apart from the country of the example document on the first page
 if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}if(!find(cc))cc=BP.def;}
@@ -52,10 +58,9 @@ const stage=document.querySelector('.stage');
 if(stage&&BP.w&&!/[?&]3d=0/.test(location.search)&&!(navigator.connection&&navigator.connection.saveData)){
   const go=async()=>{const root=document.documentElement,fail=()=>root.classList.remove('d3');try{
     const c=document.createElement('canvas');if(!(c.getContext('webgl2')))return;
-    const{start}=await import('./3d.js?'+BP.b),home=document.body.classList.contains('home'),bot=!!document.querySelector('.bots');
-    if(home)root.classList.add('d3'); // the page gets its scroll length first, then the scene is measured
-    W3=await start({stage,canvas:stage.querySelector('canvas'),rtl:BP.l==='ar',text:BP.w,data:$('mf')?calc():doc3(),img:'../site/'+BP.l+'-',money:fmt,taxOf:d=>Math.round(d.price*d.tax)/100,fail,trip:home?[...document.querySelectorAll('.ch,.pp')]:null,people:(BP.pp||[]).map(([item,price,who])=>({item,price,who})),at:bot?7:5.02,live:bot,fov:home?0:bot?26:30,x:bot?{bot:true,botPos:[0,.36,1.3],botS:.84,botR:BP.l==='ar'?.25:-.25,wave:0,talk:()=>talking?Math.abs(Math.sin(performance.now()/95))*.8+.1:0}:{}});
-    if(ppNow)W3.people(ppNow);root.classList.add('d3');}catch(e){fail();}};
+    const{start}=await import('./3d.js?'+BP.b),bot=!!document.querySelector('.bots');
+    W3=await start({stage,canvas:stage.querySelector('canvas'),rtl:BP.l==='ar',text:BP.w,data:$('mf')?calc():doc3(),img:'../site/'+BP.l+'-',money:fmt,taxOf:d=>Math.round(d.price*d.tax)/100,fail,trip:null,people:[],at:bot?7:5.02,live:bot,fov:bot?26:30,x:bot?{bot:true,botPos:[0,.36,1.3],botS:.84,botR:BP.l==='ar'?.25:-.25,wave:0,talk:()=>talking?Math.abs(Math.sin(performance.now()/95))*.8+.1:0}:{}});
+    root.classList.add('d3');}catch(e){fail();}};
   const later=()=>('requestIdleCallback'in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300));document.readyState==='complete'?later():addEventListener('load',later);
 }
 

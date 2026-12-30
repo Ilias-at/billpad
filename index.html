@@ -1190,6 +1190,12 @@ body.setup-new.su-2 .setup-body{display:none}#su-flow[hidden]{display:none}
 @media(max-width:899px){body.setup-new.su-2 #screen-setup:not(.hidden){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:auto}body.su-2 #screen-setup .setup-topbar{display:none}#su-flow{flex:1;min-height:0;display:flex}#su-flow .su{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}body.su-2:not(.su-end) #screen-setup .art{display:none!important}body.su-end #screen-setup .art{flex:none;height:44vh!important}.su-grow{flex:1}body.setup-new .su-bar{margin:4px auto 8px}}
 body.setup-new .setup-panel .create-btn>svg:first-child{display:none}
 @media(max-width:899px) and (max-height:640px){body.setup-new:not(.su-end) #screen-setup .art{height:128px}body.setup-new:not(.su-end) .art-s{scale:.46}}
+.lg-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lg-2 .lg-up{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px;border:1.5px solid #dbe4f2;background:#fff}.lg-2 .mk{border-color:transparent;background:linear-gradient(145deg,#eef3ff,#efeaff)}.lg-2 .lg-up .pv,.lg-2 #su-pv .ti{width:44px!important;height:44px!important}.lg-2 .ti{width:44px;height:44px}.lg-2 b{font-size:15.500px}#su-ed{align-self:center;min-height:44px;font-size:14px}
+.lm-pv{display:flex;align-items:center;gap:16px;border-radius:18px;padding:16px;background:radial-gradient(240px 160px at 90% 0,#dcd5ff,#dcd5ff00),#eaf0fd}.lm-pv>img{width:96px;height:96px;flex:none}.lm-doc{flex:1;min-width:0;background:#fff;border-radius:10px;padding:14px 12px 26px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 26px -16px #0f172a80;font-size:13px}.lm-doc img{width:30px;height:30px}.lm-doc b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lm-doc span{color:var(--blue);font-weight:600;white-space:nowrap}
+.lm h4{font-size:14px;font-weight:600;margin:16px 0 8px;color:var(--navy)}.lm-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;max-height:166px;overflow:auto;padding:2px;overscroll-behavior:contain}.lm button{border:0;cursor:pointer;font:inherit;padding:0;display:grid;place-items:center;color:#334155;background:#f1f5fb;border-radius:13px}.lm-i button{height:48px}.lm-i .ab{font-weight:700;font-size:18px}.lm-i .on{background:var(--blue);color:#fff}.lm button:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.lm-c{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.lm .lm-c button{height:36px;border-radius:12px}.lm-set .lm-c{grid-template-columns:repeat(10,1fr)}.lm .lm-c .on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue)}.lm-s{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.lm .lm-s button{height:52px;color:#94a3b8}.lm .lm-s .on{color:var(--blue);background:#e5edff;box-shadow:inset 0 0 0 2px var(--blue)}
+.su:has(.lm) .su-foot{position:sticky;bottom:0;z-index:2;background:linear-gradient(#fff0,#fff 14px);padding-top:18px}@media(max-width:560px){.lm-set .lm-c{grid-template-columns:repeat(5,1fr)}}.lm-set{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);max-width:560px}.lm-set h3{margin-bottom:12px}.lm-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.logo-acts{flex-wrap:wrap}.pl-p{text-align:end}.pl-dy{display:block;margin-top:2px;font-size:13px;line-height:1.4;font-weight:500;color:var(--gray-600)}.pl-dy b{font-weight:700;color:var(--navy);padding:0}
+@media(min-width:1021px){.dash:not(.more) .tbl-card th,.dash:not(.more) .tbl-card td{padding-inline:10px}}@media(min-width:1021px) and (max-width:1399px){.dash:not(.more) .tbl-card th,.dash:not(.more) .tbl-card td{padding-inline:6px}}
 /* the paper */
 .art{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 12%,#3b82f6 0,#1d4ed8 38%,#0b2a6f 100%);display:grid;place-items:center;perspective:1300px}
 .art::after{content:"";position:absolute;inset:auto -20% -34% -20%;height:70%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 64px);transform:rotateX(68deg);transform-origin:50% 0;-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
@@ -1945,10 +1951,10 @@ function uploadLogo(inp){
   const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{
     const M=360,k=Math.min(1,M/Math.max(img.width||M,img.height||M)),c=document.createElement('canvas');
     c.width=Math.max(1,Math.round((img.width||M)*k));c.height=Math.max(1,Math.round((img.height||M)*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    S.profile.logo=c.toDataURL('image/png');save();if(document.body.classList.contains('su-2'))return suLogo();toast(t('logo_saved'));renderPage(S.page);};
+    S.profile.logo=c.toDataURL('image/png');delete S.profile.lm;save();if(document.body.classList.contains('su-2'))return suLogo();toast(t('logo_saved'));renderPage(S.page);};
     img.onerror=()=>toast(t('logo_bad'));img.src=e.target.result;};r.readAsDataURL(f);
 }
-function removeLogo(){delete S.profile.logo;save();renderPage(S.page);}
+function removeLogo(){delete S.profile.logo;delete S.profile.lm;save();renderPage(S.page);}
 
 // ── Topbar: search · notifications · account menu · mobile menu ──
 function toggleSidebar(on){document.body.classList.toggle('sb-open',on===undefined?!document.body.classList.contains('sb-open'):on);}
@@ -3877,9 +3883,12 @@ function setLang(lang){
   if(S.page)navigate(S.page);
 }
 
-Object.assign(T.ar,{su_next:'التالي',su_back:'رجوع',tr_h:'ما هي مهنتك؟',tr_p:'نجهّز لك أسماء الخدمات التي تكتبها كثيراً.',tr_q:'ابحث عن مهنتك',tr_none:'لم أجد مهنتي',tr_use:'استعمل',lo_h:'ضع شعارك',lo_p:'يظهر على كل وثيقة ترسلها.',lo_up:'ارفع شعارك',lo_up2:'صورة من جهازك',lo_ch:'غيّر الصورة',lo_or:'ليس لديك شعار؟ اختر واحداً',lo_skip:'لاحقاً',ok_h:'حسابك جاهز',ok_p:'هكذا ستبدو وثائقك. اكتب أول عرض سعر الآن، أو تعرّف على المكان أولاً.',ok_1:'اكتب أول عرض سعر',ok_2:'أدخل إلى حسابي',tr_l:'المهنة',ed_more:'المزيد: التاريخ، الختم، البنك، الملاحظات',doc_kind:'نوع المستند'});
-Object.assign(T.fr,{su_next:'Continuer',su_back:'Retour',tr_h:'Quel est votre métier ?',tr_p:'Nous préparons les noms des services que vous écrivez souvent.',tr_q:'Chercher votre métier',tr_none:'Mon métier n’est pas dans la liste',tr_use:'Utiliser',lo_h:'Ajoutez votre logo',lo_p:'Il apparaît sur chaque document que vous envoyez.',lo_up:'Importer votre logo',lo_up2:'Une image de votre appareil',lo_ch:'Changer l’image',lo_or:'Pas de logo ? Choisissez-en un',lo_skip:'Plus tard',ok_h:'Votre compte est prêt',ok_p:'Voici l’allure de vos documents. Écrivez votre premier devis, ou faites d’abord un tour.',ok_1:'Écrire mon premier devis',ok_2:'Voir mon espace',tr_l:'Métier',ed_more:'Plus : date, cachet, banque, notes',doc_kind:'Type de document'});
-Object.assign(T.en,{su_next:'Continue',su_back:'Back',tr_h:'What do you do?',tr_p:'We prepare the names of the services you write most often.',tr_q:'Search for your profession',tr_none:'My profession is not listed',tr_use:'Use',lo_h:'Add your logo',lo_p:'It appears on every document you send.',lo_up:'Upload your logo',lo_up2:'A picture from your device',lo_ch:'Change the picture',lo_or:'No logo? Pick one',lo_skip:'Later',ok_h:'Your account is ready',ok_p:'This is how your documents will look. Write your first quote now, or look around first.',ok_1:'Write my first quote',ok_2:'See my space',tr_l:'Profession',ed_more:'More: date, stamp, bank, notes',doc_kind:'Document type'});
+Object.assign(T.ar,{lm_go:'اصنع شعارك',lm_go2:'رسم ولون وشكل',lm_h:'اصنع شعارك',lm_p:'اختر، وانظر إليه على ورقتك.',lm_i:'الرسم',lm_c:'اللون',lm_s:'الشكل',lm_use:'استعمل هذا الشعار',lm_dl:'نزّل الشعار صورة',lm_ab:'الحروف',lm_edit:'غيّر الرسم أو اللون',pl_day:'في اليوم'});
+Object.assign(T.fr,{lm_go:'Créer mon logo',lm_go2:'Dessin, couleur, forme',lm_h:'Créez votre logo',lm_p:'Choisissez, et voyez-le sur votre document.',lm_i:'Dessin',lm_c:'Couleur',lm_s:'Forme',lm_use:'Utiliser ce logo',lm_dl:'Télécharger le logo',lm_ab:'Lettres',lm_edit:'Changer le dessin ou la couleur',pl_day:'par jour'});
+Object.assign(T.en,{lm_go:'Make my logo',lm_go2:'Drawing, colour, shape',lm_h:'Make your logo',lm_p:'Choose, and see it on your document.',lm_i:'Drawing',lm_c:'Colour',lm_s:'Shape',lm_use:'Use this logo',lm_dl:'Download the logo',lm_ab:'Letters',lm_edit:'Change the drawing or colour',pl_day:'a day'});
+Object.assign(T.ar,{su_next:'التالي',su_back:'رجوع',tr_h:'ما هي مهنتك؟',tr_p:'نجهّز لك أسماء الخدمات التي تكتبها كثيراً.',tr_q:'ابحث عن مهنتك',tr_none:'لم أجد مهنتي',tr_use:'استعمل',lo_h:'ضع شعارك',lo_p:'يظهر على كل وثيقة ترسلها.',lo_up:'عندي شعار',lo_up2:'أرفع صورته',lo_ch:'غيّر الصورة',lo_or:'أو اختر واحداً جاهزاً',lo_skip:'لاحقاً',ok_h:'حسابك جاهز',ok_p:'هكذا ستبدو وثائقك. اكتب أول عرض سعر الآن، أو تعرّف على المكان أولاً.',ok_1:'اكتب أول عرض سعر',ok_2:'أدخل إلى حسابي',tr_l:'المهنة',ed_more:'المزيد: التاريخ، الختم، البنك، الملاحظات',doc_kind:'نوع المستند'});
+Object.assign(T.fr,{su_next:'Continuer',su_back:'Retour',tr_h:'Quel est votre métier ?',tr_p:'Nous préparons les noms des services que vous écrivez souvent.',tr_q:'Chercher votre métier',tr_none:'Mon métier n’est pas dans la liste',tr_use:'Utiliser',lo_h:'Ajoutez votre logo',lo_p:'Il apparaît sur chaque document que vous envoyez.',lo_up:'J’ai un logo',lo_up2:'Je l’importe',lo_ch:'Changer l’image',lo_or:'Ou prenez-en un tout prêt',lo_skip:'Plus tard',ok_h:'Votre compte est prêt',ok_p:'Voici l’allure de vos documents. Écrivez votre premier devis, ou faites d’abord un tour.',ok_1:'Écrire mon premier devis',ok_2:'Voir mon espace',tr_l:'Métier',ed_more:'Plus : date, cachet, banque, notes',doc_kind:'Type de document'});
+Object.assign(T.en,{su_next:'Continue',su_back:'Back',tr_h:'What do you do?',tr_p:'We prepare the names of the services you write most often.',tr_q:'Search for your profession',tr_none:'My profession is not listed',tr_use:'Use',lo_h:'Add your logo',lo_p:'It appears on every document you send.',lo_up:'I have a logo',lo_up2:'Upload it',lo_ch:'Change the picture',lo_or:'Or take a ready one',lo_skip:'Later',ok_h:'Your account is ready',ok_p:'This is how your documents will look. Write your first quote now, or look around first.',ok_1:'Write my first quote',ok_2:'See my space',tr_l:'Profession',ed_more:'More: date, stamp, bank, notes',doc_kind:'Document type'});
 // ── First steps of a new account: name, profession, logo. S.profile.step is kept until the end, so a closed page comes back to the same question ──
 let _trP=null;
 function loadTrades(){return _trP||(_trP=new Promise(r=>{const e=document.createElement('script');e.src='easy/trades.js';e.onload=()=>r(true);e.onerror=()=>{_trP=null;e.remove();r(false);};document.head.appendChild(e);}));}
@@ -3889,23 +3898,23 @@ function trName(){const x=trOf(S.profile.trade);return x?x[3][trL()]:S.profile.t
 function trLines(){const x=trOf(S.profile.trade);return x?x[4].map(l=>({name:l[1+trL()],unit:(window.TRADE_U[l[0]]||[])[trL()]||''})):[];}
 const suKey=s=>nameKey(s).replace(/[\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 let _suQ='',_suA=[];
-function suBar(n){return`<div class="su-top"><button type="button" class="su-back" onclick="suStep(${n-1})" aria-label="${esc(t('su_back'))}">${ic('back',20).replace('<svg ','<svg class="flip-rtl" ')}</button><div class="su-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div></div>`;}
+function suBar(n){return`<div class="su-top"><button type="button" class="su-back"${S._old&&n===2?' style="visibility:hidden"':''} onclick="suStep(${n-1})" aria-label="${esc(t('su_back'))}">${ic('back',20).replace('<svg ','<svg class="flip-rtl" ')}</button><div class="su-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div></div>`;}
 async function suStep(n){
   const f=document.getElementById('su-flow'),b=document.body.classList;
   b.add('setup-new');b.toggle('su-2',n>1);b.toggle('su-end',n===4);f.hidden=n<2;
   document.getElementById('screen-setup').classList.remove('hidden');
   if(n<2){f.innerHTML='';const c=document.getElementById('s-company');if(c)c.value=S.profile.company||c.value;return;}
   if(!document.querySelector('#screen-setup .art'))document.querySelector('#screen-setup .setup-topbar').insertAdjacentHTML('afterend',artHTML());
-  if(S.profile.step!==n&&n<4){S.profile.step=n;save();}
+  if(!S._old&&S.profile.step!==n&&n<4){S.profile.step=n;save();}
   if(!window.TRADES)await loadTrades();
   if(n===2){_suQ='';
-    f.innerHTML=`<div class="su">${suBar(2)}<h1>${esc(t('tr_h'))}</h1><p>${esc(t('tr_p'))}</p><div class="su-q">${trSvg((window.TRADE_X||{}).search||'')}<input id="su-q" type="search" autocomplete="off" enterkeyhint="done" placeholder="${esc(t('tr_q'))}" aria-label="${esc(t('tr_q'))}" oninput="_suQ=this.value;suList()"></div><div class="su-l" id="su-l"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(3)">${esc(t('su_next'))}</button></div></div>`;
+    f.innerHTML=`<div class="su">${suBar(2)}<h1>${esc(t('tr_h'))}</h1><p>${esc(t('tr_p'))}</p><div class="su-q">${trSvg((window.TRADE_X||{}).search||'')}<input id="su-q" type="search" autocomplete="off" enterkeyhint="done" placeholder="${esc(t('tr_q'))}" aria-label="${esc(t('tr_q'))}" oninput="_suQ=this.value;suList()"></div><div class="su-l" id="su-l"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(S._old&&S.profile.logo?4:3)">${esc(t('su_next'))}</button>${S._old?`<button type="button" class="link-btn" onclick="suStep(4)">${esc(t('lo_skip'))}</button>`:''}</div></div>`;
     suList();const on=f.querySelector('.su-t.on');if(on)on.scrollIntoView({block:'center'});
   }else if(n===3){
-    f.innerHTML=`<div class="su">${suBar(3)}<h1>${esc(t('lo_h'))}</h1><p>${esc(t('lo_p'))}</p><button type="button" class="lg-up" onclick="document.getElementById('su-in').click()"><span id="su-pv"></span><span><b id="su-ub"></b><small>${esc(t('lo_up2'))}</small></span></button><input type="file" id="su-in" accept="image/*" hidden onchange="uploadLogo(this)"><div class="lg-or">${esc(t('lo_or'))}</div><div class="lg-g" id="su-g"></div><div class="su-grow"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(4)">${esc(t('su_next'))}</button><button type="button" class="link-btn" id="su-sk" onclick="suStep(4)">${esc(t('lo_skip'))}</button></div></div>`;
+    f.innerHTML=`<div class="su">${suBar(3)}<h1>${esc(t('lo_h'))}</h1><p>${esc(t('lo_p'))}</p><div class="lg-2"><button type="button" class="lg-up mk" onclick="lmOpen()"><i class="ti i1">${ic('palette',22)}</i><span><b>${esc(t('lm_go'))}</b><small>${esc(t('lm_go2'))}</small></span></button><button type="button" class="lg-up" onclick="document.getElementById('su-in').click()"><span id="su-pv"></span><span><b id="su-ub"></b><small>${esc(t('lo_up2'))}</small></span></button></div><input type="file" id="su-in" accept="image/*" hidden onchange="uploadLogo(this)"><div class="lg-or">${esc(t('lo_or'))}</div><div class="lg-g" id="su-g"></div><button type="button" class="link-btn" id="su-ed" onclick="lmOpen()" hidden>${esc(t('lm_edit'))}</button><div class="su-grow"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(4)">${esc(t('su_next'))}</button><button type="button" class="link-btn" id="su-sk" onclick="suStep(4)">${esc(t('lo_skip'))}</button></div></div>`;
     _suA=await badges();if(!document.getElementById('su-g'))return;suLogo();
   }else{
-    delete S.profile.step;save();
+    delete S.profile.step;S.profile.tq=1;save();if(S._old)return suEnd(0);
     f.innerHTML=`<div class="su"><div class="su-ok">${trSvg('<path d="M5 12.500l4.500 4.500L19 7.500"/>')}</div><h1>${esc(t('ok_h'))}</h1><p>${esc(t('ok_p'))}</p><div class="su-foot"><button type="button" class="create-btn" onclick="suEnd(1)">${esc(t('ok_1'))}</button><button type="button" class="create-btn alt" onclick="suEnd(0)">${esc(t('ok_2'))}</button></div></div>`;
   }
   artFill();document.getElementById('screen-setup').scrollTop=0;
@@ -3917,23 +3926,63 @@ function suList(){
   document.getElementById('su-go').disabled=!me;
 }
 function suPick(id){S.profile.trade=String(id).slice(0,60);save();suList();artFill();document.getElementById('su-go').focus({preventScroll:true});}
-// ready-made badges: the first letter, or the drawing of the profession, on a colour. Drawn here, nothing is copied from anywhere.
+// ── The logo: a drawing or letters, a colour, a shape. Drawn here on the device, nothing is copied from anywhere. S.profile.lm keeps the choices, so it can be changed later ──
+const LC=[['#4f8dff','#2256e8'],['#334155','#0f172a'],['#45d483','#14994e'],['#ff9270','#e8502f'],['#8f7bff','#5b3df0'],['#4dd0e1','#0f93b5'],['#ffc24d','#e08a00'],['#ff7aa8','#d6256a'],['#c98b5a','#7a4a21'],['#f06565','#b91c1c']],LS=['sq','ci','hx','sh','no'];
+const LSH={sq:'M54 0H186Q240 0 240 54V186Q240 240 186 240H54Q0 240 0 186V54Q0 0 54 0Z',ci:'M120 0A120 120 0 1 1 119.900 0Z',hx:'M104 6Q120 -3 136 6L214 51Q230 60 230 78V162Q230 180 214 189L136 234Q120 243 104 234L26 189Q10 180 10 162V78Q10 60 26 51Z',sh:'M120 2Q168 30 222 34Q228 150 120 238Q12 150 18 34Q72 30 120 2Z'};
+const _lmI={};let _lm=null,_suM=[];
+const lmTx=()=>{const nm=(S.profile.company||'').trim();return/[\u0600-\u06ff]/.test(nm)?nm.replace(/^ال(?=..)/,'')[0]||'':initials(nm);};
+const lmIc=id=>{const x=trOf(id);return x?x[2]:(window.TRADE_X||{}).other||'';};
+function lmImg(id,col){return _lmI[id+col]||(_lmI[id+col]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${lmIc(id)}</svg>`);}));}
+async function lmDraw(m,k=1,g=null,x=0,y=0){
+  const own=!g,ff=getComputedStyle(document.body).fontFamily,c=LC[m.c]||LC[0],no=m.s==='no',ink=no?c[1]:'#fff',tx=m.i?'':lmTx();let v;
+  if(own){v=document.createElement('canvas');v.width=v.height=240*k;g=v.getContext('2d');}
+  const im=m.i?await lmImg(m.i,ink):null;if(tx)try{await document.fonts.load('700 100px '+ff,tx);}catch(e){}
+  g.save();g.translate(x,y);g.scale(k,k);
+  if(!no){const gr=g.createLinearGradient(30,0,210,240);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.fill(new Path2D(LSH[m.s]||LSH.sq));}
+  if(im){const z=no?204:m.s==='sh'?112:126;g.drawImage(im,120-z/2,(m.s==='sh'?112:120)-z/2,z,z);}
+  else{g.fillStyle=ink;g.textAlign='center';g.font=`700 ${(tx.length>1?(m.s==='sh'||m.s==='hx'?88:104):132)*(no?1.35:1)}px ${ff}`;const q=g.measureText(tx);g.fillText(tx,120,(m.s==='sh'?112:120)+(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2);}
+  g.restore();return own?v.toDataURL('image/png'):null;
+}
 async function badges(){
-  const x=trOf(S.profile.trade),nm=(S.profile.company||'').trim(),ltr=/[\u0600-\u06ff]/.test(nm)?nm.replace(/^ال(?=..)/,'')[0]||'':initials(nm),P=[['#4f8dff','#2256e8'],['#334155','#0f172a'],['#45d483','#14994e'],['#ff9270','#e8502f'],['#8f7bff','#5b3df0'],['#4dd0e1','#0f93b5']];
-  const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${x?x[2]:(window.TRADE_X||{}).other||''}</svg>`);});
-  try{await document.fonts.load('700 100px '+getComputedStyle(document.body).fontFamily,ltr);}catch(e){}
-  return P.map((c,k)=>{const v=document.createElement('canvas');v.width=v.height=240;const g=v.getContext('2d'),gr=g.createLinearGradient(30,0,210,240);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.beginPath();if(k%3===2)g.arc(120,120,120,0,7);else if(g.roundRect)g.roundRect(0,0,240,240,54);else g.rect(0,0,240,240);g.fill();
-    if(k%2&&im)g.drawImage(im,57,57,126,126);else{g.fillStyle='#fff';g.textAlign='center';g.font=`700 ${ltr.length>1?104:132}px ${getComputedStyle(document.body).fontFamily}`;const m=g.measureText(ltr);g.fillText(ltr,120,120+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);}
-    return v.toDataURL('image/png');});
+  const id=S.profile.trade||'_';_suM=[{i:'',c:0,s:'sq'},{i:id,c:1,s:'sq'},{i:'',c:2,s:'ci'},{i:id,c:3,s:'sq'},{i:'',c:4,s:'sq'},{i:id,c:5,s:'ci'}];
+  return Promise.all(_suM.map(m=>lmDraw(m)));
+}
+function lmHTML(){
+  const L=window.TRADES||[],me=S.profile.trade||'_',ids=[me,...L.map(x=>x[0]).filter(i=>i!==me)];
+  return`<div class="lm"><div class="lm-pv"><img id="lm-big" alt=""><div class="lm-doc"><img id="lm-sm" alt=""><b dir="auto">${esc(S.profile.company||'')}</b><span>${esc(t('quote'))}</span></div></div>
+<h4>${esc(t('lm_i'))}</h4><div class="lm-i"><button type="button" class="ab" data-i="" aria-label="${esc(t('lm_ab'))}">${esc(lmTx())}</button>${ids.map(i=>{const x=trOf(i);return`<button type="button" data-i="${esc(i)}" aria-label="${esc(x?x[3][trL()]:S.profile.trade||t('lm_i'))}">${trSvg(lmIc(i),24)}</button>`;}).join('')}</div>
+<h4>${esc(t('lm_c'))}</h4><div class="lm-c">${LC.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${esc(t('lm_c'))} ${i+1}" style="background:linear-gradient(145deg,${c[0]},${c[1]})"></button>`).join('')}</div>
+<h4>${esc(t('lm_s'))}</h4><div class="lm-s">${LS.map((s,i)=>`<button type="button" data-s="${s}" aria-label="${esc(t('lm_s'))} ${i+1}"><svg viewBox="-6 -6 252 252" width="34" height="34">${s==='no'?'<rect x="14" y="14" width="212" height="212" rx="48" fill="none" stroke="currentColor" stroke-width="18" stroke-dasharray="44 34" stroke-linecap="round"/>':`<path d="${LSH[s]}" fill="currentColor"/>`}</svg></button>`).join('')}</div></div>`;
+}
+const lmRead=()=>{try{const m=JSON.parse(S.profile.lm);return isObj(m)?m:null}catch(e){return null}}; // kept as text, like the stamp: a profile holds no objects
+const lmStart=()=>{const k=_suA.indexOf(S.profile.logo),m=lmRead();_lm=k>=0?{..._suM[k]}:m&&S.profile.logo?{i:String(m.i||''),c:LC[+m.c]?+m.c:0,s:LS.includes(m.s)?m.s:'sq'}:{i:S.profile.trade||'',c:0,s:'sq'};if(_lm.i&&_lm.i!==(S.profile.trade||'_')&&!trOf(_lm.i))_lm.i='';};
+async function lmShow(){
+  const e=document.querySelector('.lm');if(!e)return;const m=_lm;
+  e.querySelectorAll('button').forEach(b=>{const d=b.dataset,on=d.i!==undefined?d.i===m.i:d.c!==undefined?+d.c===m.c:d.s===m.s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  const u=await lmDraw(m);if(m!==_lm)return;for(const i of['lm-big','lm-sm']){const x=document.getElementById(i);if(x)x.src=u;}
+  if(document.body.classList.contains('su-2')){const a=document.querySelector('#screen-setup .art-h');if(a)a.firstElementChild.outerHTML=`<img src="${u}" alt="">`;}
+}
+function lmBind(){const e=document.querySelector('.lm');e.onclick=x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;_lm={..._lm,...d.i!==undefined?{i:d.i}:d.c!==undefined?{c:+d.c}:{s:d.s}};lmShow();};lmShow();}
+async function lmOpen(){
+  if(!window.TRADES)await loadTrades();lmStart();
+  if(!document.body.classList.contains('su-2')){S.lmOn=true;return renderPage('settings');}
+  const f=document.getElementById('su-flow');f.innerHTML=`<div class="su">${suBar(3).replace('suStep(2)','suStep(3)')}<h1>${esc(t('lm_h'))}</h1><p>${esc(t('lm_p'))}</p>${lmHTML()}<div class="su-grow"></div><div class="su-foot"><button type="button" class="create-btn" onclick="lmUse()">${esc(t('lm_use'))}</button></div></div>`;lmBind();document.getElementById('screen-setup').scrollTop=0;
+}
+async function lmUse(){const m=_lm;S.profile.logo=await lmDraw(m);S.profile.lm=JSON.stringify(m);S.lmOn=false;save();if(document.body.classList.contains('su-2'))return suStep(4);toast(t('logo_saved'));renderPage('settings');}
+// a picture for the shop, the car, the profile: the drawing with the name under it
+async function lmSave(){
+  const v=document.createElement('canvas');v.width=v.height=1200;const g=v.getContext('2d'),n=S.profile.company||'',ff=getComputedStyle(document.body).fontFamily;g.fillStyle='#fff';g.fillRect(0,0,1200,1200);await lmDraw(_lm,2.6,g,288,190);
+  let z=110;g.font=`700 ${z}px ${ff}`;const w=g.measureText(n).width;if(w>1040)g.font=`700 ${Math.floor(z*1040/w)}px ${ff}`;g.fillStyle='#0f172a';g.textAlign='center';g.direction=/[\u0600-\u06ff]/.test(n)?'rtl':'ltr';g.fillText(n,600,1000);
+  const a=document.createElement('a');a.href=v.toDataURL('image/png');a.download='logo.png';document.body.appendChild(a);a.click();a.remove();
 }
 function suLogo(){
   const l=S.profile.logo||'',mine=l&&!_suA.includes(l),g=document.getElementById('su-g');if(!g)return;
   document.getElementById('su-pv').innerHTML=mine?`<img class="pv" src="${l}" alt="">`:`<i class="ti i0" style="width:52px;height:52px">${trSvg((window.TRADE_X||{}).up||'')}</i>`;
   document.getElementById('su-ub').textContent=t(mine?'lo_ch':'lo_up');
   g.innerHTML=_suA.map((a,i)=>`<button type="button" class="${a===l?'on':''}" aria-pressed="${a===l}" aria-label="${i+1}" onclick="suBadge(${i})"><img src="${a}" alt=""></button>`).join('');
-  document.getElementById('su-go').disabled=!l;document.getElementById('su-sk').style.visibility=l?'hidden':'';artFill();
+  document.getElementById('su-ed').hidden=!l||!!mine;document.getElementById('su-go').disabled=!l;document.getElementById('su-sk').style.visibility=l?'hidden':'';artFill();
 }
-function suBadge(i){if(S.profile.logo===_suA[i])delete S.profile.logo;else S.profile.logo=_suA[i];save();suLogo();}
+function suBadge(i){if(S.profile.logo===_suA[i]){delete S.profile.logo;delete S.profile.lm;}else{S.profile.logo=_suA[i];S.profile.lm=JSON.stringify(_suM[i]);}save();suLogo();}
 // the paper beside the questions takes the answers
 function artFill(){
   const a=document.querySelector('#screen-setup .art-p');if(!a)return;const h=a.querySelector('.art-h'),k=h.firstElementChild,n=S.profile.company||artName();
@@ -3942,13 +3991,14 @@ function artFill(){
 }
 function suEnd(w){
   document.body.classList.remove('setup-new','su-2','su-end');const f=document.getElementById('su-flow');f.hidden=true;f.innerHTML='';
-  launchApp();if(w&&!isOver()&&S.page!=='editor')newDoc('quote');
+  S._old=false;launchApp();if(w&&!isOver()&&S.page!=='editor')newDoc('quote');
 }
 function setupMore(){document.body.classList.remove('setup-new');const e=document.getElementById('s-type');if(e)e.focus();}
 // first entry: the number is already known, and gives the country. For an email, only the clock of the device can tell.
 const TZC={Casablanca:'MA',El_Aaiun:'MA',Algiers:'DZ',Tunis:'TN',Tripoli:'LY',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Madrid:'ES',Lisbon:'PT',Rome:'IT',Berlin:'DE',Amsterdam:'NL',London:'GB',Riyadh:'SA',Dubai:'AE',Qatar:'QA',Kuwait:'KW',Bahrain:'BH',Muscat:'OM',Amman:'JO',Beirut:'LB',Dakar:'SN',Abidjan:'CI',Istanbul:'TR'};
 function setupStart(){
   document.body.classList.add('setup-new');
+  try{const j=localStorage.getItem('billpad_trade');if(j&&!S.profile.trade)S.profile.trade=j.slice(0,60);localStorage.removeItem('billpad_trade');}catch(e){}
   {const l=document.querySelector('#screen-setup .setup-panel .create-btn [data-t]');if(l){l.dataset.t='su_next';l.textContent=t('su_next');}}
   { const w=document.getElementById('screen-setup'),a=w.querySelector('.art');if(a)a.remove();w.querySelector('.setup-topbar').insertAdjacentHTML('afterend',artHTML()); }
   const o=cloudOn()&&owner(),n=o&&isPhone(o.email)?whoIs(o.email).slice(1):'',p=document.getElementById('s-phone');
@@ -3979,7 +4029,10 @@ function finishSetup(){
   suStep(2);
 }
 
+// an older account that never said its profession: asked once, never while something is waiting to open
+const askOld=()=>!TRY&&!S._look&&cloudOn()&&owner()&&S.profile.company&&!S.profile.trade&&!S.profile.tq&&!S.profile.step&&!isOver()&&!isEnded()&&!_pdfWant&&!/^#(go|look)/.test(location.hash);
 function launchApp(){
+  if(askOld()){S._old=true;return suStep(2);}
   if(S.profile.step>1&&!S.docs.length&&!isOver())return suStep(+S.profile.step);
   if(S.profile.trade)loadTrades();
   document.getElementById('screen-setup').classList.add('hidden');
@@ -4020,7 +4073,7 @@ function updateSidebar(){
 // ══ NAVIGATION ══
 function navigate(page){
   if(page!=='editor')S._prev=false;
-  if(page==='settings'&&S.page!=='settings')S.setOpen='';if(page!=='editor')S._edMore=false;
+  if(page==='settings'&&S.page!=='settings'){S.setOpen='';S.lmOn=false;}if(page!=='editor')S._edMore=false;
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
     if(confirm(t('unsaved_q'))){if(!saveDoc()){if(_popping)history.pushState({p:'editor',f:S.filter||'all',id:S.currentDoc.id},'');return;}}
   }
@@ -4381,10 +4434,10 @@ function setItems(){const p=S.profile;return[
 ['trade','biz','case','i3',t('tr_l'),trName(),()=>tradeCard()],
 ['logo','biz','image','i1',t('logo_title'),'',()=>`<div class="scard s-biz"><h3>${t('logo_title')}</h3>
     <div class="logo-row"><div class="logo-prev">${p.logo?`<img src="${p.logo}" alt="">`:ic('image',28)}</div>
-    <div class="logo-acts"><button class="btn btn-primary btn-sm" onclick="document.getElementById('logo-in').click()">${ic('up',14)}<span>${p.logo?t('logo_change'):t('logo_upload')}</span></button>
+    <div class="logo-acts"><button class="btn btn-primary btn-sm" onclick="lmOpen()">${ic('palette',14)}<span>${p.logo&&p.lm?t('lm_edit'):t('lm_go')}</span></button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('logo-in').click()">${ic('up',14)}<span>${p.logo?t('logo_change'):t('logo_upload')}</span></button>
     ${p.logo?`<button class="btn btn-ghost btn-sm danger-t" onclick="removeLogo()">${ic('trash',14)}<span>${t('logo_remove')}</span></button>`:''}</div></div>
     <input type="file" id="logo-in" accept="image/*" style="display:none" onchange="uploadLogo(this)">
-    <div class="set-hint">${t('logo_hint')}</div>
+    <div class="set-hint">${t('logo_hint')}</div>${S.lmOn?(setTimeout(()=>document.querySelector('.lm')&&lmBind()),`<div class="lm-set"><h3>${esc(t('lm_h'))}</h3>${lmHTML()}<div class="lm-act"><button class="btn btn-primary" onclick="lmUse()">${ic('check',15)}<span>${esc(t('lm_use'))}</span></button><button class="btn btn-ghost" onclick="lmSave()">${ic('dl',15)}<span>${esc(t('lm_dl'))}</span></button></div></div>`):''}
   </div>`],
 ['legal','biz','badge','i5',t('lg_title'),'',()=>legalCard()],
 ['stamp','doc','stamp','i0',t('stamp_title'),'',()=>stampCard()],
@@ -4418,7 +4471,7 @@ function tradeCard(){
   const me=S.profile.trade||'',own=me&&!trOf(me);
   return`<div class="scard"><h3>${esc(t('tr_l'))}</h3><p class="data-p">${esc(t('tr_p'))}</p><div class="fg"><select id="set-trade" aria-label="${esc(t('tr_l'))}" onchange="S.profile.trade=this.value;save();renderPage('settings')"><option value=""></option>${own?`<option value="${esc(me)}" selected>${esc(me)}</option>`:''}${(window.TRADES||[]).map(x=>`<option value="${x[0]}"${x[0]===me?' selected':''}>${esc(x[3][trL()])}</option>`).join('')}</select></div></div>`;
 }
-function setGo(k){if(k==='plan')return openPlans();S.setOpen=k;renderPage('settings');const e=document.getElementById('page-content');if(e)e.scrollTop=0;}
+function setGo(k){S.lmOn=false;if(k==='plan')return openPlans();S.setOpen=k;renderPage('settings');const e=document.getElementById('page-content');if(e)e.scrollTop=0;}
 function renderSettings(){
   const L=setItems(),wide=innerWidth>900,k=S.setOpen||(wide?'info':''),one=L.find(x=>x[0]===k);
   return`<div class="page-hd"><div><h2>${t('settings_title')}</h2></div></div>
@@ -4827,7 +4880,7 @@ function loginView(step,err){
 function loginLang(l){const m=document.getElementById('cl-mail');if(m)_mail=m.value;S.lang=l;S.profile.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',l==='ar');loginView(_step||'load');}
 function showPass(){const i=document.getElementById('cl-pass'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('cl-eye').textContent=t(on?'cl_hide':'cl_show');}
 // a device that already opened an account starts at "sign in", a new visitor at the price page
-addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy|up|in$)/.test(location.hash))location.reload();});
+addEventListener('hashchange',()=>{if(/^#([einv]=|look|go=|try|buy|up|in$|g$)/.test(location.hash))location.reload();});
 function openTry(){location.hash='#try.'+(S.lang||'en');}
 // the link sent on WhatsApp: #n=<number>.<code> or #e=<email>.<code>. The code is taken out of the address at once.
 let _link=null,_linkGo=false,_first=false;
@@ -4851,8 +4904,9 @@ function loginHome(err){
   const i=/^#i=(.+)$/.exec(location.hash);
   if(i){let m='';try{m=decodeURIComponent(i[1]).trim().toLowerCase();}catch(e){}history.replaceState(null,'',location.pathname);if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=_okd=m;linkSeen(m);return loginView('up',err);}}
   // from the website: #up, #up=year, #up=quarter, #up=month and #in
+  if(location.hash==='#g'&&!err){history.replaceState(null,'',location.pathname);visited();loginView('up');if(googleOn())googleGo(document.querySelector('.g-btn'));return;}
   const w=/^#(up|in)(?:=(year|quarter|month))?$/.exec(location.hash);
-  if(w){history.replaceState(null,'',location.pathname);if(w[2])planKeep(w[2]);visited(false,w[2]);if(w[1]==='up'&&codeBack())return;return loginView(w[1],err);}
+  if(w){history.replaceState(null,'',location.pathname);if(w[2])planKeep(w[2]);visited(false,w[2]);if(w[1]==='up'&&!err)try{const m=(localStorage.getItem('billpad_mail')||'').trim().toLowerCase();localStorage.removeItem('billpad_mail');if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_mail=m;return loginView('up');}}catch(e){}if(w[1]==='up'&&codeBack())return;return loginView(w[1],err);}
   if(!err&&codeBack())return;
   visited();loginView(_mail||localStorage.getItem('billpad_seen')?'in':'start',err);}
 function hideLogin(){_step='';const e=document.getElementById('screen-login');if(e)e.classList.add('hidden');}
@@ -5091,7 +5145,7 @@ function planKeep(p){_plan=p;try{localStorage.setItem('billpad_plan',p);}catch(e
 function abroad(){try{const c=localStorage.getItem('billpad_site_p');return c?c!=='MA':!/Casablanca|El_Aaiun/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);}catch(e){return false;}}
 function planCards(){
   const o=(cloudOn()&&owner())||{},rn=_lk?'lk':o.email&&!_step&&!trialInfo()&&!isFree()?'rn':'by',p=PRICE[_plan]?_plan:PRICE[o.wants]?o.wants:PRICE[o.plan]?o.plan:'year',mail=_step==='buy'?'':o.email||(_step==='wait'?_mail:''),dh=n=>`<span dir="${S.lang==='ar'?'rtl':'ltr'}">${n} ${esc(t('pl_dh'))}</span>`,
-    card=(k,n,x)=>_lk&&RANK[k]<needOf(_lk)?'':`<button type="button" class="pl-card${k===p?' on':''}" aria-pressed="${k===p}" onclick="pickPlan('${k}')"><b>${esc(t(n))}</b><div class="pl-p">${dh(PRICE[k])}</div>${x?`<small class="pl-s">${x}</small>`:''}<small class="pl-f">${esc(t('pf_'+k))}</small><i class="pl-r"></i></button>`,
+    card=(k,n,x)=>_lk&&RANK[k]<needOf(_lk)?'':`<button type="button" class="pl-card${k===p?' on':''}" aria-pressed="${k===p}" onclick="pickPlan('${k}')"><b>${esc(t(n))}</b><div class="pl-p">${dh(PRICE[k])}<small class="pl-dy"><b>${(Math.ceil(PRICE[k]*100/{year:365,quarter:90,month:30}[k])/100).toFixed(2).replace('.',S.lang==='fr'?',':'.')} ${esc(t('pl_dh'))}</b> ${esc(t('pl_day'))}</small></div>${x?`<small class="pl-s">${x}</small>`:''}<small class="pl-f">${esc(t('pf_'+k))}</small><i class="pl-r"></i></button>`,
     msg=t(rn+'_m').replace('{p}',t('pl_'+p).toLowerCase()).replace('{n}',PRICE[p]+' '+t('pl_dh'))+(mail?'\n'+t('by_ma').replace('{a}','\u200e'+whoIs(mail)):'');
   return `<div class="pl-row">${card('year','pl_year',`${esc(t('pl_save'))} ${dh(PRICE.month*12-PRICE.year)}`)}${card('quarter','pl_quarter',`${esc(t('pl_save'))} ${dh(PRICE.month*3-PRICE.quarter)}`)}${card('month','pl_month')}</div>
 <p class="pl-once">${abroad()?esc(t('by_ab'))+' ':''}${esc(t('by_all'))}${rn==='by'?' '+esc(t('by_30')):''}</p>

@@ -13,17 +13,21 @@ assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
 OWNER=dict(name='',address='',mail='',ice='')
 BASE='https://getbillpad.com/'
-V='16'
+V='17'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 GLOBE='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>'
 BURG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 FACE='<svg class="face" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 34V16" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="14" r="9" fill="#2563eb"/><rect x="8" y="88" width="18" height="44" rx="9" fill="#0f172a"/><rect x="174" y="88" width="18" height="44" rx="9" fill="#0f172a"/><rect x="22" y="34" width="156" height="146" rx="46" fill="#2563eb"/><rect x="42" y="60" width="116" height="84" rx="30" fill="#0f172a"/><rect class="eye" x="66" y="84" width="16" height="24" rx="8" fill="#fff"/><rect class="eye" x="118" y="84" width="16" height="24" rx="8" fill="#fff"/><rect class="mouth" x="84" y="120" width="32" height="7" rx="3.5" fill="#8db4ff"/></svg>'
 W=lambda t:f'https://wa.me/{WA}' if WA else 'https://www.instagram.com/getbillpad/'
+G_LOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+WAL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.040 2a9.900 9.900 0 0 0-8.500 15L2 22l5.150-1.500A9.900 9.900 0 1 0 12.040 2zm0 1.800a8.100 8.100 0 1 1-4.300 15l-.3-.2-3.050.9.9-2.950-.2-.3a8.100 8.100 0 0 1 6.950-12.450zM8.600 7.300c-.2 0-.5.05-.75.35-.25.3-1 .95-1 2.300s1 2.700 1.150 2.850c.15.2 1.950 3.100 4.800 4.200 2.350.95 2.850.75 3.350.7.5-.05 1.650-.65 1.900-1.300.2-.65.2-1.200.15-1.300-.05-.15-.25-.2-.55-.35l-1.900-.95c-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.100-.15.2-.35.2-.6.050-.3-.15-1.200-.45-2.300-1.400-.85-.75-1.400-1.700-1.600-2-.15-.25 0-.4.15-.55l.4-.5c.15-.15.2-.3.3-.5.1-.2.050-.35 0-.5l-.85-2.050c-.25-.55-.45-.55-.65-.55z"/></svg>'
+def helper(l): # the help button, on every page: four answers, the lessons, WhatsApp
+    t=L[l];return f'''<details class="hlp"><summary><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.300 7.600L3 21l1.900-5.700A8.500 8.500 0 1 1 21 11.500z"/><path d="M8.500 12h.01M12.500 12h.01M16.500 12h.01"/></svg><span>{e(t["hp_b"])}</span></summary><div><h2>{e(t["hp_h"])}</h2>{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q,a in (t["f"][i] for i in(0,1,2,3)))}<a class="btn wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">{WAL}<span>{e(t["hp_w"])}</span></a><a class="lnk" href="../cours/#r={l}">{e(t["hp_l"])}</a></div></details>'''
 def page(l,file,title,desc,body,cls=''):
     t=L[l];p=lambda x:'' if x=='index.html' else x
     alt=''.join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{k}/{p(file)}">' for k in L)+f'<link rel="alternate" hreflang="x-default" href="{BASE}en/{p(file)}">'
-    menu=''.join(f'<a href="{i}.html"{" aria-current=page" if file==i+".html" else ""}>{e(t[k])}</a>' for i,k in(('how','n_how'),('profit','n_pro'),('plans','n_price'),('help','n_help'),('about','n_ab')))
+    menu=''.join(f'<a href="{i if "#" in i else i+".html"}"{" aria-current=page" if file==i+".html" else ""}>{e(t[k])}</a>' for i,k in(('how','n_how'),('profit','n_pro'),('./#trades','n_tr'),('plans','n_price'),('help','n_help')))
     langs=''.join(f'<a href="../{k}/{p(file)}" lang="{k}"{" aria-current=true" if k==l else ""}>{x["name"]}</a>' for k,x in L.items())
     ft=lambda h,xs:f'<div><h3>{e(t[h])}</h3><ul>'+''.join(f'<li><a href="{u}">{e(t[k])}</a></li>' for k,u in xs)+'</ul></div>'
     ls=f'../cours/#r={l}'
@@ -32,10 +36,10 @@ def page(l,file,title,desc,body,cls=''):
 <link rel="canonical" href="{BASE}{l}/{p(file)}">{alt}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}site/{l}-d-edit.webp"><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="preload" href="../site/f-{"ar" if l=="ar" else "la"}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site/s.css?{V}">{MV}</head><body class="{cls}">
 <header class="top"><div class="w"><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><nav aria-label="{e(t["menu"])}">{menu}</nav>
-<details class="lang"><summary aria-label="Language: {t["name"]}">{GLOBE}<span class="ln">{t["name"]}</span></summary><div>{langs}</div></details><a class="in" href="../#in">{e(t["n_in"])}</a><a class="btn" href="plans.html">{e(t["n_go"])}</a>
+<details class="lang"><summary aria-label="Language: {t["name"]}">{GLOBE}<span class="ln">{t["name"]}</span></summary><div>{langs}</div></details><a class="in" href="../#in">{e(t["n_in"])}</a><a class="btn" href="../#up"><span>{e(t["fr_g"]).replace(" gratuitement","<span class=lgx> gratuitement</span>")}</span></a>
 <details class="lang burg"><summary aria-label="{e(t["menu"])}">{BURG}</summary><div><nav>{menu}<a href="../#in">{e(t["n_in"])}</a></nav></div></details></div></header>
 {body}
-<footer><div class="w"><div class="g"><div><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><p style="margin-top:14px;max-width:18em">{e(t["ft_s"])}</p></div>
+{helper(l)}<footer><div class="w"><div class="g"><div><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><p style="margin-top:14px;max-width:18em">{e(t["ft_s"])}</p></div>
 {ft('ft_p',[('n_how','how.html'),('n_pro','profit.html'),('n_price','plans.html'),('ft_try',f'../#try.{l}'),('n_in','../#in')])}{ft('ft_h',[('n_help','help.html'),('ft_ls',ls),('n_faq','help.html#faq'),('ft_ct','contact.html')])}{ft('ft_l',[('n_ab','about.html'),('ft_t','terms.html'),('ft_r','refund.html'),('ft_v','privacy.html')])}</div>
 <div class="b"><span dir="ltr">© 2026 Billpad</span><div>{langs}</div><a href="https://www.instagram.com/getbillpad/" dir="ltr">Instagram @getbillpad</a></div></div></footer>
 '''
@@ -43,7 +47,8 @@ VID='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hi
 # The price is written for everybody. It used to be hidden outside Morocco, by the clock of the phone: many phones in Morocco are set to another clock.
 # One home: the old address and www go to https://getbillpad.com, same page. Same line in index.html, admin.html and cours/.
 MV="<script>(function(l){if(/^(ilias-at\\.github\\.io|www\\.getbillpad\\.com)$/.test(l.hostname)||l.host==='getbillpad.com'&&l.protocol==='http:')l.replace('https://getbillpad.com'+l.pathname.replace(/^\\/billpad(?=\\/|$)/,'')+l.search+l.hash)})(location)</script>"
-def money(l,n):return f'{n} درهماً' if l=='ar' else f'{n} MAD'
+def money(l,n):
+    n=f'{n:,}'.replace(',','\u202f' if l=='fr' else ',');return f'{n} درهماً' if l=='ar' else f'{n} MAD'
 MONTH=-(-PRICE['year']//12) # "less than" this many a month
 assert PRICE['year']/12<MONTH and PRICE['month']*3>PRICE['quarter'] and PRICE['quarter']*4>PRICE['year']
 def countries(l):
@@ -54,7 +59,7 @@ def bp(l,home=0):
       w=dict(co=t['d_co'],inv=t['d_i'],quo=t['d_q'],to=t['d_to'],desc=t['d_desc'],price=t['d_pt'],item=t['svc'],tax=t['d_tax'],tot=t['d_tot'],**t['w3']),pp=[x[1:] for x in t['pp']] if home else [],
       t=dict(ma=t['p_ma'],ot=t['p_ot'],hr=t['r_b'],hs=t['r_b2'],ok=t['m_ok'],no=t['m_no'],wc=t['w_c']),v=['home1','ed1','ed3','ed4'] if l=='ar' else ['Hello, I am the Billpad helper. To write your first quote, press this button.','Write the name of the person you are sending it to.','Then type the price.','Everything is ready. Press here to send it.'])
 def out(l,file,title,desc,body,cls=''):
-    return page(l,file,title,desc,body,cls)+f'<script>const BP={json.dumps(bp(l,cls=='home'),ensure_ascii=False,separators=(",",":"))}</script><script src="../site/s.js?{V}"></script></body></html>'
+    return page(l,file,title,desc,body,cls)+f'<script>var BP={json.dumps(bp(l,cls=='home'),ensure_ascii=False,separators=(",",":"))}</script>{'<script src="../easy/trades.js?'+V+'" defer></script>' if cls=='home' else ''}<script src="../site/s.js?{V}" defer></script></body></html>'
 def kit(l):
     t=L[l];g=lambda k:e(t[k]);k=type('K',(),{})();k.t=t;k.g=g
     k.tick=lambda xs:'<ul class="tick">'+''.join(f'<li>{TICK}<span>{e(x)}</span></li>' for x in xs)+'</ul>'
@@ -68,21 +73,44 @@ def kit(l):
     k.still=lambda n,lazy=1:f'<img class="still" src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900"{" loading=lazy" if lazy else " fetchpriority=high"}>'
     k.strip=f'''<section class="strip"><div class="w"><div><h2>{e(t['ps_h'].format(a=money(l,PRICE['month'])))}</h2><p class="lead">{e(t['ps_p'].format(m=money(l,MONTH)))}</p></div><a class="btn wht" href="plans.html">{g('ps_b')}</a></div></section>'''
     return k
-ICO=dict(q='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',i='<path d="M5 2h14v20l-3.500-2-3.500 2-3.500-2L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',c='<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2"/>',x='<path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3"/><path d="M3 7.500V18a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5"/><path d="M17 14h.01"/>',p='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',s='<path d="M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2.200c-.6-1.700.9-3.200.9-5.300A2.700 2.700 0 0 0 12 5a2.700 2.700 0 0 0-2.700 2.700c0 2.100 1.500 3.600.9 5.300H8a2 2 0 0 0-2 2z"/>')
+ICO=dict(q='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',i='<path d="M5 2h14v20l-3.500-2-3.500 2-3.500-2L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',c='<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2"/>',x='<path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3"/><path d="M3 7.500V18a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5"/><path d="M17 14h.01"/>',p='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',s='<path d="M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2.200c-.6-1.700.9-3.200.9-5.300A2.700 2.700 0 0 0 12 5a2.700 2.700 0 0 0-2.700 2.700c0 2.100 1.500 3.600.9 5.300H8a2 2 0 0 0-2 2z"/>',r='<path d="M20 7 9.500 17.500 4 12"/>',l='<path d="m7.500 4.300 9 5.150M21 8a2 2 0 0 0-1-1.700l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.700l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.700zM3.300 7 12 12l8.700-5M12 22V12"/>',m='<circle cx="13.500" cy="6.500" r=".8"/><circle cx="17.500" cy="10.500" r=".8"/><circle cx="6.500" cy="12.500" r=".8"/><circle cx="8.500" cy="7.500" r=".8"/><path d="M12 2a10 10 0 1 0 0 20c.9 0 1.600-.7 1.600-1.700 0-.4-.2-.8-.4-1.100-.3-.3-.4-.7-.4-1.100a1.600 1.600 0 0 1 1.600-1.700h2a5.600 5.600 0 0 0 5.600-5.500C22 6 17.500 2 12 2z"/>',w='<path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>')
+CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>'
+ti=lambda i,n:f'<i class="ti i{i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg></i>'
+def signup(l,n): # Google or the email, on the page itself. Both open the app, where the account is made
+    t=L[l];return f'<div class="sgn"><a class="btn goo" href="../#g">{G_LOGO}<span>{e(t["ng"])}</span></a><form class="eml" action="../" novalidate><label class="sr" for="em{n}">{e(t["nm"])}</label><input id="em{n}" type="email" dir="auto" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="{e(t["nm"])}"><button class="btn" type="submit">{e(t["nc"])}</button></form></div>'
+def cents(l,p,d): # price of one day, rounded up to the next centime: never lower than the truth
+    n=-(-PRICE[p]*100//d);x=f'{n//100}.{n%100:02d}';assert n*d>=PRICE[p]*100;return x.replace('.',',') if l=='fr' else x
+def cards(l): # the same four cards on the first page and on the price page. The price of a day is big, what is paid is right under it
+    k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);cur=e(t['cur']);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','quarter':'p_hf','month':'p_mn'}[p]].lower(),n=m(PRICE[p]))))
+    ul=lambda xs,h='':(f'<p class="pls">{e(h)}</p>' if h else '')+'<ul class="ck">'+''.join(f'<li>{CK}<span>{e(x)}</span></li>' for x in xs)+'</ul>'
+    def c(p,h,go,days,xs,plus='',best=0):
+        was=PRICE['month']*{'year':12,'quarter':3,'month':0}[p]
+        return f'<div class="pk {p}{" best" if best else ""}">{f"""<span class="tag">{e(t["pr_tag"])}</span>""" if best else ""}<h3>{e(t[h])}</h3><div class="day"><b>{cents(l,p,days)}</b><span>{cur} {e(t["pr_d"])}</span></div><p class="tot"><strong>{e(t["pr_t"][p].format(n=m(PRICE[p])))}</strong><br>{e(t["pr_o"])}{f"""<br><small>{e(t["pr_was"]).replace("{n}","<s>"+m(was)+"</s>")}</small>""" if was else ""}</p><a class="btn" data-plan="{p}" target="_blank" rel="noopener" href="{wa(p)}">{e(t[go])}</a>{ul(xs,plus)}</div>'
+    return f'<div class="pks"><div class="pk free"><h3>{e(t["pr_f"])}</h3><div class="day"><b>0</b><span>{cur}</span></div><p class="tot"><strong>{e(t["pr_fs"])}</strong><br>{e(t["fr_n"].split("،")[-1].split(",")[-1].strip().capitalize())}</p><a class="btn" href="../#up">{e(t["fr_g"])}</a>{ul(t["fr_y"][2:]+t["fr_y"][:1])}</div>'+c('month','p_mn','p_gom',30,t['p_lq'])+c('quarter','p_hf','p_go2',90,t['p_lh'],t['pr_pl'][0])+c('year','p_y','p_go',365,t['p_ly'],t['pr_pl'][1],1)+'</div>'
+def paper(l,cls,who,rows,tot=''):
+    t=L[l];return f'<div class="ppr {cls}" aria-hidden="true"><div class="ph0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICO["q"]}</svg></i><b>{e(t["d_co"])}</b><span>{e(t["d_q"])}</span></div><small>{e(t["d_to"])}</small><strong class="who">{e(who)}</strong><div class="rw">{rows}</div><div class="tt"><span>{e(t["d_tot"])}</span><b>{tot}</b></div><svg class="sg" viewBox="0 0 120 36" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"><path d="M4 26c10-18 18-24 20-18s-10 20-4 20 12-16 18-16-2 14 4 14 8-10 14-10 0 8 6 8 14-6 54-4"/></svg></div>'
 def home(l):
-    k=kit(l);t,g=k.t,k.g
-    # real people at work, full screen; the 3D paper in front of them becomes the quote of each one. Stock footage (Mixkit free licence): never call them users of Billpad
-    ppl=f'''<section class="pp"><div class="pm" aria-hidden="true">{''.join(f'<div class="pl"><picture><source media="(max-aspect-ratio:1/1)" srcset="../site/w-{i}-m.webp"><img src="../site/w-{i}.webp" alt="" width="1600" height="900" loading="lazy"></picture><video muted loop playsinline preload="none" data-v="{i}" tabindex="-1"></video></div>' for i in range(len(t['pp'])))}<i class="sh"></i></div><div class="pt"><div><h2>{''.join(f'<span>{e(x)}</span> ' for x in t['t1'].split('|'))}</h2><ul>{''.join(f'<li{" class=a" if not i else ""}><button type="button">{e(x[0])}</button></li>' for i,x in enumerate(t['pp']))}</ul></div></div></section>'''
-    ti=lambda i,n:f'<i class="ti i{i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg></i>'
-    body=f'''<main>
-<div class="trip"><div class="rail" aria-hidden="true"><div class="stage"><canvas></canvas></div></div>
-<section class="ch first"><div class="tx"><h1>{g('h1') if l!='en' else g('h1').replace('. ','.<br>')}</h1><p class="lead">{g('sub')}</p><div class="row">{k.free('wht')}<button class="btn gh" type="button" data-film>{VID}<span>{g('v_b')}</span></button></div><small>{g('fr_n')}</small></div>{k.still(0,0)}</section>
-{ppl}
-</div>
-<section class="kit"><div class="w"><h2>{g('kt_h')}</h2><ul>{''.join(f'<li>{ti(i,n)}<div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i,(n,(a,b)) in enumerate(zip(ICO,t['kt'])))}</ul></div></section>
+    k=kit(l);t,g=k.t,k.g;num=lambda n:f'{n:,.2f}'.replace(',','\u202f').replace('.',',') if l=='fr' else f'{n:,.2f}'
+    kt=[('q',0),('i',1),('w',5),('c',2),('x',3),('p',4),('s',5),('r',4),('l',2),('m',1)]
+    # nine tools. Text: kt has six, kt2 has three
+    tools=list(zip(('q','i','c','x','p','s','r','l','m'),(0,1,2,3,4,5,4,2,1),t['kt']+t['kt2']))
+    fw=list(zip(('q','w','i','p'),(0,4,1,2),t['fw']))
+    p0=t['pp'][0]
+    body=f"""<main>
+<section class="hero"><div class="w"><h1>{''.join(f'<span>{e(x)}</span> ' for x in t['nh1'].split('|'))}</h1><p class="lead">{g('nsub')}</p>{signup(l,1)}<p class="fn"><b>{g('fr_n')}</b><br>{t['nl']}</p>
+<div class="shot"><div class="scr"><div class="bar"><i></i><i></i><i></i><span dir="ltr">getbillpad.com</span></div><img src="../site/{l}-d-home.webp" alt="{g('b_alt')}" width="1600" height="1000" fetchpriority="high"></div><div class="fon"><img src="../site/{l}-m-edit.webp" alt="" width="600" height="1200"></div>
+{''.join(f'<div class="flo f{i}">{x}<div><b>{e(a)}</b><small dir="auto">{e(b)}</small></div></div>' for i,(x,(a,b)) in enumerate(zip((f'<i class="ti wa">{WAL}</i>',ti(4,'r'),ti(2,'p')),t['fl'])))}</div>
+<p class="see"><a href="../#try.{l}">{g('nx')}</a><button type="button" data-film>{VID}<span>{g('v_b')}</span></button></p></div></section>
+<section class="flow"><div class="w"><div class="fbx"><h2>{g('fw_h')}</h2><p>{g('fw_p')}</p><ol>{''.join(f'<li><i class="dot">{n+1}</i><div class="fc c{n}">{ti(c,i)}<h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n,(i,c,(a,b)) in enumerate(fw))}</ol></div></div></section>
+<section class="trd" id="trades"><div class="w"><div><h2>{g('tr_h')}</h2><p class="lead">{g('tr_p')}</p><div class="tq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.500"/><path d="m21 21-4.500-4.500"/></svg><input id="tq" type="search" autocomplete="off" placeholder="{g('tr_q')}" aria-label="{g('tr_q')}"></div><div class="tl" id="tl"></div><p class="tn" id="tn" role="status" hidden>{g('tr_no')}</p><button class="lnk" type="button" id="ta">{g('tr_a')}</button></div>
+<div class="tp"><div class="tpi">{paper(l,'tr','Karim' if l!='ar' else 'كريم','',f'<em>{g("tr_pr")}</em>')}</div><a class="btn" id="tg" href="../#up">{g('tr_b')}</a></div></div></section>
 <section class="show"><div class="w">{''.join(f'<div class="shw s{n}"><h2>{e(t["t%d"%n][0])}</h2><p>{e(t["t%d"%n][1])}</p><img src="../site/{l}-3d-{n}.webp" alt="" width="900" height="900" loading="lazy"></div>' for n in (2,3,4,5))}</div></section>
-<section class="end"><div class="w"><div><h2>{e(t['t6'][0])}</h2><p class="lead">{e(t['t6'][1])}</p><div class="row">{k.free('wht')}<a class="btn gh" href="plans.html">{g('ps_b')}</a></div><small>{e(t['ps_h'].format(a=money(l,PRICE['month'])))}</small></div><img src="../site/{l}-3d-6.webp" alt="" width="900" height="900" loading="lazy"></div></section>
-</main>'''
+<section class="kit"><div class="w"><h2>{g('kt_h')}</h2><ul>{''.join(f'<li>{ti(c,i)}<div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i,c,(a,b) in tools)}</ul></div></section>
+<section class="ppl"><div class="w"><div class="pb"><div class="pm" aria-hidden="true">{''.join(f'<div class="pl{" a" if not i else ""}"><picture><source media="(max-width:760px)" srcset="../site/w-{i}-m.webp"><img src="../site/w-{i}.webp" alt="" width="1600" height="900" loading="lazy"></picture><video muted loop playsinline preload="none" data-v="{i}" tabindex="-1"></video></div>' for i in range(len(t['pp'])))}<i class="sh"></i></div>{paper(l,'pp0',p0[3],f'<p><span>{e(p0[1])}</span><b>{num(p0[2])}</b></p>',num(p0[2])+' MAD')}<div class="pt"><h2>{''.join(f'<span>{e(x)}</span> ' for x in t['t1'].split('|'))}</h2><ul>{''.join(f'<li{" class=a" if not i else ""}><button type="button">{e(x[0])}</button></li>' for i,x in enumerate(t['pp']))}</ul></div></div></div></section>
+<section class="prc" id="price"><div class="w"><h2>{g('pr_h')}</h2><p class="lead">{g('pr_p')}</p>{cards(l)}<p class="pw">{g('p_wa')} {g('p_30')}</p><p class="mb"><a href="plans.html">{g('pr_all')}</a></p></div></section>
+<section class="sec fqs"><div class="w faq"><h2>{g('fq_h')}</h2><div>{k.faq([t['f'][i] for i in(0,1,3,5,6)])}</div></div></section>
+<section class="end"><div class="w"><div><h2>{g('en_h')}</h2>{signup(l,2)}<small>{g('fr_n')}</small></div><img src="../site/{l}-3d-6.webp" alt="" width="900" height="900" loading="lazy"></div></section>
+</main>"""
     return out(l,'index.html',t['title'],t['desc'],body,'home')
 def film(l):
     t=L[l]
@@ -118,11 +146,7 @@ def plans(l):
     ul=lambda q:'<ul class="in">'+''.join(f'<li>{e(x)}</li>' for x in t[q])+'</ul>'
     body=f'''<main>
 <p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
-<section class="plan"><div class="w"><h1>{g('l_h')}</h1>
-<div class="fre"><div class="fh"><div><h2>{g('fr_h')}</h2><p>{g('fr_p')}</p></div><div class="row">{k.free()}{k.try_('txt-b')}</div></div><div class="fl"><div><h3>{g('fr_yh')}</h3>{ul('fr_y')}</div><div class="lk"><h3>{g('fr_xh')}</h3>{ul('fr_x')}</div></div></div>
-<p class="lead">{g('l_p')}</p>
-<div class="pr"><div class="pc a"><h2>{g('p_y')}</h2><div class="n">{PRICE['year']}<span>{g('cur')}</span></div><p><b>{e(t['p_mo'].format(m=m(MONTH)))}</b><br>{e(t['p_save'].format(n=m(PRICE['month']*12-PRICE['year'])))}</p>{ul('p_ly')}<a class="btn wht" data-plan="year" target="_blank" rel="noopener" href="{wa("year")}">{g('p_go')}</a></div><div class="pc"><h2>{g('p_hf')}</h2><div class="n">{PRICE['quarter']}<span>{g('cur')}</span></div><p>{e(t['p_sv3'].format(n=m(PRICE['month']*3-PRICE['quarter'])))}</p>{ul('p_lh')}<a class="btn alt" data-plan="quarter" target="_blank" rel="noopener" href="{wa("quarter")}">{g('p_go2')}</a></div><div class="pc"><h2>{g('p_mn')}</h2><div class="n">{PRICE['month']}<span>{g('cur')}</span></div><p>{g('p_hn')}</p>{ul('p_lq')}<a class="btn alt" data-plan="month" target="_blank" rel="noopener" href="{wa("month")}">{g('p_gom')}</a></div></div>
-<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p></div></section>
+<section class="prc top0"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>{cards(l)}<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p></div></section>
 {table(l)}
 <section class="sec mist"><div class="w pd two"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div></div></section>
 <section style="padding-bottom:var(--sec)"><div class="w faq"><h2>{g('p_q')}</h2><div>{k.faq(qs)}</div></div></section></main>'''

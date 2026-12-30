@@ -69,6 +69,32 @@ for d,x in((AR,{'g': 'جرّب مجاناً', 'n': 'وثيقة واحدة مجا
     d.update(fr_g=x['g'],fr_n=x['n'],fr_h=x['h'],fr_p=x['p'],fr_y=x['y'],fr_x=x['x'],fr_yh=x['yh'],fr_xh=x['xh']);d['f']=[x['q']]+list(d['f'])
     i=[h for h,_ in d['terms'][1]].index({id(AR):'الثمن والمدة',id(FR):'Prix et durée',id(EN):'Price and period'}[id(d)]);d['terms']=(d['terms'][0],d['terms'][1][:i]+[x['t']]+d['terms'][1][i:])
 
+# ── first page, December 2026: one clear start, the real app, the professions, the price by day ──
+AR.update(nh1='اكتب. أرسل.|واعرف ربحك.',nsub='عروض أسعار وفواتير باسمك وشعارك، تصل في WhatsApp.',ng='المتابعة باستخدام Google',nm='بريدك الإلكتروني',nc='متابعة',nl='بالمتابعة تقبل <a href="terms.html">شروط الاستعمال</a> و<a href="privacy.html">سياسة الخصوصية</a>.',nx='افتح مثالاً بلا حساب',n_tr='المهن',
+ fl=[('وصل عرض السعر','في WhatsApp'),('فاتورة مدفوعة','5,760.00 MAD'),('ربحك من هذا العمل','4,050.00 MAD')],
+ fw_h='ورقة واحدة، من الثمن إلى الربح',fw_p='تكتب مرة واحدة في البداية، وكل خطوة بعدها ضغطة.',
+ fw=[('عرض السعر','تكتب الخدمة والثمن.'),('الإرسال','يصل بشعارك وتوقيعك.'),('الفاتورة','ضغطة واحدة بعد الموافقة.'),('الربح','تكتب مصاريفك، وترى ما بقي.')],fwx=['وافق','مدفوعة','بقي لك'],
+ tr_h='مهنتك جاهزة قبل أن تبدأ',tr_p='اختر مهنتك، وترى الخدمات التي تُكتب فيها كثيراً. الثمن تضعه أنت.',tr_q='ابحث عن مهنتك',tr_a='كل المهن',tr_b='ابدأ بهذه المهنة',tr_no='لم نجدها. تكتبها بيدك عند فتح الحساب.',tr_pr='الثمن عندك',
+ kt2=[('وصل وأمر شراء','بنفس الاسم ونفس الشعار.'),('لائحة السلع والخدمات','تكتبها مرة، ثم تختار منها.'),('اصنع شعارك','تختار الرسم واللون، ويظهر على أوراقك.')],
+ pr_h='جرّب مجاناً، ثم ادفع مرة واحدة',pr_p='لا شيء يتجدد وحده. أنت تقرر.',pr_d='في اليوم',pr_f='التجربة',pr_fs='وثيقة واحدة، لشخص واحد',pr_t={'month':'{n} لشهر واحد','quarter':'{n} لمدة 3 أشهر','year':'{n} لمدة 12 شهراً'},pr_o='تدفعها مرة واحدة',pr_was='بدل {n} بالدفع كل شهر',pr_tag='أقل ثمن في اليوم',pr_all='قارن بين المدد',pr_pl=['كل ما في شهر واحد، وأيضاً:','كل ما في 3 أشهر، وأيضاً:'],
+ fq_h='أسئلة قبل البداية',hp_b='مساعدة',hp_h='كيف نساعدك؟',hp_w='اكتب لنا في WhatsApp',hp_l='شاهد الدروس القصيرة',en_h='أول عرض سعر، اكتبه الآن')
+FR.update(nh1='Écrivez. Envoyez.|Voyez votre bénéfice.',nsub='Devis et factures à votre nom, avec votre logo, envoyés sur WhatsApp.',ng='Continuer avec Google',nm='Votre e-mail',nc='Continuer',nl='En continuant, vous acceptez les <a href="terms.html">conditions d’utilisation</a> et la <a href="privacy.html">confidentialité</a>.',nx='Ouvrir un exemple sans compte',n_tr='Métiers',
+ fl=[('Devis reçu','sur WhatsApp'),('Facture payée','5 760,00 MAD'),('Votre bénéfice','4 050,00 MAD')],
+ fw_h='Un seul document, du prix au bénéfice',fw_p='Vous écrivez une fois au début. Ensuite, chaque étape est un bouton.',
+ fw=[('Le devis','Vous écrivez le service et le prix.'),('L’envoi','Il arrive avec votre logo et votre signature.'),('La facture','Un bouton après l’accord.'),('Le bénéfice','Vous notez vos dépenses, vous voyez ce qui reste.')],fwx=['Accepté','Payée','Il vous reste'],
+ tr_h='Votre métier est déjà prêt',tr_p='Choisissez-le et voyez les services qu’on y écrit souvent. Le prix, c’est vous qui le mettez.',tr_q='Chercher votre métier',tr_a='Tous les métiers',tr_b='Commencer avec ce métier',tr_no='Il n’est pas dans la liste. Vous l’écrirez en ouvrant le compte.',tr_pr='Votre prix',
+ kt2=[('Reçu et bon de commande','Même nom, même logo.'),('Produits et services','Vous les écrivez une fois, puis vous choisissez.'),('Créez votre logo','Un dessin, une couleur, et il est sur vos documents.')],
+ pr_h='Essayez gratuitement, puis payez une seule fois',pr_p='Rien ne se renouvelle tout seul. Vous décidez.',pr_d='par jour',pr_f='Essai',pr_fs='Un document, pour une personne',pr_t={'month':'{n} pour 1 mois','quarter':'{n} pour 3 mois','year':'{n} pour 12 mois'},pr_o='payés une seule fois',pr_was='au lieu de {n} en payant chaque mois',pr_tag='Le prix par jour le plus bas',pr_all='Comparer les durées',pr_pl=['Tout ce qu’il y a dans 1 mois, et :','Tout ce qu’il y a dans 3 mois, et :'],
+ fq_h='Avant de commencer',hp_b='Aide',hp_h='Comment vous aider ?',hp_w='Nous écrire sur WhatsApp',hp_l='Voir les leçons courtes',en_h='Votre premier devis, écrivez-le maintenant')
+EN.update(nh1='Write it. Send it.|Know what you earned.',nsub='Quotes and invoices with your name and your logo, sent on WhatsApp.',ng='Continue with Google',nm='Your email',nc='Continue',nl='By continuing you accept the <a href="terms.html">terms of use</a> and the <a href="privacy.html">privacy policy</a>.',nx='Open an example, no account',n_tr='Professions',
+ fl=[('Quote received','on WhatsApp'),('Invoice paid','5,760.00 MAD'),('Your profit','4,050.00 MAD')],
+ fw_h='One document, from the price to the profit',fw_p='You write once at the start. After that, every step is one press.',
+ fw=[('The quote','You write the service and the price.'),('Sending','It arrives with your logo and signature.'),('The invoice','One press after they agree.'),('The profit','Note your costs and see what is left.')],fwx=['Accepted','Paid','Left for you'],
+ tr_h='Your profession is ready before you start',tr_p='Pick it and see the services people write most often. You set the price.',tr_q='Search for your profession',tr_a='All professions',tr_b='Start with this profession',tr_no='Not in the list. You can type it when you open your account.',tr_pr='Your price',
+ kt2=[('Receipt and purchase order','Same name, same logo.'),('Products and services','Write them once, then pick from the list.'),('Make your logo','Pick a drawing and a colour, and it is on your documents.')],
+ pr_h='Try it free, then pay once',pr_p='Nothing renews by itself. You decide.',pr_d='a day',pr_f='Try it',pr_fs='One document, for one person',pr_t={'month':'{n} for 1 month','quarter':'{n} for 3 months','year':'{n} for 12 months'},pr_o='paid once',pr_was='instead of {n} paying every month',pr_tag='Lowest price per day',pr_all='Compare the periods',pr_pl=['Everything in 1 month, plus:','Everything in 3 months, plus:'],
+ fq_h='Before you start',hp_b='Help',hp_h='How can we help?',hp_w='Write to us on WhatsApp',hp_l='Watch the short lessons',en_h='Your first quote, write it now')
+
 L=dict(ar=AR,fr=FR,en=EN)
 assert set(AR)==set(EN)==set(FR)
 
