@@ -177,7 +177,7 @@ function leave(){const d=D();if(!docDirty()){close();return navigate('dashboard'
 // ── where it opens ──
 const nd=window.newDoc;window.newDoc=function(type,c){
   const was=S.currentDoc,r=nd.apply(this,arguments),d=S.currentDoc;
-  if(r!==false&&d&&d!==was&&S.page==='editor'&&mine(d)&&!S._ro&&mayEasy())open();return r;
+  if(r!==false&&d&&d!==was&&S.page==='editor'&&mine(d)&&!S._ro&&!window.aiFill&&mayEasy())open();return r;
 };
 const nv=window.navigate;window.navigate=function(p){const r=nv.apply(this,arguments);if(S.page!=='editor'&&box)close();return r;};
 // the button on the full page: back to the easy way for this document

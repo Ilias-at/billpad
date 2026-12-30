@@ -604,3 +604,36 @@ begin
 end $$;
 revoke all on function public.sms_take(text, text) from public, anon, authenticated;
 grant execute on function public.sms_take(text, text) to service_role;
+
+-- ── A quote prepared by AI: every request costs money, so the database counts before it is sent ──
+create table if not exists private.ai_log (id bigint generated always as identity primary key, uid uuid not null references auth.users(id) on delete cascade, at timestamptz not null default now());
+create index if not exists ai_log_uid on private.ai_log (uid, at);
+create index if not exists ai_log_at on private.ai_log (at);
+revoke all on private.ai_log from public, anon, authenticated;
+alter table private.ai_log enable row level security;
+-- {id, left} = go, and it is counted. {code} = no. One for the free try, then 40, 60 or 100 in 30 days, 15 a day for one account, 300 a day for everybody.
+create or replace function public.ai_take() returns json
+language plpgsql volatile security definer set search_path = '' as $$
+declare me uuid := (select auth.uid()); cap int; used int; n bigint;
+begin
+  if me is null or not private.has_access() or not (private.is_paid() or private.is_free()) then return json_build_object('code', 'ai_closed'); end if;
+  perform pg_advisory_xact_lock(7302102); -- one after the other
+  if (select count(*) from private.ai_log x where x.at > now() - interval '1 day') >= 300 then return json_build_object('code', 'ai_busy'); end if;
+  if private.is_free() then
+    if exists (select 1 from private.ai_log x where x.uid = me) then return json_build_object('code', 'ai_free'); end if;
+    cap := 1; used := 0;
+  else
+    cap := case private.month_cap() when 20 then 40 when 60 then 60 else 100 end;
+    select count(*) into used from private.ai_log x where x.uid = me and x.at > now() - interval '30 days';
+    if used >= cap then return json_build_object('code', 'ai_month'); end if;
+    if (select count(*) from private.ai_log x where x.uid = me and x.at > now() - interval '1 day') >= 15 then return json_build_object('code', 'ai_day'); end if;
+  end if;
+  insert into private.ai_log (uid) values (me) returning id into n;
+  return json_build_object('id', n, 'left', cap - used - 1);
+end $$;
+-- a request that failed is given back, only by the server
+create or replace function public.ai_back(n bigint) returns void
+language sql volatile security definer set search_path = '' as $$ delete from private.ai_log where id = n $$;
+revoke all on function public.ai_take(), public.ai_back(bigint) from public, anon, authenticated;
+grant execute on function public.ai_take() to authenticated;
+grant execute on function public.ai_back(bigint) to service_role;
