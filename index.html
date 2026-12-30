@@ -1170,7 +1170,7 @@ body{font-family:BP,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-seri
  body.rtl .cli-tbl .c-p{text-align:right}
  .cli-tbl .c-v{grid-row:1;grid-column:2;text-align:end}.cli-tbl .c-o{grid-row:2;grid-column:2;text-align:end;font-size:12px}.cli-tbl .c-o:not(.due){visibility:hidden}.cli-tbl .c-o::before{content:attr(data-l) " ";font-weight:500}.cli-tbl .col-act{grid-row:1/3;grid-column:3;width:auto}.cli-tbl .row-actions>*{min-width:38px;min-height:44px;margin-inline-end:-8px}
 }
-@media(max-width:900px){body:not(:has(.pc-editor)) #toast,body:not(:has(.pc-editor)) #upd{bottom:calc(76px + env(safe-area-inset-bottom))}body:has(#screen-login) #toast{bottom:24px}}
+@media(max-width:900px){body:not(:has(.pc-editor)) #toast,body:not(:has(.pc-editor)) #upd{bottom:calc(76px + env(safe-area-inset-bottom))}body:has(#screen-login:not(.hidden)) #toast{bottom:24px}}
 @media(max-width:360px){.kpi2 .kpi-value{font-size:16px}.cli-tbl .cli-avi{display:none}.cli-tbl .c-o::before{content:none}
  .app-main .hm-t .btn,.app-main .hm-t .btn-primary{min-height:104px;font-size:15px}.bbar button{font-size:11px}}
 
@@ -1336,6 +1336,22 @@ body.setup-new .setup-main-card{display:flex;flex-direction:column}body.setup-ne
  .tl{background:#fff;border:1px solid #e6ecf8;border-radius:22px;padding:4px 14px;box-shadow:var(--lift)}
  .page-content>.lk-page,.bl:not(.bl-on) .lk-page{margin:4vh 0;padding:32px 20px}.f-tab{min-height:46px}.kpi2 .kpi-label{white-space:normal;line-height:1.25}.bk-ic{display:none}.bk-banner{padding:12px 14px;gap:10px;flex-wrap:wrap}.bk-txt{flex:1 1 110px}.bk-txt b{display:block;line-height:1.35}.app-main .bk-act .btn{font-size:13px;padding:0 13px}}
 @media(max-width:360px){.kpi2 .kpi-value{font-size:17px}.hero{padding:18px 14px 14px}.hm-t{gap:10px}}
+/* statuses: chips, the pressable status, and the line that slides */
+.st-dot{width:9px;height:9px;border-radius:50%;flex:none;padding:0;background:currentColor!important}
+.st-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.st-chips::-webkit-scrollbar{display:none}
+.st-chip{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.st-chip b{font-weight:600;color:var(--gray-500);font-size:13px}.st-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.st-chip.on b{color:#fff}.st-chip.on .st-dot{color:#fff}
+.st-btn{border:0;cursor:pointer;font-family:inherit;position:relative}.st-btn svg{margin-inline-start:1px;opacity:.7}.st-btn:after{content:'';position:absolute;inset:-9px -6px}
+.pop-item.cur{font-weight:700}.pop-item.cur>svg{margin-inline-start:auto;color:var(--blue)}
+.sw-tip{display:flex;align-items:center;gap:12px;background:#eaf7ef;color:#14532d;border-radius:16px;padding:10px 16px;margin:0 0 12px;font-size:14px;font-weight:500;line-height:1.45}.sw-tip>svg{flex:none;color:#15803d}.sw-tip span{flex:1}.sw-tip .link-btn{flex:none;min-height:40px}.sw-tip .sw-c{display:none}
+@media(pointer:fine){.sw-tip .sw-f{display:none}.sw-tip .sw-c{display:block}}
+[data-sw]{touch-action:pan-y}.sw-host{position:relative;overflow:hidden!important}
+.sw-bg{position:absolute;left:0;right:0;z-index:0;background:#5bbd80;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;transition:background .15s}.sw-bg.l{justify-content:flex-start}.sw-bg.go{background:#15803d}.sw-bg.back{background:#94a3b8}.sw-bg.back.go{background:#475569}
+.sw-bg span{display:inline-flex;align-items:center;gap:8px;font-size:15px;transition:transform .15s}.sw-bg.go span{transform:scale(1.12)}
+.sw-row{position:relative;z-index:1;background:#fff}.sw-row td{background:none!important}.sw-ease{transition:transform .2s ease-out}.swiping,.swiping *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 18px;border-radius:16px;text-align:start}.rtl #toast.act{padding:6px 18px 6px 8px}#toast.act span{flex:1;margin-inline-end:8px;line-height:1.35}#toast.act button{border:0;background:rgba(255,255,255,.16);color:#fff;font:600 14px inherit;font-family:inherit;min-height:42px;padding:0 14px;border-radius:11px;cursor:pointer;flex:none}
+.hm-l{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px}.hm-l button{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:0;background:none;color:#fff;font:500 15px inherit;font-family:inherit;padding:0 2px;cursor:pointer}.hm-l button:hover span{text-decoration:underline;text-underline-offset:4px}.hm-l svg{opacity:.85}
+@media(max-width:640px){.toolbar{flex-direction:column;align-items:stretch}.f-tab{padding:0 10px}.st-chips{gap:6px;margin-inline:-20px;padding-inline:20px}.st-chip{padding:0 12px;gap:7px}.doc-tbl .st-btn{padding:4px 7px 4px 9px;gap:3px}.rtl .doc-tbl .st-btn{padding:4px 9px 4px 7px}.doc-tbl .st-btn:before{display:none}}
 </style>
 <script src="easy/dark.js" data-w=".145" data-s=".46"></script>
 </head>
@@ -1817,13 +1833,28 @@ const I2={tools:'<rect x="3.500" y="3.500" width="7" height="7" rx="2"/><circle 
  trend_dn:'<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
  money:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
  back:'<polyline points="15 18 9 12 15 6"/>',
+ swipe:'<path d="M4 7h12"/><polyline points="7 4 4 7 7 10"/><path d="M9 14.500V21M9 15.500a1.500 1.500 0 0 1 3 0V13a1.500 1.500 0 0 1 3 0v1a1.500 1.500 0 0 1 3 0v1a1.500 1.500 0 0 1 3 0v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-3.300-1.700"/>',
+ chevd:'<polyline points="6 9 12 15 18 9"/>',
  lock:'<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 function ic(n,w=16){return `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I2[n]||''}</svg>`}
 const TYPE_NAV={quote:'nav_quotes',invoice:'nav_invoices',po:'nav_pos',receipt:'nav_receipts'};
 const STATUSES={quote:['draft','sent','pending','accepted','refused'],invoice:['draft','sent','pending','partial','paid'],po:['draft','sent','pending','accepted','refused'],receipt:['draft','paid']};
-function statusOpts(type,cur){const l=[...(STATUSES[type]||STATUSES.invoice)];if(cur&&!l.includes(cur))l.push(cur);return l.map(s=>`<option value="${s}"${s===cur?' selected':''}>${t('status_'+s)}</option>`).join('')}
-function pill(d){const st=effStatus(d);return `<span class="badge b-${st}">${t('status_'+st)}</span>`}
+function statusOpts(type,cur){const l=[...(STATUSES[type]||STATUSES.invoice)];if(cur&&!l.includes(cur))l.push(cur);return l.map(s=>`<option value="${s}"${s===cur?' selected':''}>${stName(type,s)}</option>`).join('')}
+Object.assign(T.en,{st_wait:'Waiting',st_unpaid:'Not paid',st_unacc:'Not accepted',undo:'Undo',sw_hint:'Slide a line with your finger: it becomes “Paid”.',sw_click:'Press the status to change it, or slide the line.',sw_ok:'Got it',mk_inv:'Make the invoice',st_pick:'Change the status'});
+Object.assign(T.fr,{st_wait:'En attente',st_unpaid:'Non payée',st_unacc:'Non accepté',st_unpaid_n:'Non payées',undo:'Annuler',sw_hint:'Glissez une ligne avec le doigt : elle devient « Payée ».',sw_click:'Cliquez sur le statut pour le changer, ou glissez la ligne.',sw_ok:'Compris',mk_inv:'Faire la facture',st_pick:'Changer le statut',status_sent_m:'Envoyé',status_paid_m:'Payé',filter_po:'Commandes'});
+Object.assign(T.ar,{st_wait:'في الانتظار',st_unpaid:'غير مدفوعة',st_unacc:'غير مقبول',undo:'تراجع',sw_hint:'اسحب السطر بإصبعك، فتصبح الفاتورة «مدفوعة».',sw_click:'اضغط على الحالة لتغييرها، أو اسحب السطر.',sw_ok:'فهمت',mk_inv:'إنشاء الفاتورة',st_pick:'تغيير الحالة',status_sent_m:'مُرسَل',status_paid_m:'مدفوع'});
+// a quote is "Envoyé", an invoice is "Envoyée"
+const stName=(ty,s)=>ty!=='invoice'&&T[S.lang]['status_'+s+'_m']||t('status_'+s);
+function pill(d){const st=effStatus(d),n=stName(d.type,st);return S._ro||d.type==='receipt'?`<span class="badge b-${st}">${n}</span>`:`<button type="button" class="badge st-btn b-${st}" onclick="stMenu(event,'${d.id}')" aria-haspopup="menu" title="${esc(t('st_pick'))}">${n}${ic('chevd',12)}</button>`}
+// press the status: every other status is there
+function stMenu(e,id){
+  e.stopPropagation();const had=document.getElementById('row-menu'),b=e.currentTarget;closeTbMenus();closeRowMenu();if(had&&had.dataset.for==='s'+id)return;
+  const d=S.docs.find(x=>x.id===id);if(!d)return;const cur=d.status||'draft';
+  popMenu(b,'s'+id,STATUSES[d.type].filter(x=>x!=='pending'||x===cur).map(x=>['b-'+x,stName(d.type,x),x==='partial'?`stPart('${id}')`:x===cur?'':`setDocStatus('${id}','${x}')`,x===cur?'cur':'']));
+}
+// a part was paid: the amount is asked where it is written
+function stPart(id){editDoc(id);const d=S.currentDoc;if(!d||d.id!==id)return;S._prev=false;d.status='partial';renderPage('editor');const i=document.getElementById('ed-paid');if(i){i.scrollIntoView({block:'center'});i.focus();}}
 function ymd(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}
 // one Arabic for every country: يناير to ديسمبر, Gregorian calendar and 0-9 digits everywhere
 function arLocale(){return 'ar-AE-u-ca-gregory-nu-latn'}
@@ -1960,7 +1991,7 @@ function openRowMenu(e,id){
 }
 function popMenu(btn,id,it){
   const m=document.createElement('div');m.className='pop-menu';m.id='row-menu';m.dataset.for=id;m.setAttribute('role','menu');
-  m.innerHTML=it.map(([i,l,f,c])=>`<button class="pop-item${c?' '+c:''}" role="menuitem" onclick="closeRowMenu();${f}">${i==='wa'?waLogo(18):i.startsWith('f-')?fileIc(i.slice(2),18):ic(i,15)}<span>${esc(l)}</span>${lkFor(f)}</button>`).join('');
+  m.innerHTML=it.map(([i,l,f,c])=>`<button class="pop-item${c?' '+c:''}" role="menuitem" onclick="closeRowMenu();${f}">${i==='wa'?waLogo(18):i.startsWith('b-')?`<i class="st-dot ${i}"></i>`:i.startsWith('f-')?fileIc(i.slice(2),18):ic(i,15)}<span>${esc(l)}</span>${c==='cur'?ic('check',15):lkFor(f)}</button>`).join('');
   document.body.appendChild(m);
   const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
   let left=S.lang==='ar'?r.left:r.right-mw;left=Math.max(8,Math.min(left,innerWidth-mw-8));
@@ -1984,8 +2015,11 @@ function sendWADoc(id,e){
 }
 function waBtn(id,lbl){return `<button class="wa-ic${lbl?' wa-lbl':''}" onclick="sendWADoc('${id}',event)" title="${esc(t('wa_send'))}" aria-label="${esc(t('wa_send'))}">${WA_ICON}${lbl?`<span>${lbl}</span>`:''}</button>`}
 function setDocStatus(id,s){
-  const d=S.docs.find(x=>x.id===id);if(!d)return;d.status=s;if(s==='paid'&&!d.paidAt)d.paidAt=today();
-  save();updateSidebar();toast(t('status_updated'));renderPage(S.page);
+  const d=S.docs.find(x=>x.id===id);if(!d||S._ro)return;const o={status:d.status,paidAt:d.paidAt},who=d.clientName||d.number||'';
+  const put=(v,at)=>{const x=S.docs.find(y=>y.id===id);if(!x)return;x.status=v;if(at)x.paidAt=at;else delete x.paidAt;save();updateSidebar();renderPage(S.page);};
+  put(s,s==='paid'?d.paidAt||today():'');
+  const inv=d.type==='quote'&&s==='accepted'&&!S.docs.some(x=>x.fromQuote&&x.fromQuote===d.number);
+  toastDo(inv?`<b>${esc(stName(d.type,s))}</b>`:`<b dir="auto">${esc(who)}</b> · ${esc(s==='sent'&&o.status==='paid'?t('st_unpaid'):stName(d.type,s))}`,[inv&&[t('mk_inv'),()=>convertDoc(id,'invoice')],[t('undo'),()=>put(o.status,o.paidAt)]]);
 }
 function setStatus(v){if(!S.currentDoc)return;S.currentDoc.status=v;if(v==='paid'&&!S.currentDoc.paidAt)S.currentDoc.paidAt=today();if(v!=='paid')delete S.currentDoc.paidAt;const pb=document.getElementById('ed-part');if(pb)pb.style.display=v==='partial'?'flex':'none';refreshPreview();}
 function setType(v){edf('type',v);updNum();const s=document.getElementById('ed-status');if(s)s.innerHTML=statusOpts(v,S.currentDoc.status);}
@@ -2061,7 +2095,7 @@ function sigDocBody(){
   if(has)h+=`<label class="chk"><input type="checkbox" id="chk-sig-seller"${d.sigSellerImg?' checked':''} onchange="toggleSellerSig(this.checked)"><span>${t('sig_insert')}</span></label><div class="sig-thumb"><img src="${S.profile.signature}" alt=""></div>`;
   else h+=`<p class="sig-p">${t('sig_create_here')}</p>${sigPad('sp-seller')}`;
   h+=stampSec(d);
-  h+=`</div><div class="sig-sec"><div class="sig-sec-t">${t('sig_client_lbl')}</div><label class="chk"><input type="checkbox" id="chk-client-slot"${d.clientSlot||d.sigClient?' checked':''} onchange="S.currentDoc.clientSlot=this.checked;refreshPreview()"><span>${t('sig_client_slot')}</span></label>`;
+  h+=`</div><div class="sig-sec"><div class="sig-sec-t">${whoT(d,'sig_client_lbl','sup_sig')}</div><label class="chk"><input type="checkbox" id="chk-client-slot"${d.clientSlot||d.sigClient?' checked':''} onchange="S.currentDoc.clientSlot=this.checked;refreshPreview()"><span>${t('sig_client_slot')}</span></label>`;
   if(d.sigClient)h+=`<div class="sig-thumb"><img src="${d.sigClient}" alt=""></div><button class="btn btn-ghost btn-sm danger-t" onclick="S.currentDoc.sigClient='';refreshSigCard();refreshPreview()">${ic('trash',14)}<span>${t('sig_remove')}</span></button>`;
   else h+=`<p class="sig-p">${t('sig_client_draw')}</p>${sigPad('sp-client')}`;
   return h+'</div>';
@@ -2517,7 +2551,7 @@ function buildXlsx(d){
   for(let c=0;c<6;c++)set(r,c,null,s({bd:{bottom:['medium',B]}}));hts[r]=6;r+=2;
   // parties
   const pl=s({font:{b:1,sz:8,c:'94A3B8'},fill:L,al:{h:near}}),pn=s({font:{b:1,sz:11},fill:L,al:{h:near}}),pd=s({font:{sz:9,c:G},fill:L,al:{h:near}}),gap=s({});
-  const sA=[d.sellerAddress,[d.sellerPhone,d.sellerEmail].filter(Boolean).join('  ·  ')].filter(Boolean),cA=[d.clientAddress,[d.clientPhone,d.clientEmail].filter(Boolean).join('  ·  '),d.clientIce?`${clientIdLbl()} : ${d.clientIce}`:''].filter(Boolean);
+  const sA=[d.sellerAddress,[d.sellerPhone,d.sellerEmail].filter(Boolean).join('  ·  ')].filter(Boolean),cA=[d.clientAddress,[d.clientPhone,d.clientEmail].filter(Boolean).join('  ·  '),d.clientIce?`${clientIdLbl(0,d)} : ${d.clientIce}`:''].filter(Boolean);
   const party=[[t('from').toUpperCase(),t('to').toUpperCase(),pl],[d.sellerName||M.co,d.clientName||'',pn]];
   for(let i=0;i<Math.max(1,sA.length,cA.length);i++)party.push([sA[i]||'',cA[i]||'',pd]);
   party.forEach(([a,b2,si],i)=>{span(r,0,2,a,si);span(r,3,5,b2,si);hts[r]=i===1?20:15;r++;});
@@ -2549,7 +2583,7 @@ function buildXlsx(d){
     span(r,0,5,txt,s({font:{sz:10},fill:L,al:{h:near,v:'top',wrap:1}}));hts[r]=Math.max(20,lines*14+6);r+=2;};
   block(t('notes_title'),d.notes);block(t('terms_title'),d.terms);
   if(M.showSig){
-    span(r,0,2,t('sig_seller_lbl').toUpperCase(),lbl);if(M.clientBox)span(r,3,5,t('sig_client_lbl').toUpperCase(),lbl);r++;
+    span(r,0,2,t('sig_seller_lbl').toUpperCase(),lbl);if(M.clientBox)span(r,3,5,whoT(d,'sig_client_lbl','sup_sig').toUpperCase(),lbl);r++;
     boxRow(r,0,2,null,{},d.stampM?104:72);if(M.clientBox)boxRow(r,3,5,null,{});
     const put=(u,c)=>{const im=pngInfo(u);if(!im)return;const[w,h]=fitBox(im.w,im.h,200,80);imgs.push({c,r:r-1,ox:14,oy:8,w,h,b:im.b});};
     put(d.sigSellerImg,0);if(M.clientBox)put(d.sigClient,3);
@@ -2765,7 +2799,7 @@ function buildDocx(d){
   body.push(P('',{bd:`<w:pBdr>${bd('bottom','single',18,B)}</w:pBdr>`,af:180,ln:120}));
   // parties
   const party=(lbl,name,a,c)=>P(run(lbl.toUpperCase(),{b:1,sz:7.5,c:'94A3B8',sp:16}),{af:40})+P(run(name,{b:1,sz:11}),{af:20})+(a?P(run(a,{sz:8.5,c:G})):'')+(c?P(run(c,{sz:8.5,c:G})):'');
-  body.push(tbl([4853,200,4853],TR([TC(4853,party(t('from'),d.sellerName||M.co,d.sellerAddress,[d.sellerPhone,d.sellerEmail].filter(Boolean).join('  ·  ')),{shd:L,v:'top'}),TC(200,''),TC(4853,party(t('to'),d.clientName||'',d.clientAddress,[d.clientPhone,d.clientEmail].filter(Boolean).join('  ·  '))+(d.clientIce?P(run(`${clientIdLbl()} : ${d.clientIce}`,{sz:8.5,b:1,c:'334155'})):''),{shd:L,v:'top'})]),{pv:100,ph:180}));
+  body.push(tbl([4853,200,4853],TR([TC(4853,party(t('from'),d.sellerName||M.co,d.sellerAddress,[d.sellerPhone,d.sellerEmail].filter(Boolean).join('  ·  ')),{shd:L,v:'top'}),TC(200,''),TC(4853,party(t('to'),d.clientName||'',d.clientAddress,[d.clientPhone,d.clientEmail].filter(Boolean).join('  ·  '))+(d.clientIce?P(run(`${clientIdLbl(0,d)} : ${d.clientIce}`,{sz:8.5,b:1,c:'334155'})):''),{shd:L,v:'top'})]),{pv:100,ph:180}));
   body.push(P('',{af:130}));
   // items
   const ws=[3906,800,900,1500,800,2000],hd=[t('item_desc'),t('item_qty'),t('item_unit'),t('item_price'),t('item_tax'),t('item_total')];
@@ -2789,7 +2823,7 @@ function buildDocx(d){
   if(M.showSig){
     const dash=['top','left','bottom','right'].map(x=>bd(x,'dashed',6,'CBD5E1')).join('');
     const sigCell=(lbl,u,name,st)=>label(lbl)+tbl([4600],TR([TC(4600,P(img(u,st?150:190,70)+(st?'<w:r><w:t xml:space="preserve">   </w:t></w:r>'+img(st,d.stampM?170:110,d.stampM?122:78):''),{jc:'center'}),{bd:dash})],{h:d.stampM?1950:1250}),{ph:80})+P(run(name,{sz:8.5,c:G}),{bf:60});
-    body.push(tbl([4853,200,4853],TR([TC(4853,sigCell(t('sig_seller_lbl'),d.sigSellerImg,M.co,stampOf(d)),{v:'top'}),TC(200,''),TC(4853,M.clientBox?sigCell(t('sig_client_lbl'),d.sigClient,d.clientName||''):'',{v:'top'})]),{ph:0}));
+    body.push(tbl([4853,200,4853],TR([TC(4853,sigCell(t('sig_seller_lbl'),d.sigSellerImg,M.co,stampOf(d)),{v:'top'}),TC(200,''),TC(4853,M.clientBox?sigCell(whoT(d,'sig_client_lbl','sup_sig'),d.sigClient,d.clientName||''):'',{v:'top'})]),{ph:0}));
   }
   const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body.join('')}<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="1000" w:bottom="700" w:left="1000" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr></w:body></w:document>`;
@@ -2947,7 +2981,9 @@ function legalDefs(){return isMA()
 function legalRows(){const p=S.profile;return legalDefs().filter(([k])=>p[k]&&String(p[k]).trim()).map(([k,l])=>[l,String(p[k]).trim()]);}
 const LG_SHORT={ice:'ICE',idf:'IF',rc:'RC',tp:'TP',cnss:'CNSS'};
 function legalLine(){const p=S.profile;return legalDefs().filter(([k])=>p[k]&&String(p[k]).trim()).map(([k,l])=>`${LG_SHORT[k]||l} : ${String(p[k]).trim()}`).join('  ·  ');}
-function clientIdLbl(full){const l=isMA()?t('lg_client_ice'):t('lg_client_vat');return full?l:l.replace(/\s*\([^)]*\)\s*$/,'');}
+Object.assign(T.en,{sup:'Supplier',sup_n:'Supplier name',sup_id:'Tax ID',sup_sig:'Supplier signature'});Object.assign(T.fr,{sup:'Fournisseur',sup_n:'Nom du fournisseur',sup_id:'ICE',sup_sig:'Signature du fournisseur'});Object.assign(T.ar,{sup:'المورّد',sup_n:'اسم المورّد',sup_id:'الرقم الضريبي',sup_sig:'توقيع المورّد'});
+const whoT=(d,k,s)=>t(d&&d.type==='po'?s:k);
+function clientIdLbl(full,d){if(d&&d.type==='po')return isMA()?'ICE':S.lang==='fr'?'N° de TVA':t('sup_id');const l=isMA()?t('lg_client_ice'):t('lg_client_vat');return full?l:l.replace(/\s*\([^)]*\)\s*$/,'');}
 function iceWarn(v){v=String(v||'').replace(/\s/g,'');return isMA()&&v&&!/^\d{15}$/.test(v);}
 function updLegal(k,v,el){S.profile[k]=v;save();if(k==='ice'){const w=document.getElementById('ice-warn');if(w)w.style.display=iceWarn(v)?'':'none';}}
 function legalCard(){const p=S.profile;
@@ -3473,7 +3509,7 @@ function owedDocs(){
   return S.docs.filter(d=>d.type==='invoice'&&['sent','pending','partial','overdue'].includes(effStatus(d)))
     .sort((a,b)=>(a.due||'').localeCompare(b.due||''));
 }
-function markSent(d){if(S._ro||!d)return false;const h=frSent(d);if(!['invoice','quote'].includes(d.type)||(d.status||'draft')!=='draft')return h;d.status='sent';const s=S.page==='editor'&&document.getElementById('ed-status');if(s)s.value='sent';return true;}
+function markSent(d){if(S._ro||!d)return false;const h=frSent(d);if(!['invoice','quote','po'].includes(d.type)||(d.status||'draft')!=='draft')return h;d.status='sent';const s=S.page==='editor'&&document.getElementById('ed-status');if(s)s.value='sent';return true;}
 // a quote that was sent and still has no answer
 const quoteOpen=d=>d.type==='quote'&&['sent','pending'].includes(effStatus(d));
 function bankFields(inSettings){
@@ -3658,9 +3694,9 @@ function renderOwed(owed){
   const rows=owed.slice(0,5).map(d=>{
     const st=effStatus(d);const late=daysLate(d);
     const meta=st==='overdue'?`<div class="owed-meta late">${lateTxt(late)} · ${esc(d.number)}</div>`:`<div class="owed-meta">${esc(d.number)} · ${t('due_on')} ${fmtDate(d.due)}</div>`;
-    return `<div class="owed-row"><div class="owed-main"><div class="owed-top" onclick="editDoc('${d.id}')"><span class="owed-name">${esc(d.clientName||'')}</span><span class="owed-amt${st==='overdue'?' red':''}">${esc(d.symbol||'')} ${fmt(owedOf(d))}</span></div><div class="owed-bot">${meta}<button class="wa-mini" onclick="remindWA('${d.id}')" title="${esc(t('wa_remind'))}">${WA_ICON}<span>${t('remind_short')}</span>${lkIc('remind')}</button></div></div></div>`;
+    return `<div class="owed-row"${swAt(d)}><div class="owed-main"><div class="owed-top" onclick="editDoc('${d.id}')"><span class="owed-name">${esc(d.clientName||'')}</span><span class="owed-amt${st==='overdue'?' red':''}">${esc(d.symbol||'')} ${fmt(owedOf(d))}</span></div><div class="owed-bot">${meta}<button class="wa-mini" onclick="remindWA('${d.id}')" title="${esc(t('wa_remind'))}">${WA_ICON}<span>${t('remind_short')}</span>${lkIc('remind')}</button></div></div></div>`;
   }).join('');
-  return `<div class="card owed-card"><div class="owed-hd"><div class="card-title" style="margin:0">${t('owed_title')}</div>${owed.length>5?`<button class="link-btn" onclick="openDocs('invoice')">${t('see_all')}</button>`:''}</div>${rows||`<div class="tbm-empty" style="padding:14px 0;justify-content:flex-start">${ic('check',16)}<span>${t('nothing_owed')}</span></div>`}${owed.length&&!can('remind')?`<button type="button" class="bl-m" onclick="lockSheet('remind')"><span class="bl-h">${ic('lock',15)}<b>${esc(t('lk_remind_h'))}</b></span><span class="blr" aria-hidden="true">${esc(waMsg(owed[0],'remind'))}</span><span class="link-btn">${esc(t('lk_see'))}</span></button>`:''}</div>`;
+  return `<div class="card owed-card"><div class="owed-hd"><div class="card-title" style="margin:0">${t('owed_title')}</div>${owed.length>5?`<button class="link-btn" onclick="openDocs('invoice','wait')">${t('see_all')}</button>`:''}</div>${rows||`<div class="tbm-empty" style="padding:14px 0;justify-content:flex-start">${ic('check',16)}<span>${t('nothing_owed')}</span></div>`}${owed.length&&!can('remind')?`<button type="button" class="bl-m" onclick="lockSheet('remind')"><span class="bl-h">${ic('lock',15)}<b>${esc(t('lk_remind_h'))}</b></span><span class="blr" aria-hidden="true">${esc(waMsg(owed[0],'remind'))}</span><span class="link-btn">${esc(t('lk_see'))}</span></button>`:''}</div>`;
 }
 const LANG_NAMES={ar:{ar:'العربية',en:'Arabic',fr:'Arabe'},en:{ar:'الإنجليزية',en:'English',fr:'Anglais'},fr:{ar:'الفرنسية',en:'French',fr:'Français'}};
 function updateLangDD(){
@@ -4216,7 +4252,7 @@ function updateSidebar(){
 }
 
 // ══ NAVIGATION ══
-function navigate(page){
+function navigate(page){const _o=document.getElementById('toast');if(_o&&_o.classList.contains('act'))_o.classList.remove('show','act');
   if(page!=='editor')S._prev=false;
   if(page==='settings'&&S.page!=='settings'){S.setOpen='';S.lmOn=false;}if(page!=='editor')S._edMore=false;
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
@@ -4241,7 +4277,7 @@ function renderPage(page){
   el.style.padding='';
   el.classList.toggle('pc-editor',page==='editor');
   if(page==='dashboard'){el.innerHTML=renderDashboard();refreshProfileSig();}
-  else if(page==='docs')el.innerHTML=renderDocs();
+  else if(page==='docs'){el.innerHTML=renderDocs();swPeek();}
   else if(page==='editor'){el.innerHTML=renderEditor();refreshSigCard();requestAnimationFrame(()=>requestAnimationFrame(scaleA4));}
   else if(page==='clients'){el.innerHTML=renderClients();if(S.cliQ)filterClients(S.cliQ);}
   else if(page==='items')el.innerHTML=renderItemsPage();
@@ -4279,12 +4315,13 @@ function renderDashboard(){
  <section class="hero keep"><div class="hr-t">
    <p dir="auto">${esc(t('hello'))}${p.company?` <bdi>${esc(p.company)}</bdi>`:''}</p><h1>${t('hm_q')}</h1>
    <div class="hero-cta hm-t"><button class="btn btn-primary" onclick="newDoc('quote')"><i>${ic('quote',22)}</i><span>${t('hm_quote')}</span></button><button class="btn hm-i" onclick="newDoc('invoice')"><i>${ic('invoice',22)}</i><span>${t('hm_inv')}</span></button></div>
+   <div class="hm-l">${['po','receipt'].map(x=>`<button type="button" onclick="newDoc('${x}')">${ic(x,17)}<span>${t(x)}</span></button>`).join('')}</div>
   </div>${heroArt()}
  </section>
  ${S.docs.length?'':`<ol class="hw">${[['pencil','hw1'],['wa','hw2'],['money','hw3']].map(x=>`<li><i>${x[0]==='wa'?waLogo(24):ic(x[0],22)}</i><span>${esc(t(x[1]))}</span></li>`).join('')}</ol>`}
  <div class="kpi-row kpi2">
   ${kpi(t('rep_collected'),`<small>${esc(sym)}</small> ${fmt(cur.rev)}`,trend(cur.rev,prev.rev),kfoot(prev.rev,r),"navigate('reports')",'k-in',`<i class="k-ic">${ic('money',22)}</i>${spark()}`)}
-  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice')",'k-out'+(owed.some(d=>effStatus(d)==='overdue')?' late':''),`<i class="k-ic">${ic('clock',22)}</i>`)}
+  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice','wait')",'k-out'+(owed.some(d=>effStatus(d)==='overdue')?' late':''),`<i class="k-ic">${ic('clock',22)}</i>`)}
   ${kpi(t('nav_quotes'),cur.q,trend(cur.q,prev.q),kfoot(prev.q,r),"openDocs('quote')",'k-x')}
   ${kpi(t('nav_invoices'),cur.inv,trend(cur.inv,prev.inv),kfoot(prev.inv,r),"openDocs('invoice')",'k-x')}
  </div>
@@ -4307,25 +4344,76 @@ function renderDashboard(){
 
 
 // ══ DOCS LIST ══
-function openDocs(f){S.filter=f||'all';S.stFilter='all';navigate('docs');}
+function openDocs(f,st){S.filter=f||'all';S.stFilter=st||'all';navigate('docs');}
 function setFilter(f){S.filter=f;S.stFilter='all';navigate('docs');}
+function setStF(x){S.stFilter=x;renderPage('docs');const a=document.querySelector('.st-chip.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'});}
+// few and clear: what waits, what is late, what is paid. "wait" holds everything sent that is not finished
+const ST_OPEN=['sent','pending','partial','overdue'],stIn=(d,x)=>{const s=effStatus(d);return x==='all'||(x==='wait'?ST_OPEN.includes(s):s===x);};
+const ST_SHOW={all:['wait','paid','overdue','accepted','draft','refused'],invoice:['wait','paid','overdue','draft'],quote:['wait','accepted','draft','refused'],po:['wait','accepted','draft','refused'],receipt:[]};
+function stChips(base,f,sf){
+  const l=ST_SHOW[f].map(x=>[x,base.filter(d=>stIn(d,x)).length]).filter(([x,n])=>n||x===sf||!['overdue','refused'].includes(x));
+  if(!base.length||!l.length)return'';
+  const nm=x=>x==='all'?t('filter_all'):x==='wait'?t(f==='invoice'?'st_unpaid':'st_wait'):stName(f,x);
+  return `<div class="st-chips" role="group" aria-label="${esc(t('col_status'))}">${[['all',base.length],...l].map(([x,n])=>`<button type="button" class="st-chip${sf===x?' on':''}" aria-pressed="${sf===x}" onclick="setStF('${x}')">${x==='all'?'':`<i class="st-dot b-${x==='wait'?'pending':x}"></i>`}<span>${esc(nm(x))}</span><b>${n}</b></button>`).join('')}</div>`;
+}
 function renderDocs(){
   const sym=S.profile.symbol||'$',f=S.filter||'all',sf=S.stFilter||'all';
-  let list=S.docs.filter(d=>f==='all'||d.type===f);
-  if(sf!=='all')list=list.filter(d=>effStatus(d)===sf);
-  list.sort(byRecent);
+  const base=S.docs.filter(d=>f==='all'||d.type===f),list=base.filter(d=>stIn(d,sf)).sort(byRecent);
   const title=f==='all'?t('nav_all_docs'):t(TYPE_NAV[f]);
-  const stList=f==='all'?['draft','sent','pending','accepted','refused','partial','paid','overdue']:[...STATUSES[f],...(f==='invoice'?['overdue']:[])];
   const total=list.filter(sameCur).reduce((s,d)=>s+calcTotal(d),0);
   return `<div class="page-hd"><div><h2>${title}</h2><div class="page-sub">${cntTxt(list.length,'d')} · ${sym} ${fmt(total)}</div></div></div>
 <div class="toolbar"><div class="filter-strip">${['all','quote','invoice','po','receipt'].map(x=>`<button class="f-tab${f===x?' active':''}" onclick="setFilter('${x}')">${t('filter_'+x)}</button>`).join('')}</div>
-<select class="sel" id="st-filter" onchange="S.stFilter=this.value;renderPage('docs')"><option value="all">${t('all_status')}</option>${stList.map(s=>`<option value="${s}"${sf===s?' selected':''}>${t('status_'+s)}</option>`).join('')}</select></div>
-${list.length?`<div class="card tbl-card">${docTable(list,true)}</div>`:emptyState()}`;
+${stChips(base,f,sf)}</div>${swHint(list)}
+${list.length?`<div class="card tbl-card">${docTable(list,true)}</div>`:base.length?`<div class="card empty-big"><p>${t('no_docs')}</p><button class="btn btn-ghost" onclick="setStF('all')">${t('see_all')}</button></div>`:emptyState()}`;
+}
+
+// ── Slide a line: an invoice becomes paid, a quote or an order becomes accepted ──
+// Both sides do the same thing, so nobody has to remember a side. A line that is already done goes back.
+const swTo=d=>!d||S._ro||d.type==='receipt'?'':d.type==='invoice'?(d.status==='paid'?'sent':'paid'):(d.status==='accepted'?'sent':'accepted');
+const swAt=d=>swTo(d)?` data-sw="${d.id}"`:'';
+const swMem=v=>{try{return v?localStorage.setItem('billpad_sw',v):localStorage.getItem('billpad_sw')}catch(e){return'1'}};
+function swHint(list){return swMem()||!list.some(d=>d.type==='invoice'&&d.status!=='paid'&&swTo(d))?'':`<div class="sw-tip" id="sw-tip">${ic('swipe',22)}<span class="sw-f">${esc(t('sw_hint'))}</span><span class="sw-c">${esc(t('sw_click'))}</span><button type="button" class="link-btn" onclick="swSeen()">${esc(t('sw_ok'))}</button></div>`;}
+function swSeen(){swMem('1');const x=document.getElementById('sw-tip');if(x)x.remove();}
+let _sw=null,_swEnd=0,_swShown=false;
+function swOpen(r){
+  const d=S.docs.find(x=>x.id===r.dataset.sw),to=swTo(d),host=r.closest('.tbl-card,.owed-card');if(!to||!host)return null;
+  const back=to==='sent',h=host.getBoundingClientRect(),q=r.getBoundingClientRect(),bg=document.createElement('div');
+  bg.className='sw-bg'+(back?' back':'');bg.dir='ltr';const y=q.top-h.top-host.clientTop,up=y<12?y:0;bg.style.cssText=`top:${y-up}px;height:${q.height+up}px`;
+  bg.innerHTML=`<span dir="auto">${ic(back?'refresh':'check',22)}<b>${esc(back?t(d.type==='invoice'?'st_unpaid':'st_unacc'):stName(d.type,to))}</b></span>`;
+  host.classList.add('sw-host');host.appendChild(bg);r.classList.add('sw-row');
+  return{r,bg,host,to,w:q.width,id:d.id,move(x){r.style.transform=`translateX(${x}px)`;bg.classList.toggle('l',x>0);},
+    close(){r.classList.add('sw-ease');r.style.transform='translateX(0)';setTimeout(()=>{r.classList.remove('sw-ease','sw-row');r.style.transform='';bg.remove();host.classList.remove('sw-host');},220);}};
+}
+addEventListener('pointerdown',e=>{
+  if(e.button||!e.isPrimary||e.pointerType!=='mouse'&&(e.clientX<18||e.clientX>innerWidth-18))return;
+  const r=e.target.closest&&e.target.closest('[data-sw]');_sw=r&&!r.classList.contains('sw-row')?{r,x:e.clientX,y:e.clientY,p:e.pointerId}:null;
+});
+addEventListener('pointermove',e=>{
+  const w=_sw;if(!w||e.pointerId!==w.p)return;const dx=e.clientX-w.x,dy=e.clientY-w.y;
+  if(!w.o){
+    if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){_sw=null;return;}if(Math.abs(dx)<10)return;
+    closeRowMenu();w.o=swOpen(w.r);if(!w.o){_sw=null;return;}
+    try{w.r.setPointerCapture(e.pointerId)}catch(_){}document.body.classList.add('swiping');const g=getSelection();if(g)g.removeAllRanges();
+  }
+  w.o.move(dx);const go=Math.abs(dx)>Math.min(120,w.o.w*.32);
+  if(go!==w.go){w.go=go;w.o.bg.classList.toggle('go',go);if(go&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}
+});
+function swStop(e){
+  const w=_sw;if(!w||e.pointerId!==w.p)return;_sw=null;document.body.classList.remove('swiping');if(!w.o)return;_swEnd=Date.now();
+  if(!w.go||e.type==='pointercancel')return w.o.close();
+  const x=e.clientX>w.x?1:-1;w.r.classList.add('sw-ease');w.r.style.transform=`translateX(${x*w.o.w}px)`;swMem('1');setTimeout(()=>setDocStatus(w.o.id,w.o.to),190);
+}
+addEventListener('pointerup',swStop);addEventListener('pointercancel',swStop);
+addEventListener('click',e=>{if(Date.now()-_swEnd<350&&!e.target.closest('#toast')){e.stopPropagation();e.preventDefault();}},true);
+// the first time, one line moves a little by itself to show the way
+function swPeek(){
+  if(_swShown||swMem()||!document.getElementById('sw-tip')||!matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;_swShown=true;
+  setTimeout(()=>{const r=[...document.querySelectorAll('.tbl-card [data-sw]')].find(x=>{const d=S.docs.find(y=>y.id===x.dataset.sw);return d&&d.type==='invoice'&&swTo(d)==='paid'}),o=r&&!_sw&&swOpen(r);if(!o)return;r.classList.add('sw-ease');requestAnimationFrame(()=>requestAnimationFrame(()=>{o.move(-108);setTimeout(()=>o.close(),1100);}));},700);
 }
 
 function docRow(d,ext=false){
   const sym=d.symbol||S.profile.symbol||'$';
-  return `<tr data-id="${d.id}" onclick="if(!event.target.closest('button,a'))editDoc('${d.id}')">
+  return `<tr data-id="${d.id}"${swAt(d)} onclick="if(!event.target.closest('button,a'))editDoc('${d.id}')">
     <td class="d-n"><span class="lrow-ic sm ty-${d.type}">${ic(d.type,16)}</span><span><a class="doc-link" onclick="editDoc('${d.id}')">${esc(d.number||'')}</a><small>${t(d.type)}</small></span></td>
     <td class="cl-name" dir="auto" title="${esc(d.clientName||'')}">${esc(d.clientName||'')}</td>
     <td class="muted d-d">${fmtDate(d.date)}</td>
@@ -4391,14 +4479,14 @@ function renderEditor(){
   ${d.type==='quote'?`<button class="convert-cta" id="ed-conv"${S.docs.some(x=>x.id===d.id)?'':' hidden'} onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm">${ic('user')}</i>${t('client_info')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm">${ic('user')}</i>${whoT(d,'client_info','sup')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body">
-      <div class="fg2"><div class="fg"><label for="ed-cname">${t('ed_cname')}</label><input id="ed-cname" value="${esc(d.clientName)}" placeholder="${esc(t('ed_cname_ph'))}"${frHeld(d)?' readonly':''} oninput="edf('clientName',this.value)"></div>
+      <div class="fg2"><div class="fg"><label for="ed-cname">${whoT(d,'ed_cname','sup_n')}</label><input id="ed-cname" value="${esc(d.clientName)}" placeholder="${esc(t('ed_cname_ph'))}"${frHeld(d)?' readonly':''} oninput="edf('clientName',this.value)"></div>
       <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.clientPhone)}" oninput="edf('clientPhone',this.value)"></div></div>${frHeld(d)?frNote():''}<div id="cap-note">${capNote(d)}</div>
       ${cm?'':`<button type="button" class="link-btn" id="cl-more-b" onclick="moreClient()">+ ${t('ed_cmore')}</button>`}<div id="cl-more"${cm?'':' hidden'}>
       <div class="fg2"><div class="fg"><label>${t('email')}</label><input value="${esc(d.clientEmail)}" oninput="edf('clientEmail',this.value)"></div>
       <div class="fg"><label>${t('address')}</label><input value="${esc(d.clientAddress)}" oninput="edf('clientAddress',this.value)"></div></div>
-      <div class="fg"><label>${clientIdLbl(1)}</label><input id="ed-client-ice" class="ltr-in" value="${esc(d.clientIce||'')}" placeholder="${isMA()?'000000000000000':''}" oninput="edf('clientIce',this.value)"><div class="set-hint" style="margin-top:4px">${t('lg_client_hint')}</div></div></div>
+      <div class="fg"><label>${clientIdLbl(1,d)}</label><input id="ed-client-ice" class="ltr-in" value="${esc(d.clientIce||'')}" placeholder="${isMA()?'000000000000000':''}" oninput="edf('clientIce',this.value)"><div class="set-hint" style="margin-top:4px">${t('lg_client_hint')}</div></div></div>
     </div>
   </div>
 
@@ -4576,7 +4664,7 @@ function renderLook(d,look,few){
   const logo=p.logo?`<img class="a4-logo-img" src="${p.logo}" alt="">`:`<div class="a4-logo-ini">${esc(initials(co))}</div>`,kd=t(d.type),day=x=>`<bdi>${esc(RX_DAY.test(x||'')?x.split('-').reverse().join('/'):x||'')}</bdi>`;
   const lines=a=>a.filter(Boolean).map(x=>`<div class="a4-l">${x}</div>`).join(''),lb=x=>`<div class="a4-lb">${esc(x)}</div>`;
   const me=lines([esc([d.sellerAddress,p.city&&!String(d.sellerAddress||'').includes(p.city)?p.city:''].filter(Boolean).join(', ')),L(d.sellerPhone),L(d.sellerEmail)]);
-  const to=`<b class="a4-n">${esc(d.clientName||'')}</b>${lines([esc(d.clientAddress||''),L(d.clientPhone),L(d.clientEmail),d.clientIce?`${esc(clientIdLbl())} : ${L(d.clientIce)}`:''])}`;
+  const to=`<b class="a4-n">${esc(d.clientName||'')}</b>${lines([esc(d.clientAddress||''),L(d.clientPhone),L(d.clientEmail),d.clientIce?`${esc(clientIdLbl(0,d))} : ${L(d.clientIce)}`:''])}`;
   const mi=(l,v)=>`<div class="a4-mi"><span>${esc(l)}</span><b>${v}</b></div>`,mNum=mi(t('doc_num'),`<bdi>${esc(d.number||'')}</bdi>`),mDay=mi(t('doc_date'),day(d.date))+(d.due?mi(t('doc_due'),day(d.due)):'');
   const items=(d.items||[]).slice(0,few||undefined),taxed=(d.items||[]).some(i=>+i.tax),off=i=>+i.disc>0?`<div class="a4-itdisc">${t('disc_lbl')} ${+i.disc}%</div>`:'';
   const table=`<table class="a4-tbl"><thead><tr class="a4-sp"><td colspan="5"></td></tr><tr><th>${t('item_desc')}</th><th class="a4-c">${t('item_qty')}</th><th class="a4-e">${t('item_price')}</th>${taxed?`<th class="a4-c">${t('item_tax')}</th>`:''}<th class="a4-e">${t('item_total')}</th></tr></thead><tbody>${items.map(i=>`<tr><td>${esc(i.desc||'')}${off(i)}</td><td class="a4-c"><bdi>${i.qty||0} ${esc(i.unit||'')}</bdi></td><td class="a4-e">${m(i.price||0)}</td>${taxed?`<td class="a4-c">${i.tax||0}%</td>`:''}<td class="a4-e"><b>${m(lineNet(i))}</b></td></tr>`).join('')}</tbody></table>`;
@@ -4585,16 +4673,16 @@ function renderLook(d,look,few){
   const words=wordsOn()?`<div class="a4-words"><span>${esc(wordsLbl(d))}</span> <b>${esc(amountWords(C.grand,d.currency,S.lang))}</b></div>`:'',bank=bankBlockA4(d);
   const note=(h,x,k)=>x?`<div class="a4-notes${k||''}"><div class="a4-notes-lbl">${h}</div>${esc(x)}</div>`:'',notes=note(t('notes_title'),d.notes)+note(t('terms_title'),d.terms,' a4-terms');
   const stp=stampOf(d),big=d.stampM?' st':'',two=d.clientSlot||d.sigClient;
-  const sigs=d.sigSellerImg||stp||two?`<div class="a4-sigs"><div class="a4-sig"><div class="a4-sig-lbl">${t('sig_seller_lbl')}</div><div class="a4-sig-box${big}">${d.sigSellerImg?`<img src="${d.sigSellerImg}" alt="">`:''}${stp?`<img class="a4-stamp" src="${stp}" alt="">`:''}</div><div class="a4-sig-name">${esc(co)}</div></div>${two?`<div class="a4-sig"><div class="a4-sig-lbl">${t('sig_client_lbl')}</div><div class="a4-sig-box${big}">${d.sigClient?`<img src="${d.sigClient}" alt="">`:''}</div><div class="a4-sig-name">${esc(d.clientName||'')}</div></div>`:'<div></div>'}</div>`:'';
+  const sigs=d.sigSellerImg||stp||two?`<div class="a4-sigs"><div class="a4-sig"><div class="a4-sig-lbl">${t('sig_seller_lbl')}</div><div class="a4-sig-box${big}">${d.sigSellerImg?`<img src="${d.sigSellerImg}" alt="">`:''}${stp?`<img class="a4-stamp" src="${stp}" alt="">`:''}</div><div class="a4-sig-name">${esc(co)}</div></div>${two?`<div class="a4-sig"><div class="a4-sig-lbl">${whoT(d,'sig_client_lbl','sup_sig')}</div><div class="a4-sig-box${big}">${d.sigClient?`<img src="${d.sigClient}" alt="">`:''}</div><div class="a4-sig-name">${esc(d.clientName||'')}</div></div>`:'<div></div>'}</div>`:'';
   const legal=legalLine(),foot=[esc(co),esc(d.sellerAddress||p.address||''),L(d.sellerPhone||p.phone),L(d.sellerEmail||p.email)].filter(Boolean).join(' · '),end=(f=>f||legal?`<div class="a4-foot">${f}${legal?`<div class="a4-legal" dir="ltr">${esc(legal)}</div>`:''}</div>`:'')(look==='side'?'':foot);
   const brand=x=>`<div class="a4-brand">${logo}<div><div class="a4-co-name">${esc(co)}</div>${x||''}</div></div>`,ttl=(max,w,k)=>`<div class="a4-t" style="font-size:${fitPx(kd,max,w,rtl?.5:k)}px">${esc(kd)}</div>`,am=(max,w)=>`style="font-size:${fitPx(dueT,max,w,.62)}px"`;
-  const rest=`<div class="a4-end"><div>${words}${bank}${notes}</div>${two||!sigs?tots:`<div class="a4-one">${tots}${sigs}</div>`}</div>${two?sigs:''}${end}`,from=`<div>${lb(t('from'))}<b class="a4-n">${esc(co)}</b>${me}</div>`,who=`<div class="a4-to">${lb(t('dz_to'))}${to}</div>`;
+  const rest=`<div class="a4-end"><div>${words}${bank}${notes}</div>${two||!sigs?tots:`<div class="a4-one">${tots}${sigs}</div>`}</div>${two?sigs:''}${end}`,from=`<div>${lb(t('from'))}<b class="a4-n">${esc(co)}</b>${me}</div>`,who=`<div class="a4-to">${lb(whoT(d,'dz_to','sup'))}${to}</div>`;
   const body={
     line:()=>`<div class="a4-top">${brand()}<div class="a4-h">${ttl(44,330)}<div class="a4-sub"><bdi>${esc(d.number||'')}</bdi></div></div></div><div class="a4-cols">${who}${from}<div class="a4-mis">${mDay}</div></div>${table}${rest}`,
     band:()=>`<div class="a4-head a4-w"><div class="a4-top">${brand()}${ttl(44,330)}</div><div class="a4-row">${mNum}${mDay}</div></div><div class="a4-two">${who}${from}</div>${table}${rest}`,
     aurora:()=>`<div class="a4-bg"></div><div class="a4-top">${brand()}<div class="a4-no"><bdi>${esc(d.number||'')}</bdi></div></div>${ttl(64,680)}<div class="a4-cols">${who}${from}<div class="a4-mis">${mDay}</div></div>${table}${rest}`,
     card:()=>`<div class="a4-top">${brand(me)}${ttl(40,300)}</div><div class="a4-crd a4-w"><div><div class="a4-cap">${esc(dueL)}</div><div class="a4-am" ${am(46,600)}>${m(due)}</div></div><div class="a4-row">${mNum}${mDay}</div></div><div class="a4-two">${who}<div>${words}</div></div>${table}${rest.replace(words,'')}`,
-    side:()=>`<aside class="a4-rail a4-w">${brand()}${me}<div class="a4-r">${lb(t('dz_to'))}${to}</div><div class="a4-r a4-mis">${mNum}${mDay}</div>${bank?`<div class="a4-r">${bank}</div>`:''}</aside><div class="a4-main">${ttl(52,430)}<div class="a4-am"><span>${esc(dueL)}</span><b>${m(due)}</b></div>${table}${tots}${words}${notes}${sigs}${end}</div>`,
+    side:()=>`<aside class="a4-rail a4-w">${brand()}${me}<div class="a4-r">${lb(whoT(d,'dz_to','sup'))}${to}</div><div class="a4-r a4-mis">${mNum}${mDay}</div>${bank?`<div class="a4-r">${bank}</div>`:''}</aside><div class="a4-main">${ttl(52,430)}<div class="a4-am"><span>${esc(dueL)}</span><b>${m(due)}</b></div>${table}${tots}${words}${notes}${sigs}${end}</div>`,
     night:()=>`<div class="a4-head a4-w"><div class="a4-top">${brand()}</div><div class="a4-hd2">${ttl(54,340)}<div class="a4-am"><span>${esc(dueL)}</span><b ${am(32,300)}>${m(due)}</b></div></div><div class="a4-row">${mNum}${mDay}</div></div><div class="a4-two">${who}${from}</div>${table}${rest}`,
     serif:()=>`${brand()}${ttl(88,680,.42)}<div class="a4-cols">${who}${from}<div class="a4-mis">${mNum}${mDay}</div></div>${table}${rest}`
   }[look]();
@@ -4625,7 +4713,7 @@ function renderA4(){
   </div>
   <div class="a4-parties">
     <div class="a4-party"><div class="a4-party-lbl">${t('from')}</div><div class="a4-party-name">${esc(d.sellerName||'')}</div><div class="a4-party-det">${esc(d.sellerAddress||'')}</div><div class="a4-party-det"><span dir="ltr">${esc(d.sellerPhone||'')}</span>${d.sellerPhone&&d.sellerEmail?' | ':''}${esc(d.sellerEmail||'')}</div></div>
-    <div class="a4-party"><div class="a4-party-lbl">${t('to')}</div><div class="a4-party-name">${esc(d.clientName||'')}</div><div class="a4-party-det">${esc(d.clientAddress||'')}</div><div class="a4-party-det"><span dir="ltr">${esc(d.clientPhone||'')}</span>${d.clientPhone&&d.clientEmail?' | ':''}${esc(d.clientEmail||'')}</div>${d.clientIce?`<div class="a4-party-det a4-ice">${esc(clientIdLbl())} : <span dir="ltr">${esc(d.clientIce)}</span></div>`:''}</div>
+    <div class="a4-party"><div class="a4-party-lbl">${t('to')}</div><div class="a4-party-name">${esc(d.clientName||'')}</div><div class="a4-party-det">${esc(d.clientAddress||'')}</div><div class="a4-party-det"><span dir="ltr">${esc(d.clientPhone||'')}</span>${d.clientPhone&&d.clientEmail?' | ':''}${esc(d.clientEmail||'')}</div>${d.clientIce?`<div class="a4-party-det a4-ice">${esc(clientIdLbl(0,d))} : <span dir="ltr">${esc(d.clientIce)}</span></div>`:''}</div>
   </div>
   <table class="a4-tbl">
     <thead><tr><th>${t('item_desc')}</th><th>${t('item_qty')}</th><th>${t('item_unit')}</th><th>${t('item_price')}</th><th>${t('item_tax')}</th><th>${t('item_total')}</th></tr></thead>
@@ -4644,7 +4732,7 @@ function renderA4(){
   ${d.terms?`<div class="a4-notes a4-terms"><div class="a4-notes-lbl">${t('terms_title')}</div>${esc(d.terms)}</div>`:''}
   ${showSig?`<div class="a4-sigs">
     <div class="a4-sig"><div class="a4-sig-lbl">${t('sig_seller_lbl')}</div><div class="a4-sig-box${big}">${d.sigSellerImg?`<img src="${d.sigSellerImg}" alt="">`:''}${stp?`<img class="a4-stamp" src="${stp}" alt="">`:''}</div><div class="a4-sig-name">${esc(co)}</div></div>
-    ${d.clientSlot||d.sigClient?`<div class="a4-sig"><div class="a4-sig-lbl">${t('sig_client_lbl')}</div><div class="a4-sig-box${big}">${d.sigClient?`<img src="${d.sigClient}" alt="">`:''}</div><div class="a4-sig-name">${esc(d.clientName||'')}</div></div>`:'<div></div>'}
+    ${d.clientSlot||d.sigClient?`<div class="a4-sig"><div class="a4-sig-lbl">${whoT(d,'sig_client_lbl','sup_sig')}</div><div class="a4-sig-box${big}">${d.sigClient?`<img src="${d.sigClient}" alt="">`:''}</div><div class="a4-sig-name">${esc(d.clientName||'')}</div></div>`:'<div></div>'}
   </div>`:''}
   ${foot||legal?`<div class="a4-foot">${foot}${legal?`<div class="a4-legal" dir="ltr">${esc(legal)}</div>`:''}</div>`:''}
 </div>`;
@@ -4939,7 +5027,10 @@ function bumpHigh(){
   const h=S.profile.numHigh=S.profile.numHigh||{};
   S.docs.forEach(d=>{const m=/^([A-Z]+-\d{4})-(\d+)$/.exec(d.number||'');if(m)h[m[1]]=Math.max(h[m[1]]||0,+m[2]);});
 }
-function toast(msg,ms=2500){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),ms);}
+let _toT=0;
+function toast(msg,ms=2500){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('act');el.classList.add('show');clearTimeout(_toT);_toT=setTimeout(()=>el.classList.remove('show','act'),ms);}
+// a message with something to press, such as a way back
+function toastDo(html,acts){toast('',6000);const el=document.getElementById('toast');el.innerHTML=`<span>${html}</span>`;acts.filter(Boolean).forEach(([l,f])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{el.classList.remove('show','act');f();};el.appendChild(b);});el.classList.add('act');}
 
 // ══ ACCOUNT AND CLOUD (Supabase) ══
 // Empty values = no accounts, the app works on this device only.
