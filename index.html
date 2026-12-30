@@ -945,7 +945,7 @@ body.rtl .doc-tbl .cl-name{text-align:right}.tbl-card:has(.ph-tbl){padding-top:0
 .ez-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-bottom:14px;border:0;border-radius:16px;background:#2563eb;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.ez-go svg{width:24px;height:24px}@media(max-width:900px){.ez-go{display:none}}.ed-tabs .ez-tab{flex:1.5;display:flex;align-items:center;justify-content:center;gap:6px;background:#2563eb;color:#fff;padding:10px 6px;white-space:nowrap}.ez-tab svg{width:18px;height:18px;flex:none}
 </style>
 <style id="pro">
-/* The look of the workspace. One font, six sizes (12 13 14 16 20 24), one accent colour, thin lines, no gradients.
+/* The look of the workspace. One font, six sizes (12 13 14 16 20 24), thin lines, one tint for each thing.
    The paper document is never styled here: it only reads the first style block. */
 @font-face{font-family:BP;src:url(fonts/ar-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:BP;src:url(fonts/ar-500.woff2);font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
@@ -1137,6 +1137,59 @@ body{font-family:BP,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-seri
 .cl-links .link-btn{min-height:44px;font-weight:500}.cl-nav #lg-help:empty{display:none}
 .by-d{border-top:1px solid var(--line);margin-top:18px}.by-d summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--navy);list-style:none}.by-d summary::-webkit-details-marker{display:none}.by-d summary::after{content:"+";font-size:20px;font-weight:400;color:var(--gray-500)}.by-d[open] summary::after{content:"\2212"}.by-d li::before{background:var(--gray-100);color:var(--navy);font-weight:600}.by-d ol{padding-bottom:14px!important}.by li{font-size:14px}
 .cl-card.by{max-width:460px;display:block}.by .by-free{margin-top:6px}
+/* colour: one tint for each thing, the same everywhere */
+.app-main{background:radial-gradient(900px 420px at 88% -140px,#dfe6ff 0,#dfe6ff00 70%),radial-gradient(700px 380px at 6% -160px,#d9ecff 0,#d9ecff00 70%),var(--bg)}
+.sidebar .nav-item svg{width:28px;height:28px;padding:6px;border-radius:9px;color:#fff!important;background:linear-gradient(150deg,var(--a,#4f8dff),var(--b,#2256e8));box-shadow:0 4px 9px -4px var(--b,#2256e8)}
+.sidebar .nav-item{min-height:44px;gap:12px;padding:0 9px}.sidebar .nl svg{width:14px;height:14px;padding:0;background:none;box-shadow:none;color:var(--gray-400)!important}
+.nav-item[data-nav=docs]{--a:#8f7bff;--b:#5b3df0}.nav-item[data-nav=clients]{--a:#ff9270;--b:#e8502f}.nav-item[data-nav=items]{--a:#ffc24d;--b:#ee9407}.nav-item[data-nav=costs]{--a:#45d483;--b:#14994e}.nav-item[data-nav=reports]{--a:#4dd0e1;--b:#0f93b5}#nav-lessons{--a:#ff8fb1;--b:#dd3a74}.nav-item[data-nav=settings],.nav-adm{--a:#64748b;--b:#1e293b}
+@media(min-width:901px) and (max-height:700px){.sidebar .nav-item{min-height:38px}.sidebar .nav-item svg{width:26px;height:26px}.sidebar .nl svg{width:14px;height:14px}}
+.btn-primary,.act-save,.bbar .bb-new::before{background:var(--blue);background:linear-gradient(100deg,var(--blue),color-mix(in srgb,var(--blue) 68%,#6a2bff))}.btn-primary:hover,.act-save:hover{background:var(--blue);background:linear-gradient(100deg,var(--blue),color-mix(in srgb,var(--blue) 68%,#6a2bff))}.act-save.done{background:#15803d}
+/* first page: two actions, two figures, who owes, last documents. The rest is behind one button */
+.hm-t{grid-template-columns:repeat(2,minmax(0,1fr))!important}.app-main .hm-t .btn,.app-main .hm-t .btn-primary{border:0;color:#fff;min-height:92px;border-radius:18px;font-size:18px;font-weight:700;background:linear-gradient(120deg,#3b82f6,#2350e6);box-shadow:0 16px 28px -18px #2350e6;position:relative;overflow:hidden}.app-main .hm-t .hm-i{background:linear-gradient(120deg,#8a74ff,#5b3df0);box-shadow:0 16px 28px -18px #5b3df0}
+.app-main .hm-t .btn::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12);inset-inline-end:-46px;top:-58px;pointer-events:none}.app-main .hm-t .btn i{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);color:#fff}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.app-main .hm-t .btn{transition:transform .18s,box-shadow .18s}.app-main .hm-t .btn:hover{transform:translateY(-3px);filter:none}}
+.kpi2 .kpi-card{border-radius:16px}.kpi2 .k-in,.kpi2 .k-out{position:relative;padding-inline-start:76px}.kpi2 .kpi-card .ti{position:absolute;inset-inline-start:18px;top:18px;width:44px;height:44px}
+.app-main .dash:not(.more) .k-x,.app-main .dash:not(.more) .chart-card,.app-main .dash:not(.more) .cx-dash{display:none}.dash:not(.more) .kpi2{grid-template-columns:1fr 1fr}.app-main .dash:not(.none) .hm-m{display:flex;justify-content:center;align-self:center}
+@media(min-width:1021px){.dash:not(.more):not(.none){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}.dash:not(.more)>*{grid-column:1/-1}.dash:not(.more) .dash-2{display:contents}.dash:not(.more) .tbl-card{grid-column:1;order:1}.dash:not(.more) .owed-card{grid-column:2;order:2}.dash:not(.more) .hm-m{order:3;justify-self:center}}
+.card,.form-card,.scard,.rk{border-radius:16px}
+.lrow-ic.ty-quote,.lrow-ic.ty-invoice,.lrow-ic.ty-po,.lrow-ic.ty-receipt{background:linear-gradient(150deg,var(--a),var(--b))!important;color:#fff!important}.ty-quote{--a:#4f8dff;--b:#2256e8}.ty-invoice{--a:#8f7bff;--b:#5b3df0}.ty-po{--a:#ffc24d;--b:#ee9407}.ty-receipt{--a:#45d483;--b:#14994e}
+@media(min-width:1021px){.dash:not(.more) .doc-tbl .d-d,.dash:not(.more) .doc-tbl th:nth-child(3){display:none}.dash:not(.more) .doc-tbl td,.dash:not(.more) .doc-tbl th{padding-inline:14px}}
+.ti.sm{width:30px;height:30px;border-radius:9px}.ti.sm svg{width:16px;height:16px}
+.bk-banner{padding:8px 14px}
+/* writing a document: the name, the lines, the send button. The rest is behind one button */
+.form-card-hdr>span{display:inline-flex;align-items:center;gap:10px}.form-card-hdr{min-height:52px}
+.ed-more{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;margin-bottom:12px;border:1px dashed #b9c5da;border-radius:16px;background:none;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:start}.ed-more:hover{border-color:var(--blue);color:var(--blue)}.ed-more span{flex:1}.ed-more svg:last-child{transition:transform .2s}.ed-more[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.ed-form .item-desc-inp{padding:10px 12px;min-height:44px}.rtl .app-main input::placeholder,.rtl .app-main textarea::placeholder{text-align:right}
+/* settings: a list, and one thing at a time */
+.set2{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}.set-list{display:flex;flex-direction:column;gap:14px}.set-g{border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px}.set-g h3{font-size:12px;font-weight:600;color:var(--gray-500);margin:8px 10px 4px}
+.set-r{width:100%;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;border:0;border-radius:11px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--navy);text-align:start;cursor:pointer}.set-r:hover{background:var(--gray-50)}.set-r.on{background:#eff4ff}.set-r .ti{width:34px;height:34px;border-radius:10px}.set-r .ti svg{width:18px;height:18px}.set-r span{flex:1;min-width:0}.set-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.set-r small{max-width:36%;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gray-500);font-size:13px}.set-r>svg{color:var(--gray-400);flex:none}
+.set-one .scard{display:block!important;padding:22px}.set-one .scard h3{font-size:16px}.set-one .profile-cta{margin-top:16px}.set-one{min-width:0}@media(max-width:1240px){.set-one .st-grid{grid-template-columns:minmax(0,1fr)}.set2{grid-template-columns:280px minmax(0,1fr)}}.set-bk{display:none}.set-one .scard .fg select{width:100%;min-height:42px}
+@media(min-width:901px){.set-r>svg{display:none}}
+@media(max-width:900px){.set2{display:block}.set2.open .set-list,.set2:not(.open) .set-one{display:none}.set-bk{display:inline-flex;margin-bottom:12px}.set-r{min-height:56px;font-size:16px}.set-one .scard{padding:18px 16px}}
+@media(max-width:720px){.app-main .hm-t .btn,.app-main .hm-t .btn-primary{grid-column:auto;min-height:118px;font-size:16px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px;gap:8px;white-space:normal}.app-main .hm-t .btn i{width:42px;height:42px}
+ .kpi2 .k-in,.kpi2 .k-out{padding-inline-start:14px}.kpi2 .kpi-card .ti{position:static;width:36px;height:36px;border-radius:11px;margin-bottom:6px}.kpi2 .kpi-card .ti svg{width:18px;height:18px}
+ .bk-banner{flex-wrap:nowrap}.bk-txt{flex:1 1 0;min-width:0}.bk-txt span{display:none}.bk-act{flex:none}.bk-act .btn{min-height:38px}}
+/* first steps of a new account: one question on each screen */
+body:not(.setup-new) .su-bar{display:none}.su-bar{display:flex;gap:6px;max-width:400px;width:100%}.su-bar i{flex:1;height:5px;border-radius:9px;background:#e2e8f0;overflow:hidden}.su-bar i.on{background:linear-gradient(90deg,#3b82f6,#6d5efc)}
+body.setup-new.su-2 .setup-body{display:none}#su-flow[hidden]{display:none}
+.su{width:100%;max-width:440px;margin:0 auto;padding:0 20px 28px;display:flex;flex-direction:column;min-height:0;font-family:inherit;color:var(--navy)}
+.su-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.su-back{width:44px;height:44px;margin-inline-start:-10px;border:0;background:none;border-radius:12px;color:var(--navy);display:grid;place-items:center;cursor:pointer}.su-back:hover{background:var(--gray-100)}.su-top .su-bar{max-width:none}
+.su h1{font-size:24px;font-weight:700;line-height:1.35;margin:0 0 6px}.su p{font-size:14px;color:var(--gray-500);margin:0 0 18px;line-height:1.6}
+.su-q{position:relative;margin-bottom:12px}.su-q svg{position:absolute;inset-inline-start:15px;top:14px;width:20px;height:20px;color:var(--gray-500);pointer-events:none}.su-q input{width:100%;height:48px;border:1px solid var(--gray-300);border-radius:12px;padding-inline:46px 14px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}.su-q input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #2563eb26}
+.su-l{overflow:auto;overscroll-behavior:contain;margin:0 -8px;padding:0 8px;flex:1;min-height:180px;-webkit-overflow-scrolling:touch}
+.su-t{width:100%;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 10px;border:0;border-radius:14px;background:none;font:inherit;font-size:16px;font-weight:500;color:var(--navy);text-align:start;cursor:pointer}.su-t:hover{background:var(--gray-50)}.su-t.on{background:#eff4ff}.su-t:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.su-t span{flex:1;min-width:0}.su-t em{font-style:normal;color:var(--blue);display:none}.su-t.on em{display:block}
+.ti{--a:#4f8dff;--b:#2256e8;width:42px;height:42px;flex:none;border-radius:13px;display:inline-grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 6px 14px -6px var(--b),inset 0 1px 0 rgba(255,255,255,.35)}.ti svg{width:21px;height:21px}
+.ti.i1{--a:#8f7bff;--b:#5b3df0}.ti.i2{--a:#ffc24d;--b:#ee9407}.ti.i3{--a:#ff9270;--b:#e8502f}.ti.i4{--a:#45d483;--b:#14994e}.ti.i5{--a:#4dd0e1;--b:#0f93b5}.ti.i6{--a:#64748b;--b:#1e293b}
+.su-foot{padding-top:16px;display:flex;flex-direction:column;gap:4px}.su-foot .link-btn{min-height:44px;font-size:14px;align-self:center;color:var(--gray-500)}
+.su .create-btn{width:100%}body.setup-new #screen-setup .create-btn:not(.alt),#screen-login .create-btn:not(.alt){background:linear-gradient(100deg,#2f6bf6,#5b46f0)}body.setup-new #screen-setup .create-btn:not(.alt):hover,#screen-login .create-btn:not(.alt):hover{background:linear-gradient(100deg,#2459dd,#4c38dc)}.su .create-btn:disabled{opacity:.45;cursor:default}body.setup-new .su .create-btn.alt{background:#fff;color:var(--navy);border:1px solid var(--gray-300)}body.setup-new .su .create-btn.alt:hover{background:var(--gray-50)}body.setup-new .art-k{bottom:-34px;inset-inline-start:-58px}
+.lg-up{width:100%;display:flex;align-items:center;gap:14px;border:1.5px dashed #b6c6e6;border-radius:16px;background:#f7faff;padding:16px;font:inherit;text-align:start;cursor:pointer;color:var(--navy)}.lg-up:hover{border-color:var(--blue)}.lg-up b{display:block;font-size:16px;font-weight:600}.lg-up small{font-size:13px;color:var(--gray-500)}.lg-up .pv{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.lg-or{font-size:14px;font-weight:600;margin:22px 0 10px}.lg-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lg-g button{border:2px solid transparent;border-radius:20px;background:#f4f7fc;padding:12px;cursor:pointer;display:grid;place-items:center;min-height:92px}.lg-g button:hover{background:#eaf0fb}.lg-g button.on{border-color:var(--blue);background:#eff4ff}.lg-g img{width:64px;height:64px;display:block}
+.su-ok{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(150deg,#45d483,#14994e);color:#fff;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 14px 26px -12px #14994e}.su-ok svg{width:32px;height:32px}@media(prefers-reduced-motion:no-preference){.su-ok{animation:suk .45s cubic-bezier(.3,1.5,.5,1) both}@keyframes suk{from{transform:scale(.3);opacity:0}}}
+.art-h img{width:34px;height:34px;object-fit:contain;flex:none}.art-r em{font-style:normal;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;padding-inline-end:10px}
+@media(min-width:900px){body.setup-new.su-2 #su-flow{grid-column:2;grid-row:2;align-self:center;display:flex}#su-flow .su{padding-bottom:6vh}.su-l{max-height:clamp(180px,calc(100vh - 400px),430px)}.su-bar{margin-bottom:6px}}
+@media(max-width:899px){body.setup-new.su-2 #screen-setup:not(.hidden){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:auto}body.su-2 #screen-setup .setup-topbar{display:none}#su-flow{flex:1;min-height:0;display:flex}#su-flow .su{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}body.su-2:not(.su-end) #screen-setup .art{display:none!important}body.su-end #screen-setup .art{flex:none;height:44vh!important}.su-grow{flex:1}body.setup-new .su-bar{margin:4px auto 8px}}
+body.setup-new .setup-panel .create-btn>svg:first-child{display:none}
+@media(max-width:899px) and (max-height:640px){body.setup-new:not(.su-end) #screen-setup .art{height:128px}body.setup-new:not(.su-end) .art-s{scale:.46}}
 /* the paper */
 .art{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 12%,#3b82f6 0,#1d4ed8 38%,#0b2a6f 100%);display:grid;place-items:center;perspective:1300px}
 .art::after{content:"";position:absolute;inset:auto -20% -34% -20%;height:70%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 64px);transform:rotateX(68deg);transform-origin:50% 0;-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
@@ -1186,7 +1239,9 @@ body.setup-new .setup-main-card{display:flex;flex-direction:column}body.setup-ne
     </div>
   </nav>
 
+  <div id="su-flow" hidden></div>
   <div class="setup-body">
+    <div class="su-bar" id="su-bar1" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <!-- Left: country + biz info -->
     <div class="setup-main-card">
       <div class="setup-hero">
@@ -1446,7 +1501,7 @@ const T={
   ar:{
     setup_h1:'إعداد مساحة عملك',setup_p:'اختر بلدك للحصول على العملة والقوالب والإعدادات المناسبة لعملك.',
     country_lbl:'الدولة',city_lbl:'المدينة',
-    biz_info_title:'معلومات نشاطك التجاري',company_name:'اسم الشركة',biz_type:'نوع النشاط',phone:'الهاتف',email:'البريد الإلكتروني',address:'العنوان',
+    biz_info_title:'معلومات نشاطك التجاري',company_name:'اسم الشركة',biz_type:'الشكل القانوني',phone:'الهاتف',email:'البريد الإلكتروني',address:'العنوان',
     lang_prefs_title:'تفضيلات اللغة',lang_prefs_sub:'اختر اللغة المفضلة للمنصة ومستنداتك.',
     platform_lang:'لغة المنصة',doc_lang:'لغة المستند (الافتراضية)',create_ws:'إنشاء مساحة العمل',secure_note:'بياناتك تبقى على هذا الجهاز. حمّل نسخة احتياطية بانتظام.',
     search_placeholder:'البحث عن دولة...',
@@ -1474,7 +1529,7 @@ const T={
   en:{
     setup_h1:'Set up your workspace',setup_p:'Choose your country to get the right currency, format and compliance settings for your business.',
     country_lbl:'Country',city_lbl:'City',
-    biz_info_title:'Your Business Information',company_name:'Company Name',biz_type:'Business Type',phone:'Phone',email:'Email',address:'Address',
+    biz_info_title:'Your Business Information',company_name:'Company Name',biz_type:'Legal form',phone:'Phone',email:'Email',address:'Address',
     lang_prefs_title:'Language preferences',lang_prefs_sub:'Choose your preferred language for the platform and your documents.',
     platform_lang:'Platform Language',doc_lang:'Document Language Default',create_ws:'Create Workspace',secure_note:'Your data stays on this device. Download a backup regularly.',
     search_placeholder:'Search for a country...',
@@ -1502,7 +1557,7 @@ const T={
   fr:{
     setup_h1:'Configurez votre espace de travail',setup_p:"Choisissez votre pays pour obtenir la bonne devise, le format et les paramètres de conformité pour votre entreprise.",
     country_lbl:'Pays',city_lbl:'Ville',
-    biz_info_title:"Informations sur votre entreprise",company_name:"Nom de l'entreprise",biz_type:"Type d'activité",phone:'Téléphone',email:'Email',address:'Adresse',
+    biz_info_title:"Informations sur votre entreprise",company_name:"Nom de l'entreprise",biz_type:'Forme juridique',phone:'Téléphone',email:'Email',address:'Adresse',
     lang_prefs_title:'Préférences de langue',lang_prefs_sub:'Choisissez votre langue préférée pour la plateforme et vos documents.',
     platform_lang:'Langue de la plateforme',doc_lang:'Langue du document (par défaut)',create_ws:'Créer l\'espace de travail',secure_note:'Vos données restent sur cet appareil. Téléchargez une sauvegarde régulièrement.',
     search_placeholder:'Rechercher un pays...',
@@ -1601,7 +1656,7 @@ popup_blocked:'اسمح بالنوافذ المنبثقة للطباعة أو ح
 for(const L in T)for(const k in T[L])if(typeof T[L][k]==='string')T[L][k]=T[L][k].replace(/\s*[\u26A1\u2713\u2714\u26A0\uFE0F]+\s*/g,' ').trim();
 
 // ══ PHASE 2: SaaS workspace (dashboard · signature · reports) ══
-const I2={cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',eyeoff:'<path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6A16.6 16.6 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
+const I2={store:'<path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/>',case:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',stamp:'<path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/>',pencil:'<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',bank:'<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',scroll:'<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',palette:'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>',langs:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',crown:'<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>',data:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',badge:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',eyeoff:'<path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6A16.6 16.6 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  quote:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
  invoice:'<path d="M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/>',
@@ -1688,7 +1743,7 @@ function trend(cur,prev){
 }
 const kfoot=(p,r)=>t(p?'vs_'+r:r==='12m'?'r_12l':'r_'+r);
 function kpi(label,val,tr,foot,go,cls){
-  return `<button type="button" class="kpi-card${cls?' '+cls:''}" onclick="${go}"><span class="kpi-label">${label}</span><span class="kpi-value">${val}</span><span class="kpi-foot">${tr}<span>${foot}</span></span></button>`;
+  return `<button type="button" class="kpi-card${cls?' '+cls:''}" onclick="${go}">${/^k-(in|out)/.test(cls||'')?`<i class="ti ${cls==='k-in'?'i4':'i2'}">${ic(cls==='k-in'?'money':'clock',20)}</i>`:''}<span class="kpi-label">${label}</span><span class="kpi-value">${val}</span><span class="kpi-foot">${tr}<span>${foot}</span></span></button>`;
 }
 function setRange(r){S.range=r;renderPage('dashboard')}
 
@@ -1890,7 +1945,7 @@ function uploadLogo(inp){
   const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{
     const M=360,k=Math.min(1,M/Math.max(img.width||M,img.height||M)),c=document.createElement('canvas');
     c.width=Math.max(1,Math.round((img.width||M)*k));c.height=Math.max(1,Math.round((img.height||M)*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    S.profile.logo=c.toDataURL('image/png');save();toast(t('logo_saved'));renderPage(S.page);};
+    S.profile.logo=c.toDataURL('image/png');save();if(document.body.classList.contains('su-2'))return suLogo();toast(t('logo_saved'));renderPage(S.page);};
     img.onerror=()=>toast(t('logo_bad'));img.src=e.target.result;};r.readAsDataURL(f);
 }
 function removeLogo(){delete S.profile.logo;save();renderPage(S.page);}
@@ -2037,10 +2092,11 @@ function sugOpen(i,fresh){
   const d=S.currentDoc,el=document.getElementById('it-sug-'+i);if(!d||!el||!d.items[i])return;
   if(fresh||!_cat)_cat=[...catalog(d.type,d.currency,d.id).values()].sort(byUse);
   const it=d.items[i],q=nameKey(it.desc);let l=findItems(_cat,it.desc).slice(0,6);
+  if(d.type!=='po'&&l.length<4){const kn=new Set([..._cat.map(e=>e.k),...d.items.map(x=>nameKey(x.desc))]);l=l.concat(findItems(trLines().map(x=>({k:nameKey(x.name),name:x.name,unit:x.unit,price:null,tax:null,by:{}})).filter(e=>!kn.has(e.k)),it.desc)).slice(0,6);}
   if(l.length===1&&l[0].k===q&&(+it.price>0||l[0].price==null))l=[];
   _sug=l;_sel=-1;const sym=d.symbol||'';
   const inp=document.getElementById('it-desc-'+i);if(inp)inp.setAttribute('aria-expanded',l.length?'true':'false');
-  el.innerHTML=(l.length&&!q?`<small>${t('pi_top')}</small>`:'')+l.map((e,n)=>{const p=itemPrice(e,d);return`<button type="button" role="option" tabindex="-1" id="it-op-${i}-${n}" onclick="sugPick(${i},${n})"><span><bdi>${esc(e.name)}</bdi></span><b>${p.price==null?'':`<bdi>${esc(sym)} ${fmt(p.price)}</bdi>${e.unit?`<i>${esc(e.unit)}</i>`:''}`}</b></button>`;}).join('');
+  el.innerHTML=(l.length&&!q?`<small>${_cat.length?t('pi_top'):esc(trName())}</small>`:'')+l.map((e,n)=>{const p=itemPrice(e,d);return`<button type="button" role="option" tabindex="-1" id="it-op-${i}-${n}" onclick="sugPick(${i},${n})"><span><bdi>${esc(e.name)}</bdi></span><b>${p.price==null?'':`<bdi>${esc(sym)} ${fmt(p.price)}</bdi>${e.unit?`<i>${esc(e.unit)}</i>`:''}`}</b></button>`;}).join('');
   el.classList.toggle('on',!!l.length);
 }
 function sugClose(i){const el=document.getElementById('it-sug-'+i);if(el){el.classList.remove('on');el.innerHTML='';}_sug=[];_sel=-1;const p=document.getElementById('it-desc-'+i);if(p){p.setAttribute('aria-expanded','false');p.removeAttribute('aria-activedescendant');}}
@@ -3821,11 +3877,79 @@ function setLang(lang){
   if(S.page)navigate(S.page);
 }
 
+Object.assign(T.ar,{su_next:'التالي',su_back:'رجوع',tr_h:'ما هي مهنتك؟',tr_p:'نجهّز لك أسماء الخدمات التي تكتبها كثيراً.',tr_q:'ابحث عن مهنتك',tr_none:'لم أجد مهنتي',tr_use:'استعمل',lo_h:'ضع شعارك',lo_p:'يظهر على كل وثيقة ترسلها.',lo_up:'ارفع شعارك',lo_up2:'صورة من جهازك',lo_ch:'غيّر الصورة',lo_or:'ليس لديك شعار؟ اختر واحداً',lo_skip:'لاحقاً',ok_h:'حسابك جاهز',ok_p:'هكذا ستبدو وثائقك. اكتب أول عرض سعر الآن، أو تعرّف على المكان أولاً.',ok_1:'اكتب أول عرض سعر',ok_2:'أدخل إلى حسابي',tr_l:'المهنة',ed_more:'المزيد: التاريخ، الختم، البنك، الملاحظات',doc_kind:'نوع المستند'});
+Object.assign(T.fr,{su_next:'Continuer',su_back:'Retour',tr_h:'Quel est votre métier ?',tr_p:'Nous préparons les noms des services que vous écrivez souvent.',tr_q:'Chercher votre métier',tr_none:'Mon métier n’est pas dans la liste',tr_use:'Utiliser',lo_h:'Ajoutez votre logo',lo_p:'Il apparaît sur chaque document que vous envoyez.',lo_up:'Importer votre logo',lo_up2:'Une image de votre appareil',lo_ch:'Changer l’image',lo_or:'Pas de logo ? Choisissez-en un',lo_skip:'Plus tard',ok_h:'Votre compte est prêt',ok_p:'Voici l’allure de vos documents. Écrivez votre premier devis, ou faites d’abord un tour.',ok_1:'Écrire mon premier devis',ok_2:'Voir mon espace',tr_l:'Métier',ed_more:'Plus : date, cachet, banque, notes',doc_kind:'Type de document'});
+Object.assign(T.en,{su_next:'Continue',su_back:'Back',tr_h:'What do you do?',tr_p:'We prepare the names of the services you write most often.',tr_q:'Search for your profession',tr_none:'My profession is not listed',tr_use:'Use',lo_h:'Add your logo',lo_p:'It appears on every document you send.',lo_up:'Upload your logo',lo_up2:'A picture from your device',lo_ch:'Change the picture',lo_or:'No logo? Pick one',lo_skip:'Later',ok_h:'Your account is ready',ok_p:'This is how your documents will look. Write your first quote now, or look around first.',ok_1:'Write my first quote',ok_2:'See my space',tr_l:'Profession',ed_more:'More: date, stamp, bank, notes',doc_kind:'Document type'});
+// ── First steps of a new account: name, profession, logo. S.profile.step is kept until the end, so a closed page comes back to the same question ──
+let _trP=null;
+function loadTrades(){return _trP||(_trP=new Promise(r=>{const e=document.createElement('script');e.src='easy/trades.js';e.onload=()=>r(true);e.onerror=()=>{_trP=null;e.remove();r(false);};document.head.appendChild(e);}));}
+const trL=()=>({ar:0,fr:1}[S.lang]??2),trOf=id=>(window.TRADES||[]).find(x=>x[0]===id);
+const trSvg=(inner,sz)=>`<svg viewBox="0 0 24 24"${sz?` width="${sz}" height="${sz}"`:''} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+function trName(){const x=trOf(S.profile.trade);return x?x[3][trL()]:S.profile.trade||'';}
+function trLines(){const x=trOf(S.profile.trade);return x?x[4].map(l=>({name:l[1+trL()],unit:(window.TRADE_U[l[0]]||[])[trL()]||''})):[];}
+const suKey=s=>nameKey(s).replace(/[\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+let _suQ='',_suA=[];
+function suBar(n){return`<div class="su-top"><button type="button" class="su-back" onclick="suStep(${n-1})" aria-label="${esc(t('su_back'))}">${ic('back',20).replace('<svg ','<svg class="flip-rtl" ')}</button><div class="su-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div></div>`;}
+async function suStep(n){
+  const f=document.getElementById('su-flow'),b=document.body.classList;
+  b.add('setup-new');b.toggle('su-2',n>1);b.toggle('su-end',n===4);f.hidden=n<2;
+  document.getElementById('screen-setup').classList.remove('hidden');
+  if(n<2){f.innerHTML='';const c=document.getElementById('s-company');if(c)c.value=S.profile.company||c.value;return;}
+  if(!document.querySelector('#screen-setup .art'))document.querySelector('#screen-setup .setup-topbar').insertAdjacentHTML('afterend',artHTML());
+  if(S.profile.step!==n&&n<4){S.profile.step=n;save();}
+  if(!window.TRADES)await loadTrades();
+  if(n===2){_suQ='';
+    f.innerHTML=`<div class="su">${suBar(2)}<h1>${esc(t('tr_h'))}</h1><p>${esc(t('tr_p'))}</p><div class="su-q">${trSvg((window.TRADE_X||{}).search||'')}<input id="su-q" type="search" autocomplete="off" enterkeyhint="done" placeholder="${esc(t('tr_q'))}" aria-label="${esc(t('tr_q'))}" oninput="_suQ=this.value;suList()"></div><div class="su-l" id="su-l"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(3)">${esc(t('su_next'))}</button></div></div>`;
+    suList();const on=f.querySelector('.su-t.on');if(on)on.scrollIntoView({block:'center'});
+  }else if(n===3){
+    f.innerHTML=`<div class="su">${suBar(3)}<h1>${esc(t('lo_h'))}</h1><p>${esc(t('lo_p'))}</p><button type="button" class="lg-up" onclick="document.getElementById('su-in').click()"><span id="su-pv"></span><span><b id="su-ub"></b><small>${esc(t('lo_up2'))}</small></span></button><input type="file" id="su-in" accept="image/*" hidden onchange="uploadLogo(this)"><div class="lg-or">${esc(t('lo_or'))}</div><div class="lg-g" id="su-g"></div><div class="su-grow"></div><div class="su-foot"><button type="button" class="create-btn" id="su-go" onclick="suStep(4)">${esc(t('su_next'))}</button><button type="button" class="link-btn" id="su-sk" onclick="suStep(4)">${esc(t('lo_skip'))}</button></div></div>`;
+    _suA=await badges();if(!document.getElementById('su-g'))return;suLogo();
+  }else{
+    delete S.profile.step;save();
+    f.innerHTML=`<div class="su"><div class="su-ok">${trSvg('<path d="M5 12.500l4.500 4.500L19 7.500"/>')}</div><h1>${esc(t('ok_h'))}</h1><p>${esc(t('ok_p'))}</p><div class="su-foot"><button type="button" class="create-btn" onclick="suEnd(1)">${esc(t('ok_1'))}</button><button type="button" class="create-btn alt" onclick="suEnd(0)">${esc(t('ok_2'))}</button></div></div>`;
+  }
+  artFill();document.getElementById('screen-setup').scrollTop=0;
+}
+function suList(){
+  const q=suKey(_suQ),L=(window.TRADES||[]).filter(x=>!q||x[3].some(n=>suKey(n).includes(q))||x[4].some(l=>l.slice(1).some(n=>suKey(n).includes(q)))),me=S.profile.trade,own=_suQ.trim();
+  const row=(id,c,i,n,on)=>`<button type="button" class="su-t${on?' on':''}" aria-pressed="${!!on}" data-id="${esc(id)}" onclick="suPick(this.dataset.id)"><i class="ti i${c}">${trSvg(i)}</i><span>${esc(n)}</span><em>${trSvg('<path d="M5 12.500l4.500 4.500L19 7.500"/>',20)}</em></button>`,ot=(window.TRADE_X||{}).other||'';
+  document.getElementById('su-l').innerHTML=(me&&!trOf(me)&&!own?row(me,6,ot,me,true):'')+L.map(x=>row(x[0],x[1],x[2],x[3][trL()],x[0]===me)).join('')+(own&&!L.some(x=>x[3].some(n=>suKey(n)===q))?row(own,6,ot,t('tr_use')+' « '+own+' »',me===own&&!trOf(me)):own?'':`<button type="button" class="su-t" onclick="document.getElementById('su-q').focus()"><i class="ti i6">${trSvg(ot)}</i><span>${esc(t('tr_none'))}</span></button>`);
+  document.getElementById('su-go').disabled=!me;
+}
+function suPick(id){S.profile.trade=String(id).slice(0,60);save();suList();artFill();document.getElementById('su-go').focus({preventScroll:true});}
+// ready-made badges: the first letter, or the drawing of the profession, on a colour. Drawn here, nothing is copied from anywhere.
+async function badges(){
+  const x=trOf(S.profile.trade),nm=(S.profile.company||'').trim(),ltr=/[\u0600-\u06ff]/.test(nm)?nm.replace(/^ال(?=..)/,'')[0]||'':initials(nm),P=[['#4f8dff','#2256e8'],['#334155','#0f172a'],['#45d483','#14994e'],['#ff9270','#e8502f'],['#8f7bff','#5b3df0'],['#4dd0e1','#0f93b5']];
+  const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${x?x[2]:(window.TRADE_X||{}).other||''}</svg>`);});
+  try{await document.fonts.load('700 100px '+getComputedStyle(document.body).fontFamily,ltr);}catch(e){}
+  return P.map((c,k)=>{const v=document.createElement('canvas');v.width=v.height=240;const g=v.getContext('2d'),gr=g.createLinearGradient(30,0,210,240);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.beginPath();if(k%3===2)g.arc(120,120,120,0,7);else if(g.roundRect)g.roundRect(0,0,240,240,54);else g.rect(0,0,240,240);g.fill();
+    if(k%2&&im)g.drawImage(im,57,57,126,126);else{g.fillStyle='#fff';g.textAlign='center';g.font=`700 ${ltr.length>1?104:132}px ${getComputedStyle(document.body).fontFamily}`;const m=g.measureText(ltr);g.fillText(ltr,120,120+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);}
+    return v.toDataURL('image/png');});
+}
+function suLogo(){
+  const l=S.profile.logo||'',mine=l&&!_suA.includes(l),g=document.getElementById('su-g');if(!g)return;
+  document.getElementById('su-pv').innerHTML=mine?`<img class="pv" src="${l}" alt="">`:`<i class="ti i0" style="width:52px;height:52px">${trSvg((window.TRADE_X||{}).up||'')}</i>`;
+  document.getElementById('su-ub').textContent=t(mine?'lo_ch':'lo_up');
+  g.innerHTML=_suA.map((a,i)=>`<button type="button" class="${a===l?'on':''}" aria-pressed="${a===l}" aria-label="${i+1}" onclick="suBadge(${i})"><img src="${a}" alt=""></button>`).join('');
+  document.getElementById('su-go').disabled=!l;document.getElementById('su-sk').style.visibility=l?'hidden':'';artFill();
+}
+function suBadge(i){if(S.profile.logo===_suA[i])delete S.profile.logo;else S.profile.logo=_suA[i];save();suLogo();}
+// the paper beside the questions takes the answers
+function artFill(){
+  const a=document.querySelector('#screen-setup .art-p');if(!a)return;const h=a.querySelector('.art-h'),k=h.firstElementChild,n=S.profile.company||artName();
+  k.outerHTML=S.profile.logo?`<img src="${S.profile.logo}" alt="">`:`<i>${esc(initials(n))}</i>`;h.querySelector('b').textContent=n;
+  const L=trLines();a.querySelectorAll('.art-r').forEach((r,i)=>{r.firstElementChild.outerHTML=L[i]?`<em>${esc(L[i].name)}</em>`:'<i></i>';});
+}
+function suEnd(w){
+  document.body.classList.remove('setup-new','su-2','su-end');const f=document.getElementById('su-flow');f.hidden=true;f.innerHTML='';
+  launchApp();if(w&&!isOver()&&S.page!=='editor')newDoc('quote');
+}
 function setupMore(){document.body.classList.remove('setup-new');const e=document.getElementById('s-type');if(e)e.focus();}
 // first entry: the number is already known, and gives the country. For an email, only the clock of the device can tell.
 const TZC={Casablanca:'MA',El_Aaiun:'MA',Algiers:'DZ',Tunis:'TN',Tripoli:'LY',Cairo:'EG',Paris:'FR',Brussels:'BE',Zurich:'CH',Madrid:'ES',Lisbon:'PT',Rome:'IT',Berlin:'DE',Amsterdam:'NL',London:'GB',Riyadh:'SA',Dubai:'AE',Qatar:'QA',Kuwait:'KW',Bahrain:'BH',Muscat:'OM',Amman:'JO',Beirut:'LB',Dakar:'SN',Abidjan:'CI',Istanbul:'TR'};
 function setupStart(){
   document.body.classList.add('setup-new');
+  {const l=document.querySelector('#screen-setup .setup-panel .create-btn [data-t]');if(l){l.dataset.t='su_next';l.textContent=t('su_next');}}
   { const w=document.getElementById('screen-setup'),a=w.querySelector('.art');if(a)a.remove();w.querySelector('.setup-topbar').insertAdjacentHTML('afterend',artHTML()); }
   const o=cloudOn()&&owner(),n=o&&isPhone(o.email)?whoIs(o.email).slice(1):'',p=document.getElementById('s-phone');
   if(n&&p&&!p.value)p.value='+'+n;
@@ -3852,13 +3976,12 @@ function finishSetup(){
   };
   save();
   if(editing){closeProfileEdit();updateSidebar();toast('✓ '+t('profile_saved'));return;}
-  document.body.classList.remove('setup-new');
-  launchApp();
-  // nothing here yet: the first quote opens at once
-  if(cloudOn()&&!S.docs.length&&!isOver()&&S.page!=='editor'){newDoc('quote');if(!document.getElementById('easy'))toast(t('first_quote'),4000);}
+  suStep(2);
 }
 
 function launchApp(){
+  if(S.profile.step>1&&!S.docs.length&&!isOver())return suStep(+S.profile.step);
+  if(S.profile.trade)loadTrades();
   document.getElementById('screen-setup').classList.add('hidden');
   document.getElementById('screen-app').classList.remove('hidden');
   if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
@@ -3897,6 +4020,7 @@ function updateSidebar(){
 // ══ NAVIGATION ══
 function navigate(page){
   if(page!=='editor')S._prev=false;
+  if(page==='settings'&&S.page!=='settings')S.setOpen='';if(page!=='editor')S._edMore=false;
   if(S.page==='editor'&&page!=='editor'&&S.currentDoc&&docDirty()){
     if(confirm(t('unsaved_q'))){if(!saveDoc()){if(_popping)history.pushState({p:'editor',f:S.filter||'all',id:S.currentDoc.id},'');return;}}
   }
@@ -3940,11 +4064,11 @@ function renderDashboard(){
  ${cloudOn()&&!S.docs.length?`<button type="button" class="ls-bar" onclick="openLessons()">${ic('play',20)}<span>${esc(t('ls_bar'))}</span></button>`:''}${endBanner()}${backupBanner()}
  <section class="hero">
    <h1>${t('hm_q')}</h1>
-   <div class="hero-cta hm-t"><button class="btn btn-primary" onclick="newDoc('quote')"><i>${ic('quote',22)}</i><span>${t('hm_quote')}</span></button><button class="btn hm-i" onclick="newDoc('invoice')"><i>${ic('invoice',22)}</i><span>${t('hm_inv')}</span></button><button class="btn btn-ghost" onclick="openDocs('all')"><i>${ic('copy',22)}</i><span>${t('cta_docs')}</span></button></div>
+   <div class="hero-cta hm-t"><button class="btn btn-primary" onclick="newDoc('quote')"><i>${ic('quote',22)}</i><span>${t('hm_quote')}</span></button><button class="btn hm-i" onclick="newDoc('invoice')"><i>${ic('invoice',22)}</i><span>${t('hm_inv')}</span></button></div>
  </section>
  <div class="kpi-row kpi2">
-  ${kpi(t('rep_collected'),`<small>${esc(sym)}</small> ${fmt(cur.rev)}`,trend(cur.rev,prev.rev),kfoot(prev.rev,r),"navigate('reports')")}
-  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice')",owed.some(d=>effStatus(d)==='overdue')?'late':'')}
+  ${kpi(t('rep_collected'),`<small>${esc(sym)}</small> ${fmt(cur.rev)}`,trend(cur.rev,prev.rev),kfoot(prev.rev,r),"navigate('reports')",'k-in')}
+  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice')",'k-out'+(owed.some(d=>effStatus(d)==='overdue')?' late':''))}
   ${kpi(t('nav_quotes'),cur.q,trend(cur.q,prev.q),kfoot(prev.q,r),"openDocs('quote')",'k-x')}
   ${kpi(t('nav_invoices'),cur.inv,trend(cur.inv,prev.inv),kfoot(prev.inv,r),"openDocs('invoice')",'k-x')}
  </div>
@@ -3986,7 +4110,7 @@ ${list.length?`<div class="card tbl-card">${docTable(list,true)}</div>`:emptySta
 function docRow(d,ext=false){
   const sym=d.symbol||S.profile.symbol||'$';
   return `<tr data-id="${d.id}" onclick="if(!event.target.closest('button,a'))editDoc('${d.id}')">
-    <td class="d-n"><span class="lrow-ic sm">${ic(d.type,16)}</span><span><a class="doc-link" onclick="editDoc('${d.id}')">${esc(d.number||'')}</a><small>${t(d.type)}</small></span></td>
+    <td class="d-n"><span class="lrow-ic sm ty-${d.type}">${ic(d.type,16)}</span><span><a class="doc-link" onclick="editDoc('${d.id}')">${esc(d.number||'')}</a><small>${t(d.type)}</small></span></td>
     <td class="cl-name" dir="auto" title="${esc(d.clientName||'')}">${esc(d.clientName||'')}</td>
     <td class="muted d-d">${fmtDate(d.date)}</td>
     ${ext?`<td class="muted d-e">${d.due?fmtDate(d.due):''}</td>`:''}
@@ -4027,6 +4151,9 @@ function editDoc(id){
 // Cards that are already filled in stay closed, and what they hold is written on their title. S._cards: what the person opened or closed in this document.
 function cardOpen(k,def){if(S._cardsOf!==S.currentDoc.id){S._cards={};S._cardsOf=S.currentDoc.id;}return S._cards[k]==null?def:S._cards[k];}
 function cardSum(k){const d=S.currentDoc;return k==='num'?`<bdi>${esc(d.number||'')}</bdi>`:`<bdi>${esc(d.sellerName||'')}</bdi>`;}
+// what is rarely changed stays behind one button. It opens by itself when something there needs the eye
+function edMoreOn(d){return!!(S._edMore||!d.sellerName||d.type!=='po'&&can('costs')&&coOk(d)&&coSum(d)>docCalc(d).net&&docCalc(d).net>0);}
+function edMore(on){S._edMore=on==null?!!document.getElementById('ed-more-b').hidden:on;const b=document.getElementById('ed-more-b'),k=document.getElementById('ed-more');if(b)b.hidden=!S._edMore;if(k)k.setAttribute('aria-expanded',!!S._edMore);}
 function renderEditor(){
   if(!S.currentDoc)return'';
   const d=S.currentDoc;const sym=d.symbol||'$';
@@ -4040,9 +4167,6 @@ function renderEditor(){
   ${ez?`<button type="button" class="ez-go" onclick="easyOpen()">${window.easyIc}<span>${window.easyName()}</span></button>`:''}
   <div class="ed-top">
     <button class="btn btn-ghost btn-sm" onclick="openDocs(S.currentDoc.type)">${ic('back',14).replace('<svg ','<svg class="flip-rtl" ')}<span>${t(TYPE_NAV[d.type])}</span></button>
-    <select id="ed-type" onchange="setType(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900);flex:1">
-      ${['quote','invoice','po','receipt'].map(tp=>`<option value="${tp}"${d.type===tp?' selected':''}>${t(tp)}</option>`).join('')}
-    </select>
     <select id="ed-status" onchange="setStatus(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900)">
       ${statusOpts(d.type,d.status)}
     </select>
@@ -4051,29 +4175,7 @@ function renderEditor(){
   ${d.type==='quote'?`<button class="convert-cta" id="ed-conv"${S.docs.some(x=>x.id===d.id)?'':' hidden'} onclick="convertDoc(null,'invoice')">${ic('zap',15)}<span>${t('convert_to_invoice')}</span></button>`:''}
 
   <div class="form-card">
-    <div class="form-card-hdr" data-k="num" onclick="toggleCard(this)"><span>${t('doc_number')}</span><em class="hd-sum">${cardSum('num')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body"${cardOpen('num',false)?'':' style="display:none"'}>
-      <div class="fg2"><div class="fg"><label>${t('doc_number')}</label><input id="ed-num" value="${esc(d.number)}" oninput="edf('number',this.value)"></div>
-      <div class="fg"><label>${t('doc_date')}</label><input type="date" value="${d.date}" oninput="edf('date',this.value)"></div></div>
-      <div class="fg2"><div class="fg"><label>${t('doc_due')}</label><input type="date" value="${d.due}" oninput="edf('due',this.value)"></div>
-      <div class="fg"><label>${t('currency_lbl')}</label><select onchange="setCurr(this.value)" style="width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 11px;font-size:13px;background:var(--white)">
-        ${COUNTRIES.map(c=>`<option value="${c.code}"${d.currency===c.currency&&(c.code===S.profile.country||!COUNTRIES.some(x=>x.code===S.profile.country&&x.currency===d.currency))?' selected':''}>${c.currency} · ${esc(cname(c))}</option>`).join('')}
-      </select></div></div>
-    </div>
-  </div>
-
-  <div class="form-card">
-    <div class="form-card-hdr" data-k="sel" onclick="toggleCard(this)"><span>${t('seller_info')}</span><em class="hd-sum">${cardSum('sel')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body"${cardOpen('sel',!d.sellerName)?'':' style="display:none"'}>
-      <div class="fg2"><div class="fg"><label>${t('company_name')}</label><input value="${esc(d.sellerName)}" oninput="edf('sellerName',this.value)"></div>
-      <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.sellerPhone)}" oninput="edf('sellerPhone',this.value)"></div></div>
-      <div class="fg2"><div class="fg"><label>${t('email')}</label><input value="${esc(d.sellerEmail)}" oninput="edf('sellerEmail',this.value)"></div>
-      <div class="fg"><label>${t('address')}</label><input value="${esc(d.sellerAddress)}" oninput="edf('sellerAddress',this.value)"></div></div>
-    </div>
-  </div>
-
-  <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('client_info')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i3">${ic('user')}</i>${t('client_info')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body">
       <div class="fg2"><div class="fg"><label for="ed-cname">${t('ed_cname')}</label><input id="ed-cname" value="${esc(d.clientName)}" placeholder="${esc(t('ed_cname_ph'))}"${frHeld(d)?' readonly':''} oninput="edf('clientName',this.value)"></div>
       <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.clientPhone)}" oninput="edf('clientPhone',this.value)"></div></div>${frHeld(d)?frNote():''}<div id="cap-note">${capNote(d)}</div>
@@ -4085,29 +4187,57 @@ function renderEditor(){
   </div>
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('items_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i0">${ic('quote')}</i>${t('items_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body" id="items-wrap">${renderItems()}</div>
   </div>
 
+  <button type="button" class="ed-more" id="ed-more" aria-expanded="${edMoreOn(d)}" onclick="edMore()">${ic('plus',16)}<span>${t('ed_more')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+  <div id="ed-more-b"${edMoreOn(d)?'':' hidden'}>
+  <div class="form-card">
+    <div class="form-card-hdr" data-k="num" onclick="toggleCard(this)"><span><i class="ti sm i0">${ic('cal')}</i>${t('doc_number')}</span><em class="hd-sum">${cardSum('num')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body"${cardOpen('num',false)?'':' style="display:none"'}>
+      <div class="fg"><label for="ed-type">${t('doc_kind')}</label><select id="ed-type" onchange="setType(this.value)" style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:6px 10px;font-size:13px;background:var(--white);color:var(--gray-900)">
+      ${['quote','invoice','po','receipt'].map(tp=>`<option value="${tp}"${d.type===tp?' selected':''}>${t(tp)}</option>`).join('')}
+    </select></div>
+      <div class="fg2"><div class="fg"><label>${t('doc_number')}</label><input id="ed-num" value="${esc(d.number)}" oninput="edf('number',this.value)"></div>
+      <div class="fg"><label>${t('doc_date')}</label><input type="date" value="${d.date}" oninput="edf('date',this.value)"></div></div>
+      <div class="fg2"><div class="fg"><label>${t('doc_due')}</label><input type="date" value="${d.due}" oninput="edf('due',this.value)"></div>
+      <div class="fg"><label>${t('currency_lbl')}</label><select onchange="setCurr(this.value)" style="width:100%;border:1px solid var(--gray-200);border-radius:var(--radius);padding:8px 11px;font-size:13px;background:var(--white)">
+        ${COUNTRIES.map(c=>`<option value="${c.code}"${d.currency===c.currency&&(c.code===S.profile.country||!COUNTRIES.some(x=>x.code===S.profile.country&&x.currency===d.currency))?' selected':''}>${c.currency} · ${esc(cname(c))}</option>`).join('')}
+      </select></div></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-card-hdr" data-k="sel" onclick="toggleCard(this)"><span><i class="ti sm i5">${ic('store')}</i>${t('seller_info')}</span><em class="hd-sum">${cardSum('sel')}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body"${cardOpen('sel',!d.sellerName)?'':' style="display:none"'}>
+      <div class="fg2"><div class="fg"><label>${t('company_name')}</label><input value="${esc(d.sellerName)}" oninput="edf('sellerName',this.value)"></div>
+      <div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(d.sellerPhone)}" oninput="edf('sellerPhone',this.value)"></div></div>
+      <div class="fg2"><div class="fg"><label>${t('email')}</label><input value="${esc(d.sellerEmail)}" oninput="edf('sellerEmail',this.value)"></div>
+      <div class="fg"><label>${t('address')}</label><input value="${esc(d.sellerAddress)}" oninput="edf('sellerAddress',this.value)"></div></div>
+    </div>
+  </div>
+
   <div class="form-card co-card" id="co-card" style="${coOk(d)&&can('costs')?'':'display:none'}">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${ic('money',15)}${t('co_h')}<em id="co-b"${coSum(d)>docCalc(d).net?'':' hidden'}>!</em></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i4">${ic('money')}</i>${t('co_h')}<em id="co-b"${coSum(d)>docCalc(d).net?'':' hidden'}>!</em></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="form-card-body" id="co-body" style="display:none">${costBody(d)}</div>
   </div>
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('bank_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body" id="bank-doc-body">${bankDocCard()}</div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i1">${ic('bank')}</i>${t('bank_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body" id="bank-doc-body" style="display:none">${bankDocCard()}</div>
   </div>
 
   <div class="form-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('notes_title')} · ${t('terms_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body"><div class="fg"><label>${t('notes_title')}</label><textarea rows="3" oninput="edf('notes',this.value)">${esc(d.notes||'')}</textarea></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i2">${ic('scroll')}</i>${t('notes_title')} · ${t('terms_title')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body" style="display:none"><div class="fg"><label>${t('notes_title')}</label><textarea rows="3" oninput="edf('notes',this.value)">${esc(d.notes||'')}</textarea></div>
     <div class="fg"><label>${t('terms_title')}</label><textarea id="ed-terms" rows="3" placeholder="${esc(t('terms_ph'))}" oninput="edf('terms',this.value)">${esc(d.terms||'')}</textarea></div></div>
   </div>
 
   <div class="form-card" id="sig-card">
-    <div class="form-card-hdr" onclick="toggleCard(this)"><span>${t('signatures')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-    <div class="form-card-body" id="sig-doc-body"></div>
+    <div class="form-card-hdr" onclick="toggleCard(this)"><span><i class="ti sm i6">${ic('pencil')}</i>${t('signatures')}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="form-card-body" id="sig-doc-body" style="display:none"></div>
+  </div>
   </div>
 
   <div class="ed-actions">
@@ -4239,41 +4369,37 @@ ${list.length?`<div class="card tbl-card"><div class="tbl-scroll"><table class="
 }
 
 // ══ SETTINGS ══
-function renderSettings(){
-  const p=S.profile,tab=S.setTab||'biz';
-  return`<div class="page-hd"><div><h2>${t('settings_title')}</h2></div></div>
-<div class="filter-strip set-tabs" role="tablist">${['biz','doc','acc'].map(k=>`<button class="f-tab${tab===k?' active':''}" role="tab" aria-selected="${tab===k}" data-tab="${k}" onclick="S.setTab='${k}';renderPage('settings')">${t('st_'+k)}</button>`).join('')}</div>
-<div class="settings-grid on-${tab}">
-  <div class="scard s-biz s-flat"><button class="profile-cta" onclick="openProfileEdit()"><span class="profile-cta-ic">${IC.globe}</span><span><b>${t('edit_profile')}</b><small>${t('edit_profile_desc')}</small></span><span style="margin-inline-start:auto;color:var(--blue)">${ic('chev',16).replace('<svg ','<svg style="transform:rotate(-90deg)" ')}</span></button></div>
-  <div class="scard s-biz"><h3>${t('settings_profile')}</h3>
+// Settings: a list of rows with a picture, and one card at a time. [key, group, icon, colour, name, value, card]
+function setItems(){const p=S.profile;return[
+['info','biz','store','i0',t('settings_profile'),p.company,()=>`<div class="scard s-biz"><h3>${t('settings_profile')}</h3>
     <div class="fg"><label>${t('company_name')}</label><input value="${esc(p.company||'')}" oninput="updP('company',this.value)"></div>
     <div class="fg"><label>${t('biz_type')}</label><input value="${esc(p.type||'')}" oninput="updP('type',this.value)"></div>
     <div class="fg2"><div class="fg"><label>${t('phone')}</label><input class="ltr-in" inputmode="tel" value="${esc(p.phone||'')}" oninput="updP('phone',this.value)"></div>
     <div class="fg"><label>${t('email')}</label><input value="${esc(p.email||'')}" oninput="updP('email',this.value)"></div></div>
     <div class="fg"><label>${t('address')}</label><input value="${esc(p.address||'')}" oninput="updP('address',this.value)"></div>
-  </div>
-  <div class="scard s-biz"><h3>${t('logo_title')}</h3>
+  <button class="profile-cta" onclick="openProfileEdit()"><span class="profile-cta-ic">${IC.globe}</span><span><b>${t('country_lbl')}: ${esc(cname(COUNTRIES.find(c=>c.code===p.country)||{name:''}))}</b><small>${t('edit_profile_desc')}</small></span><span style="margin-inline-start:auto;color:var(--blue)">${ic('chev',16).replace('<svg ','<svg style="transform:rotate(-90deg)" ')}</span></button></div>`],
+['trade','biz','case','i3',t('tr_l'),trName(),()=>tradeCard()],
+['logo','biz','image','i1',t('logo_title'),'',()=>`<div class="scard s-biz"><h3>${t('logo_title')}</h3>
     <div class="logo-row"><div class="logo-prev">${p.logo?`<img src="${p.logo}" alt="">`:ic('image',28)}</div>
     <div class="logo-acts"><button class="btn btn-primary btn-sm" onclick="document.getElementById('logo-in').click()">${ic('up',14)}<span>${p.logo?t('logo_change'):t('logo_upload')}</span></button>
     ${p.logo?`<button class="btn btn-ghost btn-sm danger-t" onclick="removeLogo()">${ic('trash',14)}<span>${t('logo_remove')}</span></button>`:''}</div></div>
     <input type="file" id="logo-in" accept="image/*" style="display:none" onchange="uploadLogo(this)">
     <div class="set-hint">${t('logo_hint')}</div>
-  </div>
-  ${legalCard().replace('scard','scard s-biz')}
-  ${stampCard().replace('scard','scard s-doc')}
-  <div class="scard s-doc"><h3>${t('sig_title')}</h3><div id="sig-prof-body"></div></div>
-  <div class="scard s-doc"><h3>${t('bank_title')}</h3>${bankFields(true)}<label class="chk" style="margin-top:12px"><input type="checkbox" id="chk-bank-def"${p.bankDefault?' checked':''} onchange="setBankDefault(this.checked)"><span>${t('bank_default')}</span></label></div>
-  <div class="scard s-doc"><h3>${t('terms_default')}</h3>
+  </div>`],
+['legal','biz','badge','i5',t('lg_title'),'',()=>legalCard()],
+['stamp','doc','stamp','i0',t('stamp_title'),'',()=>stampCard()],
+['sig','doc','pencil','i6',t('sig_title'),'',()=>`<div class="scard s-doc"><h3>${t('sig_title')}</h3><div id="sig-prof-body"></div></div>`],
+['bank','doc','bank','i4',t('bank_title'),p.bankName,()=>`<div class="scard s-doc"><h3>${t('bank_title')}</h3>${bankFields(true)}<label class="chk" style="margin-top:12px"><input type="checkbox" id="chk-bank-def"${p.bankDefault?' checked':''} onchange="setBankDefault(this.checked)"><span>${t('bank_default')}</span></label></div>`],
+['terms','doc','scroll','i2',t('terms_default'),'',()=>`<div class="scard s-doc"><h3>${t('terms_default')}</h3>
     <div class="fg"><textarea rows="4" placeholder="${esc(t('terms_ph'))}" oninput="updP('terms',this.value)">${esc(p.terms||'')}</textarea></div>
     <div class="set-hint" style="margin-top:0">${t('terms_hint')}</div>
-  </div>
-  ${docCardWords().replace('scard','scard s-doc')}
-  <div class="scard s-doc"><h3>${t('theme_color')}</h3>
+  </div>`+docCardWords()],
+['color','doc','palette','i1',t('theme_color'),'',()=>`<div class="scard s-doc"><h3>${t('theme_color')}</h3>
     <div class="clr-row">${['#2563eb','#dc2626','#16a34a','#9333ea','#ea580c','#0891b2','#0f172a','#b45309'].map(c=>`<div class="clr${p.color===c?' active':''}" style="background:${c}" onclick="setColor('${c}')"></div>`).join('')}</div>
-  </div>
-  <div class="scard s-acc"><h3>${t('language')}</h3><div class="lang-btn-group">${langSeg()}</div></div>
-  <div class="scard s-acc"><h3>${t('pl_nav')}</h3><div class="data-btns"><button class="btn btn-ghost" onclick="openPlans()">${ic('receipt',15)}<span>${t('pl_see')}</span></button></div></div>
-  <div class="scard s-acc"><h3>${t('settings_data')}</h3>
+  </div>`],
+['lang','acc','langs','i5',t('language'),LANG_NAMES[S.lang][S.lang],()=>`<div class="scard s-acc"><h3>${t('language')}</h3><div class="lang-btn-group">${langSeg()}</div></div>`],
+['plan','acc','crown','i2',t('pl_nav'),'',null],
+['data','acc','data','i6',t('settings_data'),'',()=>`<div class="scard s-acc"><h3>${t('settings_data')}</h3>
     <p class="data-p">${t('data_p')}</p>${cloudOn()?`<div class="data-last">${cloudChip()}</div>`:''}
     <div class="data-btns">
       <button class="btn btn-ghost" onclick="saveAll(this)">${ic('dl',15)}<span>${t('bk_all')}</span></button>
@@ -4286,8 +4412,18 @@ function renderSettings(){
     <div class="set-hint" style="margin-top:0">${t('demo_hint')}</div>
     <div class="data-btns" style="margin-top:8px">${demoBtns()}</div>
     ${p.lastBackup?`<div class="set-hint">${t('last_backup')}: ${fmtDate(p.lastBackup.slice(0,10))}</div>`:''}
-  </div>
-</div>`;
+  </div>`]];}
+function tradeCard(){
+  if(!window.TRADES)loadTrades().then(ok=>{if(ok&&S.page==='settings'&&(S.setOpen||'')==='trade')renderPage('settings');});
+  const me=S.profile.trade||'',own=me&&!trOf(me);
+  return`<div class="scard"><h3>${esc(t('tr_l'))}</h3><p class="data-p">${esc(t('tr_p'))}</p><div class="fg"><select id="set-trade" aria-label="${esc(t('tr_l'))}" onchange="S.profile.trade=this.value;save();renderPage('settings')"><option value=""></option>${own?`<option value="${esc(me)}" selected>${esc(me)}</option>`:''}${(window.TRADES||[]).map(x=>`<option value="${x[0]}"${x[0]===me?' selected':''}>${esc(x[3][trL()])}</option>`).join('')}</select></div></div>`;
+}
+function setGo(k){if(k==='plan')return openPlans();S.setOpen=k;renderPage('settings');const e=document.getElementById('page-content');if(e)e.scrollTop=0;}
+function renderSettings(){
+  const L=setItems(),wide=innerWidth>900,k=S.setOpen||(wide?'info':''),one=L.find(x=>x[0]===k);
+  return`<div class="page-hd"><div><h2>${t('settings_title')}</h2></div></div>
+<div class="set2${S.setOpen?' open':''}"><div class="set-list">${['biz','doc','acc'].map(g=>`<div class="set-g"><h3>${t('st_'+g)}</h3>${L.filter(x=>x[1]===g).map(x=>`<button type="button" class="set-r${x[0]===k?' on':''}" data-set="${x[0]}" onclick="setGo('${x[0]}')"><i class="ti ${x[3]}">${ic(x[2],18)}</i><span>${esc(x[4])}</span>${x[5]?`<small dir="auto">${esc(x[5])}</small>`:''}${ic('chev',16).replace('<svg ',`<svg style="transform:rotate(${S.lang==='ar'?90:-90}deg)" `)}</button>`).join('')}</div>`).join('')}</div>
+<div class="set-one">${S.setOpen?`<button type="button" class="btn btn-ghost btn-sm set-bk" onclick="setGo('')">${ic('back',14).replace('<svg ','<svg class="flip-rtl" ')}<span>${t('settings_title')}</span></button>`:''}${one&&one[6]?one[6]():''}</div></div>`;
 }
 
 // ══ DOC OPS ══
@@ -4437,7 +4573,7 @@ function askNeed(d){
   if(!S.currentDoc||S.page!=='editor'||S.currentDoc.id!==d.id)editDoc(d.id);else if(S._prev)edTab(false);
   toast(t('need_'+n),4500);
   const i=Math.max(0,S.currentDoc.items.findIndex(it=>!((it.qty||0)*(it.price||0)>0))),e=document.getElementById(n==='price'?'it-price-'+i:'ed-cname');
-  if(e){const c=e.closest('.form-card-body');if(c)c.style.display='';e.classList.add('miss');e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.addEventListener('input',()=>e.classList.remove('miss'),{once:true});}
+  if(e){if(e.closest('#ed-more-b'))edMore(true);const c=e.closest('.form-card-body');if(c)c.style.display='';e.classList.add('miss');e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.addEventListener('input',()=>e.classList.remove('miss'),{once:true});}
   return true;
 }
 // tax on or off for every line of this document, and for the next ones
@@ -4551,9 +4687,9 @@ ty_bar:'Example',ty_sub:'Subscribe',ty_h:'You are inside an example',ty_p:'Open 
 Object.assign(T.ar,{pf_quarter:'لـ 60 شخصاً أو شركة كل شهر، ومعها التذكير المكتوب وExcel وWord',pf_year:'بلا حد، ومعها المصاريف والعمال وربحك من كل عمل',lk_xls_h:'ملفات Excel وWord',lk_xls_p:'تنزّل كل مستند في Excel أو Word، وجدول السنة في Excel. ملف PDF موجود في كل اشتراك.',lk_costs_h:'المصاريف والربح',lk_costs_p:'تكتب ما دفعته للعمال والسلع والنقل، وترى ما بقي لك من كل عمل، وفي كل شهر.',lk_in2:'موجود في اشتراك 3 أشهر و12 شهراً.',lk_in3:'موجود في اشتراك 12 شهراً.',lk_k:'الأيام الباقية لك تُضاف إلى المدة الجديدة.',lk_see:'كيف أحصل عليها',lk_go:'أريد هذا الاشتراك',lk_m:'السلام عليكم، أريد Billpad لمدة {p}: {n}. عندي حساب.',pf_month:'لـ 20 شخصاً أو شركة كل شهر. PDF وWhatsApp، وترى من لم يدفع',pl_month:'شهر واحد',lk_remind_h:'تذكير مكتوب، جاهز للإرسال',lk_remind_p:'الرسالة مكتوبة بأدب، وفيها الاسم والمبلغ ورقم الفاتورة. تضغط وترسلها في WhatsApp.',lk_cap_h:'عملاؤك هذا الشهر: {u} من {n}',lk_cap_p:'تستمر في الكتابة لكل من كتبت له هذا الشهر. لعميل جديد، انتظر أول الشهر القادم أو اختر اشتراكاً أكبر.',lk_ca2:'3 أشهر: 60 كل شهر. 12 شهراً: بلا حد.',lk_ca3:'12 شهراً: بلا حد.',cap_pill:'عملاء هذا الشهر',cap_full:'وصلت إلى {n} عميلاً هذا الشهر. اكتب لواحد منهم، أو',cap_go:'اختر اشتراكاً أكبر',cap_keep:'هذه الوثيقة لم تُحفظ بعد. تبقى مفتوحة على هذا الجهاز.',cap_near:'بقي لك {k} من {n} هذا الشهر',cap_none:'وصلت إلى حد هذا الشهر: {n}',cap_sync:'وصلت إلى حد العملاء هذا الشهر. بعض الوثائق محفوظة على هذا الجهاز فقط.'});
 Object.assign(T.fr,{pf_quarter:'Pour 60 personnes ou sociétés par mois, avec le rappel écrit, Excel et Word',pf_year:'Sans limite, avec dépenses, ouvriers et bénéfice par travail',lk_xls_h:'Fichiers Excel et Word',lk_xls_p:'Chaque document en Excel ou Word, et le tableau de l’année en Excel. Le PDF est dans toutes les formules.',lk_costs_h:'Dépenses et bénéfice',lk_costs_p:'Notez ce que vous payez en ouvriers, marchandises et transport, et voyez ce qui reste de chaque travail et de chaque mois.',lk_in2:'Inclus dans 3 mois et 12 mois.',lk_in3:'Inclus dans 12 mois.',lk_k:'Vos jours restants s’ajoutent à la nouvelle durée.',lk_see:'Comment l’obtenir',lk_go:'Je veux cette formule',lk_m:'Bonjour, je veux Billpad pour {p} : {n}. J’ai déjà un compte.',pf_month:'Pour 20 personnes ou sociétés par mois. PDF, WhatsApp, et qui n’a pas payé',pl_month:'1 mois',lk_remind_h:'Le rappel déjà écrit',lk_remind_p:'Un message poli avec le nom, le montant et le numéro de la facture. Vous l’envoyez sur WhatsApp en un clic.',lk_cap_h:'Vos clients ce mois-ci : {u} sur {n}',lk_cap_p:'Vous continuez à écrire à tous ceux de ce mois. Pour un nouveau client, attendez le début du mois prochain ou prenez une formule plus grande.',lk_ca2:'3 mois : 60 par mois. 12 mois : sans limite.',lk_ca3:'12 mois : sans limite.',cap_pill:'Clients ce mois-ci',cap_full:'Vous avez atteint {n} clients ce mois-ci. Écrivez à l’un d’eux, ou',cap_go:'prenez une formule plus grande',cap_keep:'Ce document n’est pas encore enregistré. Il reste ouvert sur cet appareil.',cap_near:'Il vous reste {k} clients sur {n} ce mois-ci',cap_none:'Limite de ce mois atteinte : {n}',cap_sync:'Limite de clients atteinte ce mois-ci. Certains documents restent sur cet appareil seulement.'});
 Object.assign(T.en,{pf_quarter:'For 60 people or companies a month, with the written reminder, Excel and Word',pf_year:'No limit, with expenses, workers and profit by job',lk_xls_h:'Excel and Word files',lk_xls_p:'Every document in Excel or Word, and the table of the year in Excel. PDF is in every plan.',lk_costs_h:'Expenses and profit',lk_costs_p:'Write what you pay for workers, goods and transport, and see what is left of each job and each month.',lk_in2:'Included in 3 months and 12 months.',lk_in3:'Included in 12 months.',lk_k:'Your days left are added to the new period.',lk_see:'How to get it',lk_go:'I want this plan',lk_m:'Hello, I want Billpad for {p}: {n}. I have an account.',pf_month:'For 20 people or companies a month. PDF, WhatsApp, and who has not paid',pl_month:'1 month',lk_remind_h:'The reminder, already written',lk_remind_p:'A polite message with the name, the amount and the invoice number. One press sends it on WhatsApp.',lk_cap_h:'Your clients this month: {u} of {n}',lk_cap_p:'You can keep writing for everyone you wrote for this month. For a new client, wait for the first of next month or take a bigger plan.',lk_ca2:'3 months: 60 a month. 12 months: no limit.',lk_ca3:'12 months: no limit.',cap_pill:'Clients this month',cap_full:'You reached {n} clients this month. Write for one of them, or',cap_go:'take a bigger plan',cap_keep:'This document is not saved yet. It stays open on this device.',cap_near:'{k} of {n} clients left this month',cap_none:'You reached the limit of this month: {n}',cap_sync:'You reached the client limit of this month. Some documents are on this device only.'});
-Object.assign(T.ar,{upd:'نسخة جديدة. اضغط للتحديث',ls:'الدروس',ls_bar:'نسيت شيئاً؟ شاهد الدروس من جديد',cl_who:'البريد الإلكتروني أو رقم الهاتف',cl_p_in:'اكتب بريدك أو رقم هاتفك، ثم كلمة السر أو الرمز.',cl_pass_in:'كلمة السر أو الرمز',cl_bad_who:'تحقق من البريد أو من رقم الهاتف.',cl_ph_link:'رقمك ورمزك مكتوبان. اضغط على دخول.',cl_ph_up:'التسجيل يكون بالبريد. ليس لديك بريد؟ راسلنا في WhatsApp، ونفتح لك الحساب برقمك.',cl_ph_forgot:'لهذا الرقم، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_bad:'الرقم أو الرمز غير صحيح. إذا اخترت رمزك الخاص، اكتبه هنا. إذا نسيته، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_h:'اختر رمزك السري',cl_ph_p:'8 أرقام أو أكثر، تتذكرها بسهولة. لا تعطه لأحد، حتى لنا. هذا الرمز لرقمك',cl_ph_new:'رمزك السري (8 أرقام أو أكثر)',cl_ph_weak:'هذا الرمز سهل على الآخرين. اختر رمزاً آخر من 8 أرقام أو أكثر.',cl_ph_same:'هذا هو الرمز الذي أرسلناه لك. اختر رمزاً آخر تعرفه أنت وحدك.'});
-Object.assign(T.fr,{upd:'Nouvelle version. Mettre à jour',ls:'Leçons',ls_bar:'Un oubli ? Revoir les leçons',cl_who:'E-mail ou numéro de téléphone',cl_p_in:'Entrez votre e-mail ou votre numéro, puis le mot de passe ou le code.',cl_pass_in:'Mot de passe ou code',cl_bad_who:'Vérifiez l’e-mail ou le numéro de téléphone.',cl_ph_link:'Votre numéro et votre code sont déjà écrits. Choisissez Se connecter.',cl_ph_up:'L’inscription se fait par e-mail. Pas d’e-mail ? Écrivez-nous sur WhatsApp, nous ouvrons le compte avec votre numéro.',cl_ph_forgot:'Pour ce numéro, demandez-nous un nouveau code sur WhatsApp.',cl_ph_bad:'Numéro ou code incorrect. Si vous avez choisi votre propre code, écrivez-le ici. Si vous l’avez oublié, demandez-nous un nouveau code sur WhatsApp.',cl_ph_h:'Choisissez votre code secret',cl_ph_p:'8 chiffres ou plus, faciles à retenir pour vous. Ne le donnez à personne, même pas à nous. Ce code est pour le numéro',cl_ph_new:'Votre code secret (8 chiffres ou plus)',cl_ph_weak:'Ce code est trop facile à deviner. Choisissez-en un autre, de 8 chiffres ou plus.',cl_ph_same:'C’est le code que nous vous avons envoyé. Choisissez-en un autre, connu de vous seul.'});
-Object.assign(T.en,{upd:'New version. Select to update',ls:'Lessons',ls_bar:'Forgot something? Watch the lessons again',cl_who:'Email or phone number',cl_p_in:'Enter your email or your number, then the password or the code.',cl_pass_in:'Password or code',cl_bad_who:'Check the email or the phone number.',cl_ph_link:'Your number and your code are already written. Select Sign in.',cl_ph_up:'Sign up with an email. No email? Write to us on WhatsApp, and we open the account with your number.',cl_ph_forgot:'For this number, ask us for a new code on WhatsApp.',cl_ph_bad:'Wrong number or code. If you chose your own code, write it here. If you forgot it, ask us for a new code on WhatsApp.',cl_ph_h:'Choose your secret code',cl_ph_p:'8 digits or more, easy for you to remember. Do not give it to anyone, not even us. This code is for the number',cl_ph_new:'Your secret code (8 digits or more)',cl_ph_weak:'This code is too easy to guess. Choose another one, 8 digits or more.',cl_ph_same:'This is the code we sent you. Choose another one that only you know.'});
+Object.assign(T.ar,{upd:'نسخة جديدة. اضغط للتحديث',ls:'الدروس',ls_bar:'شاهد الدروس القصيرة',cl_who:'البريد الإلكتروني أو رقم الهاتف',cl_p_in:'اكتب بريدك أو رقم هاتفك، ثم كلمة السر أو الرمز.',cl_pass_in:'كلمة السر أو الرمز',cl_bad_who:'تحقق من البريد أو من رقم الهاتف.',cl_ph_link:'رقمك ورمزك مكتوبان. اضغط على دخول.',cl_ph_up:'التسجيل يكون بالبريد. ليس لديك بريد؟ راسلنا في WhatsApp، ونفتح لك الحساب برقمك.',cl_ph_forgot:'لهذا الرقم، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_bad:'الرقم أو الرمز غير صحيح. إذا اخترت رمزك الخاص، اكتبه هنا. إذا نسيته، اطلب منا رمزاً جديداً في WhatsApp.',cl_ph_h:'اختر رمزك السري',cl_ph_p:'8 أرقام أو أكثر، تتذكرها بسهولة. لا تعطه لأحد، حتى لنا. هذا الرمز لرقمك',cl_ph_new:'رمزك السري (8 أرقام أو أكثر)',cl_ph_weak:'هذا الرمز سهل على الآخرين. اختر رمزاً آخر من 8 أرقام أو أكثر.',cl_ph_same:'هذا هو الرمز الذي أرسلناه لك. اختر رمزاً آخر تعرفه أنت وحدك.'});
+Object.assign(T.fr,{upd:'Nouvelle version. Mettre à jour',ls:'Leçons',ls_bar:'Voir les leçons courtes',cl_who:'E-mail ou numéro de téléphone',cl_p_in:'Entrez votre e-mail ou votre numéro, puis le mot de passe ou le code.',cl_pass_in:'Mot de passe ou code',cl_bad_who:'Vérifiez l’e-mail ou le numéro de téléphone.',cl_ph_link:'Votre numéro et votre code sont déjà écrits. Choisissez Se connecter.',cl_ph_up:'L’inscription se fait par e-mail. Pas d’e-mail ? Écrivez-nous sur WhatsApp, nous ouvrons le compte avec votre numéro.',cl_ph_forgot:'Pour ce numéro, demandez-nous un nouveau code sur WhatsApp.',cl_ph_bad:'Numéro ou code incorrect. Si vous avez choisi votre propre code, écrivez-le ici. Si vous l’avez oublié, demandez-nous un nouveau code sur WhatsApp.',cl_ph_h:'Choisissez votre code secret',cl_ph_p:'8 chiffres ou plus, faciles à retenir pour vous. Ne le donnez à personne, même pas à nous. Ce code est pour le numéro',cl_ph_new:'Votre code secret (8 chiffres ou plus)',cl_ph_weak:'Ce code est trop facile à deviner. Choisissez-en un autre, de 8 chiffres ou plus.',cl_ph_same:'C’est le code que nous vous avons envoyé. Choisissez-en un autre, connu de vous seul.'});
+Object.assign(T.en,{upd:'New version. Select to update',ls:'Lessons',ls_bar:'Watch the short lessons',cl_who:'Email or phone number',cl_p_in:'Enter your email or your number, then the password or the code.',cl_pass_in:'Password or code',cl_bad_who:'Check the email or the phone number.',cl_ph_link:'Your number and your code are already written. Select Sign in.',cl_ph_up:'Sign up with an email. No email? Write to us on WhatsApp, and we open the account with your number.',cl_ph_forgot:'For this number, ask us for a new code on WhatsApp.',cl_ph_bad:'Wrong number or code. If you chose your own code, write it here. If you forgot it, ask us for a new code on WhatsApp.',cl_ph_h:'Choose your secret code',cl_ph_p:'8 digits or more, easy for you to remember. Do not give it to anyone, not even us. This code is for the number',cl_ph_new:'Your secret code (8 digits or more)',cl_ph_weak:'This code is too easy to guess. Choose another one, 8 digits or more.',cl_ph_same:'This is the code we sent you. Choose another one that only you know.'});
 // ── One free document: the person makes one quote or invoice, sends it or downloads it. The second one needs a plan ──
 Object.assign(T.ar,{fr_go:'جرّب مجاناً',fr_no:'وثيقة واحدة مجاناً، بلا بطاقة بنكية.',fr_up:'أول وثيقة مجانية. اكتب بريدك، اختر كلمة سر، ثم اكتب الرمز الذي نرسله إلى بريدك.',fr_pill:'وثيقة مجانية',fr0_h:'أول وثيقة مجانية',fr0_p:'اكتب عرض سعر أو فاتورة، ثم أرسلها في WhatsApp أو نزّلها PDF.',fr1_h:'وثيقتك الأولى جاهزة',fr1_p:'تفتحها وترسلها وتنزّلها متى أردت. لكتابة وثيقة ثانية، اختر المدة. اسم عملك وشعارك وكل ما كتبته يبقى في مكانه.',fr2_h:'استعملت وثيقتك المجانية',fr2_p:'لكتابة وثيقة جديدة، اختر المدة. اسم عملك وشعارك يبقيان في مكانهما.',fr_b:'أريد الاستمرار',fr_del:'هذه وثيقتك المجانية الوحيدة. إذا حذفتها، تحتاج إلى اشتراك لكتابة وثيقة أخرى. هل تحذفها؟',fr_two:'حسابك المجاني فيه وثيقة واحدة. الوثيقة الثانية محفوظة على هذا الجهاز فقط حتى تشترك.'});
 Object.assign(T.fr,{fr_go:'Essayer gratuitement',fr_no:'Un document gratuit, sans carte bancaire.',fr_up:'Le premier document est gratuit. Votre e-mail, un mot de passe, puis le code reçu par e-mail.',fr_pill:'Document gratuit',fr0_h:'Votre premier document est gratuit',fr0_p:'Écrivez un devis ou une facture, puis envoyez-le sur WhatsApp ou téléchargez-le en PDF.',fr1_h:'Votre premier document est prêt',fr1_p:'Vous pouvez l’ouvrir, l’envoyer et le télécharger quand vous voulez. Pour en écrire un deuxième, choisissez la durée. Votre nom, votre logo et tout votre travail restent en place.',fr2_h:'Votre document gratuit est utilisé',fr2_p:'Pour en écrire un nouveau, choisissez la durée. Votre nom et votre logo restent en place.',fr_b:'Je continue',fr_del:'C’est votre seul document gratuit. Si vous le supprimez, il faut un abonnement pour en écrire un autre. Le supprimer ?',fr_two:'Votre compte gratuit contient un seul document. Le deuxième reste sur cet appareil jusqu’à votre abonnement.'});

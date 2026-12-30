@@ -12,6 +12,7 @@ function here(){
   if(document.getElementById('lessons')||document.getElementById('easy')||document.getElementById('wa-sheet'))return null;
   const l=$('#screen-login'),p=S.page;
   if(l)return{up:['up',[[typeof PHONE_CODE!=='undefined'&&PHONE_CODE?'up1p':'up1','#cl-mail',()=>full('#cl-mail')],['up2','#cl-pass',()=>full('#cl-pass')||!$('#cl-pass')]]],code:['code',[['code1','#cl-code'],['code2','#cl-again']]],in:['in',[['in1','#cl-mail'],['in2','#cl-forgot']]],pass:['pass',[['pass1','#cl-pass']]],wait:['pay',[['pay1','.pl-row'],['pay2','.wa-go'],['pay3','']]],buy:['pay',[['pay1','.pl-row'],['pay2','.wa-go'],['pay3','']]]}[_step]||null;
+  if($('#su-flow .su'))return null;
   if($('#screen-setup'))return['biz',[['biz1','#s-company']]];
   const go=$('.hero-cta .btn-primary');
   if(p==='editor'){const w=S.currentDoc&&S.currentDoc.type==='quote';return['editor'+(w?'':'2'),[['ed1','#ed-cname',()=>full('#ed-cname')],['ed2','#it-desc-0',()=>full('#it-desc-0')],['ed3','#it-price-0',()=>full('#it-price-0')&&+$('#it-price-0').value!==0],['ed4','.act-wa']].concat(w&&$('#ed-conv')?[['ed5','#ed-conv']]:[])];}
