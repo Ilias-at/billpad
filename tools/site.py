@@ -11,7 +11,7 @@ WA=re.search(r"const WA='(\d*)'",app)[1];PRICE={k:int(v) for k,v in re.findall(r
 CT=re.findall(r"\{code:'(\w\w)',flag:'[^']*',name:(?:'([^']*)'|\"([^\"]*)\"),nameAr:'([^']*)',nameFr:(?:'([^']*)'|\"([^\"]*)\"),currency:'(\w+)',symbol:'[^']*',tax:([\d.]+)",app)
 assert len(CT)==45,len(CT)
 # Who sells Billpad. The law asks for it on the site: fill it in before publishing.
-OWNER=dict(name='',address='',mail='',ice='')
+OWNER=dict(name='',address='',mail='contact@getbillpad.com',ice='')
 BASE='https://getbillpad.com/'
 V='23'
 TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
@@ -41,7 +41,7 @@ def page(l,file,title,desc,body,cls=''):
 {body}
 {helper(l)}<footer><div class="w"><div class="g"><div><a class="logo" href="./"><img src="../icons/icon-192.png" alt="" width="34" height="34"><span>Bill<b>pad</b></span></a><p style="margin-top:14px;max-width:18em">{e(t["ft_s"])}</p></div>
 {ft('ft_p',[('n_how','how.html'),('n_pro','profit.html'),('n_price','plans.html'),('ft_try',f'../#try.{l}'),('n_in','../#in')])}{ft('ft_h',[('n_help','help.html'),('ft_ls',ls),('n_faq','help.html#faq'),('ft_ct','contact.html')])}{ft('ft_l',[('n_ab','about.html'),('ft_t','terms.html'),('ft_r','refund.html'),('ft_v','privacy.html')])}</div>
-<div class="b"><span dir="ltr">© 2026 Billpad</span><div>{langs}</div><a href="https://www.instagram.com/getbillpad/" dir="ltr">Instagram @getbillpad</a></div></div></footer>
+<div class="b"><span dir="ltr">© 2026 Billpad</span><div>{langs}</div><a href="https://www.instagram.com/getbillpad/" dir="ltr">Instagram @getbillpad</a><a href="mailto:{OWNER['mail']}" dir="ltr">{OWNER['mail']}</a></div></div></footer>
 '''
 VID='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
 # The price is written for everybody. It used to be hidden outside Morocco, by the clock of the phone: many phones in Morocco are set to another clock.
@@ -176,7 +176,7 @@ def text(l,k):
     f=dict(seller=e(seller(l)),year=m(PRICE['year']),quarter=m(PRICE['quarter']),month=m(PRICE['month']))
     b=f'<h1>{e(h)}</h1><small>{e(t["upd"])}</small>'
     if k=='contact':
-        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi></p><p>{e(t["ct_n"])}</p>'
+        b=f'<h1>{e(h)}</h1><div class="row">'+(f'<a class="btn" href="https://wa.me/{WA}">{e(t["ct_wa"])}</a>' if WA else '')+f'<a class="btn{" alt" if WA else ""}" href="https://www.instagram.com/getbillpad/">{e(t["ct_ig"])}</a>'+(f'<a class="btn alt" href="mailto:{OWNER["mail"]}">{e(t["ct_ml"])}</a>' if OWNER['mail'] else '')+f'</div><p><bdi dir="ltr">+{WA[:3]} {WA[3:6]} {WA[6:9]} {WA[9:]}</bdi>'+(f'<br><bdi dir="ltr">{OWNER["mail"]}</bdi>' if OWNER['mail'] else '')+f'</p><p>{e(t["ct_n"])}</p>'
     b+=''.join(f'<h2>{e(a)}</h2><p>{c.format(**f).strip()}</p>' for a,c in xs).replace('href="../cours/"',f'href="../cours/#r={l}"')
     return page(l,k+'.html',h+' | Billpad',xs[0][1] if '<' not in xs[0][1] and '{' not in xs[0][1] else h+' | Billpad',f'<main class="w txt">{b}</main>')+JS
 for l in L:
