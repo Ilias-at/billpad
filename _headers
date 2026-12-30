@@ -6,3 +6,6 @@
 /site/*.woff2
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

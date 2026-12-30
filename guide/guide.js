@@ -15,13 +15,13 @@ function here(){
   if($('#screen-setup'))return['biz',[['biz1','#s-company']]];
   const go=$('.hero-cta .btn-primary');
   if(p==='editor'){const w=S.currentDoc&&S.currentDoc.type==='quote';return['editor'+(w?'':'2'),[['ed1','#ed-cname',()=>full('#ed-cname')],['ed2','#it-desc-0',()=>full('#it-desc-0')],['ed3','#it-price-0',()=>full('#it-price-0')&&+$('#it-price-0').value!==0],['ed4','.act-wa']].concat(w&&$('#ed-conv')?[['ed5','#ed-conv']]:[])];}
-  if(p==='dashboard')return['home',[['home1',go?'.hero-cta .btn-primary':'.tb-new'],['home2','.hero-cta .btn-ghost']]];
+  if(p==='dashboard')return['home',[['home1',go?'.hero-cta .btn-primary':'.tb-new,.bb-new'],['home2','.hero-cta .btn-ghost']]];
   if(p==='docs')return['docs',[['home2','.ph-tbl,.doc-tbl,table']]];
   if(p==='costs')return['costs',[['cost1','#cx-left'],['cost2','#cx-new']]];
-  return['any',[['any1','.menu-btn,.sidebar']]];
+  return['any',[['any1','.bb-more,.sidebar']]];
 }
 const FACE='<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 34V16" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="14" r="10" fill="#2563eb"/><rect x="6" y="88" width="20" height="44" rx="10" fill="#0f172a"/><rect x="174" y="88" width="20" height="44" rx="10" fill="#0f172a"/><rect x="22" y="34" width="156" height="146" rx="46" fill="#2563eb"/><rect x="42" y="60" width="116" height="84" rx="30" fill="#0f172a"/><rect class="e" x="66" y="82" width="17" height="26" rx="8.5" fill="#fff"/><rect class="e" x="117" y="82" width="17" height="26" rx="8.5" fill="#fff"/><rect class="m" x="84" y="119" width="32" height="8" rx="4" fill="#8db4ff"/></svg>';
-const css=document.createElement('style');css.textContent=`#bp-help{position:fixed;z-index:8900;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));font-family:inherit;color:#0f172a}#bp-help.up{bottom:calc(96px + env(safe-area-inset-bottom))}#bp-help[hidden]{display:none}
+const css=document.createElement('style');css.textContent=`#bp-help{position:fixed;z-index:8900;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));font-family:inherit;color:#0f172a}#bp-help.in{position:relative;inset:auto;z-index:70}#bp-help.in .bph-b{width:38px;height:38px;padding:5px;box-shadow:none;background:none;border-radius:8px}#bp-help.in .bph-b svg{width:28px;height:28px}#bp-help.in .bph-o{top:46px;bottom:auto;inset-inline-start:auto;inset-inline-end:0}@media(max-width:560px){#bp-help.in .bph-o{position:fixed;top:62px;inset-inline:12px;width:auto}}#bp-help[hidden]{display:none}
 #bp-help button,.bph-p button{font:inherit;cursor:pointer;border:0}#bp-help button:focus-visible,.bph-p :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .bph-b{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 6px 22px #0f172a38;padding:9px;display:block}.bph-b svg{width:40px;height:40px;display:block}
 .bph-o{position:absolute;bottom:4px;inset-inline-start:68px;background:#fff;border-radius:16px;box-shadow:0 10px 34px #0f172a33;padding:14px 16px;width:min(270px,calc(100vw - 104px))}.bph-o b{display:block;font-size:15px;margin-bottom:10px}.bph-o div{display:flex;gap:8px;flex-wrap:wrap}.bph-o button,.bph-p .r button,.bph-p .r a{min-height:44px;border-radius:11px;padding:6px 14px;font-weight:700;font-size:14px;background:#eff6ff;color:#1e40af;text-decoration:none;display:inline-flex;align-items:center}.bph-o .y,.bph-p .r .y{background:#2563eb;color:#fff}
@@ -56,7 +56,8 @@ function step(n,quiet){
 function begin(n){const h=here();if(!h||!lang())return;on=true;ctx=h[0];let k=n===undefined?h[1].findIndex(s=>!s[2]||!s[2]()):n;root.innerHTML='';step(k<0?h[1].length-1:k);}
 function draw(ask){
   const h=here();root.hidden=!h||!lang()||on;if(root.hidden){root.innerHTML='';return;}
-  root.classList.toggle('up',S.page==='editor'&&!$('#screen-login')&&!$('#screen-setup'));
+  // inside the workspace it sits in the top bar and covers nothing; on the first screens it floats
+  const slot=$('#screen-login')||$('#screen-setup')?null:document.getElementById('help-slot'),home=slot||document.body;if(root.parentNode!==home)home.appendChild(root);root.classList.toggle('in',!!slot);
   root.innerHTML=`<button type="button" class="bph-b" data-h="go" aria-label="${tt('ask')}" title="${tt('ask')}">${FACE}</button>${ask?`<div class="bph-o" role="status"><b>${tt('offer')}</b><div><button type="button" class="y" data-h="go${ask>1?ask-1:''}">${tt('yes')}</button><button type="button" data-h="no">${tt('no')}</button></div></div>`:''}`;root.dataset.k=ctxNow();
 }
 const ctxNow=()=>{const h=here();return(h?h[0]:'')+lang();};
