@@ -956,7 +956,7 @@ body.rtl .doc-tbl .cl-name{text-align:right}.tbl-card:has(.ph-tbl){padding-top:0
 @font-face{font-family:BP;src:url(fonts/la-500.woff2);font-weight:500;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
 @font-face{font-family:BP;src:url(fonts/la-600.woff2);font-weight:600;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
 @font-face{font-family:BP;src:url(fonts/la-700.woff2);font-weight:700 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
-:root{--line:#e6eaf0;--bg:#f7f8fa;--ink2:#475569;--gray-400:#7c8a9e;--shadow-sm:none;--sidebar-w:232px}
+:root{--line:#e3e9f5;--bg:#f3f6fd;--ink2:#475569;--gray-400:#7c8a9e;--shadow-sm:none;--sidebar-w:232px}
 body{font-family:BP,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg)}
 .app-main button,.app-main input,.app-main select,.app-main textarea,.pop-menu button{font-family:inherit}
 .app-main :focus-visible,.sidebar :focus-visible,.pop-menu :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -1139,7 +1139,6 @@ body{font-family:BP,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-seri
 .by-d{border-top:1px solid var(--line);margin-top:18px}.by-d summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--navy);list-style:none}.by-d summary::-webkit-details-marker{display:none}.by-d summary::after{content:"+";font-size:20px;font-weight:400;color:var(--gray-500)}.by-d[open] summary::after{content:"\2212"}.by-d li::before{background:var(--gray-100);color:var(--navy);font-weight:600}.by-d ol{padding-bottom:14px!important}.by li{font-size:14px}
 .cl-card.by{max-width:460px;display:block}.by .by-free{margin-top:6px}
 /* colour: one tint for each thing, the same everywhere */
-.app-main{background:var(--bg)}
 /* icons: thin, one colour, no box. Only the tools page has the seven round pictures */
 .sidebar .nav-item{min-height:44px;gap:14px;padding:0 12px}.sidebar .nav-item svg{width:20px;height:20px}.sidebar .nl svg{width:14px;height:14px;color:var(--gray-400)!important}
 .btn-primary,.act-save,.bbar .bb-new::before{background:var(--blue)}.btn-primary:hover,.act-save:hover{background:var(--blue-dark)}.act-save.done{background:#15803d}
@@ -1217,8 +1216,76 @@ body.setup-new #screen-setup:not(.hidden){display:grid;grid-template-columns:1fr
 body.setup-new .setup-deco,body.setup-new .setup-hero:not(.x) h1:not(.su-n),body.setup-new .setup-hero p:not(.su-n),body:not(.setup-new) .su-n,body.setup-new .secure-note{display:none}
 body.setup-new .setup-body{grid-template-columns:minmax(0,400px)}body.setup-new .setup-main-card,body.setup-new .setup-panel{border:0!important;box-shadow:none;background:none;padding:12px 0 0!important;border-radius:0}body.setup-new .setup-hero{margin-bottom:14px}body.setup-new .setup-hero h1{font-size:24px;font-weight:700}body.setup-new .setup-hero p{font-size:14px}
 body.setup-new .setup-main-card{display:flex;flex-direction:column}body.setup-new .setup-country-label{order:3;margin:12px 0 6px;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}body.setup-new .cc-wrap{order:4}body.setup-new .setup-main-card .form-grid{margin-top:0}body.setup-new .setup-more{display:none}body.setup-new #s-company{height:52px;font-size:17px;border-radius:10px}body.setup-new .cc-trigger{border-radius:10px;min-height:48px}body.setup-new .form-field label{display:none}
+/* ── the platform: one soft sky behind everything, white cards that float on it, one blue for every action ──
+   The paper keeps the colour the person chose (--doc). Dark twins are made by easy/dark.js. */
+.a4{--blue:var(--doc,#2563eb)}
+:root{--act:linear-gradient(180deg,#3478f6 0,#2563eb 55%,#1d55e0 100%);--glow:0 1px 1px rgba(20,60,160,.25),0 8px 18px -8px rgba(37,99,235,.65);--lift:0 1px 2px rgba(24,48,110,.05),0 14px 34px -20px rgba(24,48,110,.28);--glass:rgba(255,255,255,.72)}
+#screen-app{background:radial-gradient(62rem 38rem at 100% -10%,#bcd5ff 0,#bcd5ff00 70%),radial-gradient(54rem 36rem at 34% 112%,#d8d5ff 0,#d8d5ff00 70%),radial-gradient(42rem 32rem at -8% 16%,#c3ebfb 0,#c3ebfb00 72%),linear-gradient(160deg,#eaf1ff,#f6f8ff 50%,#eef1ff)}
+.sidebar,.topbar{background:none;border-color:transparent}
+.sidebar{border-inline-end:0;padding-bottom:12px}.sidebar-flex{padding:10px 14px 12px;gap:2px}
+.sidebar .nav-item{border-radius:14px;min-height:46px;padding:0 14px}.sidebar .nav-item:hover{background:rgba(255,255,255,.65)}
+.sidebar .nav-item.active,.sidebar .nav-item.active:hover{background:var(--act);color:#fff;box-shadow:var(--glow)}.sidebar .nav-item.active svg,.sidebar .nav-item.active .nl svg{color:#fff!important}
+.sidebar .nav-adm{background:rgba(255,255,255,.65)}
+.sidebar-user,.sidebar-user:hover{margin:0 14px;padding:10px 12px;border:0;border-radius:16px;background:var(--glass);box-shadow:var(--lift)}
+.topbar{height:68px;padding:0 32px}
+.gsearch{max-width:420px}.gsearch input{height:44px;border-radius:14px;border-color:transparent;background:var(--glass);box-shadow:var(--lift)}.gsearch input:focus{background:#fff}
+.tb-ic,.topbar .sun{width:44px;height:44px;border-radius:14px}.tb-ic:hover,.tb-dd.open .tb-ic,.topbar .sun:hover{background:rgba(255,255,255,.75)}
+.app-main .tb-new{min-height:44px;padding:0 18px}.tb-avatar{height:44px}.tb-avatar .user-avi{width:38px;height:38px;font-size:13px}
+.user-avi,.cli-avi{background:linear-gradient(135deg,#dbe8ff,#e6e1ff)!important}
+.tb-menu,.pop-menu,.gsearch-res{border-radius:18px;box-shadow:0 24px 60px -18px rgba(24,48,110,.38)}
+/* every action has the same blue */
+.btn,.act{border-radius:12px}.app-main .btn{min-height:42px;padding:0 16px}.app-main .btn-sm{min-height:36px;padding:0 12px;border-radius:10px}
+.btn-primary,.act-save,.bbar .bb-new::before,.cl-card .create-btn:not(.alt),body.setup-new .create-btn{background:var(--act);box-shadow:var(--glow)}
+.btn-primary:hover,.act-save:hover,.cl-card .create-btn:not(.alt):hover,body.setup-new .create-btn:hover{background:var(--act);filter:brightness(1.06);box-shadow:var(--glow)}.act-save.done{background:#15803d;box-shadow:none}
+.btn-ghost,.act-dl,.act-dl:hover{border-color:var(--line);box-shadow:0 1px 2px rgba(24,48,110,.06)}
+/* cards */
+.page-content{padding:12px 32px 44px}.page-content:not(.pc-editor)>*{max-width:1280px}
+.page-hd h2{font-size:26px;letter-spacing:-.4px}.rtl .page-hd h2{letter-spacing:0}
+.card,.scard,.rk,.form-card,.cx-dash,.set-g,.bk-banner,.ls-bar,.kpi2 .kpi-card,.set-one .profile-cta{border-color:#e6ecf8!important;border-radius:20px;box-shadow:var(--lift)}
+.card-title,.scard h3{font-size:16px}.bk-banner{padding:12px 18px}.bk-ic{width:40px;height:40px;border-radius:12px}
+.rk{padding:18px 20px}.rk-v{font-size:22px}
+.dtbl tbody tr:hover td{background:#f5f8ff}.lrow-ic{background:#eaf1ff!important;color:var(--blue)!important}.lrow-ic.sm{width:38px;height:38px;border-radius:12px}
+.badge{border-radius:20px;padding:4px 10px}.seg,.lang-seg{border-radius:12px;background:#e9effb}.seg-b{border-radius:9px}
+.inp-search input,.sel{height:44px;border-radius:12px}.inp-search input{padding-inline:40px 12px}.rtl .inp-search input{padding-inline:40px}.rtl .inp-search input:placeholder-shown{direction:rtl}.fg input,.fg select,.fg textarea,.item-nf input,.item-desc-inp{border-radius:12px;border-color:#d8e0ee}.fg input:not([type=checkbox]),.fg select{min-height:44px}
+.set-r{border-radius:14px}.set-r.on{background:#e8f0ff}
+.ed-form{background:none;border-color:transparent}.ed-preview{background:linear-gradient(160deg,#dfe9ff,#e7e6ff)}.ed-actions{background:#fff;border-color:var(--line)}
+/* home: the blue card says what to do, the money comes under it */
+.hero{display:flex;align-items:stretch;gap:24px;padding:34px 36px;border-radius:28px;overflow:hidden;position:relative;color:#fff;background:radial-gradient(30rem 22rem at 88% 0,#58c4ff 0,#58c4ff00 70%),radial-gradient(34rem 24rem at 62% 130%,#7a6bff 0,#7a6bff00 70%),linear-gradient(115deg,#0f3fc4,#1f62f0 55%,#2a7bfa);box-shadow:0 30px 60px -34px rgba(21,70,200,.85)}
+.hr-t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}.hr-t p{font-size:16px;color:#dbe8ff;margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hr-t p bdi{color:#fff;font-weight:600}
+.hero h1{font-size:34px;line-height:1.25;letter-spacing:-.6px;color:#fff;margin:0 0 26px;text-wrap:balance}.rtl .hero h1{letter-spacing:0}
+.rtl .hero{background:radial-gradient(30rem 22rem at 12% 0,#58c4ff 0,#58c4ff00 70%),radial-gradient(34rem 24rem at 38% 130%,#7a6bff 0,#7a6bff00 70%),linear-gradient(245deg,#0f3fc4,#1f62f0 55%,#2a7bfa)}
+.hm-t{gap:14px;max-width:660px}
+.app-main .hm-t .btn,.app-main .hm-t .btn-primary{min-height:76px;border-radius:20px;padding:0 18px;border:0;background:#fff;color:#0f2a6b;box-shadow:0 14px 30px -16px rgba(6,24,90,.6)}.hm-t .btn span{white-space:normal;line-height:1.25}
+.app-main .hm-t .btn i{background:var(--act);color:#fff}
+.app-main .hm-t .btn.hm-i{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.34);box-shadow:none}.app-main .hm-t .btn.hm-i i{background:rgba(255,255,255,.2);color:#fff}.app-main .hm-t .btn.hm-i:hover{background:rgba(255,255,255,.24)}
+.hr-a{flex:none;width:270px;margin:-34px 0;position:relative;perspective:1100px;pointer-events:none}.hr-f{position:absolute;inset:0;margin:auto;width:178px;height:214px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-24deg) rotateZ(6deg)}.rtl .hr-f{transform:rotateX(14deg) rotateY(24deg) rotateZ(-6deg)}
+.hr-b,.hr-p{position:absolute;inset:0;border-radius:14px}.hr-b{background:#a9c8ff;transform:translate3d(-16px,16px,-50px)}.rtl .hr-b{transform:translate3d(16px,16px,-50px)}
+.hr-p{background:#fff;color:#0f172a;padding:18px 16px;box-shadow:0 34px 50px -20px rgba(3,18,80,.6);display:flex;flex-direction:column;gap:11px;font-size:12px}
+.hr-h{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px solid #2563eb}.hr-h img{height:30px;max-width:58px;object-fit:contain}.hr-h em{width:30px;height:30px;border-radius:9px;background:#2563eb;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;flex:none}.hr-h b{font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr-p small{font-size:12px;color:#64748b}.hr-p s{display:block;height:8px;border-radius:8px;background:#e3eaf6}.hr-p s+s{width:82%}.hr-p s+s+s{width:64%}
+.hr-s{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;font-size:13px}.hr-s span{font-size:12px;font-weight:500}.hr-s s{width:48px!important;background:rgba(255,255,255,.55)}
+.hr-k{position:absolute;inset-inline-end:-20px;bottom:44px;width:46px;height:46px;border-radius:50%;background:#19b36b;color:#fff;display:grid;place-items:center;box-shadow:0 14px 24px -8px rgba(3,40,60,.6);transform:translateZ(46px)}
+@media(prefers-reduced-motion:no-preference){.hr-f{animation:hrf 8s ease-in-out infinite}@keyframes hrf{50%{translate:0 -8px}}}
+.kpi2{gap:20px}.app-main .kpi2 .kpi-card{position:relative;overflow:hidden;padding:20px 22px;min-height:128px;border-radius:24px}.kpi2 .kpi-label{font-size:14px;color:var(--ink2)}.kpi2 .kpi-value{font-size:32px;letter-spacing:-.8px}.kpi2 .kpi-value small{font-size:14px;letter-spacing:0}.kpi2 .kpi-foot{font-size:13px}
+.kpi2 .k-in{background:linear-gradient(120deg,#fff 30%,#dff7ea)}.kpi2 .k-out{background:linear-gradient(120deg,#fff 30%,#fff0d6)}.rtl .kpi2 .k-in{background:linear-gradient(240deg,#fff 30%,#dff7ea)}.rtl .kpi2 .k-out{background:linear-gradient(240deg,#fff 30%,#fff0d6)}
+.k-ic{position:absolute;top:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#12a15e;color:#fff}.k-out .k-ic{background:#f0930f}
+.kpi2 .kpi-card>span{position:relative;z-index:1}.k-sp{position:absolute;inset-inline-end:0;bottom:0;width:52%;height:58px}.rtl .k-sp{transform:scaleX(-1)}.k-sp path{fill:#12a15e;fill-opacity:.12}.k-sp path+path{fill:none;stroke:#12a15e;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.dash .doc-tbl :is(td,th):first-child{padding-inline-start:20px!important}.item-nf label,.item-tot small{color:var(--gray-500)!important}.b-partial{color:#c2410c}
+.dash.more .k-sp{display:none}.app-main .dash.more .kpi2 .k-in{padding-bottom:20px}@media(min-width:721px){.dash.more .kpi2 .kpi-value{font-size:24px}.dash.more .k-ic{width:38px;height:38px}.dash.more .kpi2 .kpi-label{padding-inline-end:44px}}
+/* nothing written yet: what happens, in three small steps */
+.hw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.hw li{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid #e6ecf8;border-radius:22px;background:#fff;box-shadow:var(--lift);font-size:15px;font-weight:600;color:var(--navy);line-height:1.4}.hw i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:#e8f0ff;color:var(--blue)}.hw li:nth-child(2) i{background:#dff7ea}.hw li:nth-child(3) i{background:#fff0d6;color:#b45309}
+@media(max-width:720px){.hw{grid-template-columns:minmax(0,1fr);gap:10px}.hw li{padding:12px 14px}}
+/* phone bar */
+@media(max-width:900px){.sidebar{background:#fff}.bbar{background:var(--glass);border-top-color:rgba(24,48,110,.08)}.hr-a{width:210px}}
+@media(max-width:720px){.topbar{height:60px;padding:0 16px}.page-content{padding:6px 16px 24px}.dash{gap:14px}
+ .hero,.rtl .hero{padding:20px 18px 18px;border-radius:26px;background:radial-gradient(20rem 16rem at 100% 110%,#7a6bff 0,#7a6bff00 72%),radial-gradient(18rem 14rem at 0 100%,#2fa2ff 0,#2fa2ff00 72%),linear-gradient(160deg,#1046d2,#1f62f0 60%,#2a7bfa)}.hr-a{display:none}.hero h1{font-size:25px;margin-bottom:18px}.hr-t p{font-size:14px}
+ .app-main .hm-t .btn,.app-main .hm-t .btn-primary{min-height:124px;padding:14px}
+ .kpi2{gap:12px}.app-main .kpi2 .kpi-card{padding:16px 14px;min-height:0;border-radius:20px}.kpi2 .kpi-value{font-size:21px;letter-spacing:-.4px}.kpi2 .kpi-label{padding-inline-end:36px;font-size:13px;min-height:36px;display:flex;align-items:center}.kpi2 .kpi-foot{font-size:12px}.k-ic{width:36px;height:36px;top:14px;inset-inline-end:12px}.k-ic svg{width:18px;height:18px}.app-main .kpi2 .k-in:has(.k-sp){padding-bottom:42px}.k-sp{height:30px;width:100%}.rk{padding:14px}.rk-v{font-size:16px}.cx-k .rk{padding:14px 16px}
+ .tl{background:#fff;border:1px solid #e6ecf8;border-radius:22px;padding:4px 14px;box-shadow:var(--lift)}
+ .page-content>.lk-page,.bl:not(.bl-on) .lk-page{margin:4vh 0;padding:32px 20px}.f-tab{min-height:46px}.kpi2 .kpi-label{white-space:normal;line-height:1.25}.bk-ic{display:none}.bk-banner{padding:12px 14px;gap:10px;flex-wrap:wrap}.bk-txt{flex:1 1 110px}.bk-txt b{display:block;line-height:1.35}.app-main .bk-act .btn{font-size:13px;padding:0 13px}}
+@media(max-width:360px){.kpi2 .kpi-value{font-size:17px}.hero{padding:18px 14px 14px}.hm-t{gap:10px}}
 </style>
-<script src="easy/dark.js"></script>
+<script src="easy/dark.js" data-w=".145" data-s=".46"></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('billpad_menu')==='0')document.documentElement.classList.add('sb-hide')}catch(e){}</script>
@@ -1609,7 +1676,7 @@ status_accepted:'Accepted',status_refused:'Refused',status_pending:'Pending',
 sig_title:'Electronic signature',sig_hint:'Draw your signature with the mouse or your finger',sig_clear:'Clear',sig_validate:'Validate signature',sig_saved:'Signature saved',sig_empty:'Draw a signature first',sig_redo:'Redraw',sig_remove:'Remove',sig_remove_q:'Remove your saved signature?',sig_ready:'Ready to insert in your documents',sig_insert:'Insert my signature in this document',sig_create_here:'You have no signature yet, draw it once, it is saved for all your documents.',sig_client_slot:'Show a client signature box',sig_client_draw:'The client can sign right here, on this device (optional).',sig_seller_lbl:'Authorised signature',sig_client_lbl:'Client: read and approved',sig_client_signed:'Client signature captured',signatures:'Signatures',
 terms_title:'Terms & conditions',terms_ph:'e.g. Payment within 30 days. Quote valid for 30 days.',terms_default:'Default terms',terms_hint:'Added to every new document. You can edit them per document.',
 logo_title:'Company logo',logo_upload:'Upload a logo',logo_change:'Change logo',logo_remove:'Remove',logo_hint:'PNG, JPG or SVG. Shown at the top of all your documents.',logo_saved:'Logo saved',logo_bad:'This file is not an image',
-theme_color:'Theme colour',language:'Language',
+theme_color:'Document colour',language:'Language',
 rep_year:'Year',rep_invoiced:'Invoiced (incl. tax)',rep_collected:'Collected',rep_outstanding:'Outstanding',rep_tax:'Tax invoiced',rep_monthly:'Invoiced vs collected per month',rep_top:'Top clients',rep_status:'Invoices by status',rep_quotes:'Quotes',rep_conv:'Conversion rate',rep_export:'Export to Excel',rep_note:'Based on issued invoices dated in the selected year, in your main currency. Quotes and purchase orders are not counted as revenue.',rep_empty:'No issued invoices for this year yet.',
 ht:'Excl. tax',ttc:'Incl. tax',
 cli_search:'Search a client…',cli_owed:'Outstanding',cli_last:'Last document',cli_new_inv:'New invoice',cli_new_quote:'New quote',cli_total:'Invoiced',no_clients:'No clients yet, they appear automatically when you create a document.',
@@ -1630,7 +1697,7 @@ status_accepted:'Accepté',status_refused:'Refusé',status_pending:'En attente',
 sig_title:'Signature électronique',sig_hint:'Dessinez votre signature à la souris ou au doigt',sig_clear:'Effacer',sig_validate:'Valider la signature',sig_saved:'Signature enregistrée',sig_empty:"Dessinez d'abord une signature",sig_redo:'Refaire',sig_remove:'Supprimer',sig_remove_q:'Supprimer votre signature enregistrée ?',sig_ready:'Prête à être insérée dans vos documents',sig_insert:'Insérer ma signature dans ce document',sig_create_here:"Vous n'avez pas encore de signature, dessinez-la une fois, elle sera enregistrée pour tous vos documents.",sig_client_slot:'Afficher une zone de signature client',sig_client_draw:'Le client peut signer ici, sur cet appareil (facultatif).',sig_seller_lbl:'Signature autorisée',sig_client_lbl:'Bon pour accord (client)',sig_client_signed:'Signature du client enregistrée',signatures:'Signatures',
 terms_title:'Conditions',terms_ph:'Ex. : Paiement à 30 jours. Devis valable 30 jours.',terms_default:'Conditions par défaut',terms_hint:'Ajoutées à chaque nouveau document. Modifiables document par document.',
 logo_title:"Logo de l'entreprise",logo_upload:'Importer un logo',logo_change:'Changer le logo',logo_remove:'Supprimer',logo_hint:'PNG, JPG ou SVG. Affiché en haut de tous vos documents.',logo_saved:'Logo enregistré',logo_bad:"Ce fichier n'est pas une image",
-theme_color:'Couleur du thème',language:'Langue',
+theme_color:'Couleur du document',language:'Langue',
 rep_year:'Année',rep_invoiced:'Facturé TTC',rep_collected:'Encaissé',rep_outstanding:'Reste à encaisser',rep_tax:'TVA facturée',rep_monthly:'Facturé vs encaissé par mois',rep_top:'Meilleurs clients',rep_status:'Factures par statut',rep_quotes:'Devis',rep_conv:'Taux de transformation',rep_export:'Exporter en Excel',rep_note:"Basé sur les factures émises datées de l'année choisie, dans votre devise principale. Les devis et bons de commande ne sont pas comptés dans le chiffre d'affaires.",rep_empty:'Aucune facture émise pour cette année.',
 ht:'HT',ttc:'TTC',
 cli_search:'Rechercher un client…',cli_owed:'Reste dû',cli_last:'Dernier document',cli_new_inv:'Nouvelle facture',cli_new_quote:'Nouveau devis',cli_total:'Facturé',no_clients:'Aucun client pour le moment, ils apparaissent automatiquement quand vous créez un document.',
@@ -1651,7 +1718,7 @@ status_accepted:'مقبول',status_refused:'مرفوض',status_pending:'في ا
 sig_title:'التوقيع الإلكتروني',sig_hint:'ارسم توقيعك بالفأرة أو بإصبعك',sig_clear:'مسح',sig_validate:'اعتماد التوقيع',sig_saved:'تم حفظ التوقيع',sig_empty:'ارسم التوقيع أولاً',sig_redo:'إعادة الرسم',sig_remove:'حذف',sig_remove_q:'حذف توقيعك المحفوظ؟',sig_ready:'جاهز للإدراج في مستنداتك',sig_insert:'إدراج توقيعي في هذا المستند',sig_create_here:'ليس لديك توقيع بعد، ارسمه مرة واحدة وسيُحفظ لكل مستنداتك.',sig_client_slot:'إظهار خانة توقيع العميل',sig_client_draw:'يمكن للعميل التوقيع هنا على هذا الجهاز (اختياري).',sig_seller_lbl:'التوقيع المعتمد',sig_client_lbl:'العميل: قُرئ ووُوفق عليه',sig_client_signed:'تم تسجيل توقيع العميل',signatures:'التوقيعات',
 terms_title:'الشروط',terms_ph:'مثال: الدفع خلال 30 يوماً. العرض صالح لمدة 30 يوماً.',terms_default:'الشروط الافتراضية',terms_hint:'تُضاف إلى كل مستند جديد ويمكن تعديلها لكل مستند.',
 logo_title:'شعار الشركة',logo_upload:'رفع الشعار',logo_change:'تغيير الشعار',logo_remove:'حذف',logo_hint:'PNG أو JPG أو SVG. يظهر أعلى كل مستنداتك.',logo_saved:'تم حفظ الشعار',logo_bad:'هذا الملف ليس صورة',
-theme_color:'لون الواجهة',language:'اللغة',
+theme_color:'لون الوثيقة',language:'اللغة',
 rep_year:'السنة',rep_invoiced:'المفوتر شامل الضريبة',rep_collected:'المحصّل',rep_outstanding:'المتبقي للتحصيل',rep_tax:'الضريبة المفوترة',rep_monthly:'المفوتر مقابل المحصّل شهرياً',rep_top:'أفضل العملاء',rep_status:'الفواتير حسب الحالة',rep_quotes:'عروض الأسعار',rep_conv:'نسبة التحويل',rep_export:'تصدير إلى Excel',rep_note:'مبني على الفواتير الصادرة المؤرخة في السنة المختارة وبعملتك الرئيسية. عروض الأسعار وأوامر الشراء لا تُحتسب كإيرادات.',rep_empty:'لا توجد فواتير صادرة لهذه السنة بعد.',
 ht:'دون ضريبة',ttc:'شامل الضريبة',
 cli_search:'ابحث عن عميل…',cli_owed:'المستحق',cli_last:'آخر مستند',cli_new_inv:'فاتورة جديدة',cli_new_quote:'عرض سعر جديد',cli_total:'المفوتر',no_clients:'لا يوجد عملاء بعد، يظهرون تلقائياً عند إنشاء مستند.',
@@ -1748,8 +1815,19 @@ function trend(cur,prev){
   return `<span class="trend ${p>0?'up':p<0?'down':'flat'}">${p?ic(p>0?'trend_up':'trend_dn',12):''}${p>0?'+':''}${p}%</span>`;
 }
 const kfoot=(p,r)=>t(p?'vs_'+r:r==='12m'?'r_12l':'r_'+r);
-function kpi(label,val,tr,foot,go,cls){
-  return `<button type="button" class="kpi-card${cls?' '+cls:''}" onclick="${go}"><span class="kpi-label">${label}</span><span class="kpi-value">${val}</span><span class="kpi-foot">${tr}<span>${foot}</span></span></button>`;
+// the paper in the first card: the person's own logo, name and last total
+function heroArt(){
+  const p=S.profile,n=p.company||'Billpad',d=[...S.docs].sort(byRecent).find(x=>sameCur(x)&&calcTotal(x)>0),k=(d||{}).type||'quote';
+  return `<div class="hr-a" aria-hidden="true"><div class="hr-f"><i class="hr-b"></i><div class="hr-p"><div class="hr-h">${p.logo?`<img src="${esc(p.logo)}" alt="">`:`<em>${esc(initials(n))}</em>`}<b dir="auto">${esc(n)}</b></div><small>${esc((T[S.lang]||T.en)[k]||'')}</small><s></s><s></s><s></s><div class="hr-s"><span>${esc(t('grand_total'))}</span>${d?`<bdi>${fmt(calcTotal(d))}</bdi>`:'<s></s>'}</div></div><span class="hr-k">${ic('check',22)}</span></div></div>`;
+}
+// money received, month by month, as a soft line at the foot of its card
+function spark(){
+  const v=chartData('12m').map(x=>x.paid),m=Math.max(...v);if(!m)return'';
+  const P=v.map((y,i)=>[i*200/(v.length-1),44-y/m*38]),L=P.map((q,i)=>i?`C${(P[i-1][0]+q[0])/2},${P[i-1][1].toFixed(1)} ${(P[i-1][0]+q[0])/2},${q[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`:`M0,${q[1].toFixed(1)}`).join('');
+  return `<svg class="k-sp" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path d="${L}V46H0Z"/><path d="${L}"/></svg>`;
+}
+function kpi(label,val,tr,foot,go,cls,pic){
+  return `<button type="button" class="kpi-card${cls?' '+cls:''}" onclick="${go}"><span class="kpi-label">${label}</span><span class="kpi-value">${val}</span><span class="kpi-foot">${tr}<span>${foot}</span></span>${pic||''}</button>`;
 }
 function setRange(r){S.range=r;renderPage('dashboard')}
 
@@ -1863,7 +1941,7 @@ function setType(v){edf('type',v);updNum();const s=document.getElementById('ed-s
 
 // ── Print / PDF (from editor or from any list) ──
 function printA4(html,title){
-  const blue=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#2563eb';
+  const blue=getComputedStyle(document.documentElement).getPropertyValue('--doc').trim()||'#2563eb';
   const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title||'Billpad')}</title><style>${document.querySelector('style').textContent}
 :root{--blue:${blue}}@page{size:A4;margin:0}html,body{margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;height:auto!important;min-height:0!important;display:block!important}
 .a4{box-shadow:none!important;border-radius:0!important;margin:0 auto!important;min-height:296mm!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2549,7 +2627,7 @@ async function pdfFile(d){
     const top=a.getBoundingClientRect().top,rng=e=>{const b=e.getBoundingClientRect();return[b.top-top,b.bottom-top];};
     const solid=[...a.querySelectorAll('tr,.a4-hdr,.a4-parties,.a4-tots,.a4-words,.a4-bank,.a4-sigs,.a4-foot,.a4-notes')].map(rng),tall=Math.ceil(a.getBoundingClientRect().height),cuts=[0];
     while(tall-cuts.at(-1)>PH+1){const from=cuts.at(-1),max=from+PH-(cuts.length>1?90:50);let y=max;for(let i=0;i<60;i++){const hit=solid.find(([x,z])=>x<y-0.5&&z>y+0.5&&z-x<PH/2);if(!hit)break;y=hit[0];}cuts.push(y>from+200?y:max);}
-    const css=`<style xmlns="http://www.w3.org/1999/xhtml">${xe(_a4css).replace(/&quot;/g,'"')}\n.a4{--blue:${getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#2563eb'}}</style>`;
+    const css=`<style xmlns="http://www.w3.org/1999/xhtml">${xe(_a4css).replace(/&quot;/g,'"')}\n.a4{--blue:${getComputedStyle(document.documentElement).getPropertyValue('--doc').trim()||'#2563eb'}}</style>`;
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${tall}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${css}${new XMLSerializer().serializeToString(a).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}</div></foreignObject></svg>`;
     const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
     const c=document.createElement('canvas');c.width=W*K;c.height=PH*K;const x=c.getContext('2d'),pages=[];
@@ -4024,7 +4102,7 @@ function launchApp(){
   if(S.profile.trade)loadTrades();
   document.getElementById('screen-setup').classList.add('hidden');
   document.getElementById('screen-app').classList.remove('hidden');
-  if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
+  if(S.profile.color)document.documentElement.style.setProperty('--doc',S.profile.color);
   applyLang();
   updateSidebar();
   const dr=localStorage.getItem(DRAFTK);navigate('dashboard');draftBack(dr);
@@ -4118,13 +4196,15 @@ function renderDashboard(){
   const owed=owedDocs(),owe=owed.filter(sameCur).reduce((s,d)=>s+owedOf(d),0);
   return `<div class="dash${S.docs.length?S.homeMore?' more':'':' none'}">
  ${cloudOn()&&!S.docs.length?`<button type="button" class="ls-bar" onclick="openLessons()">${ic('play',20)}<span>${esc(t('ls_bar'))}</span></button>`:''}${endBanner()}${backupBanner()}
- <section class="hero">
-   <h1>${t('hm_q')}</h1>
+ <section class="hero keep"><div class="hr-t">
+   <p dir="auto">${esc(t('hello'))}${p.company?` <bdi>${esc(p.company)}</bdi>`:''}</p><h1>${t('hm_q')}</h1>
    <div class="hero-cta hm-t"><button class="btn btn-primary" onclick="newDoc('quote')"><i>${ic('quote',22)}</i><span>${t('hm_quote')}</span></button><button class="btn hm-i" onclick="newDoc('invoice')"><i>${ic('invoice',22)}</i><span>${t('hm_inv')}</span></button></div>
+  </div>${heroArt()}
  </section>
+ ${S.docs.length?'':`<ol class="hw">${[['pencil','hw1'],['wa','hw2'],['money','hw3']].map(x=>`<li><i>${x[0]==='wa'?waLogo(24):ic(x[0],22)}</i><span>${esc(t(x[1]))}</span></li>`).join('')}</ol>`}
  <div class="kpi-row kpi2">
-  ${kpi(t('rep_collected'),`<small>${esc(sym)}</small> ${fmt(cur.rev)}`,trend(cur.rev,prev.rev),kfoot(prev.rev,r),"navigate('reports')",'k-in')}
-  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice')",'k-out'+(owed.some(d=>effStatus(d)==='overdue')?' late':''))}
+  ${kpi(t('rep_collected'),`<small>${esc(sym)}</small> ${fmt(cur.rev)}`,trend(cur.rev,prev.rev),kfoot(prev.rev,r),"navigate('reports')",'k-in',`<i class="k-ic">${ic('money',22)}</i>${spark()}`)}
+  ${kpi(t('rep_outstanding'),`<small>${esc(sym)}</small> ${fmt(owe)}`,'',cntTxt(owed.length,'i'),"openDocs('invoice')",'k-out'+(owed.some(d=>effStatus(d)==='overdue')?' late':''),`<i class="k-ic">${ic('clock',22)}</i>`)}
   ${kpi(t('nav_quotes'),cur.q,trend(cur.q,prev.q),kfoot(prev.q,r),"openDocs('quote')",'k-x')}
   ${kpi(t('nav_invoices'),cur.inv,trend(cur.inv,prev.inv),kfoot(prev.inv,r),"openDocs('invoice')",'k-x')}
  </div>
@@ -4440,7 +4520,7 @@ function setItems(){const p=S.profile;return[
     <div class="logo-acts"><button class="btn btn-primary btn-sm" onclick="lmOpen()">${ic('palette',14)}<span>${t('lm_go')}</span></button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('logo-in').click()">${ic('up',14)}<span>${p.logo?t('logo_change'):t('logo_upload')}</span></button>
     ${p.logo?`<button class="btn btn-ghost btn-sm danger-t" onclick="removeLogo()">${ic('trash',14)}<span>${t('logo_remove')}</span></button>`:''}</div></div>
     <input type="file" id="logo-in" accept="image/*" style="display:none" onchange="uploadLogo(this)">
-    <div class="set-hint">${t('logo_hint')}</div>${S.lmOn?`<div class="lm-set"><div class="lm-one"><img id="lm-img" alt="${esc(t('lm_mine'))}"${_lm&&_lm.u?` src="${_lm.u}"`:''}></div><div class="lm-act"><button class="btn btn-primary" onclick="lmUse()">${ic('check',15)}<span>${esc(t('lm_use'))}</span></button><button class="btn btn-ghost" onclick="lmNext()">${trSvg((window.TRADE_X||{}).refresh||'',15)}<span>${esc(t('lm_new'))}</span></button><button class="btn btn-ghost" onclick="lmSave()">${ic('dl',15)}<span>${esc(t('lm_dl'))}</span></button></div></div>`:''}
+    <div class="set-hint">${t('logo_hint')}</div>${S.lmOn?`<div class="lm-set"><div class="lm-one"><img id="lm-img" alt="${esc(t('lm_mine'))}"${_lm&&_lm.u?` src="${_lm.u}"`:''}></div><div class="lm-act"><button class="btn btn-primary" onclick="lmUse()">${ic('check',15)}<span>${esc(t('lm_use'))}</span></button><button class="btn btn-ghost" onclick="lmNext()">${ic('refresh',15)}<span>${esc(t('lm_new'))}</span></button><button class="btn btn-ghost" onclick="lmSave()">${ic('dl',15)}<span>${esc(t('lm_dl'))}</span></button></div></div>`:''}
   </div>`],
 ['legal','biz','badge','i5',t('lg_title'),'',()=>legalCard()],
 ['stamp','doc','stamp','i0',t('stamp_title'),'',()=>stampCard()],
@@ -4637,7 +4717,7 @@ function stdTax(){const c=COUNTRIES.find(x=>x.code===S.profile.country);return c
 function defTax(){return S.profile.noTax?0:S.profile.tax||0;}
 function taxAll(on){const d=S.currentDoc;if(!d)return;if(on)delete S.profile.noTax;else S.profile.noTax='1';d.items.forEach(it=>{it.tax=on?stdTax():0;});save();refreshItems();toast(t('tax_keep'),3500);}
 function updP(f,v){S.profile[f]=v;save();updateSidebar();}
-function setColor(c){S.profile.color=c;document.documentElement.style.setProperty('--blue',c);save();renderPage('settings');}
+function setColor(c){S.profile.color=c;document.documentElement.style.setProperty('--doc',c);save();renderPage('settings');}
 function setLangSave(l){S.profile.lang=l;save();setLang(l);}
 
 // ══ EXPORTS ══
@@ -4665,7 +4745,7 @@ function importBackup(input){
     syncStore();
     if(isObj(data.profile))S.profile=cleanProfile(data.profile);if(Array.isArray(data.docs)){const n=Date.now();S.docs=cleanDocs(data.docs);S.docs.forEach((d,i)=>{if(DEL.has(d.id))d.id=String(n+i);});}if(Array.isArray(data.clients))S.clients=data.clients;
     if(S.profile.lang){S.lang=S.profile.lang;}if(S.profile.country)S.country=COUNTRIES.find(x=>x.code===S.profile.country)||null;
-    if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
+    if(S.profile.color)document.documentElement.style.setProperty('--doc',S.profile.color);
     save();updateSidebar();applyLang();toast(t('restored'));navigate(S.page==='editor'?'dashboard':S.page);}catch(err){toast('Invalid file');}};r.readAsText(f);
 }
 async function dlBlob(data,name,mime){
@@ -4718,11 +4798,11 @@ Object.assign(T.ar,{cl_p:'اكتب بريدك الإلكتروني وكلمة ا
 Object.assign(T.en,{tr_name:'Free trial',tr_left:'Left:',tr_len:'Length:',tr_first:'First person:',tr_one:'Welcome to Billpad.',tr_last:'The trial ends soon. Save your documents, or choose a plan to continue.',tr_save:'Save my documents',tr_save_all:'Download all my documents',tr_empty:'No documents to save yet.',tr_pl_h:'Continue after the trial',tr_pl_p:'You keep the same account and the same password. All your documents stay in place.',tr_end_h:'Your trial has ended',tr_end_p:'Your documents are kept in your account. To continue, choose a plan: you sign in with the same email and password, and find everything.',tr_paid:'I have subscribed, open my account',tr_wait_h:'Your account is waiting for a plan',tr_wait_p:'Choose a plan and write to us. After the payment, we open this account:'});
 Object.assign(T.fr,{tr_name:'Essai gratuit',tr_left:'Il reste',tr_len:'Durée :',tr_first:'Reste, 1re personne :',tr_one:'Bienvenue dans Billpad.',tr_last:'L’essai se termine bientôt. Enregistrez vos documents, ou choisissez une formule pour continuer.',tr_save:'Enregistrer mes documents',tr_save_all:'Télécharger tous mes documents',tr_empty:'Aucun document à enregistrer pour le moment.',tr_pl_h:'Continuer après l’essai',tr_pl_p:'Vous gardez le même compte et le même mot de passe. Tous vos documents restent en place.',tr_end_h:'Votre essai est terminé',tr_end_p:'Vos documents sont conservés dans votre compte. Pour continuer, choisissez une formule : vous vous connectez avec le même e-mail et le même mot de passe, et vous retrouvez tout.',tr_paid:'Je suis abonné, ouvrir mon compte',tr_wait_h:'Votre compte attend un abonnement',tr_wait_p:'Choisissez une durée et écrivez-nous. Après le paiement, nous ouvrons ce compte :'});
 Object.assign(T.ar,{tr_name:'فترة تجريبية',tr_left:'باقي لك',tr_len:'المدة:',tr_first:'باقي لأول شخص',tr_one:'مرحباً بك في Billpad.',tr_last:'التجربة تقترب من نهايتها. احفظ مستنداتك، أو اختر خطة للاستمرار.',tr_save:'احفظ مستنداتي',tr_save_all:'تنزيل كل مستنداتي',tr_empty:'لا توجد مستندات لحفظها بعد.',tr_pl_h:'الاستمرار بعد التجربة',tr_pl_p:'تحتفظ بنفس الحساب ونفس كلمة السر. كل مستنداتك تبقى في مكانها.',tr_end_h:'انتهت تجربتك',tr_end_p:'مستنداتك محفوظة في حسابك. للاستمرار اختر خطة: تدخل بنفس البريد وكلمة السر وتجد كل شيء.',tr_paid:'اشتركت، افتح حسابي',tr_wait_h:'حسابك ينتظر الاشتراك',tr_wait_p:'اختر المدة وراسلنا. بعد الدفع نفتح هذا الحساب:'});
-Object.assign(T.en,{bb_more:'More',r_12l:'last 12 months',st_biz:'My business',st_doc:'My documents',st_acc:'Account',hm_q:'What do you want to do?',hm_quote:'Make a quote',hm_inv:'Make an invoice',hm_more:'Show the figures',hm_less:'Hide the figures',ed_fill:'Fill in',ed_prev:'Preview',tr_free:'Your free try is open. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place. We finish your subscription on WhatsApp.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
+Object.assign(T.en,{hw1:'Write the name, the work and the price',hw2:'Send it on WhatsApp',hw3:'See who paid and who did not',bb_more:'More',r_12l:'last 12 months',st_biz:'My business',st_doc:'My documents',st_acc:'Account',hm_q:'What do you want to do?',hm_quote:'Make a quote',hm_inv:'Make an invoice',hm_more:'Show the figures',hm_less:'Hide the figures',ed_fill:'Fill in',ed_prev:'Preview',tr_free:'Your free try is open. No bank card needed.',tr_keep:'If you do not continue, your account and all your documents are deleted on',tr_keep_w:'Your documents stay in place. We finish your subscription on WhatsApp.',del_me:'Delete my account and all my documents',del_q:'Delete your account? All your documents, your company details and your signature are deleted for good.',del_q2:'Last step: did you save your documents? Nothing can be recovered after this.',del_ok:'Your account and all your documents are deleted.',cl_priv:'By creating your account, you accept',cl_priv_a:'How we protect your data',
 ad_nav:'Testers',ad_left:'Days left:',ad_invite:'Invite',ad_none:'Nobody yet. Write an email and select Invite.',ad_wait:'Waiting list',ad_code:'Code not entered',ad_invited:'Invited, not opened yet',ad_ended:'Trial ended',ad_paid:'Subscribed',ad_stopped:'Stopped',ad_trial:'Trial',ad_docs:'Documents:',ad_last:'Last use:',ad_wants:'Wants:',ad_more:'Add 7 days',ad_year:'Subscribed: year',ad_month:'Subscribed: month',ad_stop:'Stop',ad_start:'Open again',ad_del:'Delete',ad_copy:'Copy the invitation',ad_copied:'Invitation copied',ad_ok:'Done',ad_twice:'This email is already in the list.',ad_full:'The 5 places are taken. Add one more person?',ad_del_q:'Delete this person, the account and all the documents in it? This cannot be undone.',ad_pay_q:'Open a paid subscription for this person? Do it only after you received the payment.',ad_see:'See what a tester sees',ad_see1:'First day',ad_see2:'Last days',ad_see3:'End of the trial',ad_look:'This is only a view. Nothing is saved.',ad_back:'Back to my account',});
-Object.assign(T.fr,{bb_more:'Plus',r_12l:'12 derniers mois',st_biz:'Mon activité',st_doc:'Mes documents',st_acc:'Compte',hm_q:'Que voulez-vous faire ?',hm_quote:'Faire un devis',hm_inv:'Faire une facture',hm_more:'Voir les chiffres',hm_less:'Cacher les chiffres',ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'Votre essai gratuit est ouvert. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place. Nous terminons votre abonnement sur WhatsApp.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
+Object.assign(T.fr,{hw1:'Écrivez le nom, le travail et le prix',hw2:'Envoyez-le sur WhatsApp',hw3:'Voyez qui a payé et qui n’a pas payé',bb_more:'Plus',r_12l:'12 derniers mois',st_biz:'Mon activité',st_doc:'Mes documents',st_acc:'Compte',hm_q:'Que voulez-vous faire ?',hm_quote:'Faire un devis',hm_inv:'Faire une facture',hm_more:'Voir les chiffres',hm_less:'Cacher les chiffres',ed_fill:'Remplir',ed_prev:'Aperçu',tr_free:'Votre essai gratuit est ouvert. Sans carte bancaire.',tr_keep:'Si vous ne continuez pas, votre compte et tous vos documents seront supprimés le',tr_keep_w:'Vos documents restent en place. Nous terminons votre abonnement sur WhatsApp.',del_me:'Supprimer mon compte et tous mes documents',del_q:'Supprimer votre compte ? Tous vos documents, les informations de votre entreprise et votre signature seront supprimés définitivement.',del_q2:'Dernière étape : avez-vous enregistré vos documents ? Rien ne pourra être récupéré ensuite.',del_ok:'Votre compte et tous vos documents sont supprimés.',cl_priv:'En créant votre compte, vous acceptez',cl_priv_a:'Comment nous protégeons vos données',
 ad_nav:'Testeurs',ad_left:'Il reste',ad_invite:'Inviter',ad_none:'Personne pour le moment. Écrivez un e-mail et choisissez Inviter.',ad_wait:'Liste d’attente',ad_code:'Code non saisi',ad_invited:'Invité, pas encore ouvert',ad_ended:'Essai terminé',ad_paid:'Abonné',ad_stopped:'Suspendu',ad_trial:'Essai',ad_docs:'Documents :',ad_last:'Dernière utilisation :',ad_wants:'Souhaite :',ad_more:'Ajouter 7 jours',ad_year:'Abonné : an',ad_month:'Abonné : mois',ad_stop:'Suspendre',ad_start:'Rouvrir',ad_del:'Supprimer',ad_copy:'Copier l’invitation',ad_copied:'Invitation copiée',ad_ok:'C’est fait',ad_twice:'Cet e-mail est déjà dans la liste.',ad_full:'Les 5 places sont prises. Ajouter une personne de plus ?',ad_del_q:'Supprimer cette personne, son compte et tous ses documents ? Cette action est définitive.',ad_pay_q:'Ouvrir un abonnement pour cette personne ? Faites-le seulement après avoir reçu le paiement.',ad_see:'Voir ce que voit un testeur',ad_see1:'Premier jour',ad_see2:'Derniers jours',ad_see3:'Fin de l’essai',ad_look:'Ceci est un aperçu. Rien n’est enregistré.',ad_back:'Revenir à mon compte',});
-Object.assign(T.ar,{bb_more:'المزيد',r_12l:'آخر 12 شهراً',st_biz:'نشاطي',st_doc:'مستنداتي',st_acc:'الحساب',hm_q:'ماذا تريد أن تفعل؟',hm_quote:'اصنع عرض سعر',hm_inv:'اصنع فاتورة',hm_more:'أظهر الأرقام',hm_less:'أخف الأرقام',ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'تجربتك المجانية مفتوحة. بلا بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها. نكمل معك الاشتراك في WhatsApp.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
+Object.assign(T.ar,{hw1:'اكتب الاسم والعمل والثمن',hw2:'أرسلها في WhatsApp',hw3:'اعرف من دفع ومن لم يدفع',bb_more:'المزيد',r_12l:'آخر 12 شهراً',st_biz:'نشاطي',st_doc:'مستنداتي',st_acc:'الحساب',hm_q:'ماذا تريد أن تفعل؟',hm_quote:'اصنع عرض سعر',hm_inv:'اصنع فاتورة',hm_more:'أظهر الأرقام',hm_less:'أخف الأرقام',ed_fill:'تعبئة',ed_prev:'معاينة',tr_free:'تجربتك المجانية مفتوحة. بلا بطاقة بنكية.',tr_keep:'إذا لم تكمل، يُحذف حسابك وكل مستنداتك يوم',tr_keep_w:'مستنداتك تبقى في مكانها. نكمل معك الاشتراك في WhatsApp.',del_me:'حذف حسابي وكل مستنداتي',del_q:'هل تريد حذف حسابك؟ تُحذف نهائياً كل مستنداتك ومعلومات شركتك وتوقيعك.',del_q2:'آخر خطوة: هل حفظت مستنداتك؟ لا يمكن استرجاع أي شيء بعد هذا.',del_ok:'تم حذف حسابك وكل مستنداتك.',cl_priv:'بإنشاء حسابك، أنت توافق على',cl_priv_a:'كيف نحمي بياناتك',
 ad_nav:'المجرّبون',ad_left:'باقي له',ad_invite:'دعوة',ad_none:'لا يوجد أحد بعد. اكتب بريداً واضغط على دعوة.',ad_wait:'لائحة الانتظار',ad_code:'لم يكتب الرمز',ad_invited:'مدعو، لم يدخل بعد',ad_ended:'انتهت التجربة',ad_paid:'مشترك',ad_stopped:'متوقف',ad_trial:'تجربة',ad_docs:'المستندات:',ad_last:'آخر استعمال:',ad_wants:'يريد:',ad_more:'زيادة 7 أيام',ad_year:'اشترك: سنة',ad_month:'اشترك: شهر',ad_stop:'إيقاف',ad_start:'فتح من جديد',ad_del:'حذف',ad_copy:'نسخ رسالة الدعوة',ad_copied:'تم نسخ الدعوة',ad_ok:'تم',ad_twice:'هذا البريد موجود في اللائحة.',ad_full:'الأماكن الخمسة ممتلئة. هل تريد إضافة شخص آخر؟',ad_del_q:'حذف هذا الشخص وحسابه وكل مستنداته؟ لا يمكن التراجع عن هذا.',ad_pay_q:'فتح اشتراك لهذا الشخص؟ افعل ذلك فقط بعد أن يصلك الدفع.',ad_see:'شاهد ما يراه المجرّب',ad_see1:'أول يوم',ad_see2:'آخر الأيام',ad_see3:'نهاية التجربة',ad_look:'هذه معاينة فقط. لا يُحفظ أي شيء.',ad_back:'الرجوع إلى حسابي',});
 Object.assign(T.ar,{cl_open:'افتح',ed_cname:'اسم العميل',ed_cname_ph:'مثال: كريم',ed_cmore:'البريد والعنوان والرقم الضريبي (اختياري)',need_price:'اكتب الثمن أولاً، ثم أرسل.',need_name:'اكتب اسم العميل. بدون اسم؟ اضغط مرة ثانية.',tax_add:'إضافة الضريبة',tax_add_p:'لا تحسب الضريبة؟ أزل العلامة. نتذكر اختيارك.',tax_keep:'حُفظ اختيارك للمستندات القادمة',draft_back:'هذا ما كنت تكتبه. لم يضع شيء.'});
 Object.assign(T.fr,{cl_open:'Ouvrir',ed_cname:'Nom du client',ed_cname_ph:'Exemple : Karim',ed_cmore:'E-mail, adresse et identifiant fiscal (facultatif)',need_price:'Écrivez d’abord le prix, puis envoyez.',need_name:'Écrivez le nom du client. Sans nom ? Appuyez encore une fois.',tax_add:'Ajouter la TVA',tax_add_p:'Vous ne facturez pas la TVA ? Décochez. Votre choix est retenu.',tax_keep:'Choix retenu pour les prochains documents',draft_back:'Voici ce que vous écriviez. Rien n’est perdu.'});
@@ -5381,7 +5461,7 @@ async function doSync(o){
       const m=mergeObj(base,cloudProfile(),rs);Object.keys(S.profile).forEach(k=>{if(!(k in m)&&!LOCAL_ONLY.includes(k))delete S.profile[k];});Object.assign(S.profile,m);cleanProfile(S.profile);
       Object.keys((rs.numHigh)||{}).forEach(k=>{high[k]=Math.max(high[k]||0,+rs.numHigh[k]||0);});S.profile.numHigh=high;
       S.country=COUNTRIES.find(x=>x.code===S.profile.country)||null;S.profile.lang=lang;
-      if(S.profile.color)document.documentElement.style.setProperty('--blue',S.profile.color);
+      if(S.profile.color)document.documentElement.style.setProperty('--doc',S.profile.color);
       changed=true;
     }
     if(rs&&!hasDemo())b.set=rs;

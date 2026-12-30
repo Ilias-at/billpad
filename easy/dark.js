@@ -4,7 +4,7 @@
 (()=>{
 // kept before the example puts its own memory in place, so the choice is remembered there too
 let MEM;try{MEM=localStorage}catch(e){}
-const ME=document.currentScript,WHITE=+(ME&&ME.dataset.w)||.13,KEY='billpad_dark',R=document.documentElement,on=()=>R.classList.contains('dark');
+const ME=document.currentScript,WHITE=+(ME&&ME.dataset.w)||.13,SAT=+(ME&&ME.dataset.s)||.22,KEY='billpad_dark',R=document.documentElement,on=()=>R.classList.contains('dark');
 const WORDS={ar:['الوضع الداكن','الوضع الفاتح'],fr:['Mode sombre','Mode clair'],en:['Dark mode','Light mode']};
 const SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g><path class="m" d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500z"/></svg>';
 
@@ -28,11 +28,11 @@ function shade(c,k){
   if(k==='t'){if(l<.6){const n=.93-l*.55;o=plain?put(h,Math.min(s,.24),n,a):put(h,Math.min(s,.92),Math.max(n,.7),a);}}
   else if(k==='b'){
     if(l>=.6){if(a<.5&&l>.98)o=c;
-      else if(plain||l>=.995)o=put(222,.22,l>=.985?WHITE:l>=.97?Math.min(.088,WHITE):.15+(.97-l)*.62,a);
+      else if(plain||l>=.995)o=put(222,SAT,l>=.985?WHITE:l>=.97?Math.min(.088,WHITE):.15+(.97-l)*.62,a);
       else o=put(h,Math.min(s,.42),.165+Math.max(0,.97-l)*.55,a);}
     else if(l<.3&&plain&&a===1)o=put(h,Math.min(s,.24),Math.max(l,.2),a);}
   else if(k==='l'){
-    if(l>=.6)o=plain||l>=.995?put(222,.2,l>=.985?WHITE:.215+(1-l)*.3,a):put(h,Math.min(s,.42),.3+(.95-l)*.5,a);
+    if(l>=.6)o=plain||l>=.995?put(222,SAT-.02,l>=.985?WHITE:.215+(1-l)*.3,a):put(h,Math.min(s,.42),.3+(.95-l)*.5,a);
     else if(l<.3&&plain)o=a<1?`rgb(255 255 255 / ${a})`:put(h,.15,.82,a);}
   else{ // shadows: deeper on a dark ground, coloured rings stay
     if(l<.35&&plain)o=`rgb(0 0 0 / ${Math.min(.6,a*2.5+.08).toFixed(2)})`;else if(l>=.6)o=a<1&&l>.98?c:shade(c,'l');}
@@ -54,7 +54,7 @@ function decls(st,base){let o='';
     if(k==='v'){if(/url\(/.test(v))continue;for(const x of'tbls')o+=`${p}--${x}:${val(v,x,base)};`;}else o+=`${p}:${val(v,k,base)};`;}
   return o;}
 // what keeps its own colours day and night: the paper, and the parts that already stand on a strong colour
-const KEEP='.a4,.ppr,.art,.fbx,.strip,.calc,.shw,.prc,.end,.ppl,.fp-logo-icon,.sigpad,.lm-one,.sig-thumb,.st-big,.keep'.split(','),OUT=`:where(:not(${KEEP.concat(KEEP.map(k=>k+' *')).join()}))`;
+const KEEP='.a4,.ppr,.art,.fbx,.strip,.calc,.shw,.prc,.end,.ppl,.fp-logo-icon,.sigpad,.lm-one,.sig-thumb,.st-big,.tr-pill.pro,.keep'.split(','),OUT=`:where(:not(${KEEP.concat(KEEP.map(k=>k+' *')).join()}))`;
 const sel=s=>cut(s,',').filter(x=>!/\.a4\b/.test(x)).map(x=>{x=x.trim();const m=/::[\w-]+(\([^)]*\))?(:[\w-]+)*$/.exec(x);return m?x.slice(0,m.index)+OUT+m[0]:x+OUT;}).join(',');
 function walk(rules,base){let o='';for(const r of rules){
   if(r.selectorText!==undefined&&r.style){const d=decls(r.style,base),s=d&&sel(r.selectorText);if(s)o+=`${s}{${d}}\n`;}
