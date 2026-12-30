@@ -1,26 +1,30 @@
 // What a person says becomes a document: "Devis l Karim, sbagha dyal salon, 5000 dirham" -> name, work, price.
 // Numbers said in Moroccan Arabic, standard Arabic, French and English. No network: this file only reads text.
 (function(root){
-const A={'صفر':0,'واحد':1,'وحده':1,'واحده':1,'جوج':2,'زوج':2,'اثنين':2,'اثنان':2,'اتنين':2,'ثلاثه':3,'ثلاث':3,'تلاته':3,'تلات':3,'تلت':3,'ثلث':3,'اربعه':4,'اربع':4,'ربعه':4,'ربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'ثمانيه':8,'ثمانيا':8,'ثماني':8,'تمنيه':8,'تمن':8,'ثمن':8,'تسعه':9,'تسعود':9,'تسع':9,'عشره':10,'عشر':10,
+const A={'صفر':0,'واحد':1,'وحده':1,'واحده':1,'جوج':2,'زوج':2,'اثنين':2,'اثنان':2,'اتنين':2,'ثلاثه':3,'ثلاث':3,'تلاته':3,'تلات':3,'تلت':3,'ثلث':3,'اربعه':4,'اربع':4,'ربعه':4,'ربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'ثمانيه':8,'ثمانيا':8,'ثماني':8,'تمنيه':8,'تمن':8,'ثمن':8,'تسعه':9,'تسعود':9,'تسع':9,'عشره':10,'عشر':10,'ثمان':8,
+'احد عشر':11,'اثنا عشر':12,'اثني عشر':12,'ثلاثه عشر':13,'اربعه عشر':14,'خمسه عشر':15,'سته عشر':16,'سبعه عشر':17,'ثمانيه عشر':18,'تسعه عشر':19,'مئتا':200,'مئتي':200,'مائتي':200,'الفي':2000,'مائتان':200,'مائتين':200,
 'حداش':11,'حضاش':11,'طناش':12,'تناش':12,'اطناش':12,'تلتاش':13,'تلطاش':13,'ربعطاش':14,'اربعطاش':14,'خمسطاش':15,'خمستاش':15,'سطاش':16,'ستاش':16,'سبعطاش':17,'تمنطاش':18,'تسعطاش':19,
 'عشرين':20,'عشرون':20,'ثلاثين':30,'ثلاثون':30,'تلاتين':30,'اربعين':40,'اربعون':40,'ربعين':40,'خمسين':50,'خمسون':50,'ستين':60,'ستون':60,'سبعين':70,'سبعون':70,'ثمانين':80,'ثمانون':80,'تمانين':80,'تسعين':90,'تسعون':90,'ميتين':200,'مئتين':200,'مايتين':200,'مئتان':200,'الفين':2000,'الفان':2000,
 'zero':0,'un':1,'une':1,'deux':2,'trois':3,'quatre':4,'cinq':5,'six':6,'sept':7,'huit':8,'neuf':9,'dix':10,'onze':11,'douze':12,'treize':13,'quatorze':14,'quinze':15,'seize':16,'vingt':20,'vingts':20,'trente':30,'quarante':40,'cinquante':50,'soixante':60,
 'one':1,'two':2,'three':3,'four':4,'five':5,'seven':7,'eight':8,'nine':9,'ten':10,'eleven':11,'twelve':12,'fifteen':15,'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90};
-const HUN=new Set(['ميه','مييه','مايه','مئه','مائه','ميات','cent','cents','hundred']),THO=new Set(['الف','الاف','لاف','اف','mille','mil','thousand','k']),MIL=new Set(['مليون','ملايين','مليونين','million','millions']);
-const CUR=/^(?:ل?درهم|دراهم|دراهيم|درهما|دهم|dh|dhs|mad|dirham|dirhams|drhm)$/,RYAL=/^(?:ريال|ريالات|rial|rials|ryal)$/,OTHER=/^(?:دينار|دنانير|دينارا|اورو|يورو|euro|euros|eur|دولار|دولارات|dollar|dollars|usd|sar|aed|درهمم)$/;
-const CC={'درهم':['MAD','AED'],'ريال':['SAR','QAR','OMR','YER'],'دينار':['TND','DZD','LYD','KWD','BHD','JOD','IQD'],'اورو':['EUR'],'دولار':['USD','CAD','AUD']},curOf=c=>CUR.test(c)?'درهم':RYAL.test(c)?'ريال':/^دينار|^دنانير/.test(c)?'دينار':/^(?:اورو|يورو|eur)/.test(c)?'اورو':/^(?:دولار|dollar|usd)/.test(c)?'دولار':'';
-const UNIT={'متر':'م','امتار':'م','ميترو':'م','ميترات':'م','metre':'m','metres':'m','m2':'m²','m²':'m²','حبه':'','حبات':'','قطعه':'','قطع':'','ساعه':'ساعة','ساعات':'ساعة','سوايع':'ساعة','heure':'h','heures':'h','يوم':'يوم','ايام':'يوم','jour':'j','jours':'j','كيلو':'kg','kg':'kg','kilo':'kg','kilos':'kg','hours':'h','days':'day'};
+const HUN=new Set(['ميه','مييه','مايه','مئه','مائه','ميات','cent','cents','hundred']),THO=new Set(['الف','الاف','لاف','اف','الفا','mille','mil','thousand','k']),MIL=new Set(['مليون','ملايين','مليونين','مليونان','مليونا','million','millions']);
+const CUR=/^(?:ل?درهم|دراهم|دراهيم|درهما|دهم|dh|dhs|mad|dirham|dirhams|drhm)$/,RYAL=/^(?:ريال|ريالات|ريالا|rial|rials|ryal)$/,OTHER=/^(?:دينار|دنانير|دينارا|اورو|يورو|euro|euros|eur|دولار|دولارات|دولارا|جنيه|جنيها|جنيهات|ليره|ليرات|اوقيه|اواقي|dollar|dollars|usd|sar|aed|درهمم)$/;
+const CC={'درهم':['MAD','AED'],'ريال':['SAR','QAR','OMR','YER'],'دينار':['TND','DZD','LYD','KWD','BHD','JOD','IQD'],'اورو':['EUR'],'دولار':['USD','CAD','AUD'],'جنيه':['EGP','SDG','GBP'],'ليره':['LBP','SYP','TRY'],'اوقيه':['MRU']},curOf=c=>CUR.test(c)?'درهم':RYAL.test(c)?'ريال':/^دينار|^دنانير/.test(c)?'دينار':/^(?:اورو|يورو|eur)/.test(c)?'اورو':/^(?:دولار|dollar|usd)/.test(c)?'دولار':/^جنيه/.test(c)?'جنيه':/^لير/.test(c)?'ليره':/^او?ا?قيه|^اواقي/.test(c)?'اوقيه':'';
+const UNIT={'متر':'م','امتار':'م','مترا':'م','ميترو':'م','ميترات':'م','metre':'m','metres':'m','m2':'m²','m²':'m²','حبه':'','حبات':'','قطعه':'','قطع':'','ساعه':'ساعة','ساعات':'ساعة','سوايع':'ساعة','heure':'h','heures':'h','يوم':'يوم','ايام':'يوم','يوما':'يوم','jour':'j','jours':'j','كيلو':'kg','kg':'kg','kilo':'kg','kilos':'kg','hours':'h','days':'day'};
 const norm=w=>w.toLowerCase().normalize('NFC').replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ة/g,'ه').replace(/é|è|ê/g,'e').replace(/à|â/g,'a');
 const digits=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+const teen=n=>bare(n).replace(/^ثلاث$/,'ثلاثه').replace(/^(اربع|خمس|ست|سبع|تسع)$/,'$1ه').replace(/^ثماني$/,'ثمانيه').replace(/^احدي$/,'احد');
 function words(s){
   s=digits(String(s||'')).replace(/(\d)[\s\u00a0\u202f.,٬'’](?=\d{3}(?!\d))/g,'$1').replace(/(\d)[,٫](\d{1,2})(?!\d)/g,'$1.$2').replace(/(\d)([^\d\s.])/g,'$1 $2').replace(/([^\d\s.])(\d)/g,'$1 $2').replace(/\bm 2\b/gi,'m2').replace(/-/g,' ').replace(/[،,;:!?؟"()«»]|\.(?!\d)/g,' ، ');
-  return s.split(/\s+/).filter(Boolean).map(raw=>({raw,n:norm(raw)}));
+  const w=s.split(/\s+/).filter(Boolean).map(raw=>({raw,n:norm(raw)}));
+  // "سبعة عشر" is one number in two words
+  return w.filter((x,i)=>{const y=w[i+1];if(y&&/^عشره?$/.test(y.n)&&(teen(x.n)+' عشر') in A){const o=x.n.slice(0,x.n.length-bare(x.n).length);x.n=o+teen(x.n)+' عشر';x.raw+=' '+y.raw;y.gone=1;}if(i&&/^مربعا?$/.test(x.n)&&/^(?:متر|مترا|امتار|م)$/.test(w[i-1].n))return false;return!x.gone;});
 }
 // one number starting at i, or null: {v, end, mil}. "و" may be stuck to the next word.
 const bare=n=>n.length>2&&n[0]==='و'&&n!=='واحد'&&n!=='واحده'&&n!=='وحده'?n.slice(1):n;
 function piece(n){
   if(/^\d+(?:\.\d+)?$/.test(n))return{k:'d',v:+n};
-  if(HUN.has(n))return{k:'h'};if(THO.has(n))return{k:'t'};if(MIL.has(n))return{k:'m',v:n==='مليونين'?2:1};
+  if(HUN.has(n))return{k:'h'};if(THO.has(n))return{k:'t'};if(MIL.has(n))return{k:'m',v:/^مليونين$|^مليونان$/.test(n)?2:1};
   if(n in A)return{k:'u',v:A[n]};
   const h=/^(.+?)(?:ميه|مييه|مايه|مئه|مائه|ميات)$/.exec(n);if(h&&A[h[1]]>=3&&A[h[1]]<=9)return{k:'u',v:A[h[1]]*100};
   return null;
@@ -36,22 +40,22 @@ function number(w,i){
     // "quatre vingt dix": 4 x 20 + 10
     else if(p.k==='u'){if(p.v===20&&cur%100===4&&/^vingt/.test(n))cur=cur-4+80;else{if(seen&&!glued&&cur%100&&p.v>=cur%100&&!(p.v===10&&cur%100>=60))break;cur+=p.v;}last=p.v>=1000?1000:p.v>=100?100:1;}
     else if(p.k==='h'){const r=cur%10;cur=r?cur-r+r*100:cur+100;last=100;}
-    else if(p.k==='t'){if(n==='k'&&!seen)break;tot+=(cur||1)*1000;cur=0;last=1000;}
+    else if(p.k==='t'){if(n==='k'&&!seen)break;tot+=(cur||(n==='الفا'?2:1))*1000;cur=0;last=1000;}
     else{tot+=(cur||p.v)*1e6;cur=0;mil=true;last=1e6;}
     seen=true;
   }
   while(j>i&&/^(?:و|et|and)$/.test(w[j-1].n))j--;
   return seen?{v:Math.round((tot+cur)*100)/100,end:j,mil}:null;
 }
-const DOC=/^(?:devis|devi|دوفي|ديفي|دوفيس|ديفيس|facture|فاتوره|فاكتوره|فاكتور|عرض|سعر|اسعار|اثمنه|quote|invoice|estimate|bon|كتب|اكتب|دير|صاوب|صايب|بغيت|بغي|اريد|ليا|لي|واحد|une?|a|an|fais|faire|moi|je|veux|make|write|new|جديد|جديده|nouveau|nouvelle)$/;
+const DOC=/^(?:devis|devi|دوفي|ديفي|دوفيس|ديفيس|facture|فاتوره|فاكتوره|فاكتور|عرض|سعر|اسعار|اثمنه|quote|invoice|estimate|bon|كتب|اكتب|دير|صاوب|صايب|بغيت|بغي|اريد|ليا|لي|واحد|une?|a|an|fais|faire|moi|je|veux|make|write|new|جديد|جديده|ابغي|ابغا|ابي|ابا|نبي|عايز|عايزه|عاوز|بدي|ودي|نحب|حاب|نريد|اصنع|انشئ|اعمل|سوي|جهز|حضر|تسعيره|من|فضلك|ممكن|لو|سمحت|please|nouveau|nouvelle)$/;
 const TITLE=/^(?:سي|السي|سيد|السيد|سيدي|الحاج|حاج|الحاجه|للا|لاله|مدام|السيده|شركه|الشركه|مسيو|استاذ|الاستاذ|monsieur|madame|mr|mme|mrs|ste|societe|si|hajj|company)$/;
 const PER=/^(?:للمتر|للميترو|للحبه|للوحده|للقطعه|للساعه|لليوم|للنهار|الواحد|الوحده|الواحده|المتر|الحبه|لمتر|metre|unite|piece|heure|jour|each|per|chaque|لكل|كل)$/;
-const FILL=/^(?:،|ب|بـ|بي|ديال|دال|a|à|de|d|du|pour|for|le|la|les|و|et|and|الثمن|ثمن|prix|price|بثمن|غادي|هو|هي|راه|خاصو|خاصه|باش|فيها|فيه)$/;
+const FILL=/^(?:،|ب|بـ|بي|ديال|دال|a|à|de|d|du|pour|for|le|la|les|و|et|and|الثمن|ثمن|prix|price|بثمن|السعر|سعر|بسعر|سعره|سعرها|وسعره|وسعرها|المبلغ|مبلغ|بمبلغ|قيمه|بقيمه|قيمته|قيمتها|وقيمته|قدره|غادي|هو|هي|راه|خاصو|خاصه|باش|فيها|فيه)$/;
 const tidy=ws=>{let a=0,b=ws.length;const cut=x=>FILL.test(x.n);while(a<b&&cut(ws[a]))a++;while(b>a&&cut(ws[b-1]))b--;return ws.slice(a,b).filter(x=>x.n!=='،').map((x,i)=>i===0&&bare(x.n)!==x.n&&x.stuck?x.raw.slice(1):x.raw).join(' ').trim();};
 /* people: names already known, so that "Karim Alaoui" is taken whole. cur: the currency of the account; another one said aloud is reported in ask, never converted. */
 function hear(text,o){
   o=o||{};const ma=o.cur==='MAD',cen=ma||o.cur==='DZD',w=words(text),out={who:'',items:[],ask:'',heard:String(text||'').trim()};if(!w.length)return out;
-  let i=0,had=false;while(i<w.length&&(DOC.test(w[i].n)||w[i].n==='،')){had=had||/dev|fact|دوف|ديف|فات|فاك|عرض|quote|invoice|estimate/.test(w[i].n);i++;}
+  let i=0,had=false;while(i<w.length&&(DOC.test(w[i].n)||w[i].n==='،')){had=had||/dev|fact|دوف|ديف|فات|فاك|عرض|تسعير|quote|invoice|estimate/.test(w[i].n);i++;}
   // who: "لكريم", "ل كريم", "pour Karim", "for Karim"
   const known=(o.people||[]).map(p=>({p,k:words(p).map(x=>x.n)})).filter(x=>x.k.length).sort((a,b)=>b.k.length-a.k.length);
   const at=(k,j)=>k.every((x,q)=>w[j+q]&&(w[j+q].n===x||q===0&&w[j].n==='ل'+x||q===0&&w[j].n==='ل'+x.replace(/^ال/,'ل')));

@@ -25,7 +25,7 @@ const cors = {
 const say = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-const LANGS: Record<string, string> = { ar: 'simple standard Arabic', fr: 'French', en: 'English' };
+const LANGS: Record<string, string> = { ar: 'simple standard Arabic, with words understood in every Arab country and never words used only in the Maghreb', fr: 'French', en: 'English' };
 const UNITS = ['', 'm', 'm²', 'm³', 'h', 'day', 'kg', 'l', 'set'];
 const SCHEMA = {
   type: 'object', additionalProperties: false, required: ['client', 'lines', 'ask'],
