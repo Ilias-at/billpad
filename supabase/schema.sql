@@ -367,6 +367,8 @@ drop function if exists public.my_plan();
 create function public.my_plan() returns table (stopped boolean, paid boolean, until timestamptz, client_limit int, state text, trial boolean, places int, days int, wants text, admin boolean, keep_days int, plan text, free boolean, used boolean)
 language plpgsql volatile security definer set search_path = '' as $$
 begin
+  -- the owner's own address is not a customer: it gets the page where it works, and nothing is written for it
+  if public.admin_door() then return query select false, false, null::timestamptz, 0, '/admin'::text, false, 0, 0, null::text, false, 0, null::text, false, false; return; end if;
   perform private.join_trial();
   perform private.join_free();
   perform private.start_trial();

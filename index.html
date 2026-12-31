@@ -5567,8 +5567,10 @@ async function cloudLib(){
   });
 }
 let _booted=false;const appOpen=()=>_booted;
+const PAGE=/^\/[a-z]+$/;
 async function cloudBoot(){
   readLink();
+  const go=localStorage.getItem('billpad_go');if(go&&PAGE.test(go)&&location.hash==='#in'&&!owner())return location.replace(go);
   const o=owner(),fc=document.referrer.startsWith(location.origin+location.pathname.replace(/[^/]*$/,'')+'cours/'),nl=fc?(['fr','en'].find(x=>x===localStorage.getItem('billpad_cours_lang'))||'ar'):(localStorage.getItem('billpad_site_l')||navigator.language||'').slice(0,2);
   if(!o&&!_step&&(fc||!S.profile.lang&&['ar','fr','en'].includes(nl)))loginLang(nl);
   if(location.hash==='#buy'){history.replaceState(null,'',location.pathname);visited();loginView('buy');return;}
@@ -5590,7 +5592,16 @@ async function cloudBoot(){
     loginHome();
   }catch(e){if(_step)loginView(isEnded()?'ended':'net');else cloudState('off');}
 }
-async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',plan:a.plan||'',admin:!!a.admin,keep:a.keep_days||30,free:!!a.free,used:!!a.used}:null;if(a&&!a.admin)visited(true);return !!(a&&a.state==='open');}
+// this account does not work here: the server says which page is its own. The sign-in goes with it, so the password is not asked twice
+function moveTo(to){
+  S._leaving=true;SB.auth.stopAutoRefresh();
+  const ses=localStorage.getItem(AUTHK),o=owner();
+  if(o){if(unsent().length)putAside(o.id);clearLocal();}
+  localStorage.removeItem(AUTHK);if(ses)sessionStorage.setItem('billpad_pass',ses);
+  location.replace(to);return new Promise(()=>{});
+}
+function putAside(id){const x={};[LSK.profile,LSK.docs,LSK.clients,'fp_v7_img',DELK,BASEK].forEach(k=>{x[k]=localStorage.getItem(k);});localStorage.setItem(STASH+id,JSON.stringify(x));}
+async function hasAccess(){const{data,error}=await SB.rpc('my_plan');if(error)throw error;const a=data[0];if(a&&PAGE.test(a.state))return moveTo(a.state);_acc=a?{until:a.until?Date.parse(a.until):0,paid:!!a.paid,state:a.state,trial:!!a.trial,places:a.places,days:a.days,wants:a.wants||'',plan:a.plan||'',admin:!!a.admin,keep:a.keep_days||30,free:!!a.free,used:!!a.used}:null;if(a&&!a.admin)visited(true);return !!(a&&a.state==='open');}
 // ── Trial: chosen people use everything for some days, then the app closes until they subscribe ──
 function isEnded(){
   const o=owner();if(!cloudOn()||!o||!o.trial)return false;
@@ -5792,7 +5803,7 @@ async function entered(ses){
   const o=owner();
   if(o&&o.id!==u.id){
     // another account used this device: keep its unsent work aside for it, never mix
-    if(unsent().length){const x={};[LSK.profile,LSK.docs,LSK.clients,'fp_v7_img',DELK,BASEK].forEach(k=>{x[k]=localStorage.getItem(k);});localStorage.setItem(STASH+o.id,JSON.stringify(x));}
+    if(unsent().length)putAside(o.id);
     const ses2=localStorage.getItem(AUTHK);clearLocal();if(ses2)localStorage.setItem(AUTHK,ses2);clearState();
   }else if(!o&&S.docs.some(d=>!d.demo)&&!(guest()&&wantOf())){loginView('local');return;}
   await openAccount(u);

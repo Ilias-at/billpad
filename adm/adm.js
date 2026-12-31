@@ -77,6 +77,8 @@ const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v===unde
 const KEEP='billpad_admin_keep',kept=()=>ls(KEEP)==='1',rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const BOX={getItem:k=>ss(k)||ls(k),setItem(k,v){if(kept()){ls(k,v);ss(k,null)}else{ss(k,v);rm(k)}},removeItem(k){ss(k,null);rm(k)}};
 function keepHere(on){const k='billpad_admin',v=BOX.getItem(k);if(on)ls(KEEP,'1');else rm(KEEP);if(v)BOX.setItem(k,v)}
+// signed in from the first page of Billpad: the session came with him. A device that is already trusted keeps its own
+const pass=ss('billpad_pass');if(pass){ss('billpad_pass',null);if(!BOX.getItem('billpad_admin'))ss('billpad_admin',pass)}
 const SB=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{storageKey:'billpad_admin',storage:BOX,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 // ── phone accounts: a person without email is stored as <digits>@phone.billpad.invalid ──
 const PHONE_AT='@phone.billpad.invalid',isPhone=m=>String(m||'').endsWith(PHONE_AT),whoIs=m=>isPhone(m)?'+'+m.slice(0,-PHONE_AT.length):m||'';
@@ -285,11 +287,11 @@ async function step(){
   try{await call('admin_hello',{device:device()})}catch(e){ // the 30 days are over: only the 6 digits again. Signed out from elsewhere: phones() fails and the whole door comes back
     if(!gone(e))throw e;if(!await call('admin_door')){await drop();view='in';err='bad';return}
     try{await phones()}catch(x){if(isNet(x))throw x;throw{code:'signin'}}view='totp';return}
-  await Promise.all([reload(),phones()]);ls('billpad_owner','1');typed={mail:me,code:''};enr=null;seen=Date.now();view='home';
+  await Promise.all([reload(),phones()]);ls('billpad_owner','1');if(kept())ls('billpad_go','/admin');else rm('billpad_go');typed={mail:me,code:''};enr=null;seen=Date.now();view='home';
   if(page==='person')detail();
 }
 // signs this device out and forgets it
-async function drop(){await SB.auth.signOut({scope:'local'}).catch(()=>{});BOX.removeItem('billpad_admin');rm(KEEP)}
+async function drop(){await SB.auth.signOut({scope:'local'}).catch(()=>{});BOX.removeItem('billpad_admin');rm(KEEP);rm('billpad_go')}
 const wipe=()=>{list=vis=log=ban=[];factors=[];det={};find='';err=info=''};
 async function boot(){view='load';err='';draw();try{await step()}catch(e){if(gone(e)){await drop();view='in';info='late'}else view='net'}draw()}
 SB.auth.onAuthStateChange(e=>{if(e==='SIGNED_OUT'&&view==='home'){wipe();view='in';draw()}}); // signed out in another tab
