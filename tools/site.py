@@ -45,7 +45,7 @@ def page(l,file,title,desc,body,cls=''):
 '''
 VID='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
 # The price is written for everybody. It used to be hidden outside Morocco, by the clock of the phone: many phones in Morocco are set to another clock.
-# One home: the old address and www go to https://getbillpad.com, same page. Same line in index.html, admin.html and cours/.
+# One home: the old address and www go to https://getbillpad.com, same page. Same line in index.html and cours/.
 MV="<script>(function(l){if(/^(ilias-at\\.github\\.io|www\\.getbillpad\\.com)$/.test(l.hostname)||l.host==='getbillpad.com'&&l.protocol==='http:')l.replace('https://getbillpad.com'+l.pathname.replace(/^\\/billpad(?=\\/|$)/,'')+l.search+l.hash)})(location)</script>"
 def money(l,n):
     n=f'{n:,}'.replace(',','\u202f' if l=='fr' else ',');return f'{n} درهماً' if l=='ar' else f'{n} MAD'
@@ -145,7 +145,6 @@ def plans(l):
     k=kit(l);t,g=k.t,k.g;m=lambda n:money(l,n);wa=lambda p:e(f'https://wa.me/{WA}?text='+quote(t['w_m'].format(p=t[{'year':'p_y','quarter':'p_hf','month':'p_mn'}[p]].lower(),n=m(PRICE[p]))));qs=[t['f'][i] for i in(0,2,3,4)]
     ul=lambda q:'<ul class="in">'+''.join(f'<li>{e(x)}</li>' for x in t[q])+'</ul>'
     body=f'''<main>
-<p id="own" hidden><span>{g('p_own')}</span> <a href="../admin.html?l={l}">{g('p_oa')}</a></p>
 <section class="prc top0"><div class="w"><h1>{g('l_h')}</h1><p class="lead">{g('l_p')}</p>{cards(l)}<p class="pw">{g('p_wa')}</p><p class="mb"><a href="refund.html">{g('p_30')}</a></p></div></section>
 {table(l)}
 <section class="sec mist"><div class="w pd two"><div class="ct"><h2><label for="ct2">{g('p_c')}</label></h2><select id="ct2"></select><p>{g('p_doc')} <b id="p-c"></b>{'،' if l=='ar' else ','} {g('p_tx')} <b><bdi id="p-t"></bdi></b>.</p><p id="p-w"></p></div><div><h2>{g('p_st')}</h2><ol class="st">{''.join(f'<li><span>{e(x)}</span></li>' for x in t['p_s'])}</ol></div></div></section>

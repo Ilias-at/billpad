@@ -9,3 +9,21 @@
 /fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+/admin*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://ggrywkcmieidvjaatfvr.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex, nofollow, noarchive
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cache-Control
+  Cache-Control: no-store
+/adm/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://ggrywkcmieidvjaatfvr.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex, nofollow, noarchive
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cache-Control
+  Cache-Control: no-store

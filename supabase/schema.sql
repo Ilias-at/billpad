@@ -35,7 +35,7 @@ alter table public.access add column if not exists wants text;
 alter table public.access drop constraint if exists access_wants_check;
 alter table public.access add constraint access_wants_check check (wants in ('year','quarter','half','month'));
 alter table public.access add column if not exists wants_at timestamptz;
--- The owner of Billpad: sees the testers page. Set it by hand, never from the app.
+-- The owner's own account in the app: every feature, no limits. Set it by hand, never from the app. The owner's area has its own list: private.admins.
 alter table public.access add column if not exists admin boolean not null default false;
 
 -- A new person who did not pay: one quote or invoice in all, without an end date. Paying sets it back to false.
@@ -102,10 +102,37 @@ create or replace function private.mail_key(mail text) returns text language sql
 $$;
 revoke all on function private.free_try(), private.mail_key(text) from public, anon, authenticated;
 
+-- ── The owner's area ──
+-- Who may open it. Written by hand here, never from a page. It is not the same as access.admin, which only opens every feature of the app for the owner's own account.
+create table if not exists private.admins (email text primary key check (email = lower(trim(email)) and position('@' in email) > 1), added_at timestamptz not null default now());
+-- Who is not allowed in. The key is the fingerprint of the mailbox, so name+1@ and the dots of Gmail do not help. It stays after the account is deleted.
+create table if not exists private.blocked (key text primary key, email text not null, why text check (length(why) <= 200), at timestamptz not null default now());
+-- What was done in the owner's area, and every sign-in to it. Payments are read from here.
+create table if not exists private.admin_log (
+  id bigint generated always as identity primary key, at timestamptz not null default now(), who text not null, act text not null,
+  mail text, name text, amount int, info text, sid uuid
+);
+create unique index if not exists admin_log_sid on private.admin_log (sid) where act = 'sign_in';
+alter table private.admins enable row level security;
+alter table private.blocked enable row level security;
+alter table private.admin_log enable row level security;
+revoke all on private.admins, private.blocked, private.admin_log from public, anon, authenticated;
+
+create or replace function private.is_blocked(mail text) returns boolean
+language sql stable security definer set search_path = '' as $$ select exists (select 1 from private.blocked b where b.key = private.mail_key(mail)) $$;
+-- The owner himself, under any writing of his address: he can be neither blocked, stopped nor deleted.
+create or replace function private.is_owner(mail text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from private.admins a where private.mail_key(a.email) = private.mail_key(mail))
+      or exists (select 1 from public.access a where a.admin and private.mail_key(a.email) = private.mail_key(mail))
+$$;
+revoke all on function private.is_blocked(text), private.is_owner(text) from public, anon, authenticated;
+
 -- open, wait (no invitation), ended (trial over), stopped (closed by you)
 create or replace function private.my_state() returns text
 language sql stable security definer set search_path = '' as $$
-  select case when a.email is null then case when private.invite_only() then 'wait' else 'open' end
+  select case when private.is_blocked(me.email) then 'stopped'
+              when a.email is null then case when private.invite_only() then 'wait' else 'open' end
               when not a.active then 'stopped'
               when a.trial and a.expires_at <= now() then 'ended'
               else 'open' end
@@ -165,7 +192,7 @@ revoke all on function private.join_trial() from public, anon, authenticated;
 create or replace function private.join_free() returns void
 language plpgsql volatile security definer set search_path = '' as $$
 begin
-  if not private.free_try() then return; end if;
+  if not private.free_try() or private.is_blocked((select auth.jwt() ->> 'email')) then return; end if;
   insert into public.access (email, free, note, expires_at)
     select lower(u.email), true, 'free', null from auth.users u
     where u.id = (select auth.uid()) and u.email_confirmed_at is not null and u.email like '%@%' and u.email not like '%@phone.billpad.invalid'
@@ -366,7 +393,7 @@ grant execute on function public.want_plan(text) to authenticated;
 create or replace function private.erase(mail text) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  if exists (select 1 from public.access a where a.email = lower(mail) and a.admin) then raise exception 'the owner cannot be deleted' using errcode = '42501'; end if;
+  if private.is_owner(mail) then raise exception 'the owner cannot be deleted' using errcode = '42501'; end if;
   delete from public.access a where a.email = lower(mail);
   delete from auth.users u where lower(u.email) = lower(mail);
 end $$;
@@ -383,10 +410,15 @@ end $$;
 revoke all on function public.delete_me() from public, anon;
 grant execute on function public.delete_me() to authenticated;
 
--- The testers page. Only the owner, checked here on every call. It shows counts and dates, never the content of a document.
+-- The owner's area. Checked here on every call, all of it together: the address is in private.admins, the password was given, the 6 digits of the phone
+-- were given less than 12 hours ago, and the session was not signed out. It shows counts and dates, never the content of a document.
 create or replace function private.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.access a join auth.users u on lower(u.email) = a.email where u.id = auth.uid() and a.admin and a.active)
+  select coalesce((select auth.jwt() ->> 'aal') = 'aal2', false)
+    and exists (select 1 from jsonb_array_elements(coalesce((select auth.jwt() -> 'amr'), '[]'::jsonb)) e
+                where e ->> 'method' = 'totp' and (e ->> 'timestamp')::numeric > extract(epoch from now() - interval '12 hours'))
+    and exists (select 1 from auth.sessions x where x.id::text = (select auth.jwt() ->> 'session_id') and x.user_id = (select auth.uid()))
+    and exists (select 1 from private.admins a join auth.users u on lower(u.email) = a.email where u.id = (select auth.uid()) and u.email_confirmed_at is not null)
 $$;
 revoke all on function private.is_admin() from public, anon, authenticated;
 
@@ -398,7 +430,7 @@ begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
   return query
     select coalesce(a.email, lower(u.email)::text),
-      case when a.email is null then case when u.email_confirmed_at is null then 'code' else 'wait' end
+      case when a.email is null then case when private.is_blocked(u.email) then 'stopped' when u.email_confirmed_at is null then 'code' else 'wait' end
            when not a.active then 'stopped'
            when a.free then 'free'
            when a.trial and a.expires_at is null then 'invited'
@@ -410,18 +442,28 @@ begin
       s.name, coalesce(s.old, false), a.created_at, s.opened_at, coalesce(s.lesson, 0), s.lesson_at,
       s.first_at is not null or (a.email is not null and u.id is not null and a.expires_at is not null and (a.trial or coalesce(s.old, false))), s.seen_at, a.plan, a.paid_at
     from public.access a full join auth.users u on lower(u.email) = a.email left join private.steps s on s.email = a.email
-    where not coalesce(a.admin, false)
+    where not coalesce(a.admin, false) and not exists (select 1 from private.admins o where o.email = coalesce(a.email, lower(u.email)))
     order by coalesce(a.trial, false) desc, coalesce(a.created_at, u.created_at);
 end $$;
 revoke all on function public.admin_list() from public, anon;
 grant execute on function public.admin_list() to authenticated;
 
+-- The same prices as PRICE in index.html and adm/adm.js. Written in the log with each payment, so an old payment keeps its old price.
+create or replace function private.plan_price(p text) returns int language sql immutable set search_path = '' as $$ select case p when 'month' then 99 when 'quarter' then 199 when 'year' then 399 end $$;
+create or replace function private.note_admin(act text, mail text default null, label text default null, amount int default null, info text default null) returns void
+language sql volatile security definer set search_path = '' as $$
+  insert into private.admin_log (who, act, mail, name, amount, info) values (lower((select auth.jwt() ->> 'email')), $1, $2, $3, $4, left($5, 200))
+$$;
+revoke all on function private.plan_price(text), private.note_admin(text, text, text, int, text) from public, anon, authenticated;
+
 create or replace function public.admin_set(mail text, act text) returns void
 language plpgsql security definer set search_path = '' as $$
-declare m text := lower(trim(mail)); n int := 1;
+declare m text := lower(trim(mail)); n int := 1; label text;
 begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
-  if exists (select 1 from public.access a where a.email = m and a.admin) then raise exception 'not on the owner' using errcode = '42501'; end if;
+  if private.is_owner(m) then raise exception 'not on the owner' using errcode = 'BP021'; end if;
+  if act not in ('stop', 'remove') and private.is_blocked(m) then raise exception 'blocked: open it first' using errcode = 'BP020'; end if;
+  select s.name into label from private.steps s where s.email = m;
   -- somebody who used the free document pays: his account is already there, so it is opened like a renewal
   if act in ('add_month', 'add_quarter', 'add_half', 'add_year') and exists (select 1 from public.access a where a.email = m and a.free) then act := substr(act, 5); end if;
   if act = 'invite' then perform private.invite(m, false);
@@ -444,9 +486,84 @@ begin
   elsif act = 'remove' then perform private.erase(m);
   else raise exception 'unknown action'; end if;
   if n = 0 then raise exception 'not found'; end if;
+  perform private.note_admin(act, m, label, private.plan_price(replace(act, 'add_', '')));
 end $$;
 revoke all on function public.admin_set(text, text) from public, anon;
 grant execute on function public.admin_set(text, text) to authenticated;
+
+-- Blocks a person, with or without an account: every device is signed out, the sign-in is closed, nothing can be written any more. The documents stay.
+create or replace function public.admin_block(mail text, why text default null) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare m text := lower(trim(mail)); k text := private.mail_key(mail); r text := nullif(left(trim(regexp_replace(why, '[[:cntrl:]]', ' ', 'g')), 200), '');
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  if m is null or length(m) > 254 or m !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then raise exception 'not an address' using errcode = '22023'; end if;
+  if private.is_owner(m) then raise exception 'not on the owner' using errcode = 'BP021'; end if;
+  insert into private.blocked (key, email, why) values (k, m, r) on conflict (key) do update set why = coalesce(excluded.why, private.blocked.why);
+  update public.access a set active = false where private.mail_key(a.email) = k;
+  update auth.users u set banned_until = now() + interval '100 years' where private.mail_key(u.email) = k;
+  delete from auth.sessions x using auth.users u where u.id = x.user_id and private.mail_key(u.email) = k;
+  perform private.note_admin('block', m, (select s.name from private.steps s where s.email = m), null, r);
+end $$;
+create or replace function public.admin_unblock(mail text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare m text := lower(trim(mail)); k text := private.mail_key(mail);
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  delete from private.blocked b where b.key = k;
+  update public.access a set active = true where private.mail_key(a.email) = k;
+  update auth.users u set banned_until = null where private.mail_key(u.email) = k;
+  perform private.note_admin('unblock', m, (select s.name from private.steps s where s.email = m));
+end $$;
+drop function if exists public.admin_blocked();
+create function public.admin_blocked() returns table (email text, why text, at timestamptz, name text, known boolean)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  return query select b.email, b.why, b.at, s.name, a.email is not null from private.blocked b left join public.access a on a.email = b.email left join private.steps s on s.email = b.email order by b.at desc;
+end $$;
+-- Asked right after the password, before the phone: is the caller himself on the list? It opens nothing and says nothing about anybody else.
+create or replace function public.admin_door() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from private.admins a join auth.users u on lower(u.email) = a.email where u.id = (select auth.uid()) and u.email_confirmed_at is not null)
+$$;
+-- The first call after the 6 digits: writes the sign-in once for each session, with the device.
+create or replace function public.admin_hello(device text default null) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  insert into private.admin_log (who, act, info, sid) values (lower((select auth.jwt() ->> 'email')), 'sign_in', left(regexp_replace(device, '[[:cntrl:]]', ' ', 'g'), 80), (select auth.jwt() ->> 'session_id')::uuid)
+    on conflict (sid) where act = 'sign_in' do nothing;
+end $$;
+create or replace function public.admin_note(act text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  if act not in ('phone_add', 'phone_remove', 'password', 'sign_out', 'sign_out_all') then raise exception 'unknown action'; end if;
+  perform private.note_admin(act);
+end $$;
+drop function if exists public.admin_history();
+create function public.admin_history() returns table (id bigint, at timestamptz, who text, act text, mail text, name text, amount int, info text)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  return query select l.id, l.at, l.who, l.act, l.mail, coalesce(s.name, l.name), l.amount, l.info from private.admin_log l left join private.steps s on s.email = l.mail order by l.id desc limit 2000;
+end $$;
+-- One person: how many documents of each kind, how he signs in and since when. Counts only, never a name, an amount or a line of a document.
+create or replace function public.admin_person(mail text) returns json
+language plpgsql stable security definer set search_path = '' as $$
+declare m text := lower(trim(mail)); u uuid;
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  select x.id into u from auth.users x where lower(x.email) = m;
+  return json_build_object(
+    'docs', (select coalesce(json_object_agg(t.k, t.n), '{}'::json) from (select coalesce(d.data ->> 'type', 'other') as k, count(*) as n from public.documents d where d.user_id = u and not d.deleted group by 1) t),
+    'made', (select x.created_at from auth.users x where x.id = u), 'last_in', (select x.last_sign_in_at from auth.users x where x.id = u),
+    'by', (select x.raw_app_meta_data ->> 'provider' from auth.users x where x.id = u),
+    'open', (select count(*) from auth.sessions x where x.user_id = u));
+end $$;
+revoke all on function public.admin_block(text, text), public.admin_unblock(text), public.admin_blocked(), public.admin_door(), public.admin_hello(text), public.admin_note(text), public.admin_history(), public.admin_person(text) from public, anon;
+grant execute on function public.admin_block(text, text), public.admin_unblock(text), public.admin_blocked(), public.admin_door(), public.admin_hello(text), public.admin_note(text), public.admin_history(), public.admin_person(text) to authenticated;
 
 -- The owner writes a name next to an email or a number. The person never sees it. Empty = no name.
 create or replace function public.admin_name(mail text, label text) returns void
