@@ -411,12 +411,12 @@ revoke all on function public.delete_me() from public, anon;
 grant execute on function public.delete_me() to authenticated;
 
 -- The owner's area. Checked here on every call, all of it together: the address is in private.admins, the password was given, the 6 digits of the phone
--- were given less than 12 hours ago, and the session was not signed out. It shows counts and dates, never the content of a document.
+-- were given less than 30 days ago, and the session was not signed out. It shows counts and dates, never the content of a document.
 create or replace function private.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
   select coalesce((select auth.jwt() ->> 'aal') = 'aal2', false)
     and exists (select 1 from jsonb_array_elements(coalesce((select auth.jwt() -> 'amr'), '[]'::jsonb)) e
-                where e ->> 'method' = 'totp' and (e ->> 'timestamp')::numeric > extract(epoch from now() - interval '12 hours'))
+                where e ->> 'method' = 'totp' and (e ->> 'timestamp')::numeric > extract(epoch from now() - interval '30 days'))
     and exists (select 1 from auth.sessions x where x.id::text = (select auth.jwt() ->> 'session_id') and x.user_id = (select auth.uid()))
     and exists (select 1 from private.admins a join auth.users u on lower(u.email) = a.email where u.id = (select auth.uid()) and u.email_confirmed_at is not null)
 $$;
@@ -483,7 +483,10 @@ begin
       and (a.keep_until is null or a.keep_until <= now() or private.plan_rank(act) >= private.plan_rank(a.keep_plan));
     update public.access a set trial = false, free = false, plan = act, paid_at = now(), wants = null, wants_at = null,
       expires_at = greatest(coalesce(a.expires_at, now()), now()) + private.plan_time(act) where a.email = m; get diagnostics n = row_count;
-  elsif act = 'remove' then perform private.erase(m);
+  elsif act = 'remove' then -- cannot be undone: the 6 digits again, given less than 10 minutes ago
+    if not exists (select 1 from jsonb_array_elements(coalesce((select auth.jwt() -> 'amr'), '[]'::jsonb)) e
+                   where e ->> 'method' = 'totp' and (e ->> 'timestamp')::numeric > extract(epoch from now() - interval '10 minutes')) then raise exception 'the 6 digits first' using errcode = 'BP022'; end if;
+    perform private.erase(m);
   else raise exception 'unknown action'; end if;
   if n = 0 then raise exception 'not found'; end if;
   perform private.note_admin(act, m, label, private.plan_price(replace(act, 'add_', '')));
