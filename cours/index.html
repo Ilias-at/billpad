@@ -72,7 +72,7 @@ let mail='';try{const m=/^#i=(.+)$/.exec(location.hash);if(m)mail=decodeURICompo
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))mail='';
 // Tells the owner's page that this link was opened and how much of the lesson was watched. Only the email or number of the link is sent, never the code.
 // Not sent from the owner's own browser, nor for lessons opened inside the app.
-const WHO=RV?'':PH?PH[1]:mail;let told=-1,own=false;try{own=!!localStorage.getItem('billpad_owner')}catch(e){}
+const WHO=RV?'':PH?PH[1]:mail;let told=-1,own=false;try{own=!!(localStorage.getItem('billpad_owner')||localStorage.getItem('billpad_me'))}catch(e){}
 function tell(pc){
   pc=pc===100?100:Math.floor(pc/10)*10;if(!WHO||own||pc<=told)return;const was=told;told=pc;
   fetch('https://ggrywkcmieidvjaatfvr.supabase.co/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_OC2vDpXIbdsR0jngC7EZ1g_fUfemL5m','Content-Type':'application/json'},body:JSON.stringify({who:WHO,pct:pc})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(told===pc)setTimeout(()=>{if(told===pc){told=was;tell(pc)}},20000)});

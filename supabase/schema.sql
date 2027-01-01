@@ -582,8 +582,8 @@ revoke all on function public.admin_name(text, text) from public, anon;
 grant execute on function public.admin_name(text, text) to authenticated;
 
 -- ── Who opened the link ──
--- One row for each browser that opened Billpad without an account, or for each link the owner made with a name.
--- The id is random. No email, number or IP address is kept before the person signs up.
+-- One row for each person who opened Billpad without an account, or for each link the owner made with a name.
+-- The id is random. No email, number or IP address is written before the person signs up.
 create table if not exists private.visits (
   id text primary key check (id ~ '^[a-z0-9]{8,24}$'),
   name text check (length(name) <= 60),
@@ -609,30 +609,100 @@ create index if not exists visits_created on private.visits (created_at);
 alter table private.visits enable row level security;
 revoke all on private.visits from public, anon, authenticated;
 
--- called when the first page opens, when a plan is chosen, and once more after the person entered (the email comes from the session, never from the page)
+-- One person, counted once. fp: a one-way mark made from the connection, the kind of device and a secret that never leaves the database.
+-- It recognises the same device in another browser during 24 hours. The address itself is never written, and the mark is erased after 30 days.
+-- real_at: the moment somebody touched the page. Robots open pages and touch nothing.
+alter table private.visits add column if not exists fp text;
+alter table private.visits add column if not exists last_at timestamptz;
+alter table private.visits add column if not exists real_at timestamptz;
+update private.visits x set real_at = coalesce(x.entered_at, x.asked_at, x.opened_at) where x.real_at is null and x.opened_at is not null and (x.email is not null or x.asked is not null or x.went is not null);
+create index if not exists visits_fp on private.visits (fp) where fp is not null;
+create table if not exists private.visit_salt (one boolean primary key default true check (one), salt text not null default gen_random_uuid()::text || gen_random_uuid()::text);
+alter table private.visit_salt enable row level security;
+revoke all on private.visit_salt from public, anon, authenticated;
+insert into private.visit_salt default values on conflict do nothing;
+create table if not exists private.owner_marks (fp text primary key, at timestamptz not null default now());
+alter table private.owner_marks enable row level security;
+revoke all on private.owner_marks from public, anon, authenticated;
+create or replace function private.mark(dev text) returns text
+language plpgsql stable security definer set search_path = '' as $$
+declare h json; a inet;
+begin
+  if dev is null or dev !~ '^[A-Za-z0-9]{3,40}$' then return null; end if;
+  begin
+    h := nullif(current_setting('request.headers', true), '')::json;
+    a := trim(coalesce(h ->> 'cf-connecting-ip', split_part(h ->> 'x-forwarded-for', ',', 1)))::inet;
+  exception when others then return null; end;
+  if a is null then return null; end if;
+  if family(a) = 6 then a := network(set_masklen(a, 64)); end if;
+  return left(encode(sha256(convert_to((select s.salt from private.visit_salt s) || '|' || a::text || '|' || dev, 'UTF8')), 'hex'), 32);
+end $$;
+revoke all on function private.mark(text) from public, anon, authenticated;
+
+-- called when the first page opens, when the page is touched, when a plan is chosen, and once more after the person entered (the email comes from the session, never from the page)
+-- gives back the number to keep on the device: the old one when the same person is already counted
 drop function if exists public.visit(text, text, boolean);
 drop function if exists public.visit(text, text, boolean, text);
-create or replace function public.visit(v text, tz text default null, phone boolean default null, ask text default null, src text default null, went integer default null) returns void
+drop function if exists public.visit(text, text, boolean, text, text, integer);
+create or replace function public.visit(v text, tz text default null, phone boolean default null, ask text default null, src text default null, went integer default null, dev text default null, touched boolean default null, mine boolean default null) returns text
 language plpgsql volatile security definer set search_path = '' as $$
 declare me text := lower((select auth.jwt() ->> 'email')); label text; z text := case when tz ~ '^[A-Za-z_/+-]{2,40}$' then tz end; ph boolean := phone;
   sr text := case when src ~ '^[a-z0-9-]{1,20}$' then src end; wn integer := case when went between 1 and 3 then went end;
+  k text := private.mark(dev); o text; real boolean := coalesce(touched, false) or ask in ('year', 'quarter', 'month', 'half') or went between 1 and 3;
 begin
-  if v is null or v !~ '^[a-z0-9]{8,24}$' then return; end if;
+  if v is null or v !~ '^[a-z0-9]{8,24}$' then return null; end if;
+  if me is not null and not exists (select 1 from public.access a where a.email = me and not a.admin) then me := null; end if;
+  -- the owner's own browser, or another browser on the device where he opened his area in the last 24 hours
+  if mine or me is null and k is not null and exists (select 1 from private.owner_marks w where w.fp = k and w.at > now() - interval '24 hours') then
+    delete from private.visits x where x.id = v and x.email is null and x.name is null; return null;
+  end if;
   if not exists (select 1 from private.visits x where x.id = v) then
-    -- nobody can fill the table: at most 2000 new rows a day
-    if (select count(*) from private.visits x where x.created_at > now() - interval '1 day') >= 2000 then return; end if;
-    insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
+    -- the same device in another browser, or after the browser was emptied: the same person
+    if k is not null then select x.id into o from private.visits x where x.fp = k and x.last_at > now() - interval '24 hours' order by x.created_at limit 1; end if;
+    if o is not null then v := o;
+    else
+      -- nobody can fill the table: at most 2000 new rows a day
+      if (select count(*) from private.visits x where x.created_at > now() - interval '1 day') >= 2000 then return null; end if;
+      insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
+    end if;
+  end if;
+  if me is not null then
+    select x.id into o from private.visits x where x.email = me and x.id <> v order by x.created_at limit 1;
+    if o is not null and exists (select 1 from private.visits x where x.id = v and x.email is null) then
+      -- a person with an account on a second device: one person, not two
+      delete from private.visits x where x.id = v and x.email is null and x.name is null; v := o;
+    elsif o is null and exists (select 1 from private.visits x where x.id = v and x.email <> me) then
+      -- two people with accounts on one device
+      v := left(md5(gen_random_uuid()::text), 20); insert into private.visits (id, opened_at) values (v, now());
+    elsif o is not null then v := o;
+    end if;
   end if;
   update private.visits x set opened_at = coalesce(x.opened_at, now()), tz = coalesce(x.tz, z), phone = coalesce(x.phone, ph) where x.id = v and (x.opened_at is null or x.tz is null);
   update private.visits x set src = coalesce(x.src, sr), went = greatest(x.went, wn) where x.id = v and (x.src is null and sr is not null or wn > coalesce(x.went, 0));
+  update private.visits x set fp = coalesce(k, x.fp), last_at = now() where x.id = v and (x.last_at is null or x.last_at < now() - interval '5 minutes' or x.fp is distinct from coalesce(k, x.fp));
+  if real or me is not null then update private.visits x set real_at = now() where x.id = v and x.real_at is null; end if;
   if ask in ('year', 'quarter', 'month', 'half') then update private.visits x set asked = ask, asked_at = now() where x.id = v and x.email is null and x.asked is distinct from ask; end if;
-  if me is not null and exists (select 1 from public.access a where a.email = me and not a.admin) then
+  if me is not null then
     update private.visits x set email = me, entered_at = now() where x.id = v and x.email is null returning x.name into label;
     if label is not null then update private.steps s set name = label where s.email = me and s.name is null; end if;
   end if;
+  return v;
 end $$;
-revoke all on function public.visit(text, text, boolean, text, text, integer) from public;
-grant execute on function public.visit(text, text, boolean, text, text, integer) to anon, authenticated;
+revoke all on function public.visit(text, text, boolean, text, text, integer, text, boolean, boolean) from public;
+grant execute on function public.visit(text, text, boolean, text, text, integer, text, boolean, boolean) to anon, authenticated;
+
+-- the owner is in his area: this device is his, its other browsers are not visitors
+create or replace function public.admin_here(dev text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare k text := private.mark(dev);
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  if k is null then return; end if;
+  insert into private.owner_marks (fp) values (k) on conflict (fp) do update set at = now();
+  delete from private.visits x where x.fp = k and x.email is null and x.name is null;
+end $$;
+revoke all on function public.admin_here(text) from public, anon;
+grant execute on function public.admin_here(text) to authenticated;
 
 -- the owner writes a name on a link, or removes it
 create or replace function public.admin_link(v text, label text) returns void
@@ -649,11 +719,11 @@ revoke all on function public.admin_link(text, text) from public, anon;
 grant execute on function public.admin_link(text, text) to authenticated;
 
 drop function if exists public.admin_visits();
-create function public.admin_visits() returns table (id text, name text, created_at timestamptz, opened_at timestamptz, email text, tz text, phone boolean, asked text, asked_at timestamptz, src text, went smallint)
+create function public.admin_visits() returns table (id text, name text, created_at timestamptz, opened_at timestamptz, email text, tz text, phone boolean, asked text, asked_at timestamptz, src text, went smallint, real_at timestamptz)
 language plpgsql stable security definer set search_path = '' as $$
 begin
   if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
-  return query select x.id, x.name, x.created_at, x.opened_at, x.email, x.tz, x.phone, x.asked, x.asked_at, x.src, x.went from private.visits x order by x.created_at desc limit 5000;
+  return query select x.id, x.name, x.created_at, x.opened_at, x.email, x.tz, x.phone, x.asked, x.asked_at, x.src, x.went, x.real_at from private.visits x order by x.created_at desc limit 5000;
 end $$;
 revoke all on function public.admin_visits() from public, anon;
 grant execute on function public.admin_visits() to authenticated;
@@ -673,6 +743,8 @@ begin
   insert into private.copies (user_id, kind, id, data) select s.user_id, 'settings', 'settings', s.data from public.settings s on conflict do nothing;
   delete from private.copies c where c.day < current_date - 7;
   delete from private.visits x where x.email is null and x.created_at < now() - interval '90 days';
+  update private.visits x set fp = null where x.fp is not null and x.last_at < now() - interval '30 days';
+  delete from private.owner_marks w where w.at < now() - interval '30 days';
   -- only trials: a person who chose a plan, or who paid once, is never deleted
   for mail in select a.email from public.access a where a.trial and not a.admin and a.wants is null and a.expires_at < now() - make_interval(days => private.keep_days()) loop
     perform private.erase(mail); gone := gone + 1;

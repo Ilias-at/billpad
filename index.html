@@ -1750,7 +1750,7 @@ let S={lang:'en',country:null,profile:{},docs:[],clients:[],currentDoc:null,page
 const LSK={profile:'fp_v7_profile',docs:'fp_v7_docs',clients:'fp_v7_clients'};
 
 
-Object.assign(T.en,{copied_short:'Copied',nav_quotes:'Quotes',nav_invoices:'Invoices',nav_pos:'Purchase orders',nav_receipts:'Receipts',nav_reports:'Reports',reports_title:'Reports',
+Object.assign(T.en,{not_me:'This browser is no longer counted',copied_short:'Copied',nav_quotes:'Quotes',nav_invoices:'Invoices',nav_pos:'Purchase orders',nav_receipts:'Receipts',nav_reports:'Reports',reports_title:'Reports',
 search_ph:'Search a document, a client…',search_none:'No results',search_docs:'Documents',search_clients:'Clients',
 notif_title:'Notifications',notif_none:"You're all caught up",due_in:'Due in',due_today:'Due today',days:'days',quote_waiting:'Quote awaiting reply',
 menu_backup:'Download a backup',menu_restore:'Restore a backup',menu_reset:'Reset workspace',local_note:'Data stored on this device only',
@@ -1771,7 +1771,7 @@ cli_search:'Search a client…',cli_owed:'Outstanding',cli_last:'Last document',
 all_status:'All statuses',docs_count:'documents',new_quote:'New quote',new_invoice:'New invoice',new_po:'New purchase order',new_receipt:'New receipt',
 data_title:'Your data',data_p:'Stored only on this device, no account, no cloud. Download a backup regularly.',last_backup:'Last backup',no_backup:'No backup yet',
 popup_blocked:'Allow pop-ups to print or save the PDF',restored:'Backup restored',empty_cta:'Create a document',back:'Back'});
-Object.assign(T.fr,{copied_short:'Copié',nav_quotes:'Devis',nav_invoices:'Factures',nav_pos:'Bons de commande',nav_receipts:'Reçus',nav_reports:'Rapports',reports_title:'Rapports',
+Object.assign(T.fr,{not_me:'Ce navigateur n’est plus compté',copied_short:'Copié',nav_quotes:'Devis',nav_invoices:'Factures',nav_pos:'Bons de commande',nav_receipts:'Reçus',nav_reports:'Rapports',reports_title:'Rapports',
 search_ph:'Rechercher un document, un client…',search_none:'Aucun résultat',search_docs:'Documents',search_clients:'Clients',
 notif_title:'Notifications',notif_none:'Rien à signaler',due_in:'Échéance dans',due_today:"Échéance aujourd'hui",days:'jours',quote_waiting:'Devis sans réponse',
 menu_backup:'Télécharger une sauvegarde',menu_restore:'Restaurer une sauvegarde',menu_reset:"Réinitialiser l'espace",local_note:'Données stockées sur cet appareil uniquement',
@@ -1792,7 +1792,7 @@ cli_search:'Rechercher un client…',cli_owed:'Reste dû',cli_last:'Dernier docu
 all_status:'Tous les statuts',docs_count:'documents',new_quote:'Nouveau devis',new_invoice:'Nouvelle facture',new_po:'Nouveau bon de commande',new_receipt:'Nouveau reçu',
 data_title:'Vos données',data_p:'Stockées uniquement sur cet appareil, sans compte ni cloud. Téléchargez une sauvegarde régulièrement.',last_backup:'Dernière sauvegarde',no_backup:'Aucune sauvegarde pour le moment',
 popup_blocked:'Autorisez les fenêtres pop-up pour imprimer ou enregistrer le PDF',restored:'Sauvegarde restaurée',empty_cta:'Créer un document',back:'Retour'});
-Object.assign(T.ar,{copied_short:'تم النسخ',nav_quotes:'عروض الأسعار',nav_invoices:'الفواتير',nav_pos:'أوامر الشراء',nav_receipts:'الإيصالات',nav_reports:'التقارير',reports_title:'التقارير',
+Object.assign(T.ar,{not_me:'هذا المتصفح لم يعد يُحسب',copied_short:'تم النسخ',nav_quotes:'عروض الأسعار',nav_invoices:'الفواتير',nav_pos:'أوامر الشراء',nav_receipts:'الإيصالات',nav_reports:'التقارير',reports_title:'التقارير',
 search_ph:'ابحث عن مستند أو عميل…',search_none:'لا توجد نتائج',search_docs:'المستندات',search_clients:'العملاء',
 notif_title:'الإشعارات',notif_none:'لا توجد تنبيهات',due_in:'تستحق خلال',due_today:'تستحق اليوم',days:'أيام',quote_waiting:'عرض سعر بدون رد',
 menu_backup:'تنزيل نسخة احتياطية',menu_restore:'استعادة نسخة احتياطية',menu_reset:'إعادة تهيئة مساحة العمل',local_note:'البيانات محفوظة على هذا الجهاز فقط',
@@ -5495,22 +5495,31 @@ function openTry(){location.hash='#try.'+(S.lang||'en');}
 // the link sent on WhatsApp: #n=<number>.<code> or #e=<email>.<code>. The code is taken out of the address at once.
 let _link=null,_linkGo=false,_first=false;
 // the owner's page shows that the link was opened. Only the email or the number is sent, never the code. Not sent from the owner's own browser.
-function linkSeen(who){try{if(localStorage.getItem('billpad_owner'))return;}catch(e){}fetch(CLOUD.url+'/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({who,pct:0})}).catch(()=>{});}
+function linkSeen(who){try{if(localStorage.getItem('billpad_owner')||localStorage.getItem('billpad_me'))return;}catch(e){}fetch(CLOUD.url+'/rest/v1/rpc/lesson_seen',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({who,pct:0})}).catch(()=>{});}
 // counts who opened the sign-up page and who entered: a random number kept on this device, no email and no name. #v= is a link the owner made for one person.
-function visited(entered,ask,went){try{
-  if(localStorage.getItem('billpad_owner'))return;
+// the kind of device, the same in every browser of it
+function devOf(){const u=navigator.userAgent;return(['iPhone','iPad','Android','Windows','Mac','CrOS','Linux'].find(x=>u.includes(x))||'other')+[screen.width,screen.height].sort((a,b)=>a-b).join('x')+'c'+(navigator.hardwareConcurrency||0);}
+// a person touches the page, a robot does not
+function onTouch(f){if(navigator.webdriver)return;const E=['pointerdown','pointermove','touchstart','wheel','keydown'],g=e=>{if(!e.isTrusted||document.hidden)return;E.forEach(x=>removeEventListener(x,g,true));f();};E.forEach(x=>addEventListener(x,g,{capture:true,passive:true}));}
+let _touch=false;
+function visited(entered,ask,went,touched){try{
+  if(localStorage.getItem('billpad_owner')||localStorage.getItem('billpad_me'))return;
   let v=localStorage.getItem('billpad_v');if(v==='done'||(entered||ask)&&!v)return;
   // 1 started, 2 finished the first questions, 3 wanted to send. Each is said once
   if(went){if(+(localStorage.getItem('billpad_w')||0)>=went)return;localStorage.setItem('billpad_w',went);}
   if(!v){v=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b&31]).join('');localStorage.setItem('billpad_v',v);}
   // the country comes from the clock setting of the device, not from its address
-  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const d={v,tz,phone:matchMedia('(pointer:coarse)').matches};if(ask)d.ask=ask;if(went)d.went=went;const a=localStorage.getItem('billpad_a');if(a)d.src=a;
+  let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const d={v,tz,phone:matchMedia('(pointer:coarse)').matches,dev:devOf()};if(ask)d.ask=ask;if(went)d.went=went;if(touched)d.touched=true;const a=localStorage.getItem('billpad_a');if(a)d.src=a;
+  if(!_touch&&!entered&&!localStorage.getItem('billpad_r')){_touch=true;onTouch(()=>visited(false,'',0,true));}
   if(entered)SB.rpc('visit',d).then(({error})=>{if(!error)localStorage.setItem('billpad_v','done');},()=>{});
-  else fetch(CLOUD.url+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{});
+  // the server knows this person from another browser: the older number is kept
+  else fetch(CLOUD.url+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():0).then(i=>{if(i&&i!==v&&localStorage.getItem('billpad_v')===v)localStorage.setItem('billpad_v',i);if(i&&touched)localStorage.setItem('billpad_r','1');}).catch(()=>{});
 }catch(e){}}
+// #mine: the owner opens this once in each of his browsers, and it is not counted any more
+function notMe(){if(location.hash!=='#mine')return;try{const v=localStorage.getItem('billpad_v');localStorage.setItem('billpad_me','1');if(v&&v!=='done')fetch(CLOUD.url+'/rest/v1/rpc/visit',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({v,mine:true})}).catch(()=>{});}catch(e){}history.replaceState(null,'',location.pathname);setTimeout(()=>toast(t('not_me')),900);}
 // ?a=<name of the ad>: which opening of the video brought the person. The first one stays
 function readAd(){const a=/[?&]a=([a-z0-9-]{1,20})(?:&|$)/.exec(location.search);if(!a)return;try{if(!localStorage.getItem('billpad_a'))localStorage.setItem('billpad_a',a[1]);}catch(e){}history.replaceState(null,'',location.pathname+location.hash);}
-function readLink(){googleBack();readAd();const k=/^#v=([a-z0-9]{8,24})$/.exec(location.hash);if(k){try{if(localStorage.getItem('billpad_v')!=='done')localStorage.setItem('billpad_v',k[1]);}catch(e){}history.replaceState(null,'',location.pathname);}
+function readLink(){googleBack();readAd();notMe();const k=/^#v=([a-z0-9]{8,24})$/.exec(location.hash);if(k){try{if(localStorage.getItem('billpad_v')!=='done')localStorage.setItem('billpad_v',k[1]);}catch(e){}history.replaceState(null,'',location.pathname);}
   const n=/^#n=([1-9]\d{7,14})\.(\d{8})$/.exec(location.hash);if(n){_link={mail:n[1]+PHONE_AT,code:n[2]};_linkGo=true;linkSeen(n[1]);history.replaceState(null,'',location.pathname);}
   const e=/^#e=(.+)\.(\d{8})$/.exec(location.hash);if(e){let m='';try{m=decodeURIComponent(e[1]).trim().toLowerCase();}catch(x){}if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){_link={mail:m,code:e[2]};_linkGo=true;linkSeen(m);}history.replaceState(null,'',location.pathname);}}
 function loginHome(err){
