@@ -167,3 +167,4 @@ footer{background:#0b1430;color:#b9c7e4;padding-block:64px 40px;font-size:15.5px
 
 /* what belongs to the longest period says so */
 .pl12{display:inline-block;align-self:flex-start;margin-top:10px;padding:3px 12px;border-radius:99px;background:#e8f7f0;color:#0b5f45;font-size:14px;font-weight:700;line-height:1.6}.fc .pl12{grid-column:2;justify-self:start}.shw .pl12{background:#ffffff2e;color:#fff}
+@media(max-width:400px) and (max-height:700px){.hlp:not([open])>summary{padding:0;width:52px;justify-content:center}.hlp:not([open])>summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
