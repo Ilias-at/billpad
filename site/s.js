@@ -35,10 +35,14 @@ const pb=document.querySelector('.pb');if(pb&&BP.pp.length){const L=[...pb.query
 document.addEventListener('click',e=>{const h=document.querySelector('.hlp[open]');if(h&&!h.contains(e.target))h.open=false;});addEventListener('keydown',e=>{const h=document.querySelector('.hlp[open]');if(e.key==='Escape'&&h){h.open=false;h.firstElementChild.focus();}});
 // prices: the way to pay depends on the country
 // the country of the price is kept apart from the country of the example document on the first page
-if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}if(!find(cc))cc=BP.def;}
+let known=true;
+if($('ct2')){try{cc=localStorage.getItem('billpad_site_p')||TZ[Intl.DateTimeFormat().resolvedOptions().timeZone];}catch(e){}known=!!find(cc);if(!known)cc=BP.def;}
 if($('ct2'))fill($('ct2'),()=>{const c=cur(),ma=cc==='MA';$('p-c').textContent=c[2];$('p-t').textContent=c[3]+'%';$('p-w').textContent=ma?BP.t.ma:BP.t.ot;
   // the button opens WhatsApp with the period, the price and the country already written
-  document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=a.dataset.h+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));a.onclick=()=>ping(a.dataset.plan);});});
+  if(known)document.querySelectorAll('[data-plan]').forEach(a=>{a.dataset.h=a.dataset.h||a.getAttribute('href');a.href=a.dataset.h+encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));});known=true;});
+// every price button, on every page, is counted before WhatsApp opens. The country is added only when it is known
+else if(BP.t&&BP.t.wc){const c=find(TZ[Intl.DateTimeFormat().resolvedOptions().timeZone]);if(c)document.querySelectorAll('[data-plan]').forEach(a=>{a.href+=encodeURIComponent('\n'+BP.t.wc.replace('{c}',c[1]));});}
+document.querySelectorAll('[data-plan]').forEach(a=>{a.onclick=()=>ping(a.dataset.plan);});
 // profit of one job
 const calc=()=>{const[a,w,g]=['m1','m2','m3'].map(i=>num($(i).value)),n=Math.round((a-w-g)*100)/100,r=$('mr');r.classList.toggle('bad',n<0);r.textContent=!a?'':(n<0?BP.t.no:BP.t.ok).replace('{n}','\u2066'+fmt(Math.abs(n),1)+'\u2069').replace('{p}','\u2066'+(a?Math.round(n/a*100):0)+'%\u2069');return{price:a,w,g,cur:cur()[2]};};
 if($('mf')){calc();$('mf').oninput=()=>{const d=calc();if(W3)W3.set(d);};}

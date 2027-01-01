@@ -84,3 +84,5 @@ dialog{border:0;margin:auto;padding:24px;width:min(460px,calc(100vw - 24px));max
 .six::placeholder{color:var(--mut);opacity:.32}html[dir=rtl] .me bdi{text-align:right}
 
 .keep{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-weight:500;font-size:14px;line-height:1.5;cursor:pointer;min-height:24px}.keep input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#2459e0}.keep small{display:block;font-weight:400;color:var(--mut)}
+
+.ftm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere;text-align:start;opacity:.8;direction:ltr;unicode-bidi:isolate}.ftb{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 16px}

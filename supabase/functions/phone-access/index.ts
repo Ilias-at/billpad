@@ -47,13 +47,15 @@ async function newEntry(admin: any, email: string): Promise<string | null> {
   const code = newCode();
   const fields = { password: code, email_confirm: true, user_metadata: { new_code: true } };
   const made = await admin.auth.admin.createUser({ email, ...fields });
-  if (!made.error) return code;
+  // the database keeps the date of this code: it stops working after 7 days if the person did not choose a secret code
+  const noted = async () => { const { error } = await admin.rpc('code_made', { mail: email }); if (error) console.error('code_made', error.code); return code; };
+  if (!made.error) return await noted();
   if (made.error.code !== 'email_exists') return null;
   // The account exists: same account and documents, new code.
   const found = await admin.auth.admin.generateLink({ type: 'magiclink', email });
   if (found.error || !found.data.user) return null;
   const { error } = await admin.auth.admin.updateUserById(found.data.user.id, fields);
-  return error ? null : code;
+  return error ? null : await noted();
 }
 
 async function bySms(req: Request, act: string, phone: string, body: { ch?: unknown; lang?: unknown; code?: unknown }): Promise<Response> {

@@ -164,3 +164,6 @@ footer{background:#0b1430;color:#b9c7e4;padding-block:64px 40px;font-size:15.5px
 @media(max-width:1060px){.top .w{gap:8px}.top .sun.sun{margin-inline-end:-6px}}
 @media(max-width:440px){.top .w{gap:3px}.top .sun.sun{width:36px;margin:0}.top .lang summary{padding:0 7px}.top .btn{padding-inline:11px;margin-inline:2px}.top .logo{gap:7px;font-size:18px}}
 @media(max-width:350px){.top .logo span{display:none}}
+
+/* what belongs to the longest period says so */
+.pl12{display:inline-block;align-self:flex-start;margin-top:10px;padding:3px 12px;border-radius:99px;background:#e8f7f0;color:#0b5f45;font-size:14px;font-weight:700;line-height:1.6}.fc .pl12{grid-column:2;justify-self:start}.shw .pl12{background:#ffffff2e;color:#fff}

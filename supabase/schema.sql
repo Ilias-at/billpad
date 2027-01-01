@@ -244,6 +244,11 @@ revoke all on function private.month_cap(), private.plan_time(text), private.pla
 -- Applies the limits after every write, whatever the app sends. Deleting a document always works.
 -- After the paid period: nothing can be created or changed. Trial: 1000 documents and 10 MB, so that one account cannot fill the database for everybody. Paid: a number of clients each month (month_cap), no limit with 12 months.
 -- Free: one document in all. A deleted one still counts, because its row stays.
+-- The month a document counts for. A date that is missing or written in another way counts for this month.
+create or replace function private.doc_month(d jsonb) returns text language sql stable set search_path = '' as $$
+  select case when d ->> 'date' ~ '^\d{4}-\d{2}-\d{2}' then left(d ->> 'date', 7) else to_char(now(), 'YYYY-MM') end
+$$;
+revoke all on function private.doc_month(jsonb) from public, anon, authenticated;
 create or replace function private.check_documents() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); paid boolean; total int; size bigint; owner_of uuid; cap int; was text[];
@@ -272,16 +277,16 @@ begin
     cap := private.month_cap();
     if cap is null then return null; end if;
     perform pg_advisory_xact_lock(hashtextextended(me::text, 0));
-    if tg_op = 'UPDATE' then select array_agg(left(o.data ->> 'date', 7) || '|' || lower(btrim(o.data ->> 'clientName'))) into was from old_rows o where not o.deleted; end if;
+    if tg_op = 'UPDATE' then select array_agg(private.doc_month(o.data) || '|' || lower(btrim(o.data ->> 'clientName'))) into was from old_rows o where not o.deleted and o.data ->> 'type' is distinct from 'po'; end if;
     -- Only a client who is new in that month is refused. Documents already there can always be changed, sent and marked as paid. Purchase orders are for suppliers: not counted.
     if exists (
-      select 1 from (select distinct left(n.data ->> 'date', 7) as m, lower(btrim(n.data ->> 'clientName')) as c from new_rows n
+      select 1 from (select distinct private.doc_month(n.data) as m, lower(btrim(n.data ->> 'clientName')) as c from new_rows n
                      where not n.deleted and n.data ->> 'type' is distinct from 'po' and btrim(n.data ->> 'clientName') <> '') x
       where not exists (select 1 from public.documents d where d.user_id = me and not d.deleted and d.data ->> 'type' is distinct from 'po'
-                          and left(d.data ->> 'date', 7) is not distinct from x.m and lower(btrim(d.data ->> 'clientName')) = x.c and d.id not in (select n.id from new_rows n))
+                          and private.doc_month(d.data) is not distinct from x.m and lower(btrim(d.data ->> 'clientName')) = x.c and d.id not in (select n.id from new_rows n))
         and not coalesce(x.m || '|' || x.c = any (was), false)
         and (select count(distinct lower(btrim(d.data ->> 'clientName'))) from public.documents d where d.user_id = me and not d.deleted and d.data ->> 'type' is distinct from 'po'
-               and left(d.data ->> 'date', 7) is not distinct from x.m and btrim(d.data ->> 'clientName') <> '') > cap
+               and private.doc_month(d.data) is not distinct from x.m and btrim(d.data ->> 'clientName') <> '') > cap
     ) then raise exception 'too many clients this month' using errcode = 'BP007'; end if;
     return null;
   end if;
@@ -407,6 +412,7 @@ declare mail text;
 begin
   select u.email into mail from auth.users u where u.id = auth.uid();
   if mail is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  insert into private.blocked (key, email, why) select private.mail_key(a.email), a.email, 'stopped' from public.access a where a.email = lower(mail) and not a.active on conflict (key) do nothing;
   perform private.erase(mail);
 end $$;
 revoke all on function public.delete_me() from public, anon;
@@ -624,6 +630,8 @@ insert into private.visit_salt default values on conflict do nothing;
 create table if not exists private.owner_marks (fp text primary key, at timestamptz not null default now());
 alter table private.owner_marks enable row level security;
 revoke all on private.owner_marks from public, anon, authenticated;
+alter table private.visits add column if not exists net text; -- the same one-way mark of the connection alone: nobody can fill the table. Erased after one day.
+create index if not exists visits_net on private.visits (net) where net is not null;
 create or replace function private.mark(dev text) returns text
 language plpgsql stable security definer set search_path = '' as $$
 declare h json; a inet;
@@ -648,7 +656,7 @@ create or replace function public.visit(v text, tz text default null, phone bool
 language plpgsql volatile security definer set search_path = '' as $$
 declare me text := lower((select auth.jwt() ->> 'email')); label text; z text := case when tz ~ '^[A-Za-z_/+-]{2,40}$' then tz end; ph boolean := phone;
   sr text := case when src ~ '^[a-z0-9-]{1,20}$' then src end; wn integer := case when went between 1 and 3 then went end;
-  k text := private.mark(dev); o text; real boolean := coalesce(touched, false) or ask in ('year', 'quarter', 'month', 'half') or went between 1 and 3;
+  k text := private.mark(dev); nt text := coalesce(private.mark('net'), 'none'); o text; real boolean := coalesce(touched, false) or ask in ('year', 'quarter', 'month', 'half') or went between 1 and 3;
 begin
   if v is null or v !~ '^[a-z0-9]{8,24}$' then return null; end if;
   if me is not null and not exists (select 1 from public.access a where a.email = me and not a.admin) then me := null; end if;
@@ -658,12 +666,13 @@ begin
   end if;
   if not exists (select 1 from private.visits x where x.id = v) then
     -- the same device in another browser, or after the browser was emptied: the same person
-    if k is not null then select x.id into o from private.visits x where x.fp = k and x.last_at > now() - interval '24 hours' order by x.created_at limit 1; end if;
+    if k is not null then select x.id into o from private.visits x where x.fp = k and x.name is null and x.last_at > now() - interval '24 hours' order by x.created_at limit 1; end if;
     if o is not null then v := o;
     else
-      -- nobody can fill the table: at most 2000 new rows a day
-      if (select count(*) from private.visits x where x.created_at > now() - interval '1 day') >= 2000 then return null; end if;
-      insert into private.visits (id, opened_at) values (v, now()) on conflict (id) do nothing;
+      -- nobody can fill the table: at most 200 new rows a day from one connection (phone networks share one among many people) and 2000 in all. A person with an account is always written.
+      if me is null and ((select count(*) from private.visits x where x.net = nt and x.created_at > now() - interval '1 day') >= 200
+        or (select count(*) from private.visits x where x.created_at > now() - interval '1 day') >= 2000) then return null; end if;
+      insert into private.visits (id, opened_at, net) values (v, now(), nt) on conflict (id) do nothing;
     end if;
   end if;
   if me is not null then
@@ -728,6 +737,47 @@ end $$;
 revoke all on function public.admin_visits() from public, anon;
 grant execute on function public.admin_visits() to authenticated;
 
+-- What went wrong in the app, for the owner: one line for each kind of failure, with how many times. No person, no document, no address.
+create table if not exists private.faults (
+  key text primary key, place text not null, msg text not null, ver text not null, dev text not null,
+  hits int not null default 1, first_at timestamptz not null default now(), last_at timestamptz not null default now()
+);
+revoke all on private.faults from public, anon, authenticated;
+alter table private.faults enable row level security;
+create or replace function public.fault(place text, msg text, ver text default '', dev text default '') returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare w text := left(regexp_replace(coalesce(place, ''), '[^a-z ]', '', 'g'), 20); d text := left(regexp_replace(coalesce(dev, ''), '[^A-Za-z ]', '', 'g'), 20);
+  r text := left(regexp_replace(coalesce(ver, ''), '[^a-z0-9-]', '', 'g'), 20);
+  m text := left(trim(regexp_replace(regexp_replace(regexp_replace(coalesce(msg, ''), '[^ -~]+', '*', 'g'), '[^ ]+@[^ ]+', '*', 'g'), '[0-9]{3,}', '*', 'g')), 140); k text;
+begin
+  if w = '' or m = '' then return; end if;
+  k := md5(w || m || r || d);
+  update private.faults f set hits = least(f.hits + 1, 1000000), last_at = now() where f.key = k;
+  -- nobody can fill the table: at most 300 kinds
+  if not found and (select count(*) from private.faults) < 300 then
+    insert into private.faults (key, place, msg, ver, dev) values (k, w, m, r, d) on conflict (key) do nothing;
+  end if;
+end $$;
+revoke all on function public.fault(text, text, text, text) from public;
+grant execute on function public.fault(text, text, text, text) to anon, authenticated;
+create or replace function public.admin_faults() returns table (key text, place text, msg text, ver text, dev text, hits int, first_at timestamptz, last_at timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  return query select f.key, f.place, f.msg, f.ver, f.dev, f.hits, f.first_at, f.last_at from private.faults f order by f.last_at desc limit 300;
+end $$;
+revoke all on function public.admin_faults() from public, anon;
+grant execute on function public.admin_faults() to authenticated;
+-- repaired: the list starts again from nothing
+create or replace function public.admin_faults_clear() returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.is_admin() then raise exception 'owner only' using errcode = '42501'; end if;
+  delete from private.faults where true;
+end $$;
+revoke all on function public.admin_faults_clear() from public, anon;
+grant execute on function public.admin_faults_clear() to authenticated;
+
 -- Every night: a copy of all documents and settings (kept 7 days), and the end of trials nobody continued.
 create table if not exists private.copies (
   day date not null default current_date, user_id uuid not null references auth.users (id) on delete cascade,
@@ -735,6 +785,17 @@ create table if not exists private.copies (
 );
 revoke all on private.copies from public, anon, authenticated;
 alter table private.copies enable row level security;
+-- The codes the owner sent: which one, and when. Only its one-way form is kept, as in auth.users. Written by the function phone-access, right after the code is made.
+create table if not exists private.codes (uid uuid primary key references auth.users (id) on delete cascade, was text not null, at timestamptz not null default now());
+alter table private.codes enable row level security;
+revoke all on private.codes from public, anon, authenticated;
+create or replace function public.code_made(mail text) returns void
+language sql volatile security definer set search_path = '' as $$
+  insert into private.codes (uid, was) select u.id, u.encrypted_password from auth.users u where lower(u.email) = lower(mail) and u.encrypted_password <> ''
+  on conflict (uid) do update set was = excluded.was, at = now()
+$$;
+revoke all on function public.code_made(text) from public, anon, authenticated;
+grant execute on function public.code_made(text) to service_role;
 create or replace function private.nightly() returns text
 language plpgsql security definer set search_path = '' as $$
 declare gone int := 0; mail text;
@@ -744,7 +805,12 @@ begin
   delete from private.copies c where c.day < current_date - 7;
   delete from private.visits x where x.email is null and x.created_at < now() - interval '90 days';
   update private.visits x set fp = null where x.fp is not null and x.last_at < now() - interval '30 days';
+  update private.visits x set net = null where x.net is not null and x.created_at < now() - interval '1 day';
   delete from private.owner_marks w where w.at < now() - interval '30 days';
+  -- a code sent on WhatsApp and never changed by the person stops working after 7 days
+  update auth.users u set encrypted_password = '' from private.codes c where c.uid = u.id and c.at < now() - interval '7 days' and u.encrypted_password = c.was;
+  delete from private.codes c where c.at < now() - interval '7 days';
+  delete from private.faults f where f.last_at < now() - interval '30 days';
   -- only trials: a person who chose a plan, or who paid once, is never deleted
   for mail in select a.email from public.access a where a.trial and not a.admin and a.wants is null and a.expires_at < now() - make_interval(days => private.keep_days()) loop
     perform private.erase(mail); gone := gone + 1;
@@ -810,7 +876,11 @@ revoke all on function public.sms_take(text, text) from public, anon, authentica
 grant execute on function public.sms_take(text, text) to service_role;
 
 -- ── A quote prepared by AI: every request costs money, so the database counts before it is sent ──
-create table if not exists private.ai_log (id bigint generated always as identity primary key, uid uuid not null references auth.users(id) on delete cascade, at timestamptz not null default now());
+create table if not exists private.ai_log (id bigint generated always as identity primary key, uid uuid references auth.users(id) on delete set null, at timestamptz not null default now());
+alter table private.ai_log add column if not exists key text; -- the fingerprint of the mailbox: the free try does not come back with a new account
+alter table private.ai_log alter column uid drop not null;
+alter table private.ai_log drop constraint if exists ai_log_uid_fkey;
+alter table private.ai_log add constraint ai_log_uid_fkey foreign key (uid) references auth.users(id) on delete set null;
 create index if not exists ai_log_uid on private.ai_log (uid, at);
 create index if not exists ai_log_at on private.ai_log (at);
 revoke all on private.ai_log from public, anon, authenticated;
@@ -818,13 +888,13 @@ alter table private.ai_log enable row level security;
 -- {id, left} = go, and it is counted. {code} = no. One for the free try, then 40, 60 or 100 in 30 days, 15 a day for one account, 300 a day for everybody.
 create or replace function public.ai_take() returns json
 language plpgsql volatile security definer set search_path = '' as $$
-declare me uuid := (select auth.uid()); cap int; used int; n bigint;
+declare me uuid := (select auth.uid()); cap int; used int; n bigint; mk text := private.mail_key((select auth.jwt() ->> 'email'));
 begin
   if me is null or not private.has_access() or not (private.is_paid() or private.is_free()) then return json_build_object('code', 'ai_closed'); end if;
   perform pg_advisory_xact_lock(7302102); -- one after the other
   if (select count(*) from private.ai_log x where x.at > now() - interval '1 day') >= 300 then return json_build_object('code', 'ai_busy'); end if;
   if private.is_free() then
-    if exists (select 1 from private.ai_log x where x.uid = me) then return json_build_object('code', 'ai_free'); end if;
+    if exists (select 1 from private.ai_log x where x.uid = me or x.key = mk) then return json_build_object('code', 'ai_free'); end if;
     cap := 1; used := 0;
   else
     cap := case private.month_cap() when 20 then 40 when 60 then 60 else 100 end;
@@ -832,7 +902,7 @@ begin
     if used >= cap then return json_build_object('code', 'ai_month'); end if;
     if (select count(*) from private.ai_log x where x.uid = me and x.at > now() - interval '1 day') >= 15 then return json_build_object('code', 'ai_day'); end if;
   end if;
-  insert into private.ai_log (uid) values (me) returning id into n;
+  insert into private.ai_log (uid, key) values (me, mk) returning id into n;
   return json_build_object('id', n, 'left', cap - used - 1);
 end $$;
 -- a request that failed is given back, only by the server

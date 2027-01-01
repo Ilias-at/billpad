@@ -1,5 +1,6 @@
 .git
 .gitignore
+.github
 .assetsignore
 .wrangler
 node_modules
