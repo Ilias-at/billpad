@@ -5499,8 +5499,8 @@ function linkSeen(who){try{if(localStorage.getItem('billpad_owner')||localStorag
 // counts who opened the sign-up page and who entered: a random number kept on this device, no email and no name. #v= is a link the owner made for one person.
 // the kind of device, the same in every browser of it
 function devOf(){const u=navigator.userAgent;return(['iPhone','iPad','Android','Windows','Mac','CrOS','Linux'].find(x=>u.includes(x))||'other')+[screen.width,screen.height].sort((a,b)=>a-b).join('x')+'c'+(navigator.hardwareConcurrency||0);}
-// a person touches the page, a robot does not
-function onTouch(f){if(navigator.webdriver)return;const E=['pointerdown','pointermove','touchstart','wheel','keydown'],g=e=>{if(!e.isTrusted||document.hidden)return;E.forEach(x=>removeEventListener(x,g,true));f();};E.forEach(x=>addEventListener(x,g,{capture:true,passive:true}));}
+// a person touches the page, a robot does not. The browser makes a mouse move by itself when the page changes: only a move to another place counts
+function onTouch(f){if(navigator.webdriver)return;let at='';const E=['pointerdown','pointermove','touchstart','wheel','keydown'],g=e=>{if(!e.isTrusted||document.hidden)return;if(e.type==='pointermove'){const k=e.screenX+','+e.screenY,n=at&&at!==k;at=k;if(!n)return;}E.forEach(x=>removeEventListener(x,g,true));f();};E.forEach(x=>addEventListener(x,g,{capture:true,passive:true}));}
 let _touch=false;
 function visited(entered,ask,went,touched){try{
   if(localStorage.getItem('billpad_owner')||localStorage.getItem('billpad_me'))return;
